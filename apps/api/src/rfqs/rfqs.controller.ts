@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { EmailVerifiedGuard } from '../auth/email-verified.guard';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -31,8 +31,8 @@ export class RfqsController {
 
   @Get('inbox')
   @Roles('farmer', 'buyer', 'admin')
-  listInbox(@CurrentUser() user: AuthenticatedUser) {
-    return this.rfqsService.listInbox(user);
+  listInbox(@CurrentUser() user: AuthenticatedUser, @Query('preorder') preorder?: string) {
+    return this.rfqsService.listInbox(user, { preorder: preorder === 'true' });
   }
 
   @Get('completed')

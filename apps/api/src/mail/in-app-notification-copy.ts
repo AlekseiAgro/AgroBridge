@@ -109,6 +109,50 @@ export function rfqCreatedCopy(locale: Locale, buyerName: string, productTitle: 
   }
 }
 
+export function rfqPreorderCreatedCopy(
+  locale: Locale,
+  buyerName: string,
+  productTitle: string,
+): InAppCopy {
+  switch (locale) {
+    case 'ru':
+      return {
+        title: 'Новый запрос предзаказа по вашему товару',
+        body: `${buyerName} отправил(а) запрос предзаказа по товару «${productTitle}».`,
+      };
+    case 'ka':
+      return {
+        title: 'ახალი წინასწარი შეკვეთის მოთხოვნა თქვენს პროდუქტზე',
+        body: `${buyerName} გამოგიგზავნათ წინასწარი შეკვეთის მოთხოვნა პროდუქტზე «${productTitle}».`,
+      };
+    case 'de':
+      return {
+        title: 'Neue Vorbestellungsanfrage zu Ihrem Produkt',
+        body: `${buyerName} hat eine Vorbestellungsanfrage zu „${productTitle}“ gesendet.`,
+      };
+    case 'fr':
+      return {
+        title: 'Nouvelle demande de précommande pour votre produit',
+        body: `${buyerName} a envoyé une demande de précommande pour « ${productTitle} ».`,
+      };
+    case 'it':
+      return {
+        title: 'Nuova richiesta di preordine per il tuo prodotto',
+        body: `${buyerName} ha inviato una richiesta di preordine per «${productTitle}».`,
+      };
+    case 'es':
+      return {
+        title: 'Nueva solicitud de pedido anticipado para su producto',
+        body: `${buyerName} envió una solicitud de pedido anticipado para «${productTitle}».`,
+      };
+    default:
+      return {
+        title: 'New pre-order request for your product',
+        body: `${buyerName} sent a pre-order request for “${productTitle}”.`,
+      };
+  }
+}
+
 export function rfqOfferCreatedCopy(
   locale: Locale,
   farmName: string,

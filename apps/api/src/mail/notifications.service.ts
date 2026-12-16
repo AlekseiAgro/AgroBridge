@@ -34,6 +34,7 @@ import {
   rfqAcceptedCopy,
   rfqCancelledCopy,
   rfqCreatedCopy,
+  rfqPreorderCreatedCopy,
   rfqDeclinedByBuyerCopy,
   rfqDeclinedByFarmerCopy,
   rfqOfferCreatedCopy,
@@ -204,10 +205,15 @@ export class NotificationsService {
     quantity: string;
     unit: string | null;
     rfqId: string;
+    isPreorder?: boolean;
   }): Promise<void> {
     const locale = this.localeOf(params.farmer.locale);
     const href = `/dashboard/inbox/${params.rfqId}`;
-    const copy = rfqCreatedCopy(locale, params.buyerName, params.productTitle);
+    const copy = (params.isPreorder ? rfqPreorderCreatedCopy : rfqCreatedCopy)(
+      locale,
+      params.buyerName,
+      params.productTitle,
+    );
     await this.createUserNotification({
       userId: params.farmer.id,
       type: PrismaUserNotificationType.rfqCreated,
@@ -216,14 +222,18 @@ export class NotificationsService {
       body: copy.body,
       href,
     });
-    await this.sendTemplate(params.farmer, 'rfqCreated', {
-      name: this.displayName(params.farmer),
-      buyerName: params.buyerName,
-      productTitle: params.productTitle,
-      quantity: params.quantity,
-      unit: params.unit ? ` ${params.unit}` : '',
-      link: this.appLink(locale, href),
-    });
+    await this.sendTemplate(
+      params.farmer,
+      params.isPreorder ? 'rfqPreorderCreated' : 'rfqCreated',
+      {
+        name: this.displayName(params.farmer),
+        buyerName: params.buyerName,
+        productTitle: params.productTitle,
+        quantity: params.quantity,
+        unit: params.unit ? ` ${params.unit}` : '',
+        link: this.appLink(locale, href),
+      },
+    );
   }
 
   async notifyRfqOfferCreated(params: {

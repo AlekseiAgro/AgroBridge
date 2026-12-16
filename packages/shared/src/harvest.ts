@@ -247,6 +247,44 @@ export function publicHarvestStatus(
   return status;
 }
 
+/** Available or Limited stock: buyers can order from what the seller has now. */
+export function isOrderableNow(status: string | null | undefined): boolean {
+  return status === 'available' || status === 'limited';
+}
+
+export type RfqPreorderDecision = { allowed: false } | { allowed: true; isPreorder: boolean };
+
+/**
+ * Whether a quote request may be sent and whether it is a pre-order. Sold out
+ * without pre-order is blocked. With pre-order on, a listing that cannot be
+ * ordered now only takes pre-order requests; one with stock lets the buyer
+ * choose. Without pre-order, a request is never a pre-order.
+ */
+export function resolveRfqPreorder(args: {
+  harvestStatus: string | null | undefined;
+  preorderEnabled: boolean;
+  requested?: boolean;
+}): RfqPreorderDecision {
+  if (!args.preorderEnabled) {
+    return args.harvestStatus === 'soldOut'
+      ? { allowed: false }
+      : { allowed: true, isPreorder: false };
+  }
+  if (!isOrderableNow(args.harvestStatus)) return { allowed: true, isPreorder: true };
+  return { allowed: true, isPreorder: args.requested === true };
+}
+
+/** The expected date buyers see: only while it is still in the future. */
+export function publicExpectedAvailableAt(
+  value: string | Date | null | undefined,
+  now: Date = new Date(),
+): string | null {
+  if (!value) return null;
+  const date = typeof value === 'string' ? new Date(value) : value;
+  if (Number.isNaN(date.getTime()) || date.getTime() <= now.getTime()) return null;
+  return date.toISOString();
+}
+
 /** Calendar months 1–12 used for seasonal availability. */
 export const SEASON_MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 export type SeasonMonth = (typeof SEASON_MONTHS)[number];

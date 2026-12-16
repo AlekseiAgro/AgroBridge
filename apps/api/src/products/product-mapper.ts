@@ -12,6 +12,7 @@ import {
   isPriceCurrency,
   isProductImageKind,
   normalizeSeasonMonths,
+  publicExpectedAvailableAt,
   publicHarvestStatus,
   type Carrier,
   type CertificateType,
@@ -102,6 +103,8 @@ export type ProductRowSlice = {
   forecastQuantity: Prisma.Decimal | number | null;
   harvestStatus: string | null;
   preorderEnabled: boolean;
+  restockExpected?: boolean;
+  expectedAvailableAt?: Date | null;
   supplyPreorderConfirmedCategory?: string | null;
   attributes: Prisma.JsonValue;
   packagingTypes: string[];
@@ -260,12 +263,12 @@ export function buildQualityScore(product: ProductRowSlice): ProductQualityScore
 
 /**
  * `ownerView` is for the listing owner and admins: they see the stored status
- * so they can correct a value the category no longer offers.
+ * and expected date, so they can correct a value buyers no longer see.
  */
 export function mapProductSummary(
   product: ProductRowSlice,
   sellerRating?: RatingSummary | null,
-  options: { ownerView?: boolean } = {},
+  options: { ownerView?: boolean; now?: Date } = {},
 ): ProductSummary {
   const certificates = mapProductCertificates(product.id, product.certificates, {
     includePrivate: false,
@@ -293,6 +296,10 @@ export function mapProductSummary(
       ? ((product.harvestStatus as HarvestStatus | null) ?? null)
       : publicHarvestStatus(product.category, product.harvestStatus),
     preorderEnabled: plan.preorderEnabled,
+    restockExpected: product.restockExpected ?? false,
+    expectedAvailableAt: options.ownerView
+      ? (product.expectedAvailableAt?.toISOString() ?? null)
+      : publicExpectedAvailableAt(product.expectedAvailableAt, options.now),
     attributes: asAttributes(product.attributes),
     packagingTypes: filterKnown(product.packagingTypes, isPackagingType),
     packagingWeights: product.packagingWeights,

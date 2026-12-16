@@ -273,5 +273,14 @@ export class CreateProductDto {
 
   @IsOptional()
   @IsBoolean()
+  restockExpected?: boolean;
+
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null && value !== undefined && value !== '')
+  @IsDateString()
+  expectedAvailableAt?: string | null;
+
+  @IsOptional()
+  @IsBoolean()
   isPublished?: boolean;
 }

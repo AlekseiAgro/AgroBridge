@@ -17,6 +17,7 @@ export type MailRecipient = {
 export type EmailTemplateKey =
   | 'welcome'
   | 'rfqCreated'
+  | 'rfqPreorderCreated'
   | 'rfqOfferCreated'
   | 'rfqAccepted'
   | 'rfqDeclinedByBuyer'

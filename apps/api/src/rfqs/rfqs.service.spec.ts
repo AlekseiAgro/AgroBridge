@@ -285,6 +285,124 @@ describe('RfqsService', () => {
     }
   });
 
+  describe('pre-order quote requests', () => {
+    function createdRow(isPreorder: boolean) {
+      return {
+        id: 'rfq-po',
+        buyerId: buyer.id,
+        status: 'pending',
+        quantity: '100',
+        unit: 'kg',
+        message: null,
+        isPreorder,
+        createdAt: new Date('2026-08-01T10:00:00.000Z'),
+        updatedAt: new Date('2026-08-01T10:00:00.000Z'),
+        completedAt: null,
+        product: {
+          id: 'p1',
+          title: 'Hazelnuts',
+          ownerUserId: farmer.id,
+          owner: {
+            id: farmer.id,
+            email: farmer.email,
+            locale: farmer.locale,
+            displayName: farmer.displayName,
+          },
+        },
+        farm: { id: 'f1', name: 'Farm', region: null, ownerId: farmer.id },
+        buyer: {
+          id: buyer.id,
+          displayName: buyer.displayName,
+          email: buyer.email,
+          locale: buyer.locale,
+        },
+        offer: null,
+        ratings: [],
+      };
+    }
+
+    const MATRIX: Array<[string | null, boolean, boolean | undefined, 'blocked' | boolean]> = [
+      ['soldOut', false, undefined, 'blocked'],
+      ['soldOut', false, true, 'blocked'],
+      ['soldOut', true, undefined, true],
+      ['soldOut', true, false, true],
+      ['growing', true, undefined, true],
+      ['growing', true, false, true],
+      [null, true, undefined, true],
+      ['available', true, undefined, false],
+      ['available', true, false, false],
+      ['available', true, true, true],
+      ['limited', true, true, true],
+      ['limited', true, undefined, false],
+      ['available', false, true, false],
+      ['growing', false, true, false],
+      ['growing', false, undefined, false],
+      [null, false, undefined, false],
+    ];
+
+    it.each(MATRIX)(
+      'status %s, pre-order %s, buyer choice %s → %s',
+      async (harvestStatus, preorderEnabled, requested, expected) => {
+        prisma.product.findUnique.mockResolvedValue({
+          ...listedProduct(harvestStatus),
+          preorderEnabled,
+        });
+        prisma.rfq.create.mockImplementation(({ data }: { data: { isPreorder: boolean } }) =>
+          Promise.resolve(createdRow(data.isPreorder)),
+        );
+        const dto = {
+          productId: 'p1',
+          quantity: '100',
+          ...(requested === undefined ? {} : { isPreorder: requested }),
+        };
+        if (expected === 'blocked') {
+          await expect(service.create(buyer, dto)).rejects.toMatchObject({
+            message: 'This product is currently unavailable',
+          });
+          expect(prisma.rfq.create).not.toHaveBeenCalled();
+          return;
+        }
+        const result = await service.create(buyer, dto);
+        expect(prisma.rfq.create).toHaveBeenCalledWith(
+          expect.objectContaining({ data: expect.objectContaining({ isPreorder: expected }) }),
+        );
+        expect(result.isPreorder).toBe(expected);
+        expect(notifications.notifyRfqCreated).toHaveBeenCalledWith(
+          expect.objectContaining({ isPreorder: expected }),
+        );
+      },
+    );
+
+    it('accepts the mobile payload without isPreorder', async () => {
+      prisma.product.findUnique.mockResolvedValue({
+        ...listedProduct('available'),
+        preorderEnabled: false,
+      });
+      prisma.rfq.create.mockResolvedValue(createdRow(false));
+      const result = await service.create(buyer, {
+        productId: 'p1',
+        quantity: '100',
+        unit: 'kg',
+        message: 'Hello',
+      });
+      expect(result.isPreorder).toBe(false);
+    });
+
+    it('filters the seller inbox to pre-order requests on request', async () => {
+      prisma.rfq.findMany.mockResolvedValue([]);
+      await service.listInbox(farmer, { preorder: true });
+      expect(prisma.rfq.findMany).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          where: { product: { ownerUserId: farmer.id }, isPreorder: true },
+        }),
+      );
+      await service.listInbox(farmer);
+      expect(prisma.rfq.findMany).toHaveBeenLastCalledWith(
+        expect.objectContaining({ where: { product: { ownerUserId: farmer.id } } }),
+      );
+    });
+  });
+
   it('rejects RFQ for a hidden draft product', async () => {
     prisma.product.findUnique.mockResolvedValue({
       id: 'p1',

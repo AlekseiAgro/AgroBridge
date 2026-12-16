@@ -1793,6 +1793,65 @@ describe('ProductsService', () => {
     });
   });
 
+  describe('optional expected date and restock flag', () => {
+    it.each(['nuts', 'honey', 'seeds', 'fertilizers', 'other'])(
+      'publishes a %s listing with pre-order and no expected date',
+      async (category) => {
+        const live = productRow({
+          ...completeListing,
+          category,
+          isPublished: true,
+          moderationStatus: 'approved',
+        });
+        prisma.product.findUnique.mockResolvedValue(live);
+        prisma.product.update.mockResolvedValue({ ...live, preorderEnabled: true });
+        await service.update(farmer, 'p1', { preorderEnabled: true, isPublished: true } as never);
+        const data = prisma.product.update.mock.calls.at(-1)?.[0]?.data;
+        expect(data.preorderEnabled).toBe(true);
+        expect(data.expectedAvailableAt).toBeUndefined();
+        expect(data.restockExpected).toBeUndefined();
+      },
+    );
+
+    it('stores a past date and the flag, clears the date with null, and leaves both untouched when omitted', async () => {
+      const live = productRow({
+        ...completeListing,
+        isPublished: true,
+        moderationStatus: 'approved',
+      });
+      prisma.product.findUnique.mockResolvedValue(live);
+      prisma.product.update.mockResolvedValue(live);
+
+      await service.update(farmer, 'p1', {
+        expectedAvailableAt: '2020-01-15',
+        restockExpected: true,
+      } as never);
+      let data = prisma.product.update.mock.calls.at(-1)?.[0]?.data;
+      expect(data.expectedAvailableAt).toEqual(new Date('2020-01-15'));
+      expect(data.restockExpected).toBe(true);
+
+      await service.update(farmer, 'p1', { expectedAvailableAt: null } as never);
+      data = prisma.product.update.mock.calls.at(-1)?.[0]?.data;
+      expect(data.expectedAvailableAt).toBeNull();
+
+      await service.update(farmer, 'p1', { priceFrom: 5 } as never);
+      data = prisma.product.update.mock.calls.at(-1)?.[0]?.data;
+      expect(data.expectedAvailableAt).toBeUndefined();
+      expect(data.restockExpected).toBeUndefined();
+    });
+
+    it('defaults both on create', async () => {
+      prisma.farm.findUnique.mockResolvedValue(null);
+      prisma.product.create.mockResolvedValue(productRow({ ...completeListing }));
+      await service.create(farmer, { ...completeListing, isPublished: false } as never);
+      expect(prisma.product.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ restockExpected: false, expectedAvailableAt: null }),
+        }),
+      );
+    });
+  });
+
   it('rejects clearing the price on a complete published listing', async () => {
     const live = productRow({
       ...completeListing,
