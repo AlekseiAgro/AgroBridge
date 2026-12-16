@@ -1,8 +1,10 @@
 import {
   APPROVED_LISTING_RECLASSIFICATIONS,
+  CHANGES_COMMITTED,
   CatalogReclassificationAbortError,
   DRY_RUN_FOOTER,
   EXCLUDED_LISTING_IDS,
+  NOTHING_COMMITTED,
   ReclassificationAudit,
   ReclassificationPrisma,
   runCatalogReclassification,
@@ -32,6 +34,8 @@ type Row = {
 
 type Config = { id: string; enabled: boolean; sortOrder: number };
 
+const DB = 'agrobridge_throwaway';
+
 /** In-memory stand-in for the handful of SQL statements the migration issues. */
 function fakeDatabase(rows: Row[], configs: Config[]) {
   const products = new Map(rows.map((row) => [row.id, structuredClone(row)]));
@@ -47,6 +51,9 @@ function fakeDatabase(rows: Row[], configs: Config[]) {
       if (sql.includes('FROM "Product" p')) {
         const ids = values[0] as string[];
         return ids.flatMap((id) => (products.has(id) ? [structuredClone(products.get(id))] : []));
+      }
+      if (sql.includes('current_database()')) {
+        return [{ database: DB, address: '127.0.0.1', port: 5432, role: 'migration_test' }];
       }
       if (sql.includes('FROM category_configs')) {
         return [...categoryConfigs.keys()].map((id) => ({ id }));
@@ -182,6 +189,7 @@ async function applyFresh() {
   await runCatalogReclassification({
     prisma: db.prisma,
     mode: 'apply',
+    confirmDatabase: DB,
     saveAudit: (snapshot) => {
       audit = structuredClone(snapshot);
     },
@@ -280,6 +288,7 @@ describe('catalog reclassification migration', () => {
     await runCatalogReclassification({
       prisma: wrapped,
       mode: 'apply',
+      confirmDatabase: DB,
       saveAudit,
       log: (l) => lines.push(l),
     });
@@ -302,6 +311,7 @@ describe('catalog reclassification migration', () => {
       runCatalogReclassification({
         prisma: db.prisma,
         mode: 'apply',
+        confirmDatabase: DB,
         saveAudit,
         log: () => undefined,
       }),
@@ -331,6 +341,7 @@ describe('catalog reclassification migration', () => {
       runCatalogReclassification({
         prisma: racing,
         mode: 'apply',
+        confirmDatabase: DB,
         saveAudit: () => undefined,
         log: () => undefined,
       }),
@@ -345,6 +356,7 @@ describe('catalog reclassification migration', () => {
       runCatalogReclassification({
         prisma: db.prisma,
         mode: 'apply',
+        confirmDatabase: DB,
         saveAudit: () => {
           throw new Error('EEXIST');
         },
@@ -381,6 +393,7 @@ describe('catalog reclassification migration', () => {
     const first = await runCatalogReclassification({
       prisma,
       mode: 'rollback',
+      confirmDatabase: DB,
       audit,
       log: () => undefined,
     });
@@ -396,6 +409,7 @@ describe('catalog reclassification migration', () => {
     const second = await runCatalogReclassification({
       prisma,
       mode: 'rollback',
+      confirmDatabase: DB,
       audit,
       log: () => undefined,
     });
@@ -411,9 +425,145 @@ describe('catalog reclassification migration', () => {
       runCatalogReclassification({
         prisma,
         mode: 'rollback',
+        confirmDatabase: DB,
         audit: tampered,
         log: () => undefined,
       }),
     ).rejects.toBeInstanceOf(CatalogReclassificationAbortError);
+  });
+
+  it('prints the connected database in every mode', async () => {
+    const db = fakeDatabase(productionLikeRows(), existingConfigs);
+    const lines: string[] = [];
+    await runCatalogReclassification({
+      prisma: db.prisma,
+      mode: 'dry-run',
+      log: (l) => lines.push(l),
+    });
+    expect(lines[0]).toBe(`Target database: ${DB} (server 127.0.0.1:5432, role migration_test)`);
+  });
+
+  it.each(['apply', 'rollback'] as const)(
+    '%s refuses to run without a matching --confirm-database, before reading or writing',
+    async (mode) => {
+      const { audit } = await applyFresh();
+      for (const confirmDatabase of [undefined, null, '', 'agrobridge_production']) {
+        const db = fakeDatabase(productionLikeRows(), existingConfigs);
+        const saveAudit = jest.fn();
+        const error = await runCatalogReclassification({
+          prisma: db.prisma,
+          mode,
+          audit,
+          confirmDatabase,
+          saveAudit,
+          log: () => undefined,
+        }).catch((caught: unknown) => caught);
+        expect(error).toBeInstanceOf(CatalogReclassificationAbortError);
+        expect((error as CatalogReclassificationAbortError).committed).toBe(false);
+        expect((error as Error).message).toContain(DB);
+        expect((error as Error).message).toContain(NOTHING_COMMITTED);
+        expect(db.writes).toEqual([]);
+        expect(saveAudit).not.toHaveBeenCalled();
+      }
+    },
+  );
+
+  it('says nothing was committed when the apply transaction rolls back', async () => {
+    const db = fakeDatabase(productionLikeRows(), existingConfigs);
+    const racing: ReclassificationPrisma = {
+      ...db.prisma,
+      $transaction: (fn) =>
+        db.prisma.$transaction(async (tx) => {
+          db.products.get(ORGANIC_HONEY)!.category = 'spices';
+          return fn(tx);
+        }),
+    };
+    const error = await runCatalogReclassification({
+      prisma: racing,
+      mode: 'apply',
+      confirmDatabase: DB,
+      saveAudit: () => undefined,
+      log: () => undefined,
+    }).catch((caught: unknown) => caught);
+    expect((error as CatalogReclassificationAbortError).committed).toBe(false);
+    expect((error as Error).message).toContain(NOTHING_COMMITTED);
+    expect((error as Error).message).not.toContain(CHANGES_COMMITTED);
+  });
+
+  it('says changes were committed when verification fails after apply', async () => {
+    const db = fakeDatabase(productionLikeRows(), existingConfigs);
+    const sellerEditsDuringApply: ReclassificationPrisma = {
+      ...db.prisma,
+      $transaction: async (fn) => {
+        const result = await db.prisma.$transaction(fn);
+        db.products.get('cmxfvqiax01dvqr01z1oq95w3')!.priceFrom = '0.45';
+        return result;
+      },
+    };
+    const lines: string[] = [];
+    const error = await runCatalogReclassification({
+      prisma: sellerEditsDuringApply,
+      mode: 'apply',
+      confirmDatabase: DB,
+      saveAudit: () => undefined,
+      log: (l) => lines.push(l),
+    }).catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(CatalogReclassificationAbortError);
+    expect((error as CatalogReclassificationAbortError).committed).toBe(true);
+    const message = (error as Error).message;
+    expect(message.startsWith(CHANGES_COMMITTED)).toBe(true);
+    expect(message).toContain('priceFrom changed: 1.50 → 0.45');
+    expect(message).toContain('--rollback');
+    expect(message).not.toContain(NOTHING_COMMITTED);
+    expect(lines.join('\n')).toContain('Apply transaction COMMITTED.');
+    expect(lines.join('\n')).not.toContain('verification passed');
+    expect(db.products.get('cmxfvqiax01dvqr01z1oq95w3')!.category).toBe('eggs');
+  });
+
+  it('says changes were committed when verification itself errors after apply', async () => {
+    const db = fakeDatabase(productionLikeRows(), existingConfigs);
+    let committed = false;
+    const flaky: ReclassificationPrisma = {
+      ...db.prisma,
+      $queryRawUnsafe: (async (sql: string, ...values: unknown[]) => {
+        if (committed && sql.includes('FROM "Product" p')) throw new Error('connection reset');
+        return db.prisma.$queryRawUnsafe(sql, ...values);
+      }) as ReclassificationPrisma['$queryRawUnsafe'],
+      $transaction: async (fn) => {
+        const result = await db.prisma.$transaction(fn);
+        committed = true;
+        return result;
+      },
+    };
+    const error = await runCatalogReclassification({
+      prisma: flaky,
+      mode: 'apply',
+      confirmDatabase: DB,
+      saveAudit: () => undefined,
+      log: () => undefined,
+    }).catch((caught: unknown) => caught);
+    expect((error as CatalogReclassificationAbortError).committed).toBe(true);
+    expect((error as Error).message).toContain('verification could not run: connection reset');
+  });
+
+  it('warns in the plan when a kept status is not offered for the target category', async () => {
+    const rows = productionLikeRows();
+    rows.find((row) => row.id === 'cmx516yeg00wuqr01xd7lb8v7')!.harvestStatus = 'growing';
+    rows.find((row) => row.id === 'cmxfvqiax01dvqr01z1oq95w3')!.harvestStatus = 'growing';
+    const db = fakeDatabase(rows, existingConfigs);
+    const lines: string[] = [];
+    await runCatalogReclassification({
+      prisma: db.prisma,
+      mode: 'dry-run',
+      log: (l) => lines.push(l),
+    });
+    const output = lines.join('\n');
+    expect(output).toContain(
+      'WARNING: harvestStatus growing is not offered for seeds; it is kept as is',
+    );
+    expect(output).not.toContain('not offered for eggs');
+    expect(output).toContain('harvestStatus=growing');
+    expect(db.writes).toEqual([]);
   });
 });

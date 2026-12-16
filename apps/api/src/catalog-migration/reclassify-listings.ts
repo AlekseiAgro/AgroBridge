@@ -15,9 +15,15 @@
  *   existing rows are never modified.
  * - `--apply` saves an audit snapshot before writing. `--rollback` uses it and
  *   only restores rows still in the migrated state.
+ * - Every mode prints the database the server reports. `--apply` and
+ *   `--rollback` also need `--confirm-database <name>` matching it.
  */
 
-import { PRODUCT_CATEGORIES, isProductCategory } from '@agrobridge/shared';
+import {
+  PRODUCT_CATEGORIES,
+  isHarvestStatusAllowedForCategory,
+  isProductCategory,
+} from '@agrobridge/shared';
 
 export type ApprovedReclassification = {
   id: string;
@@ -53,13 +59,73 @@ export const EXCLUDED_LISTING_IDS: readonly string[] = [
 export const DRY_RUN_FOOTER = 'DRY RUN ONLY — NO DATABASE CHANGES WERE MADE';
 export const AUDIT_FORMAT = 'agrobridge.catalog-reclassification.v1';
 
+export const NOTHING_COMMITTED = 'No database changes were committed.';
+export const CHANGES_COMMITTED =
+  'CHANGES WERE COMMITTED. The database already holds the migrated values; they were NOT rolled back.';
+
 export class CatalogReclassificationAbortError extends Error {
   readonly issues: string[];
+  /** True only when the failure happened after the apply transaction committed. */
+  readonly committed: boolean;
 
-  constructor(issues: string[]) {
-    super(`Catalog reclassification aborted:\n- ${issues.join('\n- ')}`);
+  constructor(issues: string[], options: { committed?: boolean } = {}) {
+    const committed = options.committed ?? false;
+    super(
+      committed
+        ? [
+            CHANGES_COMMITTED,
+            `Post-apply verification failed:\n- ${issues.join('\n- ')}`,
+            'Investigate the listings above, then either re-run --verify with the audit file, or restore with --rollback --audit-file <the audit file written above> --confirm-database <name>.',
+          ].join('\n')
+        : `Catalog reclassification aborted:\n- ${issues.join('\n- ')}\n${NOTHING_COMMITTED}`,
+    );
     this.name = 'CatalogReclassificationAbortError';
     this.issues = issues;
+    this.committed = committed;
+  }
+}
+
+export type DatabaseIdentity = {
+  database: string;
+  server: string;
+  role: string;
+};
+
+/** What the connected server reports, not what DATABASE_URL claims. */
+export async function loadDatabaseIdentity(sql: SqlClient): Promise<DatabaseIdentity> {
+  const [row] = await sql.$queryRawUnsafe<
+    Array<{ database: string; address: string | null; port: number | null; role: string }>
+  >(
+    `SELECT current_database() AS database,
+            host(inet_server_addr()) AS address,
+            inet_server_port() AS port,
+            current_user AS role`,
+  );
+  return {
+    database: row.database,
+    server: row.address ? `${row.address}:${row.port ?? '?'}` : 'local socket',
+    role: row.role,
+  };
+}
+
+export function formatDatabaseIdentity(identity: DatabaseIdentity): string {
+  return `Target database: ${identity.database} (server ${identity.server}, role ${identity.role})`;
+}
+
+export function assertDatabaseConfirmed(
+  mode: 'apply' | 'rollback',
+  identity: DatabaseIdentity,
+  confirmDatabase: string | null | undefined,
+): void {
+  if (!confirmDatabase) {
+    throw new CatalogReclassificationAbortError([
+      `--${mode} needs --confirm-database ${identity.database} (the database name shown above)`,
+    ]);
+  }
+  if (confirmDatabase !== identity.database) {
+    throw new CatalogReclassificationAbortError([
+      `--confirm-database ${confirmDatabase} does not match the connected database ${identity.database}`,
+    ]);
   }
 }
 
@@ -482,6 +548,7 @@ function describeSnapshot(snapshot: ListingSnapshot): string {
     `category=${snapshot.category ?? 'null'}`,
     `attributes=${JSON.stringify(snapshot.attributes)}`,
     `unit=${snapshot.unit ?? 'null'}`,
+    `harvestStatus=${snapshot.harvestStatus ?? 'null'}`,
     `published=${snapshot.isPublished}`,
     `moderation=${snapshot.moderationStatus}`,
     `updatedAt=${snapshot.updatedAt}`,
@@ -507,6 +574,14 @@ export function formatPlan(plan: ReclassificationPlan): string {
     if (change.changesAttributes) {
       lines.push(`  attributes after: ${JSON.stringify(change.afterAttributes)}`);
     }
+    if (
+      change.before.harvestStatus &&
+      !isHarvestStatusAllowedForCategory(change.before.harvestStatus, change.to)
+    ) {
+      lines.push(
+        `  WARNING: harvestStatus ${change.before.harvestStatus} is not offered for ${change.to}; it is kept as is, and the seller must pick another status when next editing the status or category.`,
+      );
+    }
   }
   if (plan.alreadyMigrated.length > 0) {
     lines.push('', `Already in target state: ${plan.alreadyMigrated.join(', ')}`);
@@ -523,11 +598,19 @@ export async function runCatalogReclassification(options: {
   mode: 'dry-run' | 'apply' | 'verify' | 'rollback';
   audit?: ReclassificationAudit | null;
   saveAudit?: (audit: ReclassificationAudit) => void;
+  /** Must equal the connected database name for `apply` and `rollback`. */
+  confirmDatabase?: string | null;
   log?: (line: string) => void;
   now?: Date;
 }): Promise<unknown> {
   const log = options.log ?? console.log;
   const { prisma, mode } = options;
+
+  const identity = await loadDatabaseIdentity(prisma);
+  log(formatDatabaseIdentity(identity));
+  if (mode === 'apply' || mode === 'rollback') {
+    assertDatabaseConfirmed(mode, identity, options.confirmDatabase);
+  }
 
   if (mode === 'verify') {
     const result = await verifyReclassification(prisma, options.audit);
@@ -576,17 +659,26 @@ export async function runCatalogReclassification(options: {
   const audit = buildAudit(plan, options.now);
   options.saveAudit(audit);
   await applyReclassification(prisma, plan, audit);
-  const verification = await verifyReclassification(prisma, audit);
   log(
     [
       '',
+      'Apply transaction COMMITTED.',
       `updated listings = ${plan.changes.length}`,
       `created category_configs = ${audit.createdCategoryConfigs.length}`,
-      verification.ok
-        ? 'verification passed'
-        : `verification FAILED:\n- ${verification.problems.join('\n- ')}`,
     ].join('\n'),
   );
-  if (!verification.ok) throw new CatalogReclassificationAbortError(verification.problems);
+  let verification: VerificationResult;
+  try {
+    verification = await verifyReclassification(prisma, audit);
+  } catch (error) {
+    throw new CatalogReclassificationAbortError(
+      [`verification could not run: ${error instanceof Error ? error.message : String(error)}`],
+      { committed: true },
+    );
+  }
+  if (!verification.ok) {
+    throw new CatalogReclassificationAbortError(verification.problems, { committed: true });
+  }
+  log('verification passed');
   return plan;
 }

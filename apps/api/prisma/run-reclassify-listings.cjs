@@ -4,9 +4,13 @@
  * Default mode is a read-only dry run. Every other mode is explicit:
  *
  *   node ./prisma/run-reclassify-listings.cjs
- *   node ./prisma/run-reclassify-listings.cjs --apply --audit-file ./reclassify-audit.json
+ *   node ./prisma/run-reclassify-listings.cjs --apply --audit-file ./reclassify-audit.json --confirm-database <name>
  *   node ./prisma/run-reclassify-listings.cjs --verify [--audit-file ./reclassify-audit.json]
- *   node ./prisma/run-reclassify-listings.cjs --rollback --audit-file ./reclassify-audit.json
+ *   node ./prisma/run-reclassify-listings.cjs --rollback --audit-file ./reclassify-audit.json --confirm-database <name>
+ *
+ * Every mode first prints the database name, server and role the connection
+ * reports. Run the dry run, read that line, then pass the same name to
+ * --confirm-database; --apply and --rollback refuse to run without a match.
  *
  * --apply refuses to overwrite an existing audit file and writes it before any
  * database change. Keep that file: --rollback and the full --verify need it.
@@ -45,21 +49,33 @@ function parseArgs(argv) {
   if (modes.length > 1) {
     throw new Error(`Choose one of --apply, --verify, --rollback (got ${modes.join(' ')})`);
   }
-  const auditIndex = argv.indexOf('--audit-file');
-  const auditFile = auditIndex === -1 ? null : argv[auditIndex + 1];
-  if (auditIndex !== -1 && !auditFile) {
-    throw new Error('--audit-file needs a path');
+  const known = new Set([...modes, '--audit-file', '--confirm-database']);
+  const optionValue = (flag) => {
+    const index = argv.indexOf(flag);
+    if (index === -1) return null;
+    const value = argv[index + 1];
+    if (!value || value.startsWith('--')) {
+      throw new Error(`${flag} needs a value`);
+    }
+    return value;
+  };
+  const auditFile = optionValue('--audit-file');
+  const confirmDatabase = optionValue('--confirm-database');
+  const unknown = argv.filter((arg) => arg.startsWith('--') && arg !== '--' && !known.has(arg));
+  if (unknown.length > 0) {
+    throw new Error(`Unknown option(s): ${unknown.join(' ')}`);
   }
   return {
     mode: modes.length === 0 ? 'dry-run' : modes[0].slice(2),
     auditFile: auditFile ? path.resolve(auditFile) : null,
+    confirmDatabase,
   };
 }
 
 const { CatalogReclassificationAbortError, runCatalogReclassification } = loadCompiled();
 
 async function main() {
-  const { mode, auditFile } = parseArgs(process.argv.slice(2));
+  const { mode, auditFile, confirmDatabase } = parseArgs(process.argv.slice(2));
   if (mode === 'apply' && !auditFile) {
     throw new Error('--apply needs --audit-file <path> for the rollback snapshot');
   }
@@ -76,6 +92,7 @@ async function main() {
       prisma,
       mode,
       audit,
+      confirmDatabase,
       saveAudit: (snapshot) => {
         fs.writeFileSync(auditFile, `${JSON.stringify(snapshot, null, 2)}\n`, { flag: 'wx' });
         console.log(`Audit snapshot written to ${auditFile}`);
