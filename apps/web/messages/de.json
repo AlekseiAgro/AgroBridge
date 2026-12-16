@@ -235,16 +235,41 @@
       "vegetables": "Gemüse",
       "berries": "Beeren",
       "nuts": "Nüsse",
-      "wine": "Wein",
-      "dairy": "Milchprodukte",
-      "honey": "Honig",
-      "mineralWater": "Mineralwasser",
-      "spices": "Gewürze",
-      "tea": "Tee",
-      "bayLeaf": "Lorbeerblatt",
+      "grains": "Getreide",
+      "legumes": "Hülsenfrüchte",
+      "oilseeds": "Ölsaaten",
+      "mushrooms": "Pilze",
+      "spices": "Kräuter & Gewürze",
+      "medicinalPlants": "Heil- & Aromapflanzen",
       "essentialOils": "Ätherische Öle",
+      "honey": "Honig & Bienenprodukte",
+      "dairy": "Milchprodukte",
+      "eggs": "Eier",
+      "milledProducts": "Mehl & Grütze",
+      "driedFruit": "Trockenfrüchte",
+      "preserves": "Eingemachtes & Konserven",
+      "traditionalSweets": "Traditionelle Süßwaren",
+      "vegetableOils": "Pflanzenöle",
+      "juices": "Säfte & Getränke",
+      "tea": "Tee",
+      "wine": "Wein",
+      "mineralWater": "Mineralwasser",
+      "fertilizers": "Dünger & Pflanzenernährung",
+      "seeds": "Saatgut & Pflanzgut",
+      "growingSubstrates": "Substrate & Kultursubstrat-Komponenten",
+      "animalFeed": "Futtermittel & Futterzusätze",
+      "packaging": "Verpackungen & Behälter",
+      "agriculturalSupplies": "Agrarmaterialien & Verbrauchsmaterial",
+      "irrigation": "Bewässerungssysteme",
+      "greenhouses": "Gewächshäuser & Gewächshaustechnik",
+      "agriculturalMachinery": "Landmaschinen & Geräte",
+      "gardenTools": "Gartenwerkzeuge & -geräte",
+      "processingEquipment": "Anlagen zur Verarbeitung von Agrarprodukten",
+      "storageEquipment": "Lagertechnik für Agrarprodukte",
+      "beekeepingEquipment": "Imkereibedarf & Werkzeuge",
+      "other": "Sonstiges",
       "organic": "Bioprodukte",
-      "other": "Sonstiges"
+      "bayLeaf": "Lorbeerblatt"
     },
     "categoryAlts": {
       "fruits": "Äpfel, Pfirsiche, Pflaumen und Trauben",
@@ -284,7 +309,158 @@
     "translatedAutomatically": "Automatisch übersetzt · Original anzeigen",
     "showingOriginal": "Original · {language} · Übersetzung anzeigen",
     "translatedMark": "Übersetzt",
-    "originalMark": "Original"
+    "originalMark": "Original",
+    "categoryGroups": {
+      "products": "Agrarprodukte & verarbeitete Lebensmittel",
+      "supplies": "Agrarbedarf & Ausrüstung"
+    },
+    "categoryGuide": {
+      "fruits": {
+        "description": "Frisches Obst aus Obstgärten und Plantagen. Trockenfrüchte, Säfte und Eingemachtes haben eigene Kategorien.",
+        "examples": "Äpfel, Birnen, Pfirsiche, Kakis, Zitrusfrüchte, Trauben, Granatäpfel, Kiwis"
+      },
+      "vegetables": {
+        "description": "Frisches Gemüse, Wurzelgemüse und Blattgemüse. Eingelegtes oder konserviertes Gemüse gehört zu „Eingemachtes & Konserven“.",
+        "examples": "Tomaten, Gurken, Kartoffeln, Zwiebeln, Paprika, Kohl, Karotten, Auberginen"
+      },
+      "berries": {
+        "description": "Frische oder tiefgekühlte Beeren. Getrocknete Beeren gehören zu „Trockenfrüchte“.",
+        "examples": "Erdbeeren, Himbeeren, Brombeeren, Heidelbeeren, Johannisbeeren, Stachelbeeren"
+      },
+      "nuts": {
+        "description": "Nüsse mit oder ohne Schale. Tschurtschchela und andere Nusssüßigkeiten gehören zu „Traditionelle Süßwaren“.",
+        "examples": "Haselnüsse, Walnüsse, Mandeln, Esskastanien, Pistazien"
+      },
+      "grains": {
+        "description": "Getreide, geerntet oder gereinigt. Mehl und Grütze gehören zu „Mehl & Grütze“, Futtermischungen zu „Futtermittel & Futterzusätze“.",
+        "examples": "Weizen, Mais, Gerste, Hafer, Roggen, Reis"
+      },
+      "legumes": {
+        "description": "Getrocknete Bohnen, Erbsen, Linsen und andere Hülsenfrüchte.",
+        "examples": "Bohnen, Linsen, Kichererbsen, getrocknete Erbsen, Mungbohnen"
+      },
+      "oilseeds": {
+        "description": "Saaten und Kulturen zur Ölgewinnung. Fertige Speiseöle gehören zu „Pflanzenöle“.",
+        "examples": "Sonnenblumenkerne, Leinsaat, Raps, Sojabohnen, Sesam"
+      },
+      "mushrooms": {
+        "description": "Frische, getrocknete und andere Pilzprodukte. Geben Sie in den Produktdetails an, ob sie frisch oder getrocknet sind.",
+        "examples": "Austernpilze, Champignons, Pfifferlinge, Steinpilze, getrocknete Pilze"
+      },
+      "spices": {
+        "description": "Küchenkräuter, Gewürze, Würzmittel und Gewürzmischungen, einschließlich Lorbeerblätter.",
+        "examples": "Lorbeerblätter, Chmeli-Suneli, Schabziger Klee, Koriandersamen, Swanetisches Salz, gemahlener roter Pfeffer"
+      },
+      "medicinalPlants": {
+        "description": "Heil- und Aromapflanzen sowie pflanzliche Rohstoffe. Fertiger Tee und ätherische Öle haben eigene Kategorien.",
+        "examples": "Kamille, Johanniskraut, Hagebutten, Lavendel, Minze, Lindenblüten, Salbei"
+      },
+      "essentialOils": {
+        "description": "Ätherische Öle und verwandte Produkte. Speiseöle wie Sonnenblumen- oder Olivenöl gehören zu „Pflanzenöle“.",
+        "examples": "Rosenöl, Lavendelöl, Pfefferminzöl, Rosenwasser (Hydrolat)"
+      },
+      "honey": {
+        "description": "Honig, Propolis, Bienenwachs, Pollen, Gelée Royale und andere Bienenprodukte. Beuten und Werkzeuge gehören zu „Imkereibedarf & Werkzeuge“.",
+        "examples": "Akazienhonig, Kastanienhonig, Wabenhonig, Propolis, Bienenwachs, Blütenpollen"
+      },
+      "dairy": {
+        "description": "Milch, Sahne, Käse, Joghurt, Kefir, Butter, Quark und andere Milchprodukte.",
+        "examples": "Sulguni, Imeretischer Käse, Mazoni, Butter, Sahne, Kuh- und Ziegenmilch"
+      },
+      "eggs": {
+        "description": "Nur Speiseeier. Lebendes Geflügel wird nicht angenommen.",
+        "examples": "Hühnereier, Wachteleier, Enteneier, Freilandeier"
+      },
+      "milledProducts": {
+        "description": "Mehl und Grütze aus Getreide, Hülsenfrüchten und anderen Kulturen.",
+        "examples": "Weizenmehl, Maismehl, Buchweizen, Grieß, Haferflocken, Maisgrieß"
+      },
+      "driedFruit": {
+        "description": "Getrocknete Früchte und Beeren. Tschurtschchela und Fruchtleder gehören zu „Traditionelle Süßwaren“.",
+        "examples": "Getrocknete Kakis, getrocknete Aprikosen, Backpflaumen, Rosinen, getrocknete Äpfel, getrocknete Feigen"
+      },
+      "preserves": {
+        "description": "Marmeladen, Konfitüren, Eingemachtes, Eingelegtes, marinierte und konservierte Früchte und Gemüse sowie andere haltbar gemachte Produkte.",
+        "examples": "Feigenkonfitüre, Konfitüre aus grünen Walnüssen, eingelegte Dschondscholi, Tkemali-Soße, Salzgurken, Dosentomaten"
+      },
+      "traditionalSweets": {
+        "description": "Tschurtschchela, Fruchtleder, Fruchtrollen und andere traditionelle Süßwaren aus Früchten, Nüssen und natürlichen Zutaten.",
+        "examples": "Tschurtschchela, Tklapi (Fruchtleder), Pelamuschi, Gosinaki, Nüsse in Honig"
+      },
+      "vegetableOils": {
+        "description": "Speiseöle pflanzlichen Ursprungs wie Sonnenblumen-, Oliven-, Walnuss- und Leinöl. Ätherische Öle haben eine eigene Kategorie.",
+        "examples": "Sonnenblumenöl, Olivenöl, Walnussöl, Leinöl, Kürbiskernöl"
+      },
+      "juices": {
+        "description": "Frucht-, Beeren- und Gemüsesäfte, Nektare, natürliche Erfrischungsgetränke, Sirupe und Konzentrate. Wein und Mineralwasser haben eigene Kategorien.",
+        "examples": "Apfelsaft, Granatapfelsaft, Traubensaft, Limonade, Fruchtsirup, Saftkonzentrat"
+      },
+      "tea": {
+        "description": "Schwarzer, grüner, weißer und Kräutertee sowie fertige Teemischungen. Rohe Heilkräuter gehören zu „Heil- & Aromapflanzen“.",
+        "examples": "Georgischer Schwarztee, Grüntee, Weißtee, Kräuterteemischungen, Bergtee"
+      },
+      "wine": {
+        "description": "Alle Weine in einer Kategorie, unabhängig von Farbe, Herstellung oder Stil.",
+        "examples": "Saperavi, Rkatsiteli, Qvevri-Wein, Schaumwein, halbsüßer Wein, Fasswein"
+      },
+      "mineralWater": {
+        "description": "Mineralwasser mit und ohne Kohlensäure.",
+        "examples": "Mineralwasser mit Kohlensäure, stilles Mineralwasser, Quellmineralwasser"
+      },
+      "fertilizers": {
+        "description": "Organische, mineralische und Mehrnährstoffdünger, Mikronährstoffe, Biostimulanzien und Produkte zur Pflanzenernährung. Pflanzenschutzmittel und Pestizide gehören nicht in diese Kategorie.",
+        "examples": "Kompost, Mist, NPK-Dünger, Harnstoff, Mikronährstoffmischungen, Biostimulanzien, Humate"
+      },
+      "seeds": {
+        "description": "Saatgut für Gemüse, Obst, Getreide und andere Kulturen sowie Jungpflanzen, Setzlinge, Zwiebeln und Knollen.",
+        "examples": "Tomatensamen, Pflanzkartoffeln, Obstbaumsetzlinge, Rebpflanzen, Erdbeerpflanzen, Blumenzwiebeln"
+      },
+      "growingSubstrates": {
+        "description": "Agroperlit, Vermiculit, Torf, Kokossubstrat, Steinwolle und fertige Substratmischungen.",
+        "examples": "Torf, Kokossubstrat, Agroperlit, Vermiculit, Steinwollmatten, Anzuchterde"
+      },
+      "animalFeed": {
+        "description": "Mischfutter, Getreidefuttermischungen, Futter für Nutztiere und Geflügel, Prämixe sowie Eiweiß- und Mineralzusätze. Lebende Tiere werden nicht angenommen.",
+        "examples": "Mischfutter, Futtergetreide, Kleie, Heu, Prämixe, Mineralleckmassen"
+      },
+      "packaging": {
+        "description": "Kartons, Kisten, Säcke, Big Bags, Flaschen, Gläser, Lebensmittelbehälter, Verpackungsfolie und Paletten.",
+        "examples": "Kartons, Holzkisten, Kunststoffkisten, Big Bags, Einmachgläser, PET-Flaschen, Paletten"
+      },
+      "agriculturalSupplies": {
+        "description": "Gewächshaus- und Mulchfolien, Agrarvlies, Schutznetze, Bindegarn, Pflanzenstützen und anderes Verbrauchsmaterial für den Anbau.",
+        "examples": "Mulchfolie, Gewächshausfolie, Agrarvlies, Hagelschutznetz, Schattiernetz, Bindegarn, Pflanzenclips, Pflanzstäbe"
+      },
+      "irrigation": {
+        "description": "Tropf- und Beregnungsanlagen, Pumpen, Filter, Rohre, Schläuche und Bewässerungssteuerungen.",
+        "examples": "Tropfschlauch, Regner, Wasserpumpen, Scheibenfilter, PE-Rohre, Bewässerungstimer"
+      },
+      "greenhouses": {
+        "description": "Gewächshauskonstruktionen, Gestelle und Eindeckungen sowie Lüftung, Heizung, Kühlung, Beleuchtung und Klimasteuerung.",
+        "examples": "Polycarbonat-Gewächshäuser, Folientunnel, Gewächshausgestelle, Heizgeräte, Pflanzenlampen, Klimacomputer"
+      },
+      "agriculturalMachinery": {
+        "description": "Traktoren, Einachsschlepper, Pflüge, Grubber, Eggen, Sämaschinen, Spritzen, Erntemaschinen, Anbaugeräte sowie Maschinen für Obst- und Weinbau.",
+        "examples": "Traktor, Einachsschlepper, Pflug, Grubber, Sämaschine, Obstbauspritze, Traubenvollernter"
+      },
+      "gardenTools": {
+        "description": "Gartenscheren, Astscheren, Gartensägen, Spaten, Rechen, Gartenhäcksler und Werkzeuge zur Pflanzenpflege.",
+        "examples": "Gartenschere, Astschere, Gartensäge, Spaten, Rechen, Gartenhäcksler, Handsprüher"
+      },
+      "processingEquipment": {
+        "description": "Maschinen zum Sortieren, Kalibrieren, Waschen, Reinigen, Zerkleinern, Mahlen, Pressen, Trocknen, Abfüllen und Verpacken, einschließlich Anlagen für Weinbereitung, Käserei, Nussverarbeitung sowie Obst- und Gemüseverarbeitung.",
+        "examples": "Obsttrockner, Traubenmühle, Weinpresse, Nussknackmaschine, Käsekessel, Abfüllanlage, Sortierlinie"
+      },
+      "storageEquipment": {
+        "description": "Kühl- und Tiefkühlräume, industrielle Kühlung, Getreidelager, Silos, Lüftung und Feuchteregelung sowie spezielle Lagersysteme für Ernteprodukte.",
+        "examples": "Kühlraum, Kühlaggregat, Getreidesilo, Lagerbelüftung, Luftbefeuchter, Kartoffellagersystem"
+      },
+      "beekeepingEquipment": {
+        "description": "Bienenbeuten, Rähmchen, Mittelwände, Honigschleudern, Imkerwerkzeuge und Geräte zur Verarbeitung und Abfüllung von Bienenprodukten. Honig selbst gehört zu „Honig & Bienenprodukte“.",
+        "examples": "Bienenbeute, Rähmchen, Mittelwände, Honigschleuder, Smoker, Imkeranzug, Entdeckelungsmesser"
+      }
+    },
+    "legacyCategoryGroup": "Nicht mehr angeboten"
   },
   "farm": {
     "createTitle": "Betriebsprofil erstellen",
@@ -493,13 +669,14 @@
     "publishHint": "„Speichern“ behält einen Entwurf. „Veröffentlichen“ sendet die Karte zur Moderation an einen Administrator.",
     "requiredMark": "*",
     "requiredToPublish": "Zum Veröffentlichen erforderlich",
-    "listingRequiredHint": "Zum Speichern eines Entwurfs ist ein Titel erforderlich. Kategorie, Einheit, Preis und Währung können Sie später, vor der Veröffentlichung, ergänzen.",
+    "listingRequiredHint": "Zum Speichern eines Entwurfs ist ein Titel erforderlich. Kategorie, Einheit, Preis, Währung und Erntestatus können später vor der Veröffentlichung ergänzt werden.",
     "listingErrors": {
       "title": "Geben Sie vor der Veröffentlichung einen echten Produkttitel ein.",
       "category": "Wählen Sie vor der Veröffentlichung eine Kategorie.",
       "unit": "Wählen Sie vor der Veröffentlichung eine Einheit.",
       "priceFrom": "Geben Sie vor der Veröffentlichung einen Preis größer als null ein.",
-      "priceCurrency": "Wählen Sie vor der Veröffentlichung GEL, EUR oder USD."
+      "priceCurrency": "Wählen Sie vor der Veröffentlichung GEL, EUR oder USD.",
+      "harvestStatus": "Wählen Sie vor der Veröffentlichung einen Erntestatus (bzw. die Verfügbarkeit)."
     },
     "pleaseWait": "Bitte warten…",
     "genericError": "Produkt konnte nicht gespeichert werden.",
@@ -530,7 +707,20 @@
       "box": "Kiste",
       "liter": "Liter",
       "bottle": "Flasche",
-      "piece": "Stück"
+      "piece": "Stück",
+      "gram": "Gramm",
+      "milliliter": "Milliliter",
+      "bag": "Sack",
+      "pack": "Packung",
+      "dozen": "Dutzend",
+      "tray": "Steige",
+      "jar": "Glas",
+      "meter": "Meter",
+      "squareMeter": "Quadratmeter",
+      "cubicMeter": "Kubikmeter",
+      "roll": "Rolle",
+      "set": "Set",
+      "pallet": "Palette"
     },
     "submitForReview": "Zur Moderation einreichen",
     "moderationLabel": "Moderation",
@@ -749,7 +939,14 @@
     "publishLiveHint": "„Speichern“ und „Veröffentlichen“ aktualisieren die Live-Anzeige sofort (ohne Rücknahme).",
     "photoRequiredToPublish": "Zum Veröffentlichen ist mindestens ein Foto erforderlich.",
     "stagedMediaError": "Das Angebot wurde als Entwurf gespeichert, aber einige Dateien wurden nicht hochgeladen. Versuchen Sie es auf dieser Seite erneut. Ein zweites Angebot wird nicht erstellt.",
-    "continueDraft": "Diesen Entwurf weiter bearbeiten"
+    "continueDraft": "Diesen Entwurf weiter bearbeiten",
+    "categoryPlaceholder": "Kategorie wählen",
+    "categoryGuideSummary": "Was gehört in diese Kategorie",
+    "categoryGuideExamples": "Beispiele",
+    "categoryGuideEmpty": "Wählen Sie eine Kategorie, um zu sehen, was dazugehört.",
+    "categoryLegacyNotice": "Dieses Angebot verwendet eine frühere Kategorie, die nicht mehr angeboten wird. Es bleibt unverändert sichtbar. Wählen Sie bei der nächsten Aktualisierung eine aktuelle Kategorie.",
+    "unitsRecommended": "Empfohlen für diese Kategorie",
+    "unitsOther": "Weitere Einheiten"
   },
   "rfq": {
     "requestTitle": "Angebot anfragen",
@@ -1425,7 +1622,11 @@
     "soldOutWatchHint": "Das sind die bestehenden Erntebenachrichtigungen. Kein separates Abo.",
     "soldOutWatching": "✓ Sie werden benachrichtigt, sobald es wieder verfügbar ist",
     "soldOutLogin": "Anmelden, um benachrichtigt zu werden",
-    "forecastUnitHint": "Verwendet die Einheit aus den Basisdaten ({unit})."
+    "forecastUnitHint": "Verwendet die Einheit aus den Basisdaten ({unit}).",
+    "availabilityLabel": "Verfügbarkeit",
+    "statusRequiredHint": "Pflicht für die Veröffentlichung. Wählen Sie, was Sie jetzt anbieten können.",
+    "statusMissingPrompt": "Dieses Angebot ist ohne Erntestatus veröffentlicht. Es bleibt online – bitte ergänzen Sie einen Status, damit Käufer wissen, was verfügbar ist.",
+    "availabilityMissingPrompt": "Dieses Angebot ist ohne Angabe zur Verfügbarkeit veröffentlicht. Es bleibt online – bitte ergänzen Sie die Verfügbarkeit, damit Käufer wissen, was Sie liefern können."
   },
   "quality": {
     "title": "Produktkarten-Qualität",

@@ -235,16 +235,41 @@
       "vegetables": "Vegetables",
       "berries": "Berries",
       "nuts": "Nuts",
-      "wine": "Wine",
-      "dairy": "Dairy",
-      "honey": "Honey",
-      "mineralWater": "Mineral water",
-      "spices": "Spices",
+      "grains": "Grains",
+      "legumes": "Legumes",
+      "oilseeds": "Oilseeds",
+      "mushrooms": "Mushrooms",
+      "spices": "Herbs & Spices",
+      "medicinalPlants": "Medicinal & Aromatic Plants",
+      "essentialOils": "Essential Oils",
+      "honey": "Honey & Bee Products",
+      "dairy": "Dairy Products",
+      "eggs": "Eggs",
+      "milledProducts": "Flour & Groats",
+      "driedFruit": "Dried Fruits",
+      "preserves": "Preserves & Conserved Products",
+      "traditionalSweets": "Traditional Sweets",
+      "vegetableOils": "Vegetable Oils",
+      "juices": "Juices & Beverages",
       "tea": "Tea",
-      "bayLeaf": "Bay leaf",
-      "essentialOils": "Essential oils",
+      "wine": "Wine",
+      "mineralWater": "Mineral Water",
+      "fertilizers": "Fertilizers & Plant Nutrition",
+      "seeds": "Seeds & Planting Material",
+      "growingSubstrates": "Growing Substrates & Components",
+      "animalFeed": "Animal Feed & Feed Additives",
+      "packaging": "Packaging & Containers",
+      "agriculturalSupplies": "Agricultural Materials & Consumables",
+      "irrigation": "Irrigation Systems",
+      "greenhouses": "Greenhouses & Greenhouse Equipment",
+      "agriculturalMachinery": "Agricultural Machinery & Equipment",
+      "gardenTools": "Garden Tools & Equipment",
+      "processingEquipment": "Agricultural Processing Equipment",
+      "storageEquipment": "Agricultural Storage Equipment",
+      "beekeepingEquipment": "Beekeeping Equipment & Tools",
+      "other": "Other",
       "organic": "Organic products",
-      "other": "Other"
+      "bayLeaf": "Bay leaf"
     },
     "categoryAlts": {
       "fruits": "Apples, peaches, plums and grapes",
@@ -284,7 +309,158 @@
     "translatedAutomatically": "Translated automatically · Show original",
     "showingOriginal": "Original · {language} · Show translation",
     "translatedMark": "Translated",
-    "originalMark": "Original"
+    "originalMark": "Original",
+    "categoryGroups": {
+      "products": "Agricultural Products & Processed Foods",
+      "supplies": "Agricultural Supplies & Equipment"
+    },
+    "categoryGuide": {
+      "fruits": {
+        "description": "Fresh fruit from orchards and plantations. Dried fruit, juices and preserves have their own categories.",
+        "examples": "Apples, pears, peaches, persimmons, citrus fruit, grapes, pomegranates, kiwi"
+      },
+      "vegetables": {
+        "description": "Fresh vegetables, root crops and leafy greens. Pickled or canned vegetables belong in Preserves & Conserved Products.",
+        "examples": "Tomatoes, cucumbers, potatoes, onions, peppers, cabbage, carrots, aubergines"
+      },
+      "berries": {
+        "description": "Fresh or frozen berries. Dried berries belong in Dried Fruits.",
+        "examples": "Strawberries, raspberries, blackberries, blueberries, currants, gooseberries"
+      },
+      "nuts": {
+        "description": "Nuts in shell or shelled. Churchkhela and other nut-based sweets belong in Traditional Sweets.",
+        "examples": "Hazelnuts, walnuts, almonds, chestnuts, pistachios"
+      },
+      "grains": {
+        "description": "Cereal grain, as harvested or cleaned. Flour and groats belong in Flour & Groats, feed mixtures in Animal Feed & Feed Additives.",
+        "examples": "Wheat, maize, barley, oats, rye, rice"
+      },
+      "legumes": {
+        "description": "Dry beans, peas, lentils and other pulses.",
+        "examples": "Beans, lentils, chickpeas, dried peas, mung beans"
+      },
+      "oilseeds": {
+        "description": "Seeds and crops grown for oil. Finished edible oils belong in Vegetable Oils.",
+        "examples": "Sunflower seeds, flaxseed, rapeseed, soybeans, sesame"
+      },
+      "mushrooms": {
+        "description": "Fresh, dried and other mushroom products. State whether they are fresh or dried in the product details.",
+        "examples": "Oyster mushrooms, champignons, chanterelles, porcini, dried mushrooms"
+      },
+      "spices": {
+        "description": "Culinary herbs, spices, seasonings and spice blends, including bay leaves.",
+        "examples": "Bay leaves, khmeli-suneli, blue fenugreek, coriander seed, Svan salt, ground red pepper"
+      },
+      "medicinalPlants": {
+        "description": "Medicinal and aromatic plants and raw botanical materials. Finished tea and essential oils have their own categories.",
+        "examples": "Chamomile, St John's wort, rose hips, lavender, mint, linden blossom, sage"
+      },
+      "essentialOils": {
+        "description": "Essential oils and related products. Edible oils such as sunflower or olive oil belong in Vegetable Oils.",
+        "examples": "Rose oil, lavender oil, peppermint oil, rose water (hydrolate)"
+      },
+      "honey": {
+        "description": "Honey, propolis, beeswax, pollen, royal jelly and other bee products. Hives and tools belong in Beekeeping Equipment & Tools.",
+        "examples": "Acacia honey, chestnut honey, honeycomb, propolis, beeswax, bee pollen"
+      },
+      "dairy": {
+        "description": "Milk, cream, cheese, yogurt, kefir, butter, cottage cheese and other dairy products.",
+        "examples": "Sulguni, Imeretian cheese, matsoni, butter, cream, cow's and goat's milk"
+      },
+      "eggs": {
+        "description": "Eggs for food only. Live poultry is not accepted.",
+        "examples": "Chicken eggs, quail eggs, duck eggs, free-range eggs"
+      },
+      "milledProducts": {
+        "description": "Flour and groats made from grains, legumes and other crops.",
+        "examples": "Wheat flour, cornmeal, buckwheat, semolina, oat flakes, corn grits"
+      },
+      "driedFruit": {
+        "description": "Dried fruits and berries. Churchkhela and fruit leather belong in Traditional Sweets.",
+        "examples": "Dried persimmons, dried apricots, prunes, raisins, dried apples, dried figs"
+      },
+      "preserves": {
+        "description": "Jams, preserves, confitures, pickles, marinated and canned fruit and vegetables, and other preserved products.",
+        "examples": "Fig jam, green walnut preserve, pickled jonjoli, tkemali sauce, pickled cucumbers, canned tomatoes"
+      },
+      "traditionalSweets": {
+        "description": "Churchkhela, fruit leather, fruit rolls and other traditional sweets made from fruit, nuts and natural ingredients.",
+        "examples": "Churchkhela, tklapi (fruit leather), pelamushi, gozinaki, nuts in honey"
+      },
+      "vegetableOils": {
+        "description": "Edible vegetable oils such as sunflower, olive, walnut and flaxseed oil. Essential oils have their own category.",
+        "examples": "Sunflower oil, olive oil, walnut oil, flaxseed oil, pumpkin seed oil"
+      },
+      "juices": {
+        "description": "Fruit, berry and vegetable juices, nectars, natural soft drinks, syrups and concentrates. Wine and mineral water have their own categories.",
+        "examples": "Apple juice, pomegranate juice, grape juice, lemonade, fruit syrup, juice concentrate"
+      },
+      "tea": {
+        "description": "Black, green, white and herbal teas and ready-to-brew blends. Raw medicinal herbs belong in Medicinal & Aromatic Plants.",
+        "examples": "Georgian black tea, green tea, white tea, herbal tea blends, mountain tea"
+      },
+      "wine": {
+        "description": "All wine in one category, whatever its colour, method or style.",
+        "examples": "Saperavi, Rkatsiteli, qvevri wine, sparkling wine, semi-sweet wine, bulk wine"
+      },
+      "mineralWater": {
+        "description": "Sparkling and still mineral water.",
+        "examples": "Sparkling mineral water, still mineral water, spring mineral water"
+      },
+      "fertilizers": {
+        "description": "Organic, mineral and compound fertilizers, micronutrients, biostimulants and plant nutrition products. Plant protection products and pesticides are not part of this category.",
+        "examples": "Compost, manure, NPK fertilizer, urea, micronutrient mixes, biostimulants, humates"
+      },
+      "seeds": {
+        "description": "Vegetable, fruit, grain and other crop seeds, and seedlings, saplings, bulbs and tubers.",
+        "examples": "Tomato seeds, seed potatoes, fruit tree saplings, grapevine seedlings, strawberry plants, flower bulbs"
+      },
+      "growingSubstrates": {
+        "description": "Agroperlite, vermiculite, peat, coco coir, mineral wool and ready-made growing mixes.",
+        "examples": "Peat, coco coir, agroperlite, vermiculite, mineral wool slabs, potting mix"
+      },
+      "animalFeed": {
+        "description": "Compound feed, grain feed mixes, feed for farm animals and poultry, premixes, and protein and mineral additives. Live animals are not accepted.",
+        "examples": "Compound feed, feed grain, bran, hay, premixes, mineral licks"
+      },
+      "packaging": {
+        "description": "Boxes, crates, bags, big bags, bottles, jars, food containers, packaging film and pallets.",
+        "examples": "Cardboard boxes, wooden crates, plastic crates, big bags, glass jars, PET bottles, pallets"
+      },
+      "agriculturalSupplies": {
+        "description": "Greenhouse and mulch films, agrotextiles, protective nets, twine, plant supports and other growing consumables.",
+        "examples": "Mulch film, greenhouse film, agrotextile, hail net, shade net, twine, plant clips, stakes"
+      },
+      "irrigation": {
+        "description": "Drip and sprinkler irrigation, pumps, filters, pipes, hoses and irrigation controllers.",
+        "examples": "Drip tape, sprinklers, water pumps, disc filters, PE pipes, irrigation timers"
+      },
+      "greenhouses": {
+        "description": "Greenhouse structures, frames and coverings, plus ventilation, heating, cooling, lighting and climate control.",
+        "examples": "Polycarbonate greenhouses, tunnel greenhouses, greenhouse frames, heaters, grow lights, climate controllers"
+      },
+      "agriculturalMachinery": {
+        "description": "Tractors, walk-behind tractors, ploughs, cultivators, harrows, seeders, sprayers, harvesters, mounted implements and orchard and vineyard machinery.",
+        "examples": "Tractor, walk-behind tractor, plough, cultivator, seeder, orchard sprayer, grape harvester"
+      },
+      "gardenTools": {
+        "description": "Pruning shears, loppers, garden saws, shovels, rakes, garden shredders and plant care tools.",
+        "examples": "Pruning shears, loppers, garden saw, shovel, rake, garden shredder, hand sprayer"
+      },
+      "processingEquipment": {
+        "description": "Machines for sorting, grading, washing, cleaning, crushing, grinding, pressing, drying, filling and packing, including equipment for winemaking, cheesemaking, nut processing and fruit and vegetable processing.",
+        "examples": "Fruit dryer, grape crusher, wine press, nut cracker, cheese vat, bottling machine, sorting line"
+      },
+      "storageEquipment": {
+        "description": "Cold rooms and freezer rooms, industrial cooling, grain stores, silos, ventilation and humidity control, and specialised crop storage systems.",
+        "examples": "Cold room, refrigeration unit, grain silo, storage ventilation, humidifier, potato storage system"
+      },
+      "beekeepingEquipment": {
+        "description": "Beehives, frames, foundation sheets, honey extractors, apiary tools and equipment for processing and packing bee products. Honey itself belongs in Honey & Bee Products.",
+        "examples": "Beehive, hive frames, wax foundation, honey extractor, smoker, bee suit, uncapping knife"
+      }
+    },
+    "legacyCategoryGroup": "No longer offered"
   },
   "farm": {
     "createTitle": "Create farm profile",
@@ -493,13 +669,14 @@
     "publishHint": "Save keeps a draft. Publish sends the card to an administrator for moderation before it appears in the catalog.",
     "requiredMark": "*",
     "requiredToPublish": "Required to publish",
-    "listingRequiredHint": "A title is required to save a draft. Category, unit, price, and currency can be completed later, before publishing.",
+    "listingRequiredHint": "A title is required to save a draft. Category, unit, price, currency, and harvest status can be completed later, before publishing.",
     "listingErrors": {
       "title": "Enter a real product title before publishing.",
       "category": "Choose a category before publishing.",
       "unit": "Choose a unit before publishing.",
       "priceFrom": "Enter a price greater than zero before publishing.",
-      "priceCurrency": "Choose GEL, EUR, or USD before publishing."
+      "priceCurrency": "Choose GEL, EUR, or USD before publishing.",
+      "harvestStatus": "Choose a harvest status (or availability) before publishing."
     },
     "pleaseWait": "Please wait…",
     "genericError": "Could not save the product.",
@@ -530,7 +707,20 @@
       "box": "Box",
       "liter": "Liter",
       "bottle": "Bottle",
-      "piece": "Piece"
+      "piece": "Piece",
+      "gram": "Gram",
+      "milliliter": "Milliliter",
+      "bag": "Bag",
+      "pack": "Pack",
+      "dozen": "Dozen",
+      "tray": "Tray",
+      "jar": "Jar",
+      "meter": "Meter",
+      "squareMeter": "Square meter",
+      "cubicMeter": "Cubic meter",
+      "roll": "Roll",
+      "set": "Set",
+      "pallet": "Pallet"
     },
     "submitForReview": "Submit for moderation",
     "moderationLabel": "Moderation",
@@ -749,7 +939,14 @@
     "publishLiveHint": "Save and Publish both update the live catalog listing immediately (without unpublishing).",
     "photoRequiredToPublish": "At least 1 photo is required to publish.",
     "stagedMediaError": "The listing was saved as a draft, but some files did not upload. Try again on this page. A second listing will not be created.",
-    "continueDraft": "Continue editing this draft"
+    "continueDraft": "Continue editing this draft",
+    "categoryPlaceholder": "Select a category",
+    "categoryGuideSummary": "What belongs in this category",
+    "categoryGuideExamples": "Examples",
+    "categoryGuideEmpty": "Choose a category to see what belongs in it.",
+    "categoryLegacyNotice": "This listing uses an earlier category that is no longer offered. It stays visible as it is. Choose a current category when you next update it.",
+    "unitsRecommended": "Recommended for this category",
+    "unitsOther": "Other units"
   },
   "rfq": {
     "requestTitle": "Request a quote",
@@ -1425,7 +1622,11 @@
     "soldOutWatchHint": "Uses the existing harvest alerts. No separate subscription.",
     "soldOutWatching": "✓ You'll be notified when available",
     "soldOutLogin": "Sign in to get notified when available",
-    "forecastUnitHint": "Uses the unit from Basics ({unit})."
+    "forecastUnitHint": "Uses the unit from Basics ({unit}).",
+    "availabilityLabel": "Availability",
+    "statusRequiredHint": "Required to publish. Choose what you can offer right now.",
+    "statusMissingPrompt": "This listing is published without a harvest status. It stays live — please add a status so buyers know what is available.",
+    "availabilityMissingPrompt": "This listing is published without availability. It stays live — please add availability so buyers know what you can supply."
   },
   "quality": {
     "title": "Product card quality",

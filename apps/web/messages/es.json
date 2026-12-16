@@ -235,16 +235,41 @@
       "vegetables": "Verduras",
       "berries": "Bayas",
       "nuts": "Frutos secos",
-      "wine": "Vino",
-      "dairy": "Lácteos",
-      "honey": "Miel",
-      "mineralWater": "Agua mineral",
-      "spices": "Especias",
-      "tea": "Té",
-      "bayLeaf": "Hoja de laurel",
+      "grains": "Cereales",
+      "legumes": "Legumbres",
+      "oilseeds": "Oleaginosas",
+      "mushrooms": "Setas y hongos",
+      "spices": "Hierbas y especias",
+      "medicinalPlants": "Plantas medicinales y aromáticas",
       "essentialOils": "Aceites esenciales",
+      "honey": "Miel y productos apícolas",
+      "dairy": "Productos lácteos",
+      "eggs": "Huevos",
+      "milledProducts": "Harinas y sémolas",
+      "driedFruit": "Frutas deshidratadas",
+      "preserves": "Conservas y productos en conserva",
+      "traditionalSweets": "Dulces tradicionales",
+      "vegetableOils": "Aceites vegetales",
+      "juices": "Zumos y bebidas",
+      "tea": "Té",
+      "wine": "Vino",
+      "mineralWater": "Agua mineral",
+      "fertilizers": "Fertilizantes y nutrición vegetal",
+      "seeds": "Semillas y material de plantación",
+      "growingSubstrates": "Sustratos y componentes de cultivo",
+      "animalFeed": "Piensos y aditivos para piensos",
+      "packaging": "Envases y embalajes",
+      "agriculturalSupplies": "Materiales e insumos agrícolas",
+      "irrigation": "Sistemas de riego",
+      "greenhouses": "Invernaderos y equipos para invernaderos",
+      "agriculturalMachinery": "Maquinaria y equipos agrícolas",
+      "gardenTools": "Herramientas y equipos de jardín",
+      "processingEquipment": "Equipos de procesamiento agrícola",
+      "storageEquipment": "Equipos de almacenamiento agrícola",
+      "beekeepingEquipment": "Equipos y herramientas apícolas",
+      "other": "Otro",
       "organic": "Productos orgánicos",
-      "other": "Otro"
+      "bayLeaf": "Hoja de laurel"
     },
     "categoryAlts": {
       "fruits": "Manzanas, melocotones, ciruelas y uvas",
@@ -284,7 +309,158 @@
     "translatedAutomatically": "Traducido automáticamente · Mostrar original",
     "showingOriginal": "Original · {language} · Mostrar traducción",
     "translatedMark": "Traducido",
-    "originalMark": "Original"
+    "originalMark": "Original",
+    "categoryGroups": {
+      "products": "Productos agrícolas y alimentos procesados",
+      "supplies": "Insumos y equipos agrícolas"
+    },
+    "categoryGuide": {
+      "fruits": {
+        "description": "Fruta fresca de huertos y plantaciones. Las frutas deshidratadas, los zumos y las conservas tienen sus propias categorías.",
+        "examples": "Manzanas, peras, melocotones, caquis, cítricos, uvas, granadas, kiwis"
+      },
+      "vegetables": {
+        "description": "Verduras frescas, tubérculos, raíces y hortalizas de hoja. Las verduras encurtidas o en conserva van en «Conservas y productos en conserva».",
+        "examples": "Tomates, pepinos, patatas, cebollas, pimientos, coles, zanahorias, berenjenas"
+      },
+      "berries": {
+        "description": "Bayas frescas o congeladas. Las bayas secas van en «Frutas deshidratadas».",
+        "examples": "Fresas, frambuesas, moras, arándanos, grosellas, uvas espinas"
+      },
+      "nuts": {
+        "description": "Frutos secos con o sin cáscara. La churchjela y otros dulces de frutos secos van en «Dulces tradicionales».",
+        "examples": "Avellanas, nueces, almendras, castañas, pistachos"
+      },
+      "grains": {
+        "description": "Cereales en grano, tal como se cosechan o limpios. Las harinas y sémolas van en «Harinas y sémolas»; las mezclas para pienso, en «Piensos y aditivos para piensos».",
+        "examples": "Trigo, maíz, cebada, avena, centeno, arroz"
+      },
+      "legumes": {
+        "description": "Judías secas, guisantes, lentejas y otras legumbres.",
+        "examples": "Judías, lentejas, garbanzos, guisantes secos, frijol mungo"
+      },
+      "oilseeds": {
+        "description": "Semillas y cultivos destinados a la producción de aceite. Los aceites comestibles terminados van en «Aceites vegetales».",
+        "examples": "Pipas de girasol, linaza, colza, soja, sésamo"
+      },
+      "mushrooms": {
+        "description": "Setas frescas, secas y otros productos de setas. Indica en los detalles del producto si son frescas o secas.",
+        "examples": "Setas de ostra, champiñones, rebozuelos, boletus, setas deshidratadas"
+      },
+      "spices": {
+        "description": "Hierbas culinarias, especias, condimentos y mezclas de especias, incluidas las hojas de laurel.",
+        "examples": "Hojas de laurel, jmeli-suneli, fenogreco azul, semillas de cilantro, sal de Svanetia, pimiento rojo molido"
+      },
+      "medicinalPlants": {
+        "description": "Plantas medicinales y aromáticas y materias primas vegetales. El té elaborado y los aceites esenciales tienen sus propias categorías.",
+        "examples": "Manzanilla, hipérico, escaramujo, lavanda, menta, flor de tilo, salvia"
+      },
+      "essentialOils": {
+        "description": "Aceites esenciales y productos relacionados. Los aceites comestibles como el de girasol o de oliva van en «Aceites vegetales».",
+        "examples": "Aceite de rosa, aceite de lavanda, aceite de menta piperita, agua de rosas (hidrolato)"
+      },
+      "honey": {
+        "description": "Miel, propóleo, cera de abeja, polen, jalea real y otros productos apícolas. Las colmenas y herramientas van en «Equipos y herramientas apícolas».",
+        "examples": "Miel de acacia, miel de castaño, miel en panal, propóleo, cera de abeja, polen"
+      },
+      "dairy": {
+        "description": "Leche, nata, queso, yogur, kéfir, mantequilla, requesón y otros productos lácteos.",
+        "examples": "Suluguni, queso imeretiano, matsoni, mantequilla, nata, leche de vaca y de cabra"
+      },
+      "eggs": {
+        "description": "Solo huevos para consumo. No se admiten aves vivas.",
+        "examples": "Huevos de gallina, huevos de codorniz, huevos de pato, huevos camperos"
+      },
+      "milledProducts": {
+        "description": "Harinas y sémolas elaboradas a partir de cereales, legumbres y otros cultivos.",
+        "examples": "Harina de trigo, harina de maíz, trigo sarraceno, sémola, copos de avena, sémola de maíz"
+      },
+      "driedFruit": {
+        "description": "Frutas y bayas deshidratadas. La churchjela y las láminas de fruta van en «Dulces tradicionales».",
+        "examples": "Caquis secos, orejones de albaricoque, ciruelas pasas, pasas, manzanas secas, higos secos"
+      },
+      "preserves": {
+        "description": "Mermeladas, confituras, encurtidos, frutas y verduras marinadas o en conserva y otros productos en conserva.",
+        "examples": "Mermelada de higo, confitura de nueces verdes, jonjoli encurtido, salsa tkemali, pepinillos, tomates en conserva"
+      },
+      "traditionalSweets": {
+        "description": "Churchjela, láminas de fruta, rollos de fruta y otros dulces tradicionales elaborados con fruta, frutos secos e ingredientes naturales.",
+        "examples": "Churchjela, tklapi (lámina de fruta), pelamushi, gozinaki, nueces con miel"
+      },
+      "vegetableOils": {
+        "description": "Aceites vegetales comestibles como el de girasol, oliva, nuez y linaza. Los aceites esenciales tienen su propia categoría.",
+        "examples": "Aceite de girasol, aceite de oliva, aceite de nuez, aceite de linaza, aceite de semilla de calabaza"
+      },
+      "juices": {
+        "description": "Zumos de frutas, bayas y verduras, néctares, bebidas naturales sin alcohol, siropes y concentrados. El vino y el agua mineral tienen sus propias categorías.",
+        "examples": "Zumo de manzana, zumo de granada, mosto de uva, limonada, sirope de frutas, zumo concentrado"
+      },
+      "tea": {
+        "description": "Té negro, verde, blanco, infusiones de hierbas y mezclas listas para preparar. Las plantas medicinales sin elaborar van en «Plantas medicinales y aromáticas».",
+        "examples": "Té negro georgiano, té verde, té blanco, mezclas de infusiones, té de montaña"
+      },
+      "wine": {
+        "description": "Todos los vinos en una sola categoría, sin importar el color, el método o el estilo.",
+        "examples": "Saperavi, rkatsiteli, vino de qvevri, vino espumoso, vino semidulce, vino a granel"
+      },
+      "mineralWater": {
+        "description": "Agua mineral con gas y sin gas.",
+        "examples": "Agua mineral con gas, agua mineral sin gas, agua mineral de manantial"
+      },
+      "fertilizers": {
+        "description": "Fertilizantes orgánicos, minerales y compuestos, micronutrientes, bioestimulantes y productos de nutrición vegetal. Los fitosanitarios y plaguicidas no forman parte de esta categoría.",
+        "examples": "Compost, estiércol, abono NPK, urea, mezclas de micronutrientes, bioestimulantes, humatos"
+      },
+      "seeds": {
+        "description": "Semillas de hortalizas, frutales, cereales y otros cultivos, además de plántulas, plantones, bulbos y tubérculos.",
+        "examples": "Semillas de tomate, patata de siembra, plantones de frutales, plantas de vid, plantas de fresa, bulbos de flores"
+      },
+      "growingSubstrates": {
+        "description": "Agroperlita, vermiculita, turba, fibra de coco, lana de roca y mezclas de cultivo preparadas.",
+        "examples": "Turba, fibra de coco, agroperlita, vermiculita, tablas de lana de roca, sustrato para semilleros"
+      },
+      "animalFeed": {
+        "description": "Piensos compuestos, mezclas de cereales para pienso, alimento para animales de granja y aves, premezclas y aditivos proteicos y minerales. No se admiten animales vivos.",
+        "examples": "Pienso compuesto, cereal forrajero, salvado, heno, premezclas, bloques minerales"
+      },
+      "packaging": {
+        "description": "Cajas, cajones, sacos, big bags, botellas, tarros, envases alimentarios, film de embalaje y palés.",
+        "examples": "Cajas de cartón, cajones de madera, cajas de plástico, big bags, tarros de vidrio, botellas PET, palés"
+      },
+      "agriculturalSupplies": {
+        "description": "Películas para invernadero y acolchado, agrotextiles, mallas de protección, cordel, tutores y otros consumibles de cultivo.",
+        "examples": "Film de acolchado, film de invernadero, agrotextil, malla antigranizo, malla de sombreo, cordel, clips, tutores"
+      },
+      "irrigation": {
+        "description": "Riego por goteo y por aspersión, bombas, filtros, tuberías, mangueras y programadores de riego.",
+        "examples": "Cinta de goteo, aspersores, bombas de agua, filtros de anillas, tubos de PE, programadores de riego"
+      },
+      "greenhouses": {
+        "description": "Estructuras de invernadero, armazones y cubiertas, además de ventilación, calefacción, refrigeración, iluminación y control climático.",
+        "examples": "Invernaderos de policarbonato, túneles, estructuras de invernadero, calefactores, lámparas de cultivo, controladores climáticos"
+      },
+      "agriculturalMachinery": {
+        "description": "Tractores, motocultores, arados, cultivadores, gradas, sembradoras, pulverizadores, cosechadoras, aperos suspendidos y maquinaria para frutales y viñedos.",
+        "examples": "Tractor, motocultor, arado, cultivador, sembradora, atomizador para frutales, vendimiadora"
+      },
+      "gardenTools": {
+        "description": "Tijeras de podar, podadoras de dos manos, serruchos de jardín, palas, rastrillos, biotrituradoras y herramientas para el cuidado de las plantas.",
+        "examples": "Tijeras de podar, podadora de dos manos, serrucho de poda, pala, rastrillo, biotrituradora, pulverizador manual"
+      },
+      "processingEquipment": {
+        "description": "Máquinas para clasificar, calibrar, lavar, limpiar, triturar, moler, prensar, secar, llenar y envasar, incluidos equipos para vinificación, quesería y procesamiento de frutos secos, frutas y verduras.",
+        "examples": "Secadero de fruta, estrujadora de uva, prensa de vino, partidora de nueces, cuba quesera, embotelladora, línea de clasificación"
+      },
+      "storageEquipment": {
+        "description": "Cámaras frigoríficas y de congelación, refrigeración industrial, almacenes de grano, silos, ventilación y control de humedad, y sistemas especializados de almacenamiento de cosechas.",
+        "examples": "Cámara frigorífica, equipo de refrigeración, silo de grano, ventilación de almacén, humidificador, sistema de almacenamiento de patata"
+      },
+      "beekeepingEquipment": {
+        "description": "Colmenas, cuadros, láminas de cera estampada, extractores de miel, herramientas de apicultura y equipos para procesar y envasar productos apícolas. La miel va en «Miel y productos apícolas».",
+        "examples": "Colmena, cuadros, cera estampada, extractor de miel, ahumador, traje de apicultor, cuchillo desoperculador"
+      }
+    },
+    "legacyCategoryGroup": "Ya no disponible"
   },
   "farm": {
     "createTitle": "Crear perfil de granja",
@@ -493,13 +669,14 @@
     "publishHint": "«Guardar» deja un borrador. «Publicar» envía la ficha a un administrador para moderación antes del catálogo.",
     "requiredMark": "*",
     "requiredToPublish": "Obligatorio para publicar",
-    "listingRequiredHint": "Para guardar un borrador hace falta un título. La categoría, la unidad, el precio y la moneda se pueden completar después, antes de publicar.",
+    "listingRequiredHint": "Para guardar un borrador se necesita un título. La categoría, la unidad, el precio, la moneda y el estado de la cosecha pueden completarse más tarde, antes de publicar.",
     "listingErrors": {
       "title": "Indica un título real del producto antes de publicar.",
       "category": "Elige una categoría antes de publicar.",
       "unit": "Elige una unidad antes de publicar.",
       "priceFrom": "Indica un precio mayor que cero antes de publicar.",
-      "priceCurrency": "Elige GEL, EUR o USD antes de publicar."
+      "priceCurrency": "Elige GEL, EUR o USD antes de publicar.",
+      "harvestStatus": "Elige un estado de la cosecha (o la disponibilidad) antes de publicar."
     },
     "pleaseWait": "Espera…",
     "genericError": "No se pudo guardar el producto.",
@@ -530,7 +707,20 @@
       "box": "Caja",
       "liter": "Litro",
       "bottle": "Botella",
-      "piece": "Pieza"
+      "piece": "Pieza",
+      "gram": "Gramo",
+      "milliliter": "Mililitro",
+      "bag": "Saco",
+      "pack": "Paquete",
+      "dozen": "Docena",
+      "tray": "Bandeja",
+      "jar": "Tarro",
+      "meter": "Metro",
+      "squareMeter": "Metro cuadrado",
+      "cubicMeter": "Metro cúbico",
+      "roll": "Rollo",
+      "set": "Juego",
+      "pallet": "Palé"
     },
     "submitForReview": "Enviar a moderación",
     "moderationLabel": "Moderación",
@@ -749,7 +939,14 @@
     "publishLiveHint": "«Guardar» y «Publicar» actualizan el anuncio en el catálogo de inmediato (sin despublicar).",
     "photoRequiredToPublish": "Se necesita al menos una foto para publicar.",
     "stagedMediaError": "El anuncio se guardó como borrador, pero algunos archivos no se subieron. Inténtalo de nuevo en esta página. No se creará un segundo anuncio.",
-    "continueDraft": "Seguir editando este borrador"
+    "continueDraft": "Seguir editando este borrador",
+    "categoryPlaceholder": "Selecciona una categoría",
+    "categoryGuideSummary": "Qué incluye esta categoría",
+    "categoryGuideExamples": "Ejemplos",
+    "categoryGuideEmpty": "Elige una categoría para ver qué incluye.",
+    "categoryLegacyNotice": "Este anuncio usa una categoría anterior que ya no está disponible. Sigue visible tal como está. Elige una categoría actual en tu próxima actualización.",
+    "unitsRecommended": "Recomendadas para esta categoría",
+    "unitsOther": "Otras unidades"
   },
   "rfq": {
     "requestTitle": "Solicitar cotización",
@@ -1425,7 +1622,11 @@
     "soldOutWatchHint": "Son las alertas de cosecha que ya existen. No hay otra suscripción.",
     "soldOutWatching": "✓ Te avisaremos cuando vuelva a estar disponible",
     "soldOutLogin": "Inicia sesión para recibir el aviso",
-    "forecastUnitHint": "Usa la unidad de Datos básicos ({unit})."
+    "forecastUnitHint": "Usa la unidad de Datos básicos ({unit}).",
+    "availabilityLabel": "Disponibilidad",
+    "statusRequiredHint": "Obligatorio para publicar. Indica lo que puedes ofrecer ahora.",
+    "statusMissingPrompt": "Este anuncio está publicado sin estado de la cosecha. Sigue publicado: añade un estado para que los compradores sepan qué está disponible.",
+    "availabilityMissingPrompt": "Este anuncio está publicado sin indicar la disponibilidad. Sigue publicado: añade la disponibilidad para que los compradores sepan qué puedes suministrar."
   },
   "quality": {
     "title": "Calidad de la ficha del producto",
