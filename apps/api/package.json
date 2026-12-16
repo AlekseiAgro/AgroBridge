@@ -24,7 +24,8 @@
     "db:studio": "prisma studio",
     "db:seed": "prisma db seed",
     "db:cleanup-demo": "node ./prisma/run-cleanup-demo.cjs",
-    "db:fix-demo-catalog-prices": "node ./prisma/run-fix-demo-catalog-prices.cjs"
+    "db:fix-demo-catalog-prices": "node ./prisma/run-fix-demo-catalog-prices.cjs",
+    "db:reclassify-listings": "node ./prisma/run-reclassify-listings.cjs"
   },
   "prisma": {
     "seed": "node ./prisma/run-seed.cjs"
