@@ -7,6 +7,7 @@ import {
   DEFAULT_PRODUCT_CURRENCY,
   PRICE_CURRENCIES,
   SEASON_MONTHS,
+  categorySeasonality,
   computeProductQualityScore,
   defaultUnitForCategory,
   harvestStatusCategoryConflict,
@@ -231,6 +232,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
   }
 
   const suggestedUnit = useMemo(() => defaultUnitForCategory(category) ?? '', [category]);
+  const seasonality = categorySeasonality(category);
   const harvestStatusOptions = useMemo(() => {
     const allowed = harvestStatusesForCategory(category);
     return harvestStatus && !allowed.includes(harvestStatus)
@@ -262,7 +264,10 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
             ? stagedPhotos.map(() => 'overview')
             : (initial?.images.map((image) => image.kind) ?? []),
         videoCount: mode === 'create' ? (stagedVideo ? 1 : 0) : (initial?.videos.length ?? 0),
-        hasSeasonality: seasonMonths.length > 0 || Boolean(harvestStartAt) || Boolean(harvestEndAt),
+        hasSeasonality:
+          seasonality === 'harvest'
+            ? seasonMonths.length > 0 || Boolean(harvestStartAt) || Boolean(harvestEndAt)
+            : seasonality === 'planting' && seasonMonths.length > 0,
         currentStock: numberOrNull(currentStock),
         monthlyProduction: numberOrNull(monthlyProduction),
         maxAnnualProduction: numberOrNull(maxAnnualProduction),
@@ -314,6 +319,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       priceFrom,
       priceNegotiable,
       seasonMonths,
+      seasonality,
       title,
       variety,
     ],
@@ -488,12 +494,17 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       priceCurrency,
       priceNegotiable,
       priceDependsOnVolume,
-      seasonMonths,
-      harvestStartAt: parsedHarvestStartAt,
-      harvestEndAt: parsedHarvestEndAt,
-      forecastQuantity,
+      // Fields the category does not offer are left out, so stored values stay untouched.
+      ...(seasonality !== 'none' ? { seasonMonths } : {}),
+      ...(seasonality === 'harvest'
+        ? {
+            harvestStartAt: parsedHarvestStartAt,
+            harvestEndAt: parsedHarvestEndAt,
+            forecastQuantity,
+            preorderEnabled,
+          }
+        : {}),
       harvestStatus: harvestStatus || null,
-      preorderEnabled,
       isPublished:
         mode === 'create'
           ? false
@@ -993,110 +1004,120 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
         ) : null}
       </fieldset>
 
-      <fieldset id={HARVEST_PLANNING_ID} className="field-group harvest-form product-form__section">
-        <legend className="section-title">{th('formTitle')}</legend>
-        {mode === 'edit' ? <HarvestAvailabilityFocus /> : null}
-        <p className="page__subtitle">{th('formSubtitle')}</p>
-
-        <div className="season-months">
-          <MultiSelectDropdown
-            label={th('seasonality')}
-            options={SEASON_MONTHS.map((month) => ({
-              value: month,
-              label: th(`months.${month}`),
-            }))}
-            values={seasonMonths}
-            onChange={setSeasonMonthsSorted}
-            placeholder={t('multiSelectPlaceholder')}
-            selectedSummary={
-              seasonMonths.length
-                ? t('multiSelectSelected', {
-                    count: seasonMonths.length,
-                    values: seasonMonths.map((month) => th(`months.${month}`)).join(', '),
-                  })
-                : t('multiSelectPlaceholder')
-            }
-          />
-          <div className="season-months__actions">
-            <button
-              type="button"
-              className="button button--ghost product-form__quick-button"
-              onClick={selectAllMonths}
-            >
-              {th('selectAllMonths')}
-            </button>
-            <button
-              type="button"
-              className="button button--ghost product-form__quick-button"
-              onClick={clearMonths}
-              disabled={seasonMonths.length === 0}
-            >
-              {th('clearMonths')}
-            </button>
-          </div>
-        </div>
-
-        <div className="field-row">
-          <label className="field">
-            <span>{th('startDate')}</span>
-            <input
-              name="harvestStartAt"
-              type="date"
-              value={harvestStartAt}
-              onChange={(event) => setHarvestStartAt(event.target.value)}
-            />
-          </label>
-          <label className="field">
-            <span>{th('endDate')}</span>
-            <input
-              name="harvestEndAt"
-              type="date"
-              value={harvestEndAt}
-              onChange={(event) => setHarvestEndAt(event.target.value)}
-            />
-          </label>
-        </div>
-
-        <label className="field">
-          <span>{th('forecast')}</span>
-          <div className="field-with-suffix">
-            <input
-              name="forecastQuantity"
-              type="number"
-              min={0.01}
-              step="0.01"
-              inputMode="decimal"
-              placeholder={th('forecastPlaceholder')}
-              defaultValue={initial?.forecastQuantity ?? ''}
-            />
-            <span className="field-with-suffix__unit" aria-hidden={!(unit || suggestedUnit)}>
-              {unit
-                ? t(`units.${unit as ProductUnit}`)
-                : suggestedUnit
-                  ? t(`units.${suggestedUnit as ProductUnit}`)
-                  : '—'}
-            </span>
-          </div>
-          <p className="field-hint">
-            {th('forecastUnitHint', {
-              unit: unit
-                ? t(`units.${unit as ProductUnit}`)
-                : suggestedUnit
-                  ? t(`units.${suggestedUnit as ProductUnit}`)
-                  : t('noUnit'),
-            })}
+      {mode === 'edit' ? <HarvestAvailabilityFocus /> : null}
+      {seasonality !== 'none' ? (
+        <fieldset id={HARVEST_PLANNING_ID} className="field-group harvest-form product-form__section">
+          <legend className="section-title">
+            {seasonality === 'planting' ? th('plantingTitle') : th('formTitle')}
+          </legend>
+          <p className="page__subtitle">
+            {seasonality === 'planting' ? th('plantingFormSubtitle') : th('formSubtitle')}
           </p>
-        </label>
 
-        <label className="role-option">
-          <input
-            type="checkbox"
-            checked={preorderEnabled}
-            onChange={(event) => setPreorderEnabled(event.target.checked)}
-          />
-          <span>{th('preorderEnable')}</span>
-        </label>
-      </fieldset>
+          <div className="season-months">
+            <MultiSelectDropdown
+              label={seasonality === 'planting' ? th('plantingSeason') : th('seasonality')}
+              options={SEASON_MONTHS.map((month) => ({
+                value: month,
+                label: th(`months.${month}`),
+              }))}
+              values={seasonMonths}
+              onChange={setSeasonMonthsSorted}
+              placeholder={t('multiSelectPlaceholder')}
+              selectedSummary={
+                seasonMonths.length
+                  ? t('multiSelectSelected', {
+                      count: seasonMonths.length,
+                      values: seasonMonths.map((month) => th(`months.${month}`)).join(', '),
+                    })
+                  : t('multiSelectPlaceholder')
+              }
+            />
+            <div className="season-months__actions">
+              <button
+                type="button"
+                className="button button--ghost product-form__quick-button"
+                onClick={selectAllMonths}
+              >
+                {th('selectAllMonths')}
+              </button>
+              <button
+                type="button"
+                className="button button--ghost product-form__quick-button"
+                onClick={clearMonths}
+                disabled={seasonMonths.length === 0}
+              >
+                {th('clearMonths')}
+              </button>
+            </div>
+          </div>
+
+          {seasonality === 'harvest' ? (
+            <>
+              <div className="field-row">
+                <label className="field">
+                  <span>{th('startDate')}</span>
+                  <input
+                    name="harvestStartAt"
+                    type="date"
+                    value={harvestStartAt}
+                    onChange={(event) => setHarvestStartAt(event.target.value)}
+                  />
+                </label>
+                <label className="field">
+                  <span>{th('endDate')}</span>
+                  <input
+                    name="harvestEndAt"
+                    type="date"
+                    value={harvestEndAt}
+                    onChange={(event) => setHarvestEndAt(event.target.value)}
+                  />
+                </label>
+              </div>
+
+              <label className="field">
+                <span>{th('forecast')}</span>
+                <div className="field-with-suffix">
+                  <input
+                    name="forecastQuantity"
+                    type="number"
+                    min={0.01}
+                    step="0.01"
+                    inputMode="decimal"
+                    placeholder={th('forecastPlaceholder')}
+                    defaultValue={initial?.forecastQuantity ?? ''}
+                  />
+                  <span className="field-with-suffix__unit" aria-hidden={!(unit || suggestedUnit)}>
+                    {unit
+                      ? t(`units.${unit as ProductUnit}`)
+                      : suggestedUnit
+                        ? t(`units.${suggestedUnit as ProductUnit}`)
+                        : '—'}
+                  </span>
+                </div>
+                <p className="field-hint">
+                  {th('forecastUnitHint', {
+                    unit: unit
+                      ? t(`units.${unit as ProductUnit}`)
+                      : suggestedUnit
+                        ? t(`units.${suggestedUnit as ProductUnit}`)
+                        : t('noUnit'),
+                  })}
+                </p>
+              </label>
+
+              <label className="role-option">
+                <input
+                  type="checkbox"
+                  checked={preorderEnabled}
+                  onChange={(event) => setPreorderEnabled(event.target.checked)}
+                />
+                <span>{th('preorderEnable')}</span>
+              </label>
+            </>
+          ) : null}
+        </fieldset>
+      ) : null}
 
       {certificates ? (
         <div className="product-form__slot" onKeyDown={stopNestedEnterSubmit}>

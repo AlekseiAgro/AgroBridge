@@ -1,6 +1,11 @@
 'use client';
 
-import { GEORGIA_REGIONS, HARVEST_STATUSES } from '@agrobridge/shared';
+import {
+  GEORGIA_REGIONS,
+  categorySeasonality,
+  harvestStatusesForCategory,
+  isSupplyCategory,
+} from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { CategoryOptions } from '@/components/CategoryOptions';
 import { useRouter } from '@/i18n/navigation';
@@ -66,6 +71,11 @@ export function CatalogFilters({
     setInSeason(initialInSeason);
   }
 
+  const supply = isSupplyCategory(category);
+  const seasonality = categorySeasonality(category);
+  const statusOptions = harvestStatusesForCategory(category);
+  const statusValue = statusOptions.some((status) => status === harvestStatus) ? harvestStatus : '';
+
   function onSubmit(event: FormEvent) {
     event.preventDefault();
     const params = new URLSearchParams();
@@ -73,9 +83,9 @@ export function CatalogFilters({
     if (search) params.set('q', search);
     if (category.trim()) params.set('category', category.trim());
     if (region.trim()) params.set('region', region.trim());
-    if (harvestStatus.trim()) params.set('harvestStatus', harvestStatus.trim());
-    if (preorder) params.set('preorder', 'true');
-    if (inSeason) params.set('inSeason', 'true');
+    if (statusValue) params.set('harvestStatus', statusValue);
+    if (preorder && seasonality === 'harvest') params.set('preorder', 'true');
+    if (inSeason && seasonality !== 'none') params.set('inSeason', 'true');
     const query = params.toString();
     router.push(query ? `/catalog?${query}` : '/catalog');
   }
@@ -122,37 +132,44 @@ export function CatalogFilters({
       </label>
       <label className="field">
         <span>
-          {th('statusLabel')} <span className="field__optional">{t('optional')}</span>
+          {supply ? th('availabilityLabel') : th('statusLabel')}{' '}
+          <span className="field__optional">{t('optional')}</span>
         </span>
         <select
-          value={harvestStatus}
+          value={statusValue}
           onChange={(e) => setHarvestStatus(e.target.value)}
           name="harvestStatus"
         >
-          <option value="">{th('allStatuses')}</option>
-          {HARVEST_STATUSES.map((status) => (
+          <option value="">{supply ? th('allAvailability') : th('allStatuses')}</option>
+          {statusOptions.map((status) => (
             <option key={status} value={status}>
               {th(`status.${status}`)}
             </option>
           ))}
         </select>
       </label>
-      <label className="check-row">
-        <input
-          type="checkbox"
-          checked={inSeason}
-          onChange={(e) => setInSeason(e.target.checked)}
-        />
-        <span>{th('filterInSeason')}</span>
-      </label>
-      <label className="check-row">
-        <input
-          type="checkbox"
-          checked={preorder}
-          onChange={(e) => setPreorder(e.target.checked)}
-        />
-        <span>{th('filterPreorder')}</span>
-      </label>
+      {seasonality !== 'none' ? (
+        <label className="check-row">
+          <input
+            type="checkbox"
+            checked={inSeason}
+            onChange={(e) => setInSeason(e.target.checked)}
+          />
+          <span>
+            {seasonality === 'planting' ? th('filterInPlantingSeason') : th('filterInSeason')}
+          </span>
+        </label>
+      ) : null}
+      {seasonality === 'harvest' ? (
+        <label className="check-row">
+          <input
+            type="checkbox"
+            checked={preorder}
+            onChange={(e) => setPreorder(e.target.checked)}
+          />
+          <span>{th('filterPreorder')}</span>
+        </label>
+      ) : null}
       <button className="button button--primary" type="submit">
         {t('applyFilters')}
       </button>

@@ -1,4 +1,4 @@
-import { formatListedPrice, type ProductSummary } from '@agrobridge/shared';
+import { formatListedPrice, isSupplyCategory, type ProductSummary } from '@agrobridge/shared';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CertificateBadges } from '@/components/CertificateBadges';
 import { HarvestStatusBadge } from '@/components/HarvestStatusBadge';
@@ -164,7 +164,11 @@ export default async function DashboardProductsPage({ params, searchParams }: Pr
                       <p className="product-list__status">
                         {t(`moderation.${product.moderationStatus}`)}
                       </p>
-                      <p className="product-list__metrics" aria-label={t('cardMetricsLabel')}>
+                      <p className="product-list__metrics" aria-label={t(
+                          isSupplyCategory(product.category)
+                            ? 'cardMetricsLabelSupply'
+                            : 'cardMetricsLabel',
+                        )}>
                         <span>
                           <span className="product-list__metric-icon" aria-hidden="true">
                             👁
@@ -189,6 +193,7 @@ export default async function DashboardProductsPage({ params, searchParams }: Pr
                 <MyProductCardActions
                   productId={product.id}
                   harvestStatus={product.harvestStatus}
+                  supply={isSupplyCategory(product.category)}
                 />
               </li>
             );

@@ -14,6 +14,8 @@ type Props = {
   unavailable?: boolean;
   /** Signed-in user who still needs the existing email verification flow. */
   verifyHref?: string;
+  /** Supplies and equipment: availability wording instead of harvest wording. */
+  supply?: boolean;
 };
 
 export function HarvestWatchButton({
@@ -23,6 +25,7 @@ export function HarvestWatchButton({
   isOwner = false,
   unavailable = false,
   verifyHref,
+  supply = false,
 }: Props) {
   const t = useTranslations('harvest');
   const tVerify = useTranslations('verifyEmail');
@@ -38,7 +41,7 @@ export function HarvestWatchButton({
           href={loginRedirectHref(`/products/${productId}#harvest-alerts`)}
           className="button button--primary harvest-watch__login"
         >
-          {unavailable ? t('soldOutLogin') : t('loginToWatch')}
+          {unavailable ? t('soldOutLogin') : supply ? t('supplyLoginToWatch') : t('loginToWatch')}
         </Link>
       </div>
     );
@@ -47,7 +50,9 @@ export function HarvestWatchButton({
   if (isOwner) {
     return (
       <div className="harvest-watch">
-        <p className="page__subtitle">{t('ownerWatchHint')}</p>
+        <p className="page__subtitle">
+          {supply ? t('supplyOwnerWatchHint') : t('ownerWatchHint')}
+        </p>
       </div>
     );
   }
@@ -106,10 +111,16 @@ export function HarvestWatchButton({
         {unavailable
           ? watching
             ? t('soldOutWatching')
-            : t('soldOutWatchHint')
+            : supply
+              ? t('supplySoldOutWatchHint')
+              : t('soldOutWatchHint')
           : watching
-            ? t('watchingHint')
-            : t('watchHint')}
+            ? supply
+              ? t('supplyWatchingHint')
+              : t('watchingHint')
+            : supply
+              ? t('supplyWatchHint')
+              : t('watchHint')}
       </p>
       {error ? <p className="form-error">{error}</p> : null}
     </div>

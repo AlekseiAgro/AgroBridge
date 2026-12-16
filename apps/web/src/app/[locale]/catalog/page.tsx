@@ -175,9 +175,11 @@ export default async function CatalogPage({ params, searchParams }: Props) {
                   >
                     {listedPrice ?? t('priceOnRequest')}
                   </p>
-                  <div className="product-opportunity-row">
-                    <MarketOpportunityBadge opportunity={product.opportunity} />
-                  </div>
+                  {product.opportunity ? (
+                    <div className="product-opportunity-row">
+                      <MarketOpportunityBadge opportunity={product.opportunity} />
+                    </div>
+                  ) : null}
                   <div className="product-quality-summary">
                     <QualityScoreChip score={product.qualityScore} showTier />
                     <CertificateBadges badges={product.certificateBadges} />

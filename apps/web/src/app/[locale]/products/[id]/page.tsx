@@ -1,6 +1,9 @@
 import {
+  categorySeasonality,
   formatListedPrice,
+  hasMarketOpportunity,
   isPubliclyListedProduct,
+  isSupplyCategory,
   LOCALE_ENDONYM,
   type ProductDetail,
 } from '@agrobridge/shared';
@@ -121,6 +124,8 @@ export default async function ProductDetailPage({ params }: Props) {
     : null;
   const productPageJsonLd = buildProductPageJsonLd(product, locale, breadcrumbJsonLd);
   const soldOut = product.harvestStatus === 'soldOut';
+  const supply = isSupplyCategory(product.category);
+  const seasonality = categorySeasonality(product.category);
   const editPath = ownerProductEditPath(Boolean(product.isOwner), product.id);
   const showPreorder =
     product.preorderEnabled &&
@@ -197,9 +202,11 @@ export default async function ProductDetailPage({ params }: Props) {
               showTranslationLabel={tc('showingOriginal', { language: originalLanguage ?? '' })}
               originalLanguageLabel={tc('originalLanguage', { language: originalLanguage ?? '' })}
             />
-            <div className="product-opportunity-row">
-              <MarketOpportunityBadge opportunity={product.opportunity} />
-            </div>
+            {product.opportunity ? (
+              <div className="product-opportunity-row">
+                <MarketOpportunityBadge opportunity={product.opportunity} />
+              </div>
+            ) : null}
             {product.country ? <p className="product-detail-fact">{product.country}</p> : null}
             {product.display?.originPlace || product.originPlace ? (
               <p className="product-detail-fact">
@@ -354,7 +361,9 @@ export default async function ProductDetailPage({ params }: Props) {
             )}
             <div className="product-insight-row">
               <CertificateBadges badges={product.certificateBadges} />
-              <MarketInsightButton productId={product.id} />
+              {hasMarketOpportunity(product.category) ? (
+                <MarketInsightButton productId={product.id} />
+              ) : null}
             </div>
           </div>
         </div>
@@ -423,7 +432,7 @@ export default async function ProductDetailPage({ params }: Props) {
               ) : null}
               {product.seasonMonths.length ? (
                 <div>
-                  <dt>{th('seasonality')}</dt>
+                  <dt>{seasonality === 'planting' ? th('plantingSeason') : th('seasonality')}</dt>
                   <dd>
                     {product.seasonMonths.map((month) => th(`months.${month}`)).join(', ')}
                   </dd>
@@ -707,12 +716,21 @@ export default async function ProductDetailPage({ params }: Props) {
           harvestStatus={product.harvestStatus}
           preorderEnabled={product.preorderEnabled}
           unitLabel={unitLabel}
+          seasonality={seasonality}
         />
 
         <section id="harvest-alerts" className="harvest-watch-section">
-          <h2 className="section-title">{soldOut ? th('soldOutTitle') : th('alertsTitle')}</h2>
+          <h2 className="section-title">
+            {soldOut ? th('soldOutTitle') : supply ? th('supplyAlertsTitle') : th('alertsTitle')}
+          </h2>
           <p className="page__subtitle">
-            {soldOut ? th('soldOutSubtitle') : th('alertsSubtitle')}
+            {soldOut
+              ? supply
+                ? th('supplySoldOutSubtitle')
+                : th('soldOutSubtitle')
+              : supply
+                ? th('supplyAlertsSubtitle')
+                : th('alertsSubtitle')}
           </p>
           <HarvestWatchButton
             productId={product.id}
@@ -721,6 +739,7 @@ export default async function ProductDetailPage({ params }: Props) {
             isOwner={Boolean(product.isOwner)}
             unavailable={soldOut}
             verifyHref={needsEmailVerification ? verifyWatchHref : undefined}
+            supply={supply}
           />
         </section>
 

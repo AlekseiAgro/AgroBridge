@@ -4,7 +4,8 @@ import type { MarketOpportunity, MarketOpportunityTier } from '@agrobridge/share
 import { useLocale, useTranslations } from 'next-intl';
 
 type Props = {
-  opportunity: MarketOpportunity;
+  /** Null for supplies and equipment, which have no export-market opportunity. */
+  opportunity: MarketOpportunity | null;
   className?: string;
 };
 
@@ -170,6 +171,7 @@ function joinMarkets(markets: string[], locale: string): string {
 export function MarketOpportunityBadge({ opportunity, className = '' }: Props) {
   const t = useTranslations('opportunity');
   const locale = useLocale();
+  if (!opportunity) return null;
   const markets = joinMarkets(opportunity.markets, locale);
 
   const marketsLine = markets

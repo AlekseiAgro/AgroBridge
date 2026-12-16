@@ -42,7 +42,9 @@ describe('My Products card metrics', () => {
     expect(page).toContain('product-list__metrics');
     expect(page).toContain("t('viewCount', { count: product.viewCount ?? 0 })");
     expect(page).toContain("t('subscriberCount', { count: product.watchCount ?? 0 })");
-    expect(page).toContain("t('cardMetricsLabel')");
+    expect(page).toContain("'cardMetricsLabel'");
+    expect(page).toContain("'cardMetricsLabelSupply'");
+    expect(page).toContain('isSupplyCategory(product.category)');
     expect(page).toContain('product.viewCount');
     expect(page).toContain('product.watchCount');
     expect(page.indexOf('product-list__metrics')).toBeGreaterThan(
@@ -114,6 +116,7 @@ describe('My Products card metrics', () => {
 describe('My Products card metrics locales', () => {
   const KEYS = [
     'product.cardMetricsLabel',
+    'product.cardMetricsLabelSupply',
     'product.viewCount',
     'product.subscriberCount',
   ] as const;
@@ -124,6 +127,9 @@ describe('My Products card metrics locales', () => {
     expect(read(en, 'product.subscriberCount')).toContain('subscriber');
     expect(read(en, 'product.cardMetricsLabel')).toBe(
       'Product views and harvest subscribers',
+    );
+    expect(read(en, 'product.cardMetricsLabelSupply')).toBe(
+      'Product views and availability subscribers',
     );
   });
 
