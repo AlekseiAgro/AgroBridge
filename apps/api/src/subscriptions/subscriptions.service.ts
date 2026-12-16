@@ -1,7 +1,8 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import {
   GEORGIA_REGIONS,
-  PRODUCT_CATEGORIES,
+  canonicalProductCategory,
+  categoryMatchIds,
   isGeorgiaRegion,
   isInternalDraftProductTitle,
   isProductCategory,
@@ -200,7 +201,7 @@ export class SubscriptionsService {
     if (!category) {
       return false;
     }
-    return sub.categories.includes(category);
+    return sub.categories.some((saved) => categoryMatchIds(saved).includes(category));
   }
 
   private normalizeCategories(values: string[]): string[] {
@@ -210,9 +211,9 @@ export class SubscriptionsService {
         throw new BadRequestException(`Unknown category: ${value}`);
       }
     }
-    return unique.filter((value): value is (typeof PRODUCT_CATEGORIES)[number] =>
-      isProductCategory(value),
-    );
+    // Legacy ids already saved on a subscription stay accepted; aliases are
+    // stored under their current id.
+    return [...new Set(unique.map(canonicalProductCategory))];
   }
 
   private normalizeRegions(values: string[]): string[] {

@@ -10,6 +10,7 @@ import {
 import {
   canTrade,
   catalogTextMatches,
+  categoryMatchIds,
   completedTranslationSearchParts,
   detectCatalogSourceLocale,
   presentPurchaseRequestText,
@@ -99,7 +100,7 @@ export class PurchaseRequestsService {
     const items = await this.prisma.purchaseRequest.findMany({
       where: {
         status: PurchaseRequestStatus.open,
-        ...(filters.category ? { category: filters.category } : {}),
+        ...(filters.category ? { category: { in: categoryMatchIds(filters.category) } } : {}),
       },
       orderBy: { createdAt: 'desc' },
       include: requestInclude,

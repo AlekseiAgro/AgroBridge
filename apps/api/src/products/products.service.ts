@@ -15,6 +15,7 @@ import {
   PRODUCT_VIDEO_MAX_COUNT,
   PRODUCT_VIDEO_MIME_TYPES,
   canTrade,
+  categoryMatchIds,
   catalogTextMatches,
   completedTranslationSearchParts,
   detectCatalogSourceLocale,
@@ -36,6 +37,7 @@ import {
   isPriceCurrency,
   isProductImageKind,
   isProductImageMimeType,
+  isSelectableProductCategory,
   normalizeSeasonMonths,
   type HarvestWatchItem,
   type Locale,
@@ -189,10 +191,13 @@ export class ProductsService {
     const and: Prisma.ProductWhereInput[] = [];
 
     if (category) {
-      if (enabledCategories && !enabledCategories.includes(category)) {
+      const matchIds = categoryMatchIds(category).filter(
+        (id) => !enabledCategories || enabledCategories.includes(id),
+      );
+      if (matchIds.length === 0) {
         and.push({ id: '__none__' });
       } else {
-        and.push({ category });
+        and.push(matchIds.length === 1 ? { category: matchIds[0] } : { category: { in: matchIds } });
       }
     } else if (enabledCategories) {
       and.push({
@@ -469,6 +474,7 @@ export class ProductsService {
         unit: dto.unit || null,
         priceFrom: this.normalizeNullableNumber(input.priceFrom),
         priceCurrency: this.normalizePriceCurrency(input.priceCurrency),
+        harvestStatus: harvest.harvestStatus,
       },
     });
     await this.assertPublicationPhoto({ nextPublished: isPublished });
@@ -543,6 +549,7 @@ export class ProductsService {
     const input = dto;
 
     const nextPublished = dto.isPublished ?? product.isPublished;
+    this.assertCategoryChange(dto.category, product.category);
     const nextMin =
       dto.minQuantity === undefined ? toNumberOrNull(product.minQuantity) : dto.minQuantity;
     const nextMax =
@@ -713,6 +720,7 @@ export class ProductsService {
         unit: dto.unit !== undefined ? dto.unit || null : product.unit,
         priceFrom: priceFrom !== undefined ? priceFrom : toNumberOrNull(product.priceFrom),
         priceCurrency: priceCurrency !== undefined ? priceCurrency : product.priceCurrency,
+        harvestStatus: harvest.harvestStatus,
       },
       previousPublished: product.isPublished,
       previous: {
@@ -721,6 +729,7 @@ export class ProductsService {
         unit: product.unit,
         priceFrom: toNumberOrNull(product.priceFrom),
         priceCurrency: product.priceCurrency,
+        harvestStatus: product.harvestStatus,
       },
     });
     await this.assertPublicationPhoto({
@@ -1451,6 +1460,14 @@ export class ProductsService {
       })
     ) {
       throw new BadRequestException(PUBLICATION_PHOTO_REQUIRED_MESSAGE);
+    }
+  }
+
+  /** Legacy ids stay valid on rows that already hold them but cannot be newly chosen. */
+  private assertCategoryChange(next: string | undefined, current: string | null) {
+    if (!next || next === current) return;
+    if (!isSelectableProductCategory(next)) {
+      throw new BadRequestException('category is invalid');
     }
   }
 

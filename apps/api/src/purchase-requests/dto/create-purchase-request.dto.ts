@@ -1,4 +1,4 @@
-import { isProductCategory, isProductUnit } from '@agrobridge/shared';
+import { isProductUnit, isSelectableProductCategory } from '@agrobridge/shared';
 import {
   IsOptional,
   IsString,
@@ -12,7 +12,7 @@ import {
 @ValidatorConstraint({ name: 'purchaseCategory', async: false })
 class CategoryConstraint implements ValidatorConstraintInterface {
   validate(value: unknown) {
-    return typeof value === 'string' && isProductCategory(value);
+    return typeof value === 'string' && isSelectableProductCategory(value);
   }
 
   defaultMessage() {
