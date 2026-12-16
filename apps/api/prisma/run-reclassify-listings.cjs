@@ -44,10 +44,12 @@ function loadCompiled() {
   }
 }
 
+class UsageError extends Error {}
+
 function parseArgs(argv) {
   const modes = ['--apply', '--verify', '--rollback'].filter((flag) => argv.includes(flag));
   if (modes.length > 1) {
-    throw new Error(`Choose one of --apply, --verify, --rollback (got ${modes.join(' ')})`);
+    throw new UsageError(`Choose one of --apply, --verify, --rollback (got ${modes.join(' ')})`);
   }
   const known = new Set([...modes, '--audit-file', '--confirm-database']);
   const optionValue = (flag) => {
@@ -55,7 +57,7 @@ function parseArgs(argv) {
     if (index === -1) return null;
     const value = argv[index + 1];
     if (!value || value.startsWith('--')) {
-      throw new Error(`${flag} needs a value`);
+      throw new UsageError(`${flag} needs a value`);
     }
     return value;
   };
@@ -63,7 +65,7 @@ function parseArgs(argv) {
   const confirmDatabase = optionValue('--confirm-database');
   const unknown = argv.filter((arg) => arg.startsWith('--') && arg !== '--' && !known.has(arg));
   if (unknown.length > 0) {
-    throw new Error(`Unknown option(s): ${unknown.join(' ')}`);
+    throw new UsageError(`Unknown option(s): ${unknown.join(' ')}`);
   }
   return {
     mode: modes.length === 0 ? 'dry-run' : modes[0].slice(2),
@@ -72,15 +74,19 @@ function parseArgs(argv) {
   };
 }
 
-const { CatalogReclassificationAbortError, runCatalogReclassification } = loadCompiled();
+const {
+  CatalogReclassificationAbortError,
+  NOTHING_COMMITTED: NO_CHANGES,
+  runCatalogReclassification,
+} = loadCompiled();
 
 async function main() {
   const { mode, auditFile, confirmDatabase } = parseArgs(process.argv.slice(2));
   if (mode === 'apply' && !auditFile) {
-    throw new Error('--apply needs --audit-file <path> for the rollback snapshot');
+    throw new UsageError('--apply needs --audit-file <path> for the rollback snapshot');
   }
   if (mode === 'rollback' && !auditFile) {
-    throw new Error('--rollback needs --audit-file <path>');
+    throw new UsageError('--rollback needs --audit-file <path>');
   }
 
   const audit =
@@ -104,7 +110,9 @@ async function main() {
 }
 
 main().catch((error) => {
-  if (
+  if (error instanceof UsageError) {
+    console.error(`Usage error: ${error.message}\n${NO_CHANGES}`);
+  } else if (
     error instanceof CatalogReclassificationAbortError ||
     error?.name === 'CatalogReclassificationAbortError'
   ) {
