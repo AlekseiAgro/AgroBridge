@@ -197,7 +197,9 @@ export class ProductsService {
       if (matchIds.length === 0) {
         and.push({ id: '__none__' });
       } else {
-        and.push(matchIds.length === 1 ? { category: matchIds[0] } : { category: { in: matchIds } });
+        and.push(
+          matchIds.length === 1 ? { category: matchIds[0] } : { category: { in: matchIds } },
+        );
       }
     } else if (enabledCategories) {
       and.push({

@@ -104,7 +104,12 @@ export const CATALOG_CATEGORIES = [
   },
   { id: 'tea', group: 'products', defaultUnit: 'kg', units: ['kg', 'gram', 'pack'] },
   { id: 'wine', group: 'products', defaultUnit: 'bottle', units: ['bottle', 'liter'] },
-  { id: 'mineralWater', group: 'products', defaultUnit: 'liter', units: ['liter', 'bottle', 'box'] },
+  {
+    id: 'mineralWater',
+    group: 'products',
+    defaultUnit: 'liter',
+    units: ['liter', 'bottle', 'box'],
+  },
   {
     id: 'fertilizers',
     group: 'supplies',
@@ -248,9 +253,7 @@ export const CATEGORY_DEFAULT_UNITS: Record<ProductCategory, ProductUnit> = {
   bayLeaf: 'kg',
 };
 
-export function defaultUnitForCategory(
-  category: string | null | undefined,
-): ProductUnit | null {
+export function defaultUnitForCategory(category: string | null | undefined): ProductUnit | null {
   if (!category || !isProductCategory(category)) {
     return null;
   }
