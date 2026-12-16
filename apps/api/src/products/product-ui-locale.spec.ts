@@ -41,7 +41,7 @@ const REQUIRED_KEYS = [
   'quality.certificates.organic',
   'quality.certificates.other',
   'harvest.title',
-  'harvest.preorderBadge',
+  'harvest.preorderLabel.generic',
   'harvest.status.available',
   'harvest.status.growing',
   'harvest.status.limited',
@@ -116,7 +116,7 @@ describe('public product UI localization (S1)', () => {
 
     const harvest = source('components/HarvestStatusBadge.tsx');
     expect(harvest).toContain("useTranslations('harvest')");
-    expect(harvest).toContain('harvestPreorderMessageKey');
+    expect(harvest).toContain('preorderLabelKey(category)');
 
     const detail = source('app/[locale]/products/[id]/page.tsx');
     expect(detail).toContain("t('sections.attributes')");

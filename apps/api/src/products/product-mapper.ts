@@ -11,6 +11,7 @@ import {
   isPriceCurrency,
   isProductImageKind,
   normalizeSeasonMonths,
+  publicHarvestStatus,
   type Carrier,
   type CertificateType,
   type HarvestStatus,
@@ -255,9 +256,14 @@ export function buildQualityScore(product: ProductRowSlice): ProductQualityScore
   });
 }
 
+/**
+ * `ownerView` is for the listing owner and admins: they see the stored status
+ * so they can correct a value the category no longer offers.
+ */
 export function mapProductSummary(
   product: ProductRowSlice,
   sellerRating?: RatingSummary | null,
+  options: { ownerView?: boolean } = {},
 ): ProductSummary {
   const certificates = mapProductCertificates(product.id, product.certificates, {
     includePrivate: false,
@@ -281,7 +287,9 @@ export function mapProductSummary(
     harvestStartAt: plan.harvestStartAt?.toISOString() ?? null,
     harvestEndAt: plan.harvestEndAt?.toISOString() ?? null,
     forecastQuantity: plan.forecastQuantity,
-    harvestStatus: (product.harvestStatus as HarvestStatus | null) ?? null,
+    harvestStatus: options.ownerView
+      ? ((product.harvestStatus as HarvestStatus | null) ?? null)
+      : publicHarvestStatus(product.category, product.harvestStatus),
     preorderEnabled: plan.preorderEnabled,
     attributes: asAttributes(product.attributes),
     packagingTypes: filterKnown(product.packagingTypes, isPackagingType),
@@ -354,10 +362,10 @@ export function mapProductDetail(
   isOwner = false,
   includePrivateCertificates = false,
 ): ProductDetail {
-  const summary = mapProductSummary(product, sellerRating);
-  const qualityScore = isOwner
-    ? buildQualityScore(product)
-    : summary.qualityScore;
+  const summary = mapProductSummary(product, sellerRating, {
+    ownerView: includePrivateCertificates,
+  });
+  const qualityScore = isOwner ? buildQualityScore(product) : summary.qualityScore;
 
   return {
     ...summary,

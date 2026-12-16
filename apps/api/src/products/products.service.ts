@@ -31,9 +31,10 @@ import {
   harvestStatusUnavailableMessage,
   harvestPlanCategoryConflicts,
   harvestPlanUnavailableMessage,
-  hasHarvestPlanning,
+  allowsGrowing,
   hasSeasonMonths,
-  SELECTABLE_PRODUCT_CATEGORIES,
+  PRODUCT_CATEGORIES,
+  publicHarvestStatus,
   type HarvestPlanFields,
   type ListingFields,
   isCarrier,
@@ -170,12 +171,10 @@ type ProductWithOwnerAndImages = Prisma.ProductGetPayload<{
   include: typeof productDetailInclude;
 }>;
 
-/** Categories whose listings never show pre-orders or a harvest window. */
-const NO_HARVEST_PLAN_CATEGORIES = SELECTABLE_PRODUCT_CATEGORIES.filter(
-  (id) => !hasHarvestPlanning(id),
-);
+/** Stored category ids whose listings never show Growing to buyers. */
+const NO_GROWING_CATEGORIES = PRODUCT_CATEGORIES.filter((id) => !allowsGrowing(id));
 /** Categories whose listings never show season months. */
-const NO_SEASON_CATEGORIES = SELECTABLE_PRODUCT_CATEGORIES.filter((id) => !hasSeasonMonths(id));
+const NO_SEASON_CATEGORIES = PRODUCT_CATEGORIES.filter((id) => !hasSeasonMonths(id));
 
 function categoryOutside(ids: readonly string[]): Prisma.ProductWhereInput {
   return { OR: [{ category: null }, { category: { notIn: [...ids] } }] };
@@ -250,10 +249,13 @@ export class ProductsService {
 
     if (harvestStatus) {
       and.push({ harvestStatus: harvestStatus });
+      if (harvestStatus === 'growing') {
+        and.push(categoryOutside(NO_GROWING_CATEGORIES));
+      }
     }
 
     if (preorder) {
-      and.push({ preorderEnabled: true }, categoryOutside(NO_HARVEST_PLAN_CATEGORIES));
+      and.push({ preorderEnabled: true });
     }
 
     if (inSeason) {
@@ -376,12 +378,9 @@ export class ProductsService {
         id: watch.id,
         productId: watch.product.id,
         productTitle: watch.product.title,
-        harvestStatus:
-          watch.product.harvestStatus && isHarvestStatus(watch.product.harvestStatus)
-            ? watch.product.harvestStatus
-            : null,
-        preorderEnabled:
-          watch.product.preorderEnabled && hasHarvestPlanning(watch.product.category),
+        category: watch.product.category,
+        harvestStatus: publicHarvestStatus(watch.product.category, watch.product.harvestStatus),
+        preorderEnabled: watch.product.preorderEnabled,
         createdAt: watch.createdAt.toISOString(),
         imageUrl: watch.product.images[0]?.url ?? null,
         owner: {
@@ -415,7 +414,7 @@ export class ProductsService {
     const metrics = await this.ownerListingMetrics(products.map((product) => product.id));
 
     return products.map((product) => ({
-      ...this.toSummary(product, sellerRating, resolveCatalogLocale(undefined, user.locale)),
+      ...this.toSummary(product, sellerRating, resolveCatalogLocale(undefined, user.locale), true),
       viewCount: metrics.viewCountByProduct.get(product.id) ?? 0,
       watchCount: metrics.watchCountByProduct.get(product.id) ?? 0,
     }));
@@ -1616,8 +1615,9 @@ export class ProductsService {
     product: ProductWithFarmAndImages | ProductWithOwnerAndImages,
     sellerRating?: RatingSummary | null,
     locale: Locale = 'en',
+    ownerView = false,
   ): ProductSummary {
-    const summary = mapProductSummary(product, sellerRating);
+    const summary = mapProductSummary(product, sellerRating, { ownerView });
     const text = presentCatalogText(product, locale);
     const farm =
       summary.farm && product.farm
@@ -1855,9 +1855,8 @@ export class ProductsService {
     const becameAvailable =
       statusIsSellable && (params.nextStatus !== params.previousStatus || becamePublic);
 
-    const offersPreorder = hasHarvestPlanning(params.product.category);
     const preorderOpened =
-      offersPreorder && params.nextPreorder === true && (!params.previousPreorder || becamePublic);
+      params.nextPreorder === true && (!params.previousPreorder || becamePublic);
 
     if (!becameAvailable && !preorderOpened) return;
 

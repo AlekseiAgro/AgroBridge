@@ -219,7 +219,10 @@ describe('harvest status and category compatibility', () => {
       false,
     );
     expect(harvestStatusUnavailableForCategory({ category: 'other', harvestStatus: 'growing' })).toBe(
-      false,
+      true,
+    );
+    expect(harvestStatusUnavailableForCategory({ category: 'honey', harvestStatus: 'growing' })).toBe(
+      true,
     );
     expect(harvestStatusUnavailableForCategory({ category: 'seeds', harvestStatus: null })).toBe(false);
   });

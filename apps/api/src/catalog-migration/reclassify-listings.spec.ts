@@ -562,7 +562,9 @@ describe('catalog reclassification migration', () => {
     expect(output).toContain(
       'WARNING: harvestStatus growing is not offered for seeds; it is kept as is',
     );
-    expect(output).not.toContain('not offered for eggs');
+    expect(output).toContain(
+      'WARNING: harvestStatus growing is not offered for eggs; it is kept as is',
+    );
     expect(output).toContain('harvestStatus=growing');
     expect(db.writes).toEqual([]);
   });

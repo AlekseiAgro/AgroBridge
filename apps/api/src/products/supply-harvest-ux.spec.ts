@@ -45,9 +45,16 @@ describe('category seasonality', () => {
     expect(categorySeasonality(ACCEPTANCE.fruits)).toBe('harvest');
   });
 
-  it('keeps legacy and missing categories on the agricultural behaviour', () => {
-    for (const category of ['organic', 'other', 'bayLeaf', null, undefined, '']) {
+  it('keeps missing categories and bay leaf on the crop behaviour', () => {
+    for (const category of ['bayLeaf', null, undefined, '']) {
       expect(categorySeasonality(category)).toBe('harvest');
+      expect(hasMarketOpportunity(category)).toBe(true);
+    }
+  });
+
+  it('gives legacy other and organic no season but keeps market opportunity', () => {
+    for (const category of ['organic', 'other']) {
+      expect(categorySeasonality(category)).toBe('none');
       expect(hasMarketOpportunity(category)).toBe(true);
     }
   });
@@ -76,20 +83,20 @@ describe('effective harvest plan', () => {
     preorderEnabled: true,
   };
 
-  it('shows nothing seasonal for supplies and only the planting months for seeds', () => {
+  it('shows nothing seasonal for supplies and only the planting months for seeds, keeping pre-order', () => {
     expect(effectiveHarvestPlan('agriculturalMachinery', stored)).toEqual({
       seasonMonths: [],
       harvestStartAt: null,
       harvestEndAt: null,
       forecastQuantity: null,
-      preorderEnabled: false,
+      preorderEnabled: true,
     });
     expect(effectiveHarvestPlan('seeds', stored)).toEqual({
       seasonMonths: [5, 6],
       harvestStartAt: null,
       harvestEndAt: null,
       forecastQuantity: null,
-      preorderEnabled: false,
+      preorderEnabled: true,
     });
     expect(effectiveHarvestPlan('fruits', stored)).toBe(stored);
   });
@@ -106,7 +113,6 @@ describe('effective harvest plan', () => {
       'seasonMonths',
       'harvestDates',
       'forecastQuantity',
-      'preorder',
     ]);
     expect(
       harvestPlanCategoryConflicts({ category: 'packaging', next: stored, previous: stored }),
@@ -115,7 +121,11 @@ describe('effective harvest plan', () => {
     expect(harvestPlanCategoryConflicts({ category: 'seeds', next: stored })).toEqual([
       'harvestDates',
       'forecastQuantity',
-      'preorder',
+    ]);
+    expect(harvestPlanCategoryConflicts({ category: 'honey', next: stored })).toEqual([
+      'seasonMonths',
+      'harvestDates',
+      'forecastQuantity',
     ]);
     expect(harvestPlanCategoryConflicts({ category: 'vegetables', next: stored })).toEqual([]);
   });
@@ -213,7 +223,7 @@ describe('product payloads for supplies and equipment', () => {
   }
 
   it.each(['agriculturalMachinery', 'growingSubstrates', 'packaging', 'fertilizers'])(
-    '%s has no harvest plan, pre-order or export opportunity on catalog cards and detail',
+    '%s has no harvest plan or export opportunity but keeps pre-order on catalog cards and detail',
     (category) => {
       for (const payload of [
         mapProductSummary(row(category)),
@@ -223,7 +233,7 @@ describe('product payloads for supplies and equipment', () => {
         expect(payload.harvestStartAt).toBeNull();
         expect(payload.harvestEndAt).toBeNull();
         expect(payload.forecastQuantity).toBeNull();
-        expect(payload.preorderEnabled).toBe(false);
+        expect(payload.preorderEnabled).toBe(true);
         expect(payload.opportunity).toBeNull();
         expect(payload.harvestStatus).toBe('soldOut');
       }
@@ -234,7 +244,7 @@ describe('product payloads for supplies and equipment', () => {
     const seeds = mapProductSummary(row('seeds'));
     expect(seeds.seasonMonths).toEqual([5, 6]);
     expect(seeds.harvestStartAt).toBeNull();
-    expect(seeds.preorderEnabled).toBe(false);
+    expect(seeds.preorderEnabled).toBe(true);
     expect(seeds.opportunity).toBeNull();
   });
 
@@ -283,8 +293,9 @@ describe('web harvest UX is limited to categories that have a harvest', () => {
     expect(preview).toContain('seasonality={categorySeasonality(product.category)}');
   });
 
-  it('offers harvest filters only where they apply', () => {
-    expect(filters).toContain("seasonality === 'harvest' ? (");
+  it('offers season filters only where they apply and the pre-order filter everywhere', () => {
+    expect(filters).not.toContain("seasonality === 'harvest' ? (");
+    expect(filters).toContain("if (preorder) params.set('preorder', 'true');");
     expect(filters).toContain("seasonality !== 'none' ? (");
     expect(filters).toContain('harvestStatusesForCategory(category)');
     expect(filters).toContain("th('availabilityLabel')");

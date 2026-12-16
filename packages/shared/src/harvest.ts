@@ -1,34 +1,67 @@
-import { canonicalProductCategory, isSupplyCategory } from './catalog-taxonomy';
+import {
+  availabilityProfileOf,
+  CATALOG_CATEGORIES,
+  categoryHasMarketOpportunity,
+  type AvailabilityProfile,
+} from './catalog-taxonomy';
 import type { RatingSummary } from './rating';
 
 /**
- * How a category relates to the seasons. Produce is harvested. Planting
- * material is sold by planting season but is not harvested. Other supplies
- * and equipment have no season, harvest plan or pre-order.
+ * How a category relates to the seasons. Crops are harvested. Planting
+ * material is sold by planting season but is not harvested. Produced goods,
+ * supplies and equipment have no season or harvest plan. Pre-order is
+ * independent of seasonality and available in every category.
  */
 export type CategorySeasonality = 'harvest' | 'planting' | 'none';
 
-const PLANTING_SEASON_CATEGORIES: ReadonlySet<string> = new Set(['seeds']);
-
-export function categorySeasonality(category: string | null | undefined): CategorySeasonality {
-  if (!isSupplyCategory(category)) return 'harvest';
-  return PLANTING_SEASON_CATEGORIES.has(canonicalProductCategory(category ?? ''))
-    ? 'planting'
-    : 'none';
+function hasNoCategory(category: string | null | undefined): boolean {
+  return !category;
 }
 
-/** Harvest window, forecast volume, pre-orders and export opportunity apply. */
+export function categorySeasonality(category: string | null | undefined): CategorySeasonality {
+  // A draft without a category keeps every field until a category is chosen.
+  if (hasNoCategory(category)) return 'harvest';
+  const profile = availabilityProfileOf(category);
+  if (profile === 'crop') return 'harvest';
+  if (profile === 'planting') return 'planting';
+  return 'none';
+}
+
+/** Harvest window and forecast volume apply (crops only). */
 export function hasHarvestPlanning(category: string | null | undefined): boolean {
   return categorySeasonality(category) === 'harvest';
 }
 
-/** Season months apply: harvest season for produce, planting season for planting material. */
+/** Season months apply: harvest season for crops, planting season for planting material. */
 export function hasSeasonMonths(category: string | null | undefined): boolean {
   return categorySeasonality(category) !== 'none';
 }
 
+/** Growing describes genuine cultivation, so only crop categories offer it. */
+export function allowsGrowing(category: string | null | undefined): boolean {
+  return hasNoCategory(category) || availabilityProfileOf(category) === 'crop';
+}
+
 /** Selectable categories that offer season months but no harvest plan. */
-export const PLANTING_SEASON_CATEGORY_IDS: readonly string[] = [...PLANTING_SEASON_CATEGORIES];
+export const PLANTING_SEASON_CATEGORY_IDS: readonly string[] = CATALOG_CATEGORIES.filter(
+  (category) => category.availabilityProfile === 'planting',
+).map((category) => category.id);
+
+export type PreorderLabelKey =
+  | 'preorderLabel.crop'
+  | 'preorderLabel.produced'
+  | 'preorderLabel.wine'
+  | 'preorderLabel.planting'
+  | 'preorderLabel.supplies'
+  | 'preorderLabel.generic';
+
+/** Message key (in the `harvest` namespace) naming what a pre-order is for. */
+export function preorderLabelKey(category: string | null | undefined): PreorderLabelKey {
+  if (hasNoCategory(category)) return 'preorderLabel.generic';
+  const profile: AvailabilityProfile = availabilityProfileOf(category);
+  if (profile === 'produced' && category === 'wine') return 'preorderLabel.wine';
+  return profile === 'legacy' ? 'preorderLabel.generic' : `preorderLabel.${profile}`;
+}
 
 export type HarvestPlanFields<TDate = string | Date | null> = {
   seasonMonths: readonly number[];
@@ -40,8 +73,8 @@ export type HarvestPlanFields<TDate = string | Date | null> = {
 
 /**
  * The harvest plan a listing shows and acts on for its category. Stored values
- * that do not apply to the category are kept in the database but never shown,
- * filtered on or notified about.
+ * that do not apply to the category are kept in the database but never shown
+ * or filtered on. Pre-order applies to every category and is never stripped.
  */
 export function effectiveHarvestPlan<T extends HarvestPlanFields<unknown>>(
   category: string | null | undefined,
@@ -55,11 +88,10 @@ export function effectiveHarvestPlan<T extends HarvestPlanFields<unknown>>(
     harvestStartAt: null,
     harvestEndAt: null,
     forecastQuantity: null,
-    preorderEnabled: false,
   } as T;
 }
 
-export type HarvestPlanField = 'seasonMonths' | 'harvestDates' | 'forecastQuantity' | 'preorder';
+export type HarvestPlanField = 'seasonMonths' | 'harvestDates' | 'forecastQuantity';
 
 function timeOf(value: string | Date | null | undefined): number | null {
   if (!value) return null;
@@ -105,24 +137,22 @@ export function harvestPlanCategoryConflicts(args: {
   if (next.forecastQuantity != null && next.forecastQuantity !== previous?.forecastQuantity) {
     conflicts.push('forecastQuantity');
   }
-  if (next.preorderEnabled && !previous?.preorderEnabled) {
-    conflicts.push('preorder');
-  }
   return conflicts;
 }
 
 export function harvestPlanUnavailableMessage(category: string | null | undefined): string {
   return categorySeasonality(category) === 'planting'
-    ? 'Harvest dates, forecast volume and pre-orders are not available for seeds and planting material. Use season months for the planting season.'
-    : 'Season months, harvest dates, forecast volume and pre-orders are not available for supplies and equipment.';
+    ? 'Harvest dates and forecast volume are not available for seeds and planting material. Use season months for the planting season.'
+    : 'Season months, harvest dates and forecast volume are only available for crops.';
 }
 
 /**
- * Export-market opportunity signals rest on harvest timing and produce
- * demand, so they apply to agricultural products only.
+ * Market opportunity (buyer demand and export markets) is a per-category
+ * setting, independent of availability profile, Growing and harvest or
+ * production planning.
  */
 export function hasMarketOpportunity(category: string | null | undefined): boolean {
-  return hasHarvestPlanning(category);
+  return categoryHasMarketOpportunity(category);
 }
 
 export const HARVEST_STATUSES = [
@@ -138,15 +168,15 @@ export function isHarvestStatus(value: string): value is HarvestStatus {
 }
 
 /**
- * Statuses a seller may choose for a category. Supplies and equipment are not
- * grown, so they use the same field as "Availability" without `growing`.
+ * Statuses a seller may choose for a category. Only crops are grown, so every
+ * other profile uses the same field as "Availability" without `growing`.
  */
 export function harvestStatusesForCategory(
   category: string | null | undefined,
 ): readonly HarvestStatus[] {
-  return isSupplyCategory(category)
-    ? HARVEST_STATUSES.filter((status) => status !== 'growing')
-    : HARVEST_STATUSES;
+  return allowsGrowing(category)
+    ? HARVEST_STATUSES
+    : HARVEST_STATUSES.filter((status) => status !== 'growing');
 }
 
 export function isHarvestStatusAllowedForCategory(
@@ -158,14 +188,17 @@ export function isHarvestStatusAllowedForCategory(
 }
 
 /**
- * Pre-order is a capability, not a harvest status.
- * When current stock is available, use the additive "Pre-order available" label
- * so it does not look like a competing status.
+ * The status buyers see. A stored `growing` on a category that is not grown
+ * (kept from before availability profiles) is shown as no status; the owner
+ * still sees and can correct the stored value.
  */
-export function harvestPreorderMessageKey(
-  status: HarvestStatus | null | undefined,
-): 'filterPreorder' | 'preorderBadge' {
-  return status === 'available' ? 'filterPreorder' : 'preorderBadge';
+export function publicHarvestStatus(
+  category: string | null | undefined,
+  status: string | null | undefined,
+): HarvestStatus | null {
+  if (!status || !isHarvestStatus(status)) return null;
+  if (status === 'growing' && !allowsGrowing(category)) return null;
+  return status;
 }
 
 /** Calendar months 1–12 used for seasonal availability. */
@@ -205,6 +238,7 @@ export type HarvestWatchItem = {
   id: string;
   productId: string;
   productTitle: string;
+  category: string | null;
   harvestStatus: HarvestStatus | null;
   preorderEnabled: boolean;
   createdAt: string;
