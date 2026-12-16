@@ -571,6 +571,25 @@ describe('ProductsService', () => {
     );
   });
 
+  it('matches legacy alias rows when filtering by a taxonomy category', async () => {
+    prisma.product.findMany.mockResolvedValue([]);
+
+    await service.catalog({ category: 'spices' });
+    expect(prisma.product.findMany.mock.calls.at(-1)?.[0]?.where.AND).toEqual(
+      expect.arrayContaining([{ category: { in: ['spices', 'bayLeaf'] } }]),
+    );
+
+    await service.catalog({ category: 'bayLeaf' });
+    expect(prisma.product.findMany.mock.calls.at(-1)?.[0]?.where.AND).toEqual(
+      expect.arrayContaining([{ category: { in: ['bayLeaf', 'spices'] } }]),
+    );
+
+    await service.catalog({ category: 'other' });
+    expect(prisma.product.findMany.mock.calls.at(-1)?.[0]?.where.AND).toEqual(
+      expect.arrayContaining([{ category: 'other' }]),
+    );
+  });
+
   it('does not restrict region when the catalog query omits it', async () => {
     prisma.product.findMany.mockResolvedValue([]);
     await service.catalog({});
@@ -1102,6 +1121,7 @@ describe('ProductsService', () => {
     unit: 'kg',
     priceFrom: 4.2,
     priceCurrency: 'GEL' as const,
+    harvestStatus: 'available' as const,
   };
 
   function productRow(overrides: Record<string, unknown> = {}) {
@@ -1398,6 +1418,58 @@ describe('ProductsService', () => {
         }),
       }),
     );
+  });
+
+  it('keeps a legacy category on update but rejects newly choosing one', async () => {
+    const legacy = productRow({ ...completeListing, category: 'organic' });
+    prisma.product.findUnique.mockResolvedValue(legacy);
+    prisma.product.update.mockResolvedValue(legacy);
+
+    await service.update(farmer, 'p1', { category: 'organic', priceFrom: 5 } as never);
+    expect(prisma.product.update).toHaveBeenCalledTimes(1);
+
+    prisma.product.update.mockClear();
+    prisma.product.findUnique.mockResolvedValue(productRow(completeListing));
+    for (const category of ['organic', 'other', 'bayLeaf']) {
+      await expect(service.update(farmer, 'p1', { category } as never)).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
+    }
+    expect(prisma.product.update).not.toHaveBeenCalled();
+
+    prisma.product.findUnique.mockResolvedValue(legacy);
+    prisma.product.update.mockResolvedValue(productRow({ ...completeListing, category: 'honey' }));
+    await service.update(farmer, 'p1', { category: 'honey' } as never);
+    expect(prisma.product.update).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ category: 'honey' }) }),
+    );
+  });
+
+  it('keeps an already published listing without harvest status editable', async () => {
+    const { harvestStatus: _status, ...withoutStatus } = completeListing;
+    const live = productRow({ ...withoutStatus, isPublished: true, moderationStatus: 'approved' });
+    prisma.product.findUnique.mockResolvedValue(live);
+    prisma.product.update.mockResolvedValue(live);
+
+    await service.update(farmer, 'p1', { priceFrom: 5, isPublished: true } as never);
+    expect(prisma.product.update).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(prisma.product.update.mock.calls[0])).not.toContain('harvestStatus');
+  });
+
+  it('rejects first publication without a harvest status, and growing for supplies', async () => {
+    const { harvestStatus: _status, ...withoutStatus } = completeListing;
+    prisma.product.findUnique.mockResolvedValue(productRow(withoutStatus));
+    await expect(service.update(farmer, 'p1', { isPublished: true } as never)).rejects.toThrow(
+      /harvestStatus/,
+    );
+
+    prisma.product.findUnique.mockResolvedValue(
+      productRow({ ...completeListing, category: 'seeds', harvestStatus: 'growing' }),
+    );
+    await expect(service.update(farmer, 'p1', { isPublished: true } as never)).rejects.toThrow(
+      /harvestStatus/,
+    );
+    expect(prisma.product.update).not.toHaveBeenCalled();
   });
 
   it('rejects clearing the price on a complete published listing', async () => {

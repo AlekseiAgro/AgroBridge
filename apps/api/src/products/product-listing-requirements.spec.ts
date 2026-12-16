@@ -24,6 +24,11 @@ const I18N_KEYS = [
   'product.listingErrors.unit',
   'product.listingErrors.priceFrom',
   'product.listingErrors.priceCurrency',
+  'product.listingErrors.harvestStatus',
+  'harvest.statusRequiredHint',
+  'harvest.statusMissingPrompt',
+  'harvest.availabilityMissingPrompt',
+  'harvest.availabilityLabel',
 ] as const;
 
 type Nested = Record<string, unknown>;
@@ -49,6 +54,7 @@ const complete = {
   unit: 'kg',
   priceFrom: 4.2,
   priceCurrency: 'GEL',
+  harvestStatus: 'available',
 };
 
 describe('listingRequirementIssues', () => {
@@ -61,6 +67,7 @@ describe('listingRequirementIssues', () => {
       'unit',
       'priceFrom',
       'priceCurrency',
+      'harvestStatus',
     ]);
   });
 
@@ -81,6 +88,22 @@ describe('listingRequirementIssues', () => {
     expect(listingRequirementIssues({ ...complete, priceCurrency: null })).toEqual([
       'priceCurrency',
     ]);
+  });
+
+  it('requires a harvest status allowed for the category', () => {
+    expect(listingRequirementIssues({ ...complete, harvestStatus: null })).toEqual([
+      'harvestStatus',
+    ]);
+    expect(listingRequirementIssues({ ...complete, harvestStatus: 'ripe' })).toEqual([
+      'harvestStatus',
+    ]);
+    expect(listingRequirementIssues({ ...complete, harvestStatus: 'growing' })).toEqual([]);
+    expect(
+      listingRequirementIssues({ ...complete, category: 'seeds', harvestStatus: 'growing' }),
+    ).toEqual(['harvestStatus']);
+    expect(
+      listingRequirementIssues({ ...complete, category: 'packaging', harvestStatus: 'limited' }),
+    ).toEqual([]);
   });
 
   it('does not treat description, quantity, or farm as required', () => {
@@ -109,7 +132,34 @@ describe('publishedListingIssues', () => {
         next: { title: 'Hazelnuts' },
         previousPublished: false,
       }),
-    ).toEqual(['category', 'unit', 'priceFrom', 'priceCurrency']);
+    ).toEqual(['category', 'unit', 'priceFrom', 'priceCurrency', 'harvestStatus']);
+  });
+
+  it('keeps published listings without a harvest status editable and published', () => {
+    const { harvestStatus: _omitted, ...withoutStatus } = complete;
+    expect(
+      publishedListingIssues({
+        nextPublished: true,
+        next: { ...withoutStatus, priceFrom: 5 },
+        previousPublished: true,
+        previous: withoutStatus,
+      }),
+    ).toEqual([]);
+    expect(
+      publishedListingIssues({
+        nextPublished: true,
+        next: withoutStatus,
+        previousPublished: true,
+        previous: complete,
+      }),
+    ).toEqual(['harvestStatus']);
+    expect(
+      publishedListingIssues({
+        nextPublished: false,
+        next: withoutStatus,
+        previousPublished: true,
+      }),
+    ).toEqual([]);
   });
 
   it('grandfathers already-published incomplete listings unless a field is newly broken', () => {
@@ -125,7 +175,7 @@ describe('publishedListingIssues', () => {
     expect(
       publishedListingIssues({
         nextPublished: true,
-        next: { title: 'Untitled product', category: 'nuts', unit: 'kg', priceFrom: 2, priceCurrency: 'GEL' },
+        next: { ...complete, title: 'Untitled product', priceFrom: 2 },
         previousPublished: true,
         previous: complete,
       }),
