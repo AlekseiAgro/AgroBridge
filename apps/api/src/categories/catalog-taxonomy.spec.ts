@@ -383,6 +383,13 @@ describe('web forms use the grouped taxonomy', () => {
     expect(form).not.toMatch(/name="harvestStatus"[\s\S]{0,240}\n\s+required\b/);
   });
 
+  it('product form does not block Publish on a live listing that never had a harvest status', () => {
+    const form = source('ProductForm.tsx');
+    expect(form).toContain("!(issue === 'harvestStatus' && publishedWithoutHarvestStatus)");
+    expect(form).toContain("th('availabilityMissingPrompt')");
+    expect(form).toContain("th('statusMissingPrompt')");
+  });
+
   it('product form never sends attributes on edit, so stored attributes survive', () => {
     const form = source('ProductForm.tsx');
     expect(form).toContain("...(mode === 'create' ? { attributes: {} } : {})");

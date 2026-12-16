@@ -387,7 +387,9 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
     };
     const listingIssues =
       intent === 'publish'
-        ? listingRequirementIssues(nextListing)
+        ? listingRequirementIssues(nextListing).filter(
+            (issue) => !(issue === 'harvestStatus' && publishedWithoutHarvestStatus),
+          )
         : publishedListingIssues({
             nextPublished: Boolean(
               initial?.isPublished && initial?.moderationStatus === 'approved',
