@@ -204,17 +204,19 @@ export function isAdminSection(value: string): value is AdminSection {
   return (ADMIN_SECTIONS as readonly string[]).includes(value);
 }
 
-/** Ensures every known catalog category has a config row shape. */
+/**
+ * Every known catalog category with its visibility, in the approved taxonomy
+ * order. `sortOrder` is the taxonomy position, not the stored column: rows
+ * created before taxonomy v2 hold positions from the old 14-category list,
+ * which collide with the new one, and clients (mobile) sort by this field.
+ */
 export function mergeCategoryConfigs(
   rows: Array<{ id: string; enabled: boolean; sortOrder: number }>,
 ): CategoryConfigItem[] {
   const byId = new Map(rows.map((row) => [row.id, row]));
-  return PRODUCT_CATEGORIES.map((id, index) => {
-    const existing = byId.get(id);
-    return {
-      id,
-      enabled: existing?.enabled ?? true,
-      sortOrder: existing?.sortOrder ?? index,
-    };
-  }).sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
+  return PRODUCT_CATEGORIES.map((id, index) => ({
+    id,
+    enabled: byId.get(id)?.enabled ?? true,
+    sortOrder: index,
+  }));
 }

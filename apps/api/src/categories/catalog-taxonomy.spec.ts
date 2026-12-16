@@ -23,6 +23,7 @@ import {
   mergeCategoryConfigs,
   unitOptionsForCategory,
 } from '@agrobridge/shared';
+import { AdminService } from '../admin/admin.service';
 import { CategoriesService } from './categories.service';
 import { CreateProductDto } from '../products/dto/create-product.dto';
 import { UpdateProductDto } from '../products/dto/update-product.dto';
@@ -196,6 +197,95 @@ describe('category visibility', () => {
     expect(merged.map((row) => row.id)).toEqual(expect.arrayContaining([...PRODUCT_CATEGORIES]));
     expect(merged.find((row) => row.id === 'wine')?.enabled).toBe(false);
     expect(merged.find((row) => row.id === 'beekeepingEquipment')?.enabled).toBe(true);
+  });
+
+  const LEGACY_LIST = [
+    'fruits',
+    'vegetables',
+    'berries',
+    'nuts',
+    'wine',
+    'dairy',
+    'honey',
+    'mineralWater',
+    'spices',
+    'tea',
+    'bayLeaf',
+    'essentialOils',
+    'organic',
+    'other',
+  ];
+  /** Rows as production holds them (old positions) plus rows the migration creates. */
+  const mixedRows = [
+    ...LEGACY_LIST.map((id, index) => ({ id, enabled: true, sortOrder: index })),
+    ...PRODUCT_CATEGORIES.filter((id) => !LEGACY_LIST.includes(id)).map((id) => ({
+      id,
+      enabled: true,
+      sortOrder: PRODUCT_CATEGORIES.indexOf(id),
+    })),
+  ];
+
+  it('orders by the approved taxonomy even when stored positions collide', () => {
+    const merged = mergeCategoryConfigs(mixedRows);
+    expect(merged.map((row) => row.id)).toEqual([...PRODUCT_CATEGORIES]);
+    expect(merged.map((row) => row.sortOrder)).toEqual(PRODUCT_CATEGORIES.map((_, index) => index));
+    expect(merged.slice(0, SELECTABLE_PRODUCT_CATEGORIES.length).map((row) => row.id)).toEqual([
+      ...SELECTABLE_PRODUCT_CATEGORIES,
+    ]);
+  });
+
+  it('serves /categories in an order clients that sort by sortOrder keep', async () => {
+    const rows = mixedRows.map((row) => (row.id === 'tea' ? { ...row, enabled: false } : row));
+    const listed = await service(rows).listPublic();
+    const expected = PRODUCT_CATEGORIES.filter((id) => id !== 'tea');
+    expect(listed.map((row) => row.id)).toEqual(expected);
+    const clientSorted = [...listed].sort(
+      (a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id),
+    );
+    expect(clientSorted.map((row) => row.id)).toEqual(expected);
+  });
+
+  it('lets an admin hide and re-show a category that has no config row yet', async () => {
+    const table = new Map<string, { id: string; enabled: boolean; sortOrder: number }>(
+      [{ id: 'fruits', enabled: true, sortOrder: 0 }].map((row) => [row.id, row]),
+    );
+    const categoryConfig = {
+      findMany: jest.fn(async () => [...table.values()]),
+      findUnique: jest.fn(
+        async ({ where }: { where: { id: string } }) => table.get(where.id) ?? null,
+      ),
+      upsert: jest.fn(
+        async (args: {
+          where: { id: string };
+          create: { id: string; enabled: boolean; sortOrder: number };
+          update: { enabled?: boolean; sortOrder?: number };
+        }) => {
+          const current = table.get(args.where.id);
+          table.set(args.where.id, current ? { ...current, ...args.update } : args.create);
+        },
+      ),
+    };
+    const admin = new AdminService(
+      { categoryConfig } as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+    );
+    const categories = new CategoriesService({ categoryConfig } as never);
+
+    expect(await categories.enabledIds()).toContain('beekeepingEquipment');
+    await admin.updateCategory('beekeepingEquipment', { enabled: false });
+    expect(await categories.enabledIds()).not.toContain('beekeepingEquipment');
+    expect((await categories.listPublic()).map((row) => row.id)).not.toContain(
+      'beekeepingEquipment',
+    );
+
+    await admin.updateCategory('beekeepingEquipment', { enabled: true });
+    expect(await categories.enabledIds()).toContain('beekeepingEquipment');
+
+    await admin.updateCategory('organic', { enabled: false });
+    expect(await categories.enabledIds()).not.toContain('organic');
   });
 });
 
