@@ -7,6 +7,7 @@ import {
   EMPTY_NOTIFICATION_UNREAD_SUMMARY,
   isHarvestStatus,
   isLocale,
+  isSupplyCategory,
   isUserNotificationType,
   localizeProductTitle,
   summarizeUnreadByType,
@@ -855,22 +856,26 @@ export class NotificationsService {
     productTitle: string;
     farmName: string;
     harvestStatus: string;
+    category?: string | null;
   }): Promise<void> {
     const locale = this.localeOf(params.user.locale);
     const localizedTitle = localizeProductTitle(params.productTitle, locale);
     const statusLabel = this.harvestStatusLabel(params.harvestStatus, locale);
     const href = `/products/${params.productId}`;
+    const supply = isSupplyCategory(params.category);
 
     await this.createUserNotification({
       userId: params.user.id,
       type: PrismaUserNotificationType.harvestAvailable,
       productId: params.productId,
       title: localizedTitle,
-      body: this.harvestAvailableBody(locale, params.farmName, statusLabel),
+      body: supply
+        ? this.supplyAvailableBody(locale, params.farmName, statusLabel)
+        : this.harvestAvailableBody(locale, params.farmName, statusLabel),
       href,
     });
 
-    await this.sendTemplate(params.user, 'harvestAvailable', {
+    await this.sendTemplate(params.user, supply ? 'supplyAvailable' : 'harvestAvailable', {
       name: this.displayName(params.user),
       productTitle: params.productTitle,
       farmName: params.farmName,
@@ -1415,6 +1420,25 @@ export class NotificationsService {
         return `${farmName}: la cosecha ahora está ${statusLabel}.`;
       default:
         return `${farmName}: harvest is now ${statusLabel}.`;
+    }
+  }
+
+  private supplyAvailableBody(locale: Locale, farmName: string, statusLabel: string): string {
+    switch (locale) {
+      case 'ru':
+        return `${farmName}: наличие теперь «${statusLabel}».`;
+      case 'ka':
+        return `${farmName}: ხელმისაწვდომობა ახლა «${statusLabel}».`;
+      case 'de':
+        return `${farmName}: Verfügbarkeit ist jetzt ${statusLabel}.`;
+      case 'fr':
+        return `${farmName} : la disponibilité est maintenant ${statusLabel}.`;
+      case 'it':
+        return `${farmName}: la disponibilità ora è ${statusLabel}.`;
+      case 'es':
+        return `${farmName}: la disponibilidad ahora es ${statusLabel}.`;
+      default:
+        return `${farmName}: availability is now ${statusLabel}.`;
     }
   }
 

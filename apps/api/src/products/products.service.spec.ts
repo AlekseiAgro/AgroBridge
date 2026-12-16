@@ -1563,6 +1563,178 @@ describe('ProductsService', () => {
     );
   });
 
+  describe('supplies and equipment without harvest planning', () => {
+    const photo = [{ id: 'img1', url: 'https://cdn.example.com/p1.jpg', kind: 'overview' }];
+    const supplyListing = { ...completeListing, category: 'fertilizers', unit: 'kg' };
+
+    it('rejects new harvest dates, forecast, pre-orders and season months on a supply', async () => {
+      prisma.farm.findUnique.mockResolvedValue(null);
+      for (const extra of [
+        { preorderEnabled: true },
+        { harvestStartAt: '2027-06-01' },
+        { forecastQuantity: 500 },
+        { seasonMonths: [5, 6] },
+      ]) {
+        await expect(
+          service.create(farmer, { ...supplyListing, isPublished: false, ...extra } as never),
+        ).rejects.toThrow(/not available for supplies and equipment/);
+      }
+      expect(prisma.product.create).not.toHaveBeenCalled();
+    });
+
+    it('lets seeds keep planting-season months but not a harvest plan', async () => {
+      prisma.farm.findUnique.mockResolvedValue(null);
+      const seeds = { ...completeListing, category: 'seeds', unit: 'kg', isPublished: false };
+      await expect(
+        service.create(farmer, { ...seeds, preorderEnabled: true } as never),
+      ).rejects.toThrow(/not available for seeds and planting material/);
+      expect(prisma.product.create).not.toHaveBeenCalled();
+
+      prisma.product.create.mockResolvedValue(productRow({ ...seeds, seasonMonths: [3, 4] }));
+      await service.create(farmer, { ...seeds, seasonMonths: [3, 4] } as never);
+      expect(prisma.product.create).toHaveBeenCalledWith(
+        expect.objectContaining({ data: expect.objectContaining({ seasonMonths: [3, 4] }) }),
+      );
+    });
+
+    it('keeps stored harvest-plan values on a supply listing editable without discarding them', async () => {
+      const legacy = productRow({
+        ...supplyListing,
+        seasonMonths: [6, 7],
+        harvestStartAt: new Date('2026-06-01T00:00:00.000Z'),
+        forecastQuantity: 1000,
+        preorderEnabled: true,
+        isPublished: true,
+        moderationStatus: 'approved',
+      });
+      prisma.product.findUnique.mockResolvedValue(legacy);
+      prisma.product.update.mockResolvedValue(legacy);
+
+      await service.update(farmer, 'p1', { priceFrom: 5 } as never);
+      expect(prisma.product.update).toHaveBeenCalledTimes(1);
+      const data = prisma.product.update.mock.calls[0]?.[0]?.data;
+      expect(data.preorderEnabled ?? true).toBe(true);
+      expect(data.seasonMonths ?? [6, 7]).toEqual([6, 7]);
+      expect(data.harvestStartAt ?? legacy.harvestStartAt).toEqual(legacy.harvestStartAt);
+      expect(data.forecastQuantity ?? 1000).toBe(1000);
+
+      prisma.product.update.mockClear();
+      await expect(
+        service.update(farmer, 'p1', { forecastQuantity: 2000 } as never),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      expect(prisma.product.update).not.toHaveBeenCalled();
+    });
+
+    it('limits pre-order and in-season catalog filters to categories that offer them', async () => {
+      prisma.product.findMany.mockResolvedValue([]);
+      await service.catalog({ preorder: true, inSeason: true });
+      const and = prisma.product.findMany.mock.calls.at(-1)?.[0]?.where.AND as unknown[];
+      const notIn = (and as Array<{ OR?: Array<{ category?: { notIn?: string[] } }> }>)
+        .map((clause) => clause.OR?.find((branch) => branch.category?.notIn)?.category?.notIn)
+        .filter((ids): ids is string[] => Array.isArray(ids));
+      expect(notIn).toHaveLength(2);
+      const [preorderExcluded, seasonExcluded] = notIn;
+      for (const id of ['agriculturalMachinery', 'fertilizers', 'packaging', 'growingSubstrates']) {
+        expect(preorderExcluded).toContain(id);
+        expect(seasonExcluded).toContain(id);
+      }
+      expect(preorderExcluded).toContain('seeds');
+      expect(seasonExcluded).not.toContain('seeds');
+      for (const id of ['vegetables', 'fruits', 'spices', 'flowers', 'spirits']) {
+        expect(preorderExcluded).not.toContain(id);
+        expect(seasonExcluded).not.toContain(id);
+      }
+      expect(and).toEqual(
+        expect.arrayContaining([
+          { OR: [{ category: null }, { category: { notIn: preorderExcluded } }] },
+        ]),
+      );
+    });
+
+    it('sends availability wording and no pre-order alert when a supply comes back in stock', async () => {
+      const notifications = {
+        notifyHarvestAvailable: jest.fn().mockResolvedValue(undefined),
+        notifyHarvestPreorderOpen: jest.fn().mockResolvedValue(undefined),
+        notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined),
+      };
+      const localService = new ProductsService(
+        prisma as never,
+        storage as never,
+        ratings as never,
+        { enabledIds: jest.fn().mockResolvedValue(null) } as never,
+        notifications as never,
+      );
+      prisma.harvestWatch.findMany.mockResolvedValue([
+        {
+          user: {
+            id: 'buyer1',
+            email: 'buyer@example.com',
+            locale: 'en',
+            displayName: 'Buyer',
+            blockedAt: null,
+          },
+        },
+      ]);
+      prisma.product.findUnique.mockResolvedValue({
+        id: 'p1',
+        ownerUserId: 'farmer1',
+        title: 'Tractor',
+        category: 'agriculturalMachinery',
+        harvestStatus: 'available',
+        preorderEnabled: true,
+        isPublished: true,
+        moderationStatus: 'approved',
+        owner: { id: 'farmer1', displayName: 'Nino', email: 'n@example.com' },
+        farm: { name: 'Kakheti Farm' },
+        images: photo,
+        videos: [],
+        certificates: [],
+      });
+
+      await localService.dispatchHarvestWatchNotifications({
+        productId: 'p1',
+        previousStatus: 'soldOut',
+        previousPreorder: false,
+        wasPublic: true,
+      });
+
+      expect(notifications.notifyHarvestAvailable).toHaveBeenCalledWith(
+        expect.objectContaining({ productId: 'p1', category: 'agriculturalMachinery' }),
+      );
+      expect(notifications.notifyHarvestPreorderOpen).not.toHaveBeenCalled();
+    });
+
+    it('does not report pre-orders on a watched supply listing', async () => {
+      prisma.harvestWatch.findMany.mockResolvedValue([
+        {
+          productId: 'p1',
+          createdAt: new Date('2026-01-01T00:00:00.000Z'),
+          product: {
+            id: 'p1',
+            title: 'Agroperlite',
+            isPublished: true,
+            moderationStatus: 'approved',
+            category: 'growingSubstrates',
+            harvestStatus: 'available',
+            preorderEnabled: true,
+            ownerUserId: 'farmer1',
+            images: photo,
+            owner: { id: 'farmer1', displayName: 'Nino' },
+            farm: null,
+          },
+        },
+      ]);
+      const [item] = await service.listMyWatches({
+        id: 'u1',
+        email: 'buyer@example.com',
+        role: 'buyer',
+        locale: 'en',
+        displayName: null,
+      });
+      expect(item?.preorderEnabled).toBe(false);
+    });
+  });
+
   it('rejects clearing the price on a complete published listing', async () => {
     const live = productRow({
       ...completeListing,

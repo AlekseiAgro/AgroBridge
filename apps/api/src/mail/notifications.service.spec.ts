@@ -1142,4 +1142,39 @@ describe('NotificationsService', () => {
       expect(updated?.readAt).toBe('2026-09-27T00:01:00.000Z');
     });
   });
+
+  describe('availability alerts for supplies and equipment', () => {
+    const HARVEST_WORDS = /harvest|урожа|მოსავ|ernte|récolte|cosecha|raccolt/i;
+    const LOCALES = ['en', 'ru', 'ka', 'de', 'fr', 'es', 'it'] as const;
+
+    it.each(LOCALES)('%s uses availability wording for a supply listing', async (locale) => {
+      await service.notifyHarvestAvailable({
+        user: { id: 'buyer1', email: 'buyer@example.com', locale, displayName: 'Buyer' },
+        productId: 'p1',
+        productTitle: 'Tractor',
+        farmName: 'Kakheti Farm',
+        harvestStatus: 'available',
+        category: 'agriculturalMachinery',
+      });
+
+      const email = mail.send.mock.calls[0][0] as { subject: string; text: string };
+      const notification = userNotification.create.mock.calls[0][0].data as { body: string };
+      expect(email.subject).toContain('Tractor');
+      expect(email.subject).not.toMatch(HARVEST_WORDS);
+      expect(email.text).not.toMatch(HARVEST_WORDS);
+      expect(notification.body).not.toMatch(HARVEST_WORDS);
+    });
+
+    it('keeps harvest wording for produce', async () => {
+      await service.notifyHarvestAvailable({
+        user: { id: 'buyer1', email: 'buyer@example.com', locale: 'en', displayName: 'Buyer' },
+        productId: 'p1',
+        productTitle: 'Tomatoes',
+        farmName: 'Kakheti Farm',
+        harvestStatus: 'available',
+        category: 'vegetables',
+      });
+      expect(mail.send.mock.calls[0][0].subject).toBe('Harvest update: Tomatoes is available');
+    });
+  });
 });

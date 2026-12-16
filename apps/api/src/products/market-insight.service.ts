@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   DEFAULT_PRODUCT_CURRENCY,
   evaluateMarketOpportunity,
+  hasMarketOpportunity,
   isLocale,
   isPubliclyListedProduct,
   localizeProductTitle,
@@ -216,6 +217,9 @@ export class MarketInsightService {
 
     if (!product || !isPubliclyListedProduct(product)) {
       throw new NotFoundException('Product not found');
+    }
+    if (!hasMarketOpportunity(product.category)) {
+      throw new NotFoundException('Market insight is not available for supplies and equipment');
     }
 
     return this.buildInsight(product, locale);

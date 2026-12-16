@@ -170,7 +170,8 @@ export type ProductSummary = {
   videoCount: number;
   certificateBadges: CertificateType[];
   qualityScore: ProductQualityScore;
-  opportunity: MarketOpportunity;
+  /** Null for supplies and equipment, where export-market opportunity does not apply. */
+  opportunity: MarketOpportunity | null;
   ownerUserId: string;
   /** ISO timestamp of the product row. Not an image or moderation timestamp. */
   updatedAt: string;

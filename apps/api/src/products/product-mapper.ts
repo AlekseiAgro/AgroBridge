@@ -1,6 +1,8 @@
 import {
   computeProductQualityScore,
+  effectiveHarvestPlan,
   evaluateMarketOpportunity,
+  hasMarketOpportunity,
   isCarrier,
   isCertificateType,
   isIncoterm,
@@ -198,7 +200,18 @@ export function toPublicQualityScore(score: ProductQualityScore): ProductQuality
   };
 }
 
+function productHarvestPlan(product: ProductRowSlice) {
+  return effectiveHarvestPlan(product.category, {
+    seasonMonths: normalizeSeasonMonths(product.seasonMonths),
+    harvestStartAt: product.harvestStartAt,
+    harvestEndAt: product.harvestEndAt,
+    forecastQuantity: toNumberOrNull(product.forecastQuantity),
+    preorderEnabled: product.preorderEnabled,
+  });
+}
+
 export function buildQualityScore(product: ProductRowSlice): ProductQualityScore {
+  const plan = productHarvestPlan(product);
   const images = mapProductImages(product.images);
   const certificates = mapProductCertificates(product.id, product.certificates, {
     includePrivate: false,
@@ -216,9 +229,7 @@ export function buildQualityScore(product: ProductRowSlice): ProductQualityScore
     imageKinds: images.map((image) => image.kind),
     videoCount: product.videos?.length ?? 0,
     hasSeasonality:
-      product.seasonMonths.length > 0 ||
-      Boolean(product.harvestStartAt) ||
-      Boolean(product.harvestEndAt),
+      plan.seasonMonths.length > 0 || Boolean(plan.harvestStartAt) || Boolean(plan.harvestEndAt),
     currentStock: toNumberOrNull(product.currentStock),
     monthlyProduction: toNumberOrNull(product.monthlyProduction),
     maxAnnualProduction: toNumberOrNull(product.maxAnnualProduction),
@@ -251,6 +262,7 @@ export function mapProductSummary(
   const certificates = mapProductCertificates(product.id, product.certificates, {
     includePrivate: false,
   });
+  const plan = productHarvestPlan(product);
   return {
     id: product.id,
     title: product.title,
@@ -265,12 +277,12 @@ export function mapProductSummary(
     currentStock: toNumberOrNull(product.currentStock),
     monthlyProduction: toNumberOrNull(product.monthlyProduction),
     maxAnnualProduction: toNumberOrNull(product.maxAnnualProduction),
-    seasonMonths: normalizeSeasonMonths(product.seasonMonths),
-    harvestStartAt: product.harvestStartAt?.toISOString() ?? null,
-    harvestEndAt: product.harvestEndAt?.toISOString() ?? null,
-    forecastQuantity: toNumberOrNull(product.forecastQuantity),
+    seasonMonths: plan.seasonMonths,
+    harvestStartAt: plan.harvestStartAt?.toISOString() ?? null,
+    harvestEndAt: plan.harvestEndAt?.toISOString() ?? null,
+    forecastQuantity: plan.forecastQuantity,
     harvestStatus: (product.harvestStatus as HarvestStatus | null) ?? null,
-    preorderEnabled: product.preorderEnabled,
+    preorderEnabled: plan.preorderEnabled,
     attributes: asAttributes(product.attributes),
     packagingTypes: filterKnown(product.packagingTypes, isPackagingType),
     packagingWeights: product.packagingWeights,
@@ -296,16 +308,18 @@ export function mapProductSummary(
     certificateBadges: [...new Set(certificates.map((cert) => cert.type))],
     // Catalog/list payloads never include fill tips — those are owner-only on detail.
     qualityScore: toPublicQualityScore(buildQualityScore(product)),
-    opportunity: evaluateMarketOpportunity({
-      id: product.id,
-      category: product.category,
-      harvestStartAt: product.harvestStartAt,
-      harvestStatus: product.harvestStatus,
-      preorderEnabled: product.preorderEnabled,
-      currentStock: toNumberOrNull(product.currentStock),
-      maxQuantity: toNumberOrNull(product.maxQuantity),
-      exportMarkets: product.farm?.exportMarkets ?? [],
-    }),
+    opportunity: hasMarketOpportunity(product.category)
+      ? evaluateMarketOpportunity({
+          id: product.id,
+          category: product.category,
+          harvestStartAt: product.harvestStartAt,
+          harvestStatus: product.harvestStatus,
+          preorderEnabled: product.preorderEnabled,
+          currentStock: toNumberOrNull(product.currentStock),
+          maxQuantity: toNumberOrNull(product.maxQuantity),
+          exportMarkets: product.farm?.exportMarkets ?? [],
+        })
+      : null,
     ownerUserId: product.ownerUserId,
     updatedAt: requireUpdatedAt(product.updatedAt),
     owner: {

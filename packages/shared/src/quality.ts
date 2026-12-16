@@ -1,4 +1,5 @@
 import type { ProductCategory } from './catalog';
+import { hasSeasonMonths } from './harvest';
 
 /** Recommended photo kinds for a strong listing. */
 export const PRODUCT_IMAGE_KINDS = [
@@ -333,7 +334,7 @@ export function computeProductQualityScore(input: QualityScoreInput): ProductQua
   const recommendedKinds = ['overview', 'closeup', 'packaging', 'harvest', 'field'];
   const kindHits = recommendedKinds.filter((kind) => input.imageKinds.includes(kind)).length;
 
-  const items: Array<ProductQualityChecklistItem & { suggestion?: string }> = [
+  const allItems: Array<ProductQualityChecklistItem & { suggestion?: string }> = [
     {
       id: 'basics',
       weight: 18,
@@ -433,6 +434,13 @@ export function computeProductQualityScore(input: QualityScoreInput): ProductQua
       suggestion: 'farmStory',
     },
   ];
+  // Supplies and equipment have no season, so the item is dropped and the
+  // remaining weights are scaled up to the same total.
+  const items = hasSeasonMonths(input.category)
+    ? allItems
+    : allItems.filter((item) => item.id !== 'seasonality');
+  const fullWeight = allItems.reduce((sum, item) => sum + item.weight, 0);
+  const applicableWeight = items.reduce((sum, item) => sum + item.weight, 0);
 
   for (const item of items) {
     if (item.id === 'photos') {
@@ -450,9 +458,10 @@ export function computeProductQualityScore(input: QualityScoreInput): ProductQua
     }
   }
 
+  const earned = items.reduce((sum, item) => sum + item.earned, 0);
   const score = Math.min(
     100,
-    items.reduce((sum, item) => sum + item.earned, 0),
+    applicableWeight === fullWeight ? earned : Math.round((earned * fullWeight) / applicableWeight),
   );
 
   return {
