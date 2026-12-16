@@ -7,6 +7,7 @@ import {
   NOTHING_COMMITTED,
   ReclassificationAudit,
   ReclassificationPrisma,
+  preorderShownInCategory,
   runCatalogReclassification,
   validateApprovedList,
 } from './reclassify-listings';
@@ -24,6 +25,7 @@ type Row = {
   maxQuantity: string | null;
   currentStock: string | null;
   harvestStatus: string | null;
+  preorderEnabled: boolean;
   isPublished: boolean;
   moderationStatus: string;
   updatedAt: Date;
@@ -42,10 +44,6 @@ function fakeDatabase(rows: Row[], configs: Config[]) {
   const categoryConfigs = new Map(configs.map((config) => [config.id, { ...config }]));
   const writes: Array<{ sql: string; values: unknown[] }> = [];
 
-  const sameJson = (a: unknown, b: string) =>
-    JSON.stringify(Object.entries(a as object).sort()) ===
-    JSON.stringify(Object.entries(JSON.parse(b) as object).sort());
-
   const client = {
     async $queryRawUnsafe(sql: string, ...values: unknown[]) {
       if (sql.includes('FROM "Product" p')) {
@@ -59,11 +57,9 @@ function fakeDatabase(rows: Row[], configs: Config[]) {
         return [...categoryConfigs.keys()].map((id) => ({ id }));
       }
       if (sql.includes('SELECT id FROM "Product"')) {
-        const [id, category, attributes] = values as [string, string, string];
+        const [id, category] = values as [string, string];
         const row = products.get(id);
-        return row && row.category === category && sameJson(row.attributes, attributes)
-          ? [{ id }]
-          : [];
+        return row && row.category === category ? [{ id }] : [];
       }
       throw new Error(`unexpected query: ${sql}`);
     },
@@ -75,28 +71,12 @@ function fakeDatabase(rows: Row[], configs: Config[]) {
         categoryConfigs.set(id, { id, enabled, sortOrder });
         return 1;
       }
-      if (sql.includes('UPDATE "Product"') && sql.includes('||')) {
-        const [id, to, expected, patch] = values as [string, string, string, string];
+      if (sql.includes('UPDATE "Product"')) {
+        if (sql.includes('attributes')) throw new Error(`attributes must not be written: ${sql}`);
+        const [id, to, expected] = values as [string, string, string];
         const row = products.get(id);
         if (!row || row.category !== expected) return 0;
         row.category = to;
-        row.attributes = { ...row.attributes, ...JSON.parse(patch) };
-        return 1;
-      }
-      if (sql.includes('UPDATE "Product"')) {
-        const [id, beforeCategory, beforeAttributes, afterCategory, afterAttributes] = values as [
-          string,
-          string,
-          string,
-          string,
-          string,
-        ];
-        const row = products.get(id);
-        if (!row || row.category !== afterCategory || !sameJson(row.attributes, afterAttributes)) {
-          return 0;
-        }
-        row.category = beforeCategory;
-        row.attributes = JSON.parse(beforeAttributes);
         return 1;
       }
       if (sql.includes('DELETE FROM category_configs')) {
@@ -144,6 +124,7 @@ function listing(id: string, category: string, overrides: Partial<Row> = {}): Ro
     maxQuantity: null,
     currentStock: '10',
     harvestStatus: null,
+    preorderEnabled: false,
     isPublished: true,
     moderationStatus: 'approved',
     updatedAt: new Date('2026-03-01T10:00:00.000Z'),
@@ -183,6 +164,12 @@ const existingConfigs: Config[] = [
   { id: 'other', enabled: true, sortOrder: 13 },
 ];
 
+const AGROPERLITE = 'cmwk9z8z700i2qr015aralfxr';
+const NETS = 'cmxhqguwe01g8qr016afb8mr5';
+
+/** Pre-order support as shipped with availability profiles: shown in every category. */
+const preorderEverywhere = () => true;
+
 async function applyFresh() {
   const db = fakeDatabase(productionLikeRows(), existingConfigs);
   let audit: ReclassificationAudit | null = null;
@@ -190,6 +177,7 @@ async function applyFresh() {
     prisma: db.prisma,
     mode: 'apply',
     confirmDatabase: DB,
+    preorderShown: preorderEverywhere,
     saveAudit: (snapshot) => {
       audit = structuredClone(snapshot);
     },
@@ -210,12 +198,9 @@ describe('catalog reclassification migration', () => {
       ['cmsdawx9x0089p524j84r6e2i', 'organic', 'honey'],
       ['cmsdawx8y007zp5249lcpyxqn', 'organic', 'vegetables'],
     ]);
-    expect(
-      APPROVED_LISTING_RECLASSIFICATIONS.filter((row) => row.setAttributes).map((row) => [
-        row.id,
-        row.setAttributes,
-      ]),
-    ).toEqual([[ORGANIC_VEGETABLES, { organic: true }]]);
+    for (const row of APPROVED_LISTING_RECLASSIFICATIONS) {
+      expect(Object.keys(row).sort()).toEqual(['from', 'id', 'to']);
+    }
     expect(validateApprovedList).not.toThrow();
     expect(() =>
       validateApprovedList([{ id: EXCLUDED_LISTING_IDS[0], from: 'fruits', to: 'driedFruit' }]),
@@ -238,7 +223,7 @@ describe('catalog reclassification migration', () => {
     expect(output).toContain('cmsdawx8y007zp5249lcpyxqn: organic → vegetables');
   });
 
-  it('apply changes only category (and the approved organic attribute) of the 7 listings', async () => {
+  it('apply changes only the category of the 7 listings', async () => {
     const before = fakeDatabase(productionLikeRows(), existingConfigs).products;
     const { products, writes, categoryConfigs, audit } = await applyFresh();
 
@@ -248,19 +233,18 @@ describe('catalog reclassification migration', () => {
     );
     for (const write of productWrites) {
       expect(write.sql).toMatch(/WHERE id = \$1 AND category IS NOT DISTINCT FROM \$3/);
-      expect(write.sql).not.toMatch(/updatedAt|unit|price|isPublished|moderation|owner/i);
+      expect(write.sql).not.toMatch(
+        /updatedAt|unit|price|isPublished|moderation|owner|attributes|preorder/i,
+      );
     }
 
     for (const row of APPROVED_LISTING_RECLASSIFICATIONS) {
       const after = products.get(row.id)!;
-      const { category: _c, attributes: _a, ...preserved } = before.get(row.id)!;
+      const { category: _c, ...preserved } = before.get(row.id)!;
       expect(after.category).toBe(row.to);
       expect(after).toMatchObject(preserved);
     }
-    expect(products.get(ORGANIC_VEGETABLES)!.attributes).toEqual({
-      varietyDetail: 'seasonal',
-      organic: true,
-    });
+    expect(products.get(ORGANIC_VEGETABLES)!.attributes).toEqual({ varietyDetail: 'seasonal' });
     expect(products.get(ORGANIC_HONEY)!.attributes).toEqual({ organic: true, fresh: false });
 
     for (const id of [...EXCLUDED_LISTING_IDS, 'unpublished-other']) {
@@ -565,5 +549,95 @@ describe('catalog reclassification migration', () => {
     expect(output).not.toContain('not offered for eggs');
     expect(output).toContain('harvestStatus=growing');
     expect(db.writes).toEqual([]);
+  });
+
+  describe('pre-order pre-flight', () => {
+    const hideInSupplies = (category: string) =>
+      !['packaging', 'growingSubstrates', 'seeds'].includes(category);
+
+    function rowsWithPreorder() {
+      const rows = productionLikeRows();
+      for (const id of [AGROPERLITE, NETS]) {
+        rows.find((row) => row.id === id)!.preorderEnabled = true;
+      }
+      return rows;
+    }
+
+    it('reads the pre-order rule of the build it ships with', () => {
+      expect(preorderShownInCategory('fruits')).toBe(true);
+    });
+
+    it('reports in the dry run when the build would hide a moved pre-order', async () => {
+      const db = fakeDatabase(rowsWithPreorder(), existingConfigs);
+      const lines: string[] = [];
+      await runCatalogReclassification({
+        prisma: db.prisma,
+        mode: 'dry-run',
+        preorderShown: hideInSupplies,
+        log: (l) => lines.push(l),
+      });
+      const output = lines.join('\n');
+      expect(output).toContain('PRE-FLIGHT FAILED');
+      expect(output).toContain(`listing ${AGROPERLITE} has pre-order enabled`);
+      expect(output).toContain(`listing ${NETS} has pre-order enabled`);
+      expect(output).toContain('preorder=true');
+      expect(db.writes).toEqual([]);
+    });
+
+    it('refuses to apply, writing nothing and saving no audit', async () => {
+      const db = fakeDatabase(rowsWithPreorder(), existingConfigs);
+      const saveAudit = jest.fn();
+      await expect(
+        runCatalogReclassification({
+          prisma: db.prisma,
+          mode: 'apply',
+          confirmDatabase: DB,
+          preorderShown: hideInSupplies,
+          saveAudit,
+          log: () => undefined,
+        }),
+      ).rejects.toMatchObject({
+        issues: [
+          expect.stringContaining(`listing ${NETS} has pre-order enabled`),
+          expect.stringContaining(`listing ${AGROPERLITE} has pre-order enabled`),
+        ],
+      });
+      expect(db.writes).toEqual([]);
+      expect(saveAudit).not.toHaveBeenCalled();
+    });
+
+    it('applies once pre-order is supported everywhere and keeps the pre-order flag', async () => {
+      const db = fakeDatabase(rowsWithPreorder(), existingConfigs);
+      const lines: string[] = [];
+      let audit: ReclassificationAudit | null = null;
+      await runCatalogReclassification({
+        prisma: db.prisma,
+        mode: 'apply',
+        confirmDatabase: DB,
+        preorderShown: preorderEverywhere,
+        saveAudit: (snapshot) => {
+          audit = structuredClone(snapshot);
+        },
+        log: (l) => lines.push(l),
+      });
+      expect(lines.join('\n')).toContain('Pre-flight: every moved listing keeps its pre-order.');
+      expect(db.products.get(AGROPERLITE)).toMatchObject({
+        category: 'growingSubstrates',
+        preorderEnabled: true,
+      });
+      expect(db.products.get(NETS)).toMatchObject({ category: 'packaging', preorderEnabled: true });
+
+      db.products.get(AGROPERLITE)!.preorderEnabled = false;
+      await expect(
+        runCatalogReclassification({
+          prisma: db.prisma,
+          mode: 'verify',
+          audit,
+          log: () => undefined,
+        }),
+      ).rejects.toMatchObject({
+        issues: [`listing ${AGROPERLITE} preorderEnabled changed: true → false`],
+      });
+    });
   });
 });
