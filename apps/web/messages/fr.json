@@ -680,6 +680,7 @@
     "requiredMark": "*",
     "requiredToPublish": "Obligatoire pour publier",
     "listingRequiredHint": "Un titre est requis pour enregistrer un brouillon. La catégorie, l'unité, le prix, la devise et le statut de récolte peuvent être complétés plus tard, avant la publication.",
+    "listingRequiredHintSupply": "Un titre est requis pour enregistrer un brouillon. La catégorie, l'unité, le prix, la devise et la disponibilité peuvent être complétés plus tard, avant la publication.",
     "listingErrors": {
       "title": "Saisissez un vrai titre de produit avant de publier.",
       "category": "Choisissez une catégorie avant de publier.",

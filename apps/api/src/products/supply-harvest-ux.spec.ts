@@ -314,7 +314,11 @@ describe('supply and planting copy', () => {
     'supplyWatchingHint',
     'supplySoldOutWatchHint',
   ];
-  const PRODUCT_KEYS = ['markSoldOutConfirmSupply', 'cardMetricsLabelSupply'];
+  const PRODUCT_KEYS = [
+    'markSoldOutConfirmSupply',
+    'cardMetricsLabelSupply',
+    'listingRequiredHintSupply',
+  ];
 
   it.each(LOCALES)(
     '%s has translated supply and planting copy without harvest wording',

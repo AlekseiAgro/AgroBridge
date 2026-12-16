@@ -680,6 +680,7 @@
     "requiredMark": "*",
     "requiredToPublish": "Required to publish",
     "listingRequiredHint": "A title is required to save a draft. Category, unit, price, currency, and harvest status can be completed later, before publishing.",
+    "listingRequiredHintSupply": "A title is required to save a draft. Category, unit, price, currency, and availability can be completed later, before publishing.",
     "listingErrors": {
       "title": "Enter a real product title before publishing.",
       "category": "Choose a category before publishing.",

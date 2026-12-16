@@ -22,6 +22,7 @@ const I18N_KEYS = [
   'product.requiredMark',
   'product.requiredToPublish',
   'product.listingRequiredHint',
+  'product.listingRequiredHintSupply',
   'product.listingErrors.title',
   'product.listingErrors.category',
   'product.listingErrors.unit',
@@ -287,6 +288,7 @@ describe('product form listing requirements', () => {
     expect(form).toContain("t('requiredMark')");
     expect(form).toContain("t('requiredToPublish')");
     expect(form).toContain("t('listingRequiredHint')");
+    expect(form).toContain("t('listingRequiredHintSupply')");
     expect(form).toContain("t('title')");
     expect(form).toContain("t('category')");
     expect(form).toContain("t('priceFrom')");

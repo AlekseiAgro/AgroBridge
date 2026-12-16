@@ -1177,7 +1177,9 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
           <Link href={`/dashboard/products/${createdProductId}/edit`}>{t('continueDraft')}</Link>
         </p>
       ) : null}
-      <p className="field-hint">{t('listingRequiredHint')}</p>
+      <p className="field-hint">
+        {isSupplyCategory(category) ? t('listingRequiredHintSupply') : t('listingRequiredHint')}
+      </p>
       <p className="field-hint">
         {initial?.moderationStatus === 'approved' && initial?.isPublished
           ? t('publishLiveHint')

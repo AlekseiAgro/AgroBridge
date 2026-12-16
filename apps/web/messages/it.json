@@ -680,6 +680,7 @@
     "requiredMark": "*",
     "requiredToPublish": "Obbligatorio per pubblicare",
     "listingRequiredHint": "Per salvare una bozza serve un titolo. Categoria, unità, prezzo, valuta e stato della raccolta possono essere completati più tardi, prima della pubblicazione.",
+    "listingRequiredHintSupply": "Per salvare una bozza serve un titolo. Categoria, unità, prezzo, valuta e disponibilità possono essere completati più tardi, prima della pubblicazione.",
     "listingErrors": {
       "title": "Inserisci un vero titolo del prodotto prima di pubblicare.",
       "category": "Scegli una categoria prima di pubblicare.",

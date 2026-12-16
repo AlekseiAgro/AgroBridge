@@ -680,6 +680,7 @@
     "requiredMark": "*",
     "requiredToPublish": "Obligatorio para publicar",
     "listingRequiredHint": "Para guardar un borrador se necesita un título. La categoría, la unidad, el precio, la moneda y el estado de la cosecha pueden completarse más tarde, antes de publicar.",
+    "listingRequiredHintSupply": "Para guardar un borrador se necesita un título. La categoría, la unidad, el precio, la moneda y la disponibilidad pueden completarse más tarde, antes de publicar.",
     "listingErrors": {
       "title": "Indica un título real del producto antes de publicar.",
       "category": "Elige una categoría antes de publicar.",

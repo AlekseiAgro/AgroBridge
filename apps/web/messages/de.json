@@ -680,6 +680,7 @@
     "requiredMark": "*",
     "requiredToPublish": "Zum Veröffentlichen erforderlich",
     "listingRequiredHint": "Zum Speichern eines Entwurfs ist ein Titel erforderlich. Kategorie, Einheit, Preis, Währung und Erntestatus können später vor der Veröffentlichung ergänzt werden.",
+    "listingRequiredHintSupply": "Zum Speichern eines Entwurfs ist ein Titel erforderlich. Kategorie, Einheit, Preis, Währung und Verfügbarkeit können später vor der Veröffentlichung ergänzt werden.",
     "listingErrors": {
       "title": "Geben Sie vor der Veröffentlichung einen echten Produkttitel ein.",
       "category": "Wählen Sie vor der Veröffentlichung eine Kategorie.",
