@@ -946,7 +946,8 @@
     "categoryGuideEmpty": "Scegli una categoria per vedere cosa comprende.",
     "categoryLegacyNotice": "Questo annuncio usa una categoria precedente non più disponibile. Resta visibile così com'è. Scegli una categoria attuale al prossimo aggiornamento.",
     "unitsRecommended": "Consigliate per questa categoria",
-    "unitsOther": "Altre unità"
+    "unitsOther": "Altre unità",
+    "harvestStatusUnavailable": "“{status}” non è disponibile per {category}. Scegli un altro stato."
   },
   "rfq": {
     "requestTitle": "Richiedi un preventivo",

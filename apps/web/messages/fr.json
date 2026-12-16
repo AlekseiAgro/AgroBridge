@@ -946,7 +946,8 @@
     "categoryGuideEmpty": "Choisissez une catégorie pour voir ce qu'elle comprend.",
     "categoryLegacyNotice": "Cette annonce utilise une ancienne catégorie qui n'est plus proposée. Elle reste visible telle quelle. Choisissez une catégorie actuelle lors de votre prochaine mise à jour.",
     "unitsRecommended": "Recommandées pour cette catégorie",
-    "unitsOther": "Autres unités"
+    "unitsOther": "Autres unités",
+    "harvestStatusUnavailable": "« {status} » n’est pas disponible pour {category}. Choisissez un autre statut."
   },
   "rfq": {
     "requestTitle": "Demander un devis",

@@ -7,6 +7,9 @@ import {
   LISTING_REQUIRED_FIELDS,
   isListingComplete,
   listingRequirementIssues,
+  harvestStatusCategoryConflict,
+  harvestStatusUnavailableForCategory,
+  harvestStatusUnavailableMessage,
   publishedListingIncompleteMessage,
   publishedListingIssues,
 } from '@agrobridge/shared';
@@ -25,6 +28,7 @@ const I18N_KEYS = [
   'product.listingErrors.priceFrom',
   'product.listingErrors.priceCurrency',
   'product.listingErrors.harvestStatus',
+  'product.harvestStatusUnavailable',
   'harvest.statusRequiredHint',
   'harvest.statusMissingPrompt',
   'harvest.availabilityMissingPrompt',
@@ -184,6 +188,87 @@ describe('publishedListingIssues', () => {
 
   it('builds a stable API message', () => {
     expect(publishedListingIncompleteMessage(['title', 'priceFrom'])).toContain('Missing: title, priceFrom');
+  });
+
+  it('says a set status is unavailable instead of reporting it missing', () => {
+    const next = { category: 'seeds', harvestStatus: 'growing' };
+    const message = publishedListingIncompleteMessage(['harvestStatus'], next);
+    expect(message).toBe(
+      'harvestStatus growing is not available for category seeds. Choose one of: available, limited, soldOut',
+    );
+    expect(message).not.toContain('Missing');
+    expect(publishedListingIncompleteMessage(['priceFrom', 'harvestStatus'], next)).toBe(
+      `${publishedListingIncompleteMessage(['priceFrom'])}. ${harvestStatusUnavailableMessage(next)}`,
+    );
+    expect(
+      publishedListingIncompleteMessage(['harvestStatus'], { category: 'seeds', harvestStatus: null }),
+    ).toContain('Missing: harvestStatus');
+  });
+});
+
+describe('harvest status and category compatibility', () => {
+  it('flags only a known status the category does not offer', () => {
+    expect(harvestStatusUnavailableForCategory({ category: 'seeds', harvestStatus: 'growing' })).toBe(
+      true,
+    );
+    expect(harvestStatusUnavailableForCategory({ category: 'seeds', harvestStatus: 'available' })).toBe(
+      false,
+    );
+    expect(harvestStatusUnavailableForCategory({ category: 'fruits', harvestStatus: 'growing' })).toBe(
+      false,
+    );
+    expect(harvestStatusUnavailableForCategory({ category: 'other', harvestStatus: 'growing' })).toBe(
+      false,
+    );
+    expect(harvestStatusUnavailableForCategory({ category: 'seeds', harvestStatus: null })).toBe(false);
+  });
+
+  it('rejects a new pair on create', () => {
+    expect(
+      harvestStatusCategoryConflict({ next: { category: 'packaging', harvestStatus: 'growing' } }),
+    ).toBe(true);
+  });
+
+  it('rejects moving a growing listing into a supply category', () => {
+    expect(
+      harvestStatusCategoryConflict({
+        next: { category: 'seeds', harvestStatus: 'growing' },
+        previous: { category: 'vegetables', harvestStatus: 'growing' },
+      }),
+    ).toBe(true);
+  });
+
+  it('rejects choosing growing on a supply listing that had no status', () => {
+    expect(
+      harvestStatusCategoryConflict({
+        next: { category: 'seeds', harvestStatus: 'growing' },
+        previous: { category: 'seeds', harvestStatus: null },
+      }),
+    ).toBe(true);
+  });
+
+  it('keeps an existing unchanged pair editable', () => {
+    expect(
+      harvestStatusCategoryConflict({
+        next: { category: 'seeds', harvestStatus: 'growing' },
+        previous: { category: 'seeds', harvestStatus: 'growing' },
+      }),
+    ).toBe(false);
+  });
+
+  it('allows fixing the status or leaving supplies', () => {
+    expect(
+      harvestStatusCategoryConflict({
+        next: { category: 'seeds', harvestStatus: 'available' },
+        previous: { category: 'seeds', harvestStatus: 'growing' },
+      }),
+    ).toBe(false);
+    expect(
+      harvestStatusCategoryConflict({
+        next: { category: 'vegetables', harvestStatus: 'growing' },
+        previous: { category: 'seeds', harvestStatus: 'growing' },
+      }),
+    ).toBe(false);
   });
 });
 

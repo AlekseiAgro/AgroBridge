@@ -946,7 +946,8 @@
     "categoryGuideEmpty": "Choose a category to see what belongs in it.",
     "categoryLegacyNotice": "This listing uses an earlier category that is no longer offered. It stays visible as it is. Choose a current category when you next update it.",
     "unitsRecommended": "Recommended for this category",
-    "unitsOther": "Other units"
+    "unitsOther": "Other units",
+    "harvestStatusUnavailable": "“{status}” is not available for {category}. Choose another status."
   },
   "rfq": {
     "requestTitle": "Request a quote",

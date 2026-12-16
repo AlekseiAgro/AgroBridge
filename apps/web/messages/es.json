@@ -946,7 +946,8 @@
     "categoryGuideEmpty": "Elige una categoría para ver qué incluye.",
     "categoryLegacyNotice": "Este anuncio usa una categoría anterior que ya no está disponible. Sigue visible tal como está. Elige una categoría actual en tu próxima actualización.",
     "unitsRecommended": "Recomendadas para esta categoría",
-    "unitsOther": "Otras unidades"
+    "unitsOther": "Otras unidades",
+    "harvestStatusUnavailable": "«{status}» no está disponible para {category}. Elige otro estado."
   },
   "rfq": {
     "requestTitle": "Solicitar cotización",

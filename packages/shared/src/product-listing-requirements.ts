@@ -1,6 +1,10 @@
 import { isPriceCurrency } from './currency';
 import { isProductCategory, isProductUnit } from './catalog';
-import { isHarvestStatusAllowedForCategory } from './harvest';
+import {
+  harvestStatusesForCategory,
+  isHarvestStatus,
+  isHarvestStatusAllowedForCategory,
+} from './harvest';
 import { isInternalDraftProductTitle } from './product-titles';
 
 /** Minimal existing fields a published catalog listing must have. */
@@ -125,6 +129,49 @@ export function publishedListingIssues(args: {
   return nextIssues.filter((issue) => !previousIssues.has(issue));
 }
 
-export function publishedListingIncompleteMessage(issues: ListingRequiredField[]): string {
+/** Set, known, but not offered for the category (e.g. `growing` on a supply). */
+export function harvestStatusUnavailableForCategory(product: ListingFields): boolean {
+  const status = product.harvestStatus;
+  return Boolean(
+    status &&
+    isHarvestStatus(status) &&
+    !isHarvestStatusAllowedForCategory(status, product.category),
+  );
+}
+
+/**
+ * True when a save would newly pair a status with a category that does not
+ * offer it. Rows that already hold such a pair stay editable until the seller
+ * touches the category or the status.
+ */
+export function harvestStatusCategoryConflict(args: {
+  next: ListingFields;
+  previous?: ListingFields;
+}): boolean {
+  if (!harvestStatusUnavailableForCategory(args.next)) return false;
+  if (!args.previous) return true;
+  return (
+    (args.next.category ?? null) !== (args.previous.category ?? null) ||
+    (args.next.harvestStatus ?? null) !== (args.previous.harvestStatus ?? null)
+  );
+}
+
+export function harvestStatusUnavailableMessage(product: ListingFields): string {
+  return `harvestStatus ${product.harvestStatus} is not available for category ${
+    product.category ?? 'none'
+  }. Choose one of: ${harvestStatusesForCategory(product.category).join(', ')}`;
+}
+
+export function publishedListingIncompleteMessage(
+  issues: ListingRequiredField[],
+  next?: ListingFields,
+): string {
+  if (next && issues.includes('harvestStatus') && harvestStatusUnavailableForCategory(next)) {
+    const missing = issues.filter((issue) => issue !== 'harvestStatus');
+    const unavailable = harvestStatusUnavailableMessage(next);
+    return missing.length > 0
+      ? `${publishedListingIncompleteMessage(missing)}. ${unavailable}`
+      : unavailable;
+  }
   return `${PUBLISHED_LISTING_INCOMPLETE_MESSAGE}. Missing: ${issues.join(', ')}`;
 }

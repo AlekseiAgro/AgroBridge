@@ -1472,6 +1472,97 @@ describe('ProductsService', () => {
     expect(prisma.product.update).not.toHaveBeenCalled();
   });
 
+  const UNAVAILABLE = 'harvestStatus growing is not available for category seeds';
+
+  it('explains an unavailable status instead of reporting it missing', async () => {
+    prisma.product.findUnique.mockResolvedValue(
+      productRow({ ...completeListing, category: 'seeds', harvestStatus: 'growing' }),
+    );
+    const error = await service
+      .update(farmer, 'p1', { isPublished: true } as never)
+      .catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(BadRequestException);
+    expect((error as Error).message).toContain(UNAVAILABLE);
+    expect((error as Error).message).not.toContain('Missing');
+  });
+
+  it('rejects moving a growing live listing into a supply category', async () => {
+    prisma.product.findUnique.mockResolvedValue(
+      productRow({
+        ...completeListing,
+        category: 'vegetables',
+        harvestStatus: 'growing',
+        isPublished: true,
+        moderationStatus: 'approved',
+      }),
+    );
+    await expect(service.update(farmer, 'p1', { category: 'seeds' } as never)).rejects.toThrow(
+      UNAVAILABLE,
+    );
+    expect(prisma.product.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects the same move on a draft', async () => {
+    prisma.product.findUnique.mockResolvedValue(
+      productRow({ ...completeListing, category: 'vegetables', harvestStatus: 'growing' }),
+    );
+    await expect(service.update(farmer, 'p1', { category: 'seeds' } as never)).rejects.toThrow(
+      UNAVAILABLE,
+    );
+    expect(prisma.product.update).not.toHaveBeenCalled();
+  });
+
+  it('does not let a live listing without a status pick growing for a supply', async () => {
+    const { harvestStatus: _status, ...withoutStatus } = completeListing;
+    prisma.product.findUnique.mockResolvedValue(
+      productRow({
+        ...withoutStatus,
+        category: 'seeds',
+        isPublished: true,
+        moderationStatus: 'approved',
+      }),
+    );
+    await expect(
+      service.update(farmer, 'p1', { harvestStatus: 'growing', isPublished: true } as never),
+    ).rejects.toThrow(UNAVAILABLE);
+    expect(prisma.product.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects creating a supply listing as growing, even as a draft', async () => {
+    prisma.farm.findUnique.mockResolvedValue(null);
+    await expect(
+      service.create(farmer, {
+        ...completeListing,
+        category: 'seeds',
+        harvestStatus: 'growing',
+        isPublished: false,
+      } as never),
+    ).rejects.toThrow(UNAVAILABLE);
+    expect(prisma.product.create).not.toHaveBeenCalled();
+  });
+
+  it('keeps an existing supply listing marked growing editable until status or category changes', async () => {
+    const live = productRow({
+      ...completeListing,
+      category: 'seeds',
+      harvestStatus: 'growing',
+      isPublished: true,
+      moderationStatus: 'approved',
+    });
+    prisma.product.findUnique.mockResolvedValue(live);
+    prisma.product.update.mockResolvedValue(live);
+
+    await service.update(farmer, 'p1', { priceFrom: 5 } as never);
+    expect(prisma.product.update).toHaveBeenCalledTimes(1);
+
+    prisma.product.update.mockClear();
+    prisma.product.update.mockResolvedValue({ ...live, harvestStatus: 'available' });
+    await service.update(farmer, 'p1', { harvestStatus: 'available' } as never);
+    expect(prisma.product.update).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ harvestStatus: 'available' }) }),
+    );
+  });
+
   it('rejects clearing the price on a complete published listing', async () => {
     const live = productRow({
       ...completeListing,

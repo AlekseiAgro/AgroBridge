@@ -9,7 +9,9 @@ import {
   SEASON_MONTHS,
   computeProductQualityScore,
   defaultUnitForCategory,
+  harvestStatusCategoryConflict,
   harvestStatusesForCategory,
+  harvestStatusUnavailableForCategory,
   isSupplyCategory,
   listingRequirementIssues,
   publicationBlockedForMissingPhoto,
@@ -236,6 +238,13 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       : allowed;
   }, [category, harvestStatus]);
   const publishedWithoutHarvestStatus = Boolean(initial?.isPublished && !initial.harvestStatus);
+  const harvestStatusUnavailable = harvestStatusUnavailableForCategory({ category, harvestStatus });
+  const harvestStatusUnavailableText = harvestStatusUnavailable
+    ? t('harvestStatusUnavailable', {
+        status: th(`status.${harvestStatus as HarvestStatus}`),
+        category: tc(`categories.${category}`),
+      })
+    : '';
   const packagingWeights = useMemo(() => commaValues(packagingWeightsText), [packagingWeightsText]);
   const qualityScore = useMemo(
     () =>
@@ -385,6 +394,20 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       priceCurrency,
       harvestStatus: harvestStatus || null,
     };
+    if (
+      harvestStatusCategoryConflict({
+        next: nextListing,
+        previous: initial
+          ? { category: initial.category, harvestStatus: initial.harvestStatus }
+          : undefined,
+      })
+    ) {
+      setFieldIssues(['harvestStatus']);
+      setError(harvestStatusUnavailableText);
+      submitLock.current = false;
+      setPending(false);
+      return;
+    }
     const listingIssues =
       intent === 'publish'
         ? listingRequirementIssues(nextListing).filter(
@@ -423,7 +446,15 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
     }
     if (listingIssues.length > 0) {
       setFieldIssues(listingIssues);
-      setError(listingIssues.map((issue) => t(`listingErrors.${issue}`)).join(' '));
+      setError(
+        listingIssues
+          .map((issue) =>
+            issue === 'harvestStatus' && harvestStatusUnavailable
+              ? harvestStatusUnavailableText
+              : t(`listingErrors.${issue}`),
+          )
+          .join(' '),
+      );
       submitLock.current = false;
       setPending(false);
       return;
@@ -653,8 +684,13 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
             </select>
           </label>
         </div>
-        <p className="field-hint" id={harvestHintId}>
-          {publishedWithoutHarvestStatus
+        <p
+          className={harvestStatusUnavailable ? 'field-hint form-error' : 'field-hint'}
+          id={harvestHintId}
+        >
+          {harvestStatusUnavailable
+            ? harvestStatusUnavailableText
+            : publishedWithoutHarvestStatus
             ? isSupplyCategory(category)
               ? th('availabilityMissingPrompt')
               : th('statusMissingPrompt')

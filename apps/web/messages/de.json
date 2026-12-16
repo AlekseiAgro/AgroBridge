@@ -946,7 +946,8 @@
     "categoryGuideEmpty": "Wählen Sie eine Kategorie, um zu sehen, was dazugehört.",
     "categoryLegacyNotice": "Dieses Angebot verwendet eine frühere Kategorie, die nicht mehr angeboten wird. Es bleibt unverändert sichtbar. Wählen Sie bei der nächsten Aktualisierung eine aktuelle Kategorie.",
     "unitsRecommended": "Empfohlen für diese Kategorie",
-    "unitsOther": "Weitere Einheiten"
+    "unitsOther": "Weitere Einheiten",
+    "harvestStatusUnavailable": "„{status}“ ist für {category} nicht verfügbar. Bitte wählen Sie einen anderen Status."
   },
   "rfq": {
     "requestTitle": "Angebot anfragen",

@@ -27,6 +27,8 @@ import {
   publicationBlockedForMissingPhoto,
   publishedListingIncompleteMessage,
   publishedListingIssues,
+  harvestStatusCategoryConflict,
+  harvestStatusUnavailableMessage,
   type ListingFields,
   isCarrier,
   isCertificateType,
@@ -468,6 +470,9 @@ export class ProductsService {
     const incoterms = sanitizeStringArray(input.incoterms).filter(isIncoterm);
     const carriers = sanitizeStringArray(input.carriers).filter(isCarrier);
 
+    this.assertHarvestStatusFitsCategory({
+      next: { category: dto.category || null, harvestStatus: harvest.harvestStatus },
+    });
     this.assertPublishedListingFields({
       nextPublished: isPublished,
       next: {
@@ -714,11 +719,16 @@ export class ProductsService {
       moderatedById = null;
     }
 
+    const nextCategory = dto.category !== undefined ? dto.category || null : product.category;
+    this.assertHarvestStatusFitsCategory({
+      next: { category: nextCategory, harvestStatus: harvest.harvestStatus },
+      previous: { category: product.category, harvestStatus: product.harvestStatus },
+    });
     this.assertPublishedListingFields({
       nextPublished,
       next: {
         title: dto.title !== undefined ? dto.title.trim() : product.title,
-        category: dto.category !== undefined ? dto.category || null : product.category,
+        category: nextCategory,
         unit: dto.unit !== undefined ? dto.unit || null : product.unit,
         priceFrom: priceFrom !== undefined ? priceFrom : toNumberOrNull(product.priceFrom),
         priceCurrency: priceCurrency !== undefined ? priceCurrency : product.priceCurrency,
@@ -1481,7 +1491,13 @@ export class ProductsService {
   }) {
     const issues = publishedListingIssues(args);
     if (issues.length > 0) {
-      throw new BadRequestException(publishedListingIncompleteMessage(issues));
+      throw new BadRequestException(publishedListingIncompleteMessage(issues, args.next));
+    }
+  }
+
+  private assertHarvestStatusFitsCategory(args: { next: ListingFields; previous?: ListingFields }) {
+    if (harvestStatusCategoryConflict(args)) {
+      throw new BadRequestException(harvestStatusUnavailableMessage(args.next));
     }
   }
 
