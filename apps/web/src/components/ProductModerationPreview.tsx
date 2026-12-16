@@ -69,6 +69,7 @@ export async function ProductModerationPreview({ product, locale }: Props) {
             <HarvestStatusBadge
               status={product.harvestStatus}
               preorderEnabled={product.preorderEnabled}
+              category={product.category}
             />
           </h2>
           <p className="page__subtitle">
@@ -398,6 +399,7 @@ export async function ProductModerationPreview({ product, locale }: Props) {
         forecastQuantity={product.forecastQuantity}
         harvestStatus={product.harvestStatus}
         preorderEnabled={product.preorderEnabled}
+        category={product.category}
         unitLabel={unitLabel}
         seasonality={categorySeasonality(product.category)}
       />

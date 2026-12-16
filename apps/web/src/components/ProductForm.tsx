@@ -13,7 +13,6 @@ import {
   harvestStatusCategoryConflict,
   harvestStatusesForCategory,
   harvestStatusUnavailableForCategory,
-  isSupplyCategory,
   listingRequirementIssues,
   publicationBlockedForMissingPhoto,
   publishedListingIssues,
@@ -37,7 +36,11 @@ import { ProductQualityWidget } from '@/components/ProductQualityWidget';
 import { ProductStagedMedia } from '@/components/ProductStagedMedia';
 import { UnitOptions } from '@/components/UnitOptions';
 import { Link, useRouter } from '@/i18n/navigation';
-import { HARVEST_PLANNING_ID, HARVEST_STATUS_ID } from '@/lib/harvest-availability-focus';
+import {
+  HARVEST_PLANNING_ID,
+  HARVEST_STATUS_ID,
+  PREORDER_SECTION_ID,
+} from '@/lib/harvest-availability-focus';
 import { submitNewProduct } from '@/lib/submit-new-product';
 import { type StagedPhoto, type StagedVideo } from '@/lib/staged-product-media';
 
@@ -501,9 +504,9 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
             harvestStartAt: parsedHarvestStartAt,
             harvestEndAt: parsedHarvestEndAt,
             forecastQuantity,
-            preorderEnabled,
           }
         : {}),
+      preorderEnabled,
       harvestStatus: harvestStatus || null,
       isPublished:
         mode === 'create'
@@ -645,7 +648,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
         <div className="field-row">
           <label className="field">
             <span>
-              {isSupplyCategory(category) ? th('availabilityLabel') : th('statusLabel')}{' '}
+              {seasonality === 'harvest' ? th('statusLabel') : th('availabilityLabel')}{' '}
               <span className="field__required" title={t('requiredToPublish')}>
                 {t('requiredMark')}
               </span>
@@ -702,11 +705,14 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
           {harvestStatusUnavailable
             ? harvestStatusUnavailableText
             : publishedWithoutHarvestStatus
-            ? isSupplyCategory(category)
-              ? th('availabilityMissingPrompt')
-              : th('statusMissingPrompt')
+            ? seasonality === 'harvest'
+              ? th('statusMissingPrompt')
+              : th('availabilityMissingPrompt')
             : th('statusRequiredHint')}
         </p>
+        {category && seasonality === 'harvest' ? (
+          <p className="field-hint">{th('growingGuidance')}</p>
+        ) : null}
         <label className="field">
           <span>{t('variety')}</span>
           <input value={variety} onChange={(event) => setVariety(event.target.value)} />
@@ -1105,19 +1111,23 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
                   })}
                 </p>
               </label>
-
-              <label className="role-option">
-                <input
-                  type="checkbox"
-                  checked={preorderEnabled}
-                  onChange={(event) => setPreorderEnabled(event.target.checked)}
-                />
-                <span>{th('preorderEnable')}</span>
-              </label>
             </>
           ) : null}
         </fieldset>
       ) : null}
+
+      <fieldset id={PREORDER_SECTION_ID} className="field-group product-form__section">
+        <legend className="section-title">{th('preorderSection')}</legend>
+        <label className="role-option">
+          <input
+            type="checkbox"
+            checked={preorderEnabled}
+            onChange={(event) => setPreorderEnabled(event.target.checked)}
+          />
+          <span>{th('preorderAccept')}</span>
+        </label>
+        <p className="field-hint">{th('preorderHint')}</p>
+      </fieldset>
 
       {certificates ? (
         <div className="product-form__slot" onKeyDown={stopNestedEnterSubmit}>
@@ -1178,7 +1188,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
         </p>
       ) : null}
       <p className="field-hint">
-        {isSupplyCategory(category) ? t('listingRequiredHintSupply') : t('listingRequiredHint')}
+        {seasonality === 'harvest' ? t('listingRequiredHint') : t('listingRequiredHintSupply')}
       </p>
       <p className="field-hint">
         {initial?.moderationStatus === 'approved' && initial?.isPublished

@@ -1579,7 +1579,7 @@
   "harvest": {
     "title": "Piano di raccolta",
     "formTitle": "Pianificazione della raccolta",
-    "formSubtitle": "Aiuta gli acquirenti con stagionalità, volume previsto e preordini.",
+    "formSubtitle": "Aiuta gli acquirenti con stagionalità e volume previsto.",
     "plantingTitle": "Periodo di semina e impianto",
     "plantingSeason": "Mesi di semina e impianto",
     "plantingFormSubtitle": "Indica agli acquirenti in quali mesi questo materiale di propagazione è adatto alla semina o all’impianto.",
@@ -1597,8 +1597,6 @@
     "allAvailability": "Qualsiasi disponibilità",
     "preorder": "Preordine",
     "preorderYes": "Preordini accettati",
-    "preorderBadge": "Preordine",
-    "preorderEnable": "Accetta preordini prima della raccolta",
     "filterInSeason": "In stagione ora",
     "filterInPlantingSeason": "In periodo di semina ora",
     "filterPreorder": "Preordine disponibile",
@@ -1653,7 +1651,21 @@
     "availabilityLabel": "Disponibilità",
     "statusRequiredHint": "Obbligatorio per pubblicare. Indica cosa puoi offrire adesso.",
     "statusMissingPrompt": "Questo annuncio è pubblicato senza stato della raccolta. Resta online — aggiungi uno stato così gli acquirenti sanno cosa è disponibile.",
-    "availabilityMissingPrompt": "Questo annuncio è pubblicato senza indicazione di disponibilità. Resta online — aggiungi la disponibilità così gli acquirenti sanno cosa puoi fornire."
+    "availabilityMissingPrompt": "Questo annuncio è pubblicato senza indicazione di disponibilità. Resta online — aggiungi la disponibilità così gli acquirenti sanno cosa puoi fornire.",
+    "preorderLabel": {
+      "generic": "Preordine disponibile",
+      "crop": "Preordine per il prossimo raccolto",
+      "produced": "Preordine per il prossimo lotto",
+      "wine": "Preordine per la prossima annata",
+      "planting": "Prenotazione per la prossima stagione di impianto",
+      "supplies": "Preordine per la prossima consegna"
+    },
+    "preorderSection": "Preordine",
+    "preorderAccept": "Accetta preordini",
+    "preorderHint": "Gli acquirenti possono inviare richieste per forniture future, indipendentemente dalla disponibilità attuale.",
+    "growingGuidance": "Scegli «In coltivazione» solo se stai coltivando questo prodotto in questo momento.",
+    "supplyPreorderRequestSubtitle": "Indica al venditore quale volume vuoi prenotare dalle forniture future.",
+    "supplyPreorderMessagePrefix": "L’acquirente richiede un preordine su una fornitura futura."
   },
   "quality": {
     "title": "Qualità della scheda prodotto",
