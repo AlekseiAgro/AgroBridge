@@ -104,4 +104,20 @@ describe('route-preserving language switcher', () => {
     expect(css).not.toMatch(/\.language-switcher__menu \{[^}]*z-index:\s*[5-9]\d/);
     expect(css).not.toMatch(/\.language-switcher \{[^}]*z-index:\s*[5-9]\d/);
   });
+
+  it('flips the menu to open rightwards when it would cross the left viewport edge', () => {
+    const switcher = readWeb('components/LanguageSwitcher.tsx');
+    const css = readWeb('app/globals.css');
+
+    expect(switcher).toContain('onToggle={handleToggle}');
+    expect(switcher).toContain('menu.getBoundingClientRect().left < 0');
+    expect(switcher).toContain("'language-switcher language-switcher--align-start'");
+    expect(css).toContain(
+      '.language-switcher--align-start .language-switcher__menu {\n  right: auto;\n  left: 0;\n}',
+    );
+    const mobileBlock = css.indexOf('.site-header .language-switcher__option {');
+    expect(css.indexOf('.language-switcher--align-start .language-switcher__menu')).toBeGreaterThan(
+      mobileBlock,
+    );
+  });
 });

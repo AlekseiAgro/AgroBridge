@@ -1134,6 +1134,11 @@ body {
   }
 }
 
+.language-switcher--align-start .language-switcher__menu {
+  right: auto;
+  left: 0;
+}
+
 .auth-page {
   min-height: 100vh;
   padding: 1.25rem 1.25rem 3rem;

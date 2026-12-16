@@ -2,7 +2,7 @@
 
 import { LOCALE_LABELS, isLocale, type Locale } from '@agrobridge/shared';
 import { useLocale, useTranslations } from 'next-intl';
-import { Suspense } from 'react';
+import { Suspense, useRef, useState, type SyntheticEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Link, usePathname } from '@/i18n/navigation';
 import { localeSwitchHref } from '@/lib/locale-switch-href';
@@ -43,9 +43,27 @@ function LanguageSwitcherMenu({ search }: { search: string }) {
   const pathname = usePathname() || '/';
   const href = localeSwitchHref(pathname, search);
   const currentLabel = isLocale(locale) ? LOCALE_LABELS[locale] : locale.toUpperCase();
+  const menuRef = useRef<HTMLUListElement>(null);
+  const [alignStart, setAlignStart] = useState(false);
+
+  // Right-anchored by default; flips when the button sits too close to the left
+  // edge for the menu to fit (the wrapped cabinet top bar on phones).
+  function handleToggle(event: SyntheticEvent<HTMLDetailsElement>) {
+    if (!event.currentTarget.open) {
+      setAlignStart(false);
+      return;
+    }
+    const menu = menuRef.current;
+    setAlignStart(Boolean(menu && menu.getBoundingClientRect().left < 0));
+  }
 
   return (
-    <details className="language-switcher">
+    <details
+      className={
+        alignStart ? 'language-switcher language-switcher--align-start' : 'language-switcher'
+      }
+      onToggle={handleToggle}
+    >
       <summary
         className="language-switcher__button"
         aria-label={`${t('language')}: ${currentLabel}`}
@@ -55,7 +73,12 @@ function LanguageSwitcherMenu({ search }: { search: string }) {
         <span className="language-switcher__code">{locale.toUpperCase()}</span>
       </summary>
       <div className="language-switcher__panel">
-        <ul className="language-switcher__menu" role="menu" aria-label={t('language')}>
+        <ul
+          ref={menuRef}
+          className="language-switcher__menu"
+          role="menu"
+          aria-label={t('language')}
+        >
           {routing.locales.map((code) => {
             const active = code === locale;
             return (
