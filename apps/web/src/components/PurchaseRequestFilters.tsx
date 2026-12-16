@@ -1,8 +1,8 @@
 'use client';
 
-import { PRODUCT_CATEGORIES } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { FormEvent } from 'react';
+import { CategoryOptions } from '@/components/CategoryOptions';
 import { useRouter } from '@/i18n/navigation';
 
 type Props = {
@@ -37,11 +37,12 @@ export function PurchaseRequestFilters({ initialQ = '', initialCategory = '' }: 
         <span>{t('category')}</span>
         <select name="category" defaultValue={initialCategory}>
           <option value="">{tc('allCategories')}</option>
-          {PRODUCT_CATEGORIES.map((category) => (
-            <option key={category} value={category}>
-              {tc(`categories.${category}`)}
-            </option>
-          ))}
+          <CategoryOptions
+            current={initialCategory}
+            categoryLabel={(id) => tc(`categories.${id}`)}
+            groupLabel={(group) => tc(`categoryGroups.${group}`)}
+            legacyGroupLabel={tc('legacyCategoryGroup')}
+          />
         </select>
       </label>
       <button className="button button--primary" type="submit">

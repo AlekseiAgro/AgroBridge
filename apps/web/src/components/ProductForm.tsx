@@ -2,16 +2,18 @@
 
 import {
   CARRIERS,
-  HARVEST_STATUSES,
   INCOTERMS,
   PACKAGING_TYPES,
   DEFAULT_PRODUCT_CURRENCY,
   PRICE_CURRENCIES,
-  PRODUCT_CATEGORIES,
-  PRODUCT_UNITS,
   SEASON_MONTHS,
+  categorySeasonality,
   computeProductQualityScore,
   defaultUnitForCategory,
+  harvestStatusCategoryConflict,
+  harvestStatusesForCategory,
+  harvestStatusUnavailableForCategory,
+  isSupplyCategory,
   listingRequirementIssues,
   publicationBlockedForMissingPhoto,
   publishedListingIssues,
@@ -26,11 +28,14 @@ import {
 } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { FormEvent, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { CategoryGuide } from '@/components/CategoryGuide';
+import { CategoryOptions } from '@/components/CategoryOptions';
 import { HarvestAvailabilityFocus } from '@/components/HarvestAvailabilityFocus';
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown';
 import { OriginPlaceInput } from '@/components/OriginPlaceInput';
 import { ProductQualityWidget } from '@/components/ProductQualityWidget';
 import { ProductStagedMedia } from '@/components/ProductStagedMedia';
+import { UnitOptions } from '@/components/UnitOptions';
 import { Link, useRouter } from '@/i18n/navigation';
 import { HARVEST_PLANNING_ID, HARVEST_STATUS_ID } from '@/lib/harvest-availability-focus';
 import { submitNewProduct } from '@/lib/submit-new-product';
@@ -103,6 +108,8 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
   const tc = useTranslations('catalog');
   const router = useRouter();
   const descriptionNoticeId = useId();
+  const categoryGuideId = useId();
+  const harvestHintId = useId();
   const [error, setError] = useState<string | null>(null);
   const [fieldIssues, setFieldIssues] = useState<ListingRequiredField[]>([]);
   const [success, setSuccess] = useState<string | null>(null);
@@ -225,6 +232,21 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
   }
 
   const suggestedUnit = useMemo(() => defaultUnitForCategory(category) ?? '', [category]);
+  const seasonality = categorySeasonality(category);
+  const harvestStatusOptions = useMemo(() => {
+    const allowed = harvestStatusesForCategory(category);
+    return harvestStatus && !allowed.includes(harvestStatus)
+      ? [harvestStatus, ...allowed]
+      : allowed;
+  }, [category, harvestStatus]);
+  const publishedWithoutHarvestStatus = Boolean(initial?.isPublished && !initial.harvestStatus);
+  const harvestStatusUnavailable = harvestStatusUnavailableForCategory({ category, harvestStatus });
+  const harvestStatusUnavailableText = harvestStatusUnavailable
+    ? t('harvestStatusUnavailable', {
+        status: th(`status.${harvestStatus as HarvestStatus}`),
+        category: tc(`categories.${category}`),
+      })
+    : '';
   const packagingWeights = useMemo(() => commaValues(packagingWeightsText), [packagingWeightsText]);
   const qualityScore = useMemo(
     () =>
@@ -242,13 +264,16 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
             ? stagedPhotos.map(() => 'overview')
             : (initial?.images.map((image) => image.kind) ?? []),
         videoCount: mode === 'create' ? (stagedVideo ? 1 : 0) : (initial?.videos.length ?? 0),
-        hasSeasonality: seasonMonths.length > 0 || Boolean(harvestStartAt) || Boolean(harvestEndAt),
+        hasSeasonality:
+          seasonality === 'harvest'
+            ? seasonMonths.length > 0 || Boolean(harvestStartAt) || Boolean(harvestEndAt)
+            : seasonality === 'planting' && seasonMonths.length > 0,
         currentStock: numberOrNull(currentStock),
         monthlyProduction: numberOrNull(monthlyProduction),
         maxAnnualProduction: numberOrNull(maxAnnualProduction),
         minQuantity: numberOrNull(minQuantity),
         maxQuantity: numberOrNull(maxQuantity),
-        attributes: {},
+        attributes: initial?.attributes ?? {},
         packagingTypes,
         packagingWeights,
         certificateCount: initial?.certificates.length ?? 0,
@@ -294,6 +319,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       priceFrom,
       priceNegotiable,
       seasonMonths,
+      seasonality,
       title,
       variety,
     ],
@@ -372,10 +398,27 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       unit: unit || null,
       priceFrom: parsedPriceFrom,
       priceCurrency,
+      harvestStatus: harvestStatus || null,
     };
+    if (
+      harvestStatusCategoryConflict({
+        next: nextListing,
+        previous: initial
+          ? { category: initial.category, harvestStatus: initial.harvestStatus }
+          : undefined,
+      })
+    ) {
+      setFieldIssues(['harvestStatus']);
+      setError(harvestStatusUnavailableText);
+      submitLock.current = false;
+      setPending(false);
+      return;
+    }
     const listingIssues =
       intent === 'publish'
-        ? listingRequirementIssues(nextListing)
+        ? listingRequirementIssues(nextListing).filter(
+            (issue) => !(issue === 'harvestStatus' && publishedWithoutHarvestStatus),
+          )
         : publishedListingIssues({
             nextPublished: Boolean(
               initial?.isPublished && initial?.moderationStatus === 'approved',
@@ -389,6 +432,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
                   unit: initial.unit,
                   priceFrom: initial.priceFrom,
                   priceCurrency: initial.priceCurrency,
+                  harvestStatus: initial.harvestStatus,
                 }
               : undefined,
           });
@@ -408,7 +452,15 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
     }
     if (listingIssues.length > 0) {
       setFieldIssues(listingIssues);
-      setError(listingIssues.map((issue) => t(`listingErrors.${issue}`)).join(' '));
+      setError(
+        listingIssues
+          .map((issue) =>
+            issue === 'harvestStatus' && harvestStatusUnavailable
+              ? harvestStatusUnavailableText
+              : t(`listingErrors.${issue}`),
+          )
+          .join(' '),
+      );
       submitLock.current = false;
       setPending(false);
       return;
@@ -427,7 +479,8 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       maxAnnualProduction: parsedMaxAnnualProduction,
       minQuantity: parsedMinQuantity,
       maxQuantity: parsedMaxQuantity,
-      attributes: {},
+      // The form has no attribute fields; omitting them on edit keeps stored attributes.
+      ...(mode === 'create' ? { attributes: {} } : {}),
       packagingTypes,
       packagingWeights,
       palletSize: palletSize.trim(),
@@ -441,12 +494,17 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       priceCurrency,
       priceNegotiable,
       priceDependsOnVolume,
-      seasonMonths,
-      harvestStartAt: parsedHarvestStartAt,
-      harvestEndAt: parsedHarvestEndAt,
-      forecastQuantity,
+      // Fields the category does not offer are left out, so stored values stay untouched.
+      ...(seasonality !== 'none' ? { seasonMonths } : {}),
+      ...(seasonality === 'harvest'
+        ? {
+            harvestStartAt: parsedHarvestStartAt,
+            harvestEndAt: parsedHarvestEndAt,
+            forecastQuantity,
+            preorderEnabled,
+          }
+        : {}),
       harvestStatus: harvestStatus || null,
-      preorderEnabled,
       isPublished:
         mode === 'create'
           ? false
@@ -534,7 +592,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
     <div className="product-editor">
       <ProductQualityWidget score={qualityScore} compact />
       <form className="auth-form product-form" onSubmit={onSubmit}>
-      <fieldset className="field-group product-form__section">
+      <fieldset className="field-group product-form__section product-form__section--basics">
         <legend className="section-title">{t('formSections.basics')}</legend>
         <div className="field-row">
           <label className="field">
@@ -565,6 +623,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
               name="category"
               aria-required="true"
               aria-invalid={fieldIssues.includes('category')}
+              aria-describedby={categoryGuideId}
               value={category}
               onChange={(event) => {
                 const nextCategory = event.target.value;
@@ -572,19 +631,40 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
                 if (!unitTouched) setUnit(defaultUnitForCategory(nextCategory) ?? '');
               }}
             >
-              <option value="">{tc('allCategories')}</option>
-              {PRODUCT_CATEGORIES.map((value) => (
-                <option key={value} value={value}>
-                  {tc(`categories.${value}`)}
-                </option>
-              ))}
+              <option value="">{t('categoryPlaceholder')}</option>
+              <CategoryOptions
+                current={category}
+                categoryLabel={(id) => tc(`categories.${id}`)}
+                groupLabel={(group) => tc(`categoryGroups.${group}`)}
+                legacyGroupLabel={tc('legacyCategoryGroup')}
+              />
             </select>
           </label>
         </div>
+        <CategoryGuide id={categoryGuideId} category={category} />
         <div className="field-row">
           <label className="field">
-            <span>{t('variety')}</span>
-            <input value={variety} onChange={(event) => setVariety(event.target.value)} />
+            <span>
+              {isSupplyCategory(category) ? th('availabilityLabel') : th('statusLabel')}{' '}
+              <span className="field__required" title={t('requiredToPublish')}>
+                {t('requiredMark')}
+              </span>
+            </span>
+            <select
+              id={HARVEST_STATUS_ID}
+              aria-required="true"
+              aria-invalid={fieldIssues.includes('harvestStatus')}
+              aria-describedby={harvestHintId}
+              value={harvestStatus}
+              onChange={(event) => setHarvestStatus(event.target.value as HarvestStatus | '')}
+            >
+              <option value="">{th('statusUnset')}</option>
+              {harvestStatusOptions.map((status) => (
+                <option key={status} value={status}>
+                  {th(`status.${status}`)}
+                </option>
+              ))}
+            </select>
           </label>
           <label className="field">
             <span>
@@ -604,15 +684,33 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
               }}
             >
               <option value="">{t('noUnit')}</option>
-              {PRODUCT_UNITS.map((value) => (
-                <option key={value} value={value}>
-                  {t(`units.${value}`)}
-                  {suggestedUnit === value ? ` (${t('unitSuggested')})` : ''}
-                </option>
-              ))}
+              <UnitOptions
+                category={category}
+                unitLabel={(value) => t(`units.${value}`)}
+                recommendedLabel={t('unitsRecommended')}
+                otherLabel={t('unitsOther')}
+                suggestedUnit={suggestedUnit}
+                suggestedSuffix={t('unitSuggested')}
+              />
             </select>
           </label>
         </div>
+        <p
+          className={harvestStatusUnavailable ? 'field-hint form-error' : 'field-hint'}
+          id={harvestHintId}
+        >
+          {harvestStatusUnavailable
+            ? harvestStatusUnavailableText
+            : publishedWithoutHarvestStatus
+            ? isSupplyCategory(category)
+              ? th('availabilityMissingPrompt')
+              : th('statusMissingPrompt')
+            : th('statusRequiredHint')}
+        </p>
+        <label className="field">
+          <span>{t('variety')}</span>
+          <input value={variety} onChange={(event) => setVariety(event.target.value)} />
+        </label>
         <div className="field-row">
           <label className="field">
             <span>{t('country')}</span>
@@ -906,126 +1004,120 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
         ) : null}
       </fieldset>
 
-      <fieldset id={HARVEST_PLANNING_ID} className="field-group harvest-form product-form__section">
-        <legend className="section-title">{th('formTitle')}</legend>
-        {mode === 'edit' ? <HarvestAvailabilityFocus /> : null}
-        <p className="page__subtitle">{th('formSubtitle')}</p>
-
-        <div className="season-months">
-          <MultiSelectDropdown
-            label={th('seasonality')}
-            options={SEASON_MONTHS.map((month) => ({
-              value: month,
-              label: th(`months.${month}`),
-            }))}
-            values={seasonMonths}
-            onChange={setSeasonMonthsSorted}
-            placeholder={t('multiSelectPlaceholder')}
-            selectedSummary={
-              seasonMonths.length
-                ? t('multiSelectSelected', {
-                    count: seasonMonths.length,
-                    values: seasonMonths.map((month) => th(`months.${month}`)).join(', '),
-                  })
-                : t('multiSelectPlaceholder')
-            }
-          />
-          <div className="season-months__actions">
-            <button
-              type="button"
-              className="button button--ghost product-form__quick-button"
-              onClick={selectAllMonths}
-            >
-              {th('selectAllMonths')}
-            </button>
-            <button
-              type="button"
-              className="button button--ghost product-form__quick-button"
-              onClick={clearMonths}
-              disabled={seasonMonths.length === 0}
-            >
-              {th('clearMonths')}
-            </button>
-          </div>
-        </div>
-
-        <div className="field-row">
-          <label className="field">
-            <span>{th('startDate')}</span>
-            <input
-              name="harvestStartAt"
-              type="date"
-              value={harvestStartAt}
-              onChange={(event) => setHarvestStartAt(event.target.value)}
-            />
-          </label>
-          <label className="field">
-            <span>{th('endDate')}</span>
-            <input
-              name="harvestEndAt"
-              type="date"
-              value={harvestEndAt}
-              onChange={(event) => setHarvestEndAt(event.target.value)}
-            />
-          </label>
-        </div>
-
-        <label className="field">
-          <span>{th('forecast')}</span>
-          <div className="field-with-suffix">
-            <input
-              name="forecastQuantity"
-              type="number"
-              min={0.01}
-              step="0.01"
-              inputMode="decimal"
-              placeholder={th('forecastPlaceholder')}
-              defaultValue={initial?.forecastQuantity ?? ''}
-            />
-            <span className="field-with-suffix__unit" aria-hidden={!(unit || suggestedUnit)}>
-              {unit
-                ? t(`units.${unit as ProductUnit}`)
-                : suggestedUnit
-                  ? t(`units.${suggestedUnit as ProductUnit}`)
-                  : '—'}
-            </span>
-          </div>
-          <p className="field-hint">
-            {th('forecastUnitHint', {
-              unit: unit
-                ? t(`units.${unit as ProductUnit}`)
-                : suggestedUnit
-                  ? t(`units.${suggestedUnit as ProductUnit}`)
-                  : t('noUnit'),
-            })}
+      {mode === 'edit' ? <HarvestAvailabilityFocus /> : null}
+      {seasonality !== 'none' ? (
+        <fieldset id={HARVEST_PLANNING_ID} className="field-group harvest-form product-form__section">
+          <legend className="section-title">
+            {seasonality === 'planting' ? th('plantingTitle') : th('formTitle')}
+          </legend>
+          <p className="page__subtitle">
+            {seasonality === 'planting' ? th('plantingFormSubtitle') : th('formSubtitle')}
           </p>
-        </label>
 
-        <label className="field">
-          <span>{th('statusLabel')}</span>
-          <select
-            id={HARVEST_STATUS_ID}
-            value={harvestStatus}
-            onChange={(event) => setHarvestStatus(event.target.value as HarvestStatus | '')}
-          >
-            <option value="">{th('statusUnset')}</option>
-            {HARVEST_STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {th(`status.${status}`)}
-              </option>
-            ))}
-          </select>
-        </label>
+          <div className="season-months">
+            <MultiSelectDropdown
+              label={seasonality === 'planting' ? th('plantingSeason') : th('seasonality')}
+              options={SEASON_MONTHS.map((month) => ({
+                value: month,
+                label: th(`months.${month}`),
+              }))}
+              values={seasonMonths}
+              onChange={setSeasonMonthsSorted}
+              placeholder={t('multiSelectPlaceholder')}
+              selectedSummary={
+                seasonMonths.length
+                  ? t('multiSelectSelected', {
+                      count: seasonMonths.length,
+                      values: seasonMonths.map((month) => th(`months.${month}`)).join(', '),
+                    })
+                  : t('multiSelectPlaceholder')
+              }
+            />
+            <div className="season-months__actions">
+              <button
+                type="button"
+                className="button button--ghost product-form__quick-button"
+                onClick={selectAllMonths}
+              >
+                {th('selectAllMonths')}
+              </button>
+              <button
+                type="button"
+                className="button button--ghost product-form__quick-button"
+                onClick={clearMonths}
+                disabled={seasonMonths.length === 0}
+              >
+                {th('clearMonths')}
+              </button>
+            </div>
+          </div>
 
-        <label className="role-option">
-          <input
-            type="checkbox"
-            checked={preorderEnabled}
-            onChange={(event) => setPreorderEnabled(event.target.checked)}
-          />
-          <span>{th('preorderEnable')}</span>
-        </label>
-      </fieldset>
+          {seasonality === 'harvest' ? (
+            <>
+              <div className="field-row">
+                <label className="field">
+                  <span>{th('startDate')}</span>
+                  <input
+                    name="harvestStartAt"
+                    type="date"
+                    value={harvestStartAt}
+                    onChange={(event) => setHarvestStartAt(event.target.value)}
+                  />
+                </label>
+                <label className="field">
+                  <span>{th('endDate')}</span>
+                  <input
+                    name="harvestEndAt"
+                    type="date"
+                    value={harvestEndAt}
+                    onChange={(event) => setHarvestEndAt(event.target.value)}
+                  />
+                </label>
+              </div>
+
+              <label className="field">
+                <span>{th('forecast')}</span>
+                <div className="field-with-suffix">
+                  <input
+                    name="forecastQuantity"
+                    type="number"
+                    min={0.01}
+                    step="0.01"
+                    inputMode="decimal"
+                    placeholder={th('forecastPlaceholder')}
+                    defaultValue={initial?.forecastQuantity ?? ''}
+                  />
+                  <span className="field-with-suffix__unit" aria-hidden={!(unit || suggestedUnit)}>
+                    {unit
+                      ? t(`units.${unit as ProductUnit}`)
+                      : suggestedUnit
+                        ? t(`units.${suggestedUnit as ProductUnit}`)
+                        : '—'}
+                  </span>
+                </div>
+                <p className="field-hint">
+                  {th('forecastUnitHint', {
+                    unit: unit
+                      ? t(`units.${unit as ProductUnit}`)
+                      : suggestedUnit
+                        ? t(`units.${suggestedUnit as ProductUnit}`)
+                        : t('noUnit'),
+                  })}
+                </p>
+              </label>
+
+              <label className="role-option">
+                <input
+                  type="checkbox"
+                  checked={preorderEnabled}
+                  onChange={(event) => setPreorderEnabled(event.target.checked)}
+                />
+                <span>{th('preorderEnable')}</span>
+              </label>
+            </>
+          ) : null}
+        </fieldset>
+      ) : null}
 
       {certificates ? (
         <div className="product-form__slot" onKeyDown={stopNestedEnterSubmit}>
@@ -1085,7 +1177,9 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
           <Link href={`/dashboard/products/${createdProductId}/edit`}>{t('continueDraft')}</Link>
         </p>
       ) : null}
-      <p className="field-hint">{t('listingRequiredHint')}</p>
+      <p className="field-hint">
+        {isSupplyCategory(category) ? t('listingRequiredHintSupply') : t('listingRequiredHint')}
+      </p>
       <p className="field-hint">
         {initial?.moderationStatus === 'approved' && initial?.isPublished
           ? t('publishLiveHint')

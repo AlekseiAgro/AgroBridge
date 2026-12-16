@@ -87,6 +87,10 @@ const en: Record<EmailTemplateKey, EmailTemplate> = {
     subject: "Harvest update: {{productTitle}} is {{statusLabel}}",
     text: "Hello {{name}},\n\n{{productTitle}} from {{farmName}} is now {{statusLabel}}.\n\nView listing: {{link}}\n\nManage watches from the product page.\n\n— AgroBridge",
   },
+  supplyAvailable: {
+    subject: "Availability update: {{productTitle}} is {{statusLabel}}",
+    text: "Hello {{name}},\n\n{{productTitle}} from {{farmName}} is now {{statusLabel}}.\n\nView listing: {{link}}\n\nManage watches from the product page.\n\n— AgroBridge",
+  },
   harvestPreorderOpen: {
     subject: "Pre-orders open: {{productTitle}}",
     text: "Hello {{name}},\n\n{{farmName}} opened pre-orders for {{productTitle}}.\n\nView listing: {{link}}\n\n— AgroBridge",
@@ -201,6 +205,10 @@ const ru: Record<EmailTemplateKey, EmailTemplate> = {
   },
   harvestAvailable: {
     subject: "Урожай: {{productTitle}} — {{statusLabel}}",
+    text: "Здравствуйте, {{name}}!\n\n{{productTitle}} от {{farmName}} теперь в статусе «{{statusLabel}}».\n\nОткрыть объявление: {{link}}\n\n— AgroBridge",
+  },
+  supplyAvailable: {
+    subject: "Наличие: {{productTitle}} — {{statusLabel}}",
     text: "Здравствуйте, {{name}}!\n\n{{productTitle}} от {{farmName}} теперь в статусе «{{statusLabel}}».\n\nОткрыть объявление: {{link}}\n\n— AgroBridge",
   },
   harvestPreorderOpen: {
@@ -319,6 +327,10 @@ const de: Record<EmailTemplateKey, EmailTemplate> = {
     subject: "Ernte-Update: {{productTitle}} ist {{statusLabel}}",
     text: "Hallo {{name}},\n\n{{productTitle}} von {{farmName}} ist jetzt {{statusLabel}}.\n\nAngebot ansehen: {{link}}\n\n— AgroBridge",
   },
+  supplyAvailable: {
+    subject: "Verfügbarkeit: {{productTitle}} ist {{statusLabel}}",
+    text: "Hallo {{name}},\n\n{{productTitle}} von {{farmName}} ist jetzt {{statusLabel}}.\n\nAngebot ansehen: {{link}}\n\n— AgroBridge",
+  },
   harvestPreorderOpen: {
     subject: "Vorbestellungen offen: {{productTitle}}",
     text: "Hallo {{name}},\n\n{{farmName}} hat Vorbestellungen für {{productTitle}} geöffnet.\n\nAngebot ansehen: {{link}}\n\n— AgroBridge",
@@ -433,6 +445,10 @@ const fr: Record<EmailTemplateKey, EmailTemplate> = {
   },
   harvestAvailable: {
     subject: "Récolte : {{productTitle}} est {{statusLabel}}",
+    text: "Bonjour {{name}},\n\n{{productTitle}} de {{farmName}} est maintenant {{statusLabel}}.\n\nVoir l'annonce : {{link}}\n\n— AgroBridge",
+  },
+  supplyAvailable: {
+    subject: "Disponibilité : {{productTitle}} est {{statusLabel}}",
     text: "Bonjour {{name}},\n\n{{productTitle}} de {{farmName}} est maintenant {{statusLabel}}.\n\nVoir l'annonce : {{link}}\n\n— AgroBridge",
   },
   harvestPreorderOpen: {
@@ -551,6 +567,10 @@ const it: Record<EmailTemplateKey, EmailTemplate> = {
     subject: "Raccolto: {{productTitle}} è {{statusLabel}}",
     text: "Ciao {{name}},\n\n{{productTitle}} di {{farmName}} è ora {{statusLabel}}.\n\nVedi l'annuncio: {{link}}\n\n— AgroBridge",
   },
+  supplyAvailable: {
+    subject: "Disponibilità: {{productTitle}} è {{statusLabel}}",
+    text: "Ciao {{name}},\n\n{{productTitle}} di {{farmName}} è ora {{statusLabel}}.\n\nVedi l'annuncio: {{link}}\n\n— AgroBridge",
+  },
   harvestPreorderOpen: {
     subject: "Preordini aperti: {{productTitle}}",
     text: "Ciao {{name}},\n\n{{farmName}} ha aperto i preordini per {{productTitle}}.\n\nVedi l'annuncio: {{link}}\n\n— AgroBridge",
@@ -667,6 +687,10 @@ const es: Record<EmailTemplateKey, EmailTemplate> = {
     subject: "Cosecha: {{productTitle}} está {{statusLabel}}",
     text: "Hola {{name}},\n\n{{productTitle}} de {{farmName}} ahora está {{statusLabel}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
   },
+  supplyAvailable: {
+    subject: "Disponibilidad: {{productTitle}} está {{statusLabel}}",
+    text: "Hola {{name}},\n\n{{productTitle}} de {{farmName}} ahora está {{statusLabel}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
+  },
   harvestPreorderOpen: {
     subject: "Preventa abierta: {{productTitle}}",
     text: "Hola {{name}},\n\n{{farmName}} abrió la preventa de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
@@ -781,6 +805,10 @@ const ka: Record<EmailTemplateKey, EmailTemplate> = {
   },
   harvestAvailable: {
     subject: "მოსავალი: {{productTitle}} — {{statusLabel}}",
+    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-ის {{productTitle}} ახლა {{statusLabel}} სტატუსშია.\n\nნახვა: {{link}}\n\n— AgroBridge",
+  },
+  supplyAvailable: {
+    subject: "ხელმისაწვდომობა: {{productTitle}} — {{statusLabel}}",
     text: "გამარჯობა, {{name}}!\n\n{{farmName}}-ის {{productTitle}} ახლა {{statusLabel}} სტატუსშია.\n\nნახვა: {{link}}\n\n— AgroBridge",
   },
   harvestPreorderOpen: {

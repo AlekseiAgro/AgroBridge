@@ -81,7 +81,9 @@ describe('My Products availability card', () => {
     expect(actions).toContain("method: 'PATCH'");
     expect(actions).toContain('`/api/products/${productId}`');
     expect(actions).toContain("JSON.stringify({ harvestStatus: 'soldOut' })");
-    expect(actions).toContain("t('markSoldOutConfirm')");
+    expect(actions).toContain(
+      "t(supply ? 'markSoldOutConfirmSupply' : 'markSoldOutConfirm')",
+    );
     expect(actions).toContain('window.confirm');
     expect(actions).not.toContain('currentStock');
     expect(actions).not.toContain("method: 'POST'");
@@ -106,6 +108,7 @@ describe('My Products availability locales', () => {
     'product.moreActions',
     'product.markSoldOut',
     'product.markSoldOutConfirm',
+    'product.markSoldOutConfirmSupply',
   ] as const;
 
   it('keeps English as the canonical source', () => {

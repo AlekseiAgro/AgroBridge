@@ -15,6 +15,7 @@ import {
   PRODUCT_VIDEO_MAX_COUNT,
   PRODUCT_VIDEO_MIME_TYPES,
   canTrade,
+  categoryMatchIds,
   catalogTextMatches,
   completedTranslationSearchParts,
   detectCatalogSourceLocale,
@@ -26,6 +27,14 @@ import {
   publicationBlockedForMissingPhoto,
   publishedListingIncompleteMessage,
   publishedListingIssues,
+  harvestStatusCategoryConflict,
+  harvestStatusUnavailableMessage,
+  harvestPlanCategoryConflicts,
+  harvestPlanUnavailableMessage,
+  hasHarvestPlanning,
+  hasSeasonMonths,
+  SELECTABLE_PRODUCT_CATEGORIES,
+  type HarvestPlanFields,
   type ListingFields,
   isCarrier,
   isCertificateType,
@@ -36,6 +45,7 @@ import {
   isPriceCurrency,
   isProductImageKind,
   isProductImageMimeType,
+  isSelectableProductCategory,
   normalizeSeasonMonths,
   type HarvestWatchItem,
   type Locale,
@@ -160,6 +170,17 @@ type ProductWithOwnerAndImages = Prisma.ProductGetPayload<{
   include: typeof productDetailInclude;
 }>;
 
+/** Categories whose listings never show pre-orders or a harvest window. */
+const NO_HARVEST_PLAN_CATEGORIES = SELECTABLE_PRODUCT_CATEGORIES.filter(
+  (id) => !hasHarvestPlanning(id),
+);
+/** Categories whose listings never show season months. */
+const NO_SEASON_CATEGORIES = SELECTABLE_PRODUCT_CATEGORIES.filter((id) => !hasSeasonMonths(id));
+
+function categoryOutside(ids: readonly string[]): Prisma.ProductWhereInput {
+  return { OR: [{ category: null }, { category: { notIn: [...ids] } }] };
+}
+
 @Injectable()
 export class ProductsService {
   constructor(
@@ -189,10 +210,15 @@ export class ProductsService {
     const and: Prisma.ProductWhereInput[] = [];
 
     if (category) {
-      if (enabledCategories && !enabledCategories.includes(category)) {
+      const matchIds = categoryMatchIds(category).filter(
+        (id) => !enabledCategories || enabledCategories.includes(id),
+      );
+      if (matchIds.length === 0) {
         and.push({ id: '__none__' });
       } else {
-        and.push({ category });
+        and.push(
+          matchIds.length === 1 ? { category: matchIds[0] } : { category: { in: matchIds } },
+        );
       }
     } else if (enabledCategories) {
       and.push({
@@ -227,11 +253,14 @@ export class ProductsService {
     }
 
     if (preorder) {
-      and.push({ preorderEnabled: true });
+      and.push({ preorderEnabled: true }, categoryOutside(NO_HARVEST_PLAN_CATEGORIES));
     }
 
     if (inSeason) {
-      and.push({ seasonMonths: { has: new Date().getUTCMonth() + 1 } });
+      and.push(
+        { seasonMonths: { has: new Date().getUTCMonth() + 1 } },
+        categoryOutside(NO_SEASON_CATEGORIES),
+      );
     }
 
     const where = publicProductWhereAnd(and);
@@ -316,6 +345,7 @@ export class ProductsService {
               title: true,
               isPublished: true,
               moderationStatus: true,
+              category: true,
               harvestStatus: true,
               preorderEnabled: true,
               ownerUserId: true,
@@ -350,7 +380,8 @@ export class ProductsService {
           watch.product.harvestStatus && isHarvestStatus(watch.product.harvestStatus)
             ? watch.product.harvestStatus
             : null,
-        preorderEnabled: watch.product.preorderEnabled,
+        preorderEnabled:
+          watch.product.preorderEnabled && hasHarvestPlanning(watch.product.category),
         createdAt: watch.createdAt.toISOString(),
         imageUrl: watch.product.images[0]?.url ?? null,
         owner: {
@@ -461,6 +492,10 @@ export class ProductsService {
     const incoterms = sanitizeStringArray(input.incoterms).filter(isIncoterm);
     const carriers = sanitizeStringArray(input.carriers).filter(isCarrier);
 
+    this.assertHarvestStatusFitsCategory({
+      next: { category: dto.category || null, harvestStatus: harvest.harvestStatus },
+    });
+    this.assertHarvestPlanFitsCategory({ category: dto.category || null, next: harvest });
     this.assertPublishedListingFields({
       nextPublished: isPublished,
       next: {
@@ -469,6 +504,7 @@ export class ProductsService {
         unit: dto.unit || null,
         priceFrom: this.normalizeNullableNumber(input.priceFrom),
         priceCurrency: this.normalizePriceCurrency(input.priceCurrency),
+        harvestStatus: harvest.harvestStatus,
       },
     });
     await this.assertPublicationPhoto({ nextPublished: isPublished });
@@ -543,6 +579,7 @@ export class ProductsService {
     const input = dto;
 
     const nextPublished = dto.isPublished ?? product.isPublished;
+    this.assertCategoryChange(dto.category, product.category);
     const nextMin =
       dto.minQuantity === undefined ? toNumberOrNull(product.minQuantity) : dto.minQuantity;
     const nextMax =
@@ -705,14 +742,31 @@ export class ProductsService {
       moderatedById = null;
     }
 
+    const nextCategory = dto.category !== undefined ? dto.category || null : product.category;
+    this.assertHarvestStatusFitsCategory({
+      next: { category: nextCategory, harvestStatus: harvest.harvestStatus },
+      previous: { category: product.category, harvestStatus: product.harvestStatus },
+    });
+    this.assertHarvestPlanFitsCategory({
+      category: nextCategory,
+      next: harvest,
+      previous: {
+        seasonMonths: product.seasonMonths,
+        harvestStartAt: product.harvestStartAt,
+        harvestEndAt: product.harvestEndAt,
+        forecastQuantity: toNumberOrNull(product.forecastQuantity),
+        preorderEnabled: product.preorderEnabled,
+      },
+    });
     this.assertPublishedListingFields({
       nextPublished,
       next: {
         title: dto.title !== undefined ? dto.title.trim() : product.title,
-        category: dto.category !== undefined ? dto.category || null : product.category,
+        category: nextCategory,
         unit: dto.unit !== undefined ? dto.unit || null : product.unit,
         priceFrom: priceFrom !== undefined ? priceFrom : toNumberOrNull(product.priceFrom),
         priceCurrency: priceCurrency !== undefined ? priceCurrency : product.priceCurrency,
+        harvestStatus: harvest.harvestStatus,
       },
       previousPublished: product.isPublished,
       previous: {
@@ -721,6 +775,7 @@ export class ProductsService {
         unit: product.unit,
         priceFrom: toNumberOrNull(product.priceFrom),
         priceCurrency: product.priceCurrency,
+        harvestStatus: product.harvestStatus,
       },
     });
     await this.assertPublicationPhoto({
@@ -1454,6 +1509,14 @@ export class ProductsService {
     }
   }
 
+  /** Legacy ids stay valid on rows that already hold them but cannot be newly chosen. */
+  private assertCategoryChange(next: string | undefined, current: string | null) {
+    if (!next || next === current) return;
+    if (!isSelectableProductCategory(next)) {
+      throw new BadRequestException('category is invalid');
+    }
+  }
+
   private assertPublishedListingFields(args: {
     nextPublished: boolean;
     next: ListingFields;
@@ -1462,7 +1525,23 @@ export class ProductsService {
   }) {
     const issues = publishedListingIssues(args);
     if (issues.length > 0) {
-      throw new BadRequestException(publishedListingIncompleteMessage(issues));
+      throw new BadRequestException(publishedListingIncompleteMessage(issues, args.next));
+    }
+  }
+
+  private assertHarvestStatusFitsCategory(args: { next: ListingFields; previous?: ListingFields }) {
+    if (harvestStatusCategoryConflict(args)) {
+      throw new BadRequestException(harvestStatusUnavailableMessage(args.next));
+    }
+  }
+
+  private assertHarvestPlanFitsCategory(args: {
+    category: string | null;
+    next: HarvestPlanFields;
+    previous?: HarvestPlanFields;
+  }) {
+    if (harvestPlanCategoryConflicts(args).length > 0) {
+      throw new BadRequestException(harvestPlanUnavailableMessage(args.category));
     }
   }
 
@@ -1776,8 +1855,9 @@ export class ProductsService {
     const becameAvailable =
       statusIsSellable && (params.nextStatus !== params.previousStatus || becamePublic);
 
+    const offersPreorder = hasHarvestPlanning(params.product.category);
     const preorderOpened =
-      params.nextPreorder === true && (!params.previousPreorder || becamePublic);
+      offersPreorder && params.nextPreorder === true && (!params.previousPreorder || becamePublic);
 
     if (!becameAvailable && !preorderOpened) return;
 
@@ -1811,6 +1891,7 @@ export class ProductsService {
               productTitle: params.product.title,
               farmName: sellerLabel,
               harvestStatus: params.nextStatus ?? 'available',
+              category: params.product.category,
             });
           }
           if (preorderOpened) {

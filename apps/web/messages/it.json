@@ -234,17 +234,44 @@
       "fruits": "Frutta",
       "vegetables": "Verdura",
       "berries": "Bacche",
-      "nuts": "Noci",
-      "wine": "Vino",
-      "dairy": "Latticini",
-      "honey": "Miele",
-      "mineralWater": "Acqua minerale",
-      "spices": "Spezie",
-      "tea": "Tè",
-      "bayLeaf": "Alloro",
+      "nuts": "Frutta a guscio",
+      "grains": "Cereali",
+      "legumes": "Legumi",
+      "oilseeds": "Semi oleosi",
+      "mushrooms": "Funghi",
+      "flowers": "Fiori & piante ornamentali",
+      "spices": "Erbe & spezie",
+      "medicinalPlants": "Piante officinali & aromatiche",
       "essentialOils": "Oli essenziali",
+      "honey": "Miele & prodotti dell'alveare",
+      "dairy": "Latticini",
+      "eggs": "Uova",
+      "milledProducts": "Farine & semole",
+      "driedFruit": "Frutta essiccata",
+      "preserves": "Confetture, sottaceti & conserve",
+      "traditionalSweets": "Dolci tradizionali",
+      "vegetableOils": "Oli vegetali",
+      "juices": "Succhi & bevande",
+      "tea": "Tè",
+      "wine": "Vino",
+      "spirits": "Superalcolici & distillati",
+      "mineralWater": "Acqua minerale",
+      "fertilizers": "Fertilizzanti & nutrizione delle piante",
+      "seeds": "Sementi & materiale di propagazione",
+      "growingSubstrates": "Substrati & componenti di coltivazione",
+      "animalFeed": "Mangimi & additivi per mangimi",
+      "packaging": "Imballaggi & contenitori",
+      "agriculturalSupplies": "Materiali & consumabili agricoli",
+      "irrigation": "Sistemi di irrigazione",
+      "greenhouses": "Serre & attrezzature per serre",
+      "agriculturalMachinery": "Macchine & attrezzature agricole",
+      "gardenTools": "Attrezzi & attrezzature da giardino",
+      "processingEquipment": "Attrezzature per la trasformazione agricola",
+      "storageEquipment": "Attrezzature per lo stoccaggio agricolo",
+      "beekeepingEquipment": "Attrezzature & strumenti per apicoltura",
+      "other": "Altro",
       "organic": "Prodotti biologici",
-      "other": "Altro"
+      "bayLeaf": "Alloro"
     },
     "categoryAlts": {
       "fruits": "Mele, pesche, prugne e uva",
@@ -284,7 +311,166 @@
     "translatedAutomatically": "Tradotto automaticamente · Mostra originale",
     "showingOriginal": "Originale · {language} · Mostra traduzione",
     "translatedMark": "Tradotto",
-    "originalMark": "Originale"
+    "originalMark": "Originale",
+    "categoryGroups": {
+      "products": "Prodotti agricoli & alimenti trasformati",
+      "supplies": "Forniture & attrezzature agricole"
+    },
+    "categoryGuide": {
+      "fruits": {
+        "description": "Frutta fresca da frutteti e piantagioni. Frutta essiccata, succhi e conserve hanno categorie proprie.",
+        "examples": "Mele, pere, pesche, cachi, agrumi, uva, melograni, kiwi"
+      },
+      "vegetables": {
+        "description": "Verdura fresca, ortaggi da radice e ortaggi a foglia come lattuga e spinaci. Le erbe aromatiche da cucina (dragoncello, coriandolo, aneto, prezzemolo, basilico) rientrano in «Erbe & spezie»; le verdure sottaceto o in scatola in «Confetture, sottaceti & conserve».",
+        "examples": "Pomodori, cetrioli, patate, cipolle, peperoni, cavoli, carote, melanzane, lattuga, spinaci"
+      },
+      "berries": {
+        "description": "Bacche fresche o surgelate. Le bacche essiccate rientrano in «Frutta essiccata».",
+        "examples": "Fragole, lamponi, more, mirtilli, ribes, uva spina"
+      },
+      "nuts": {
+        "description": "Frutta a guscio, con o senza guscio. La churchkhela e altri dolci a base di noci rientrano in «Dolci tradizionali».",
+        "examples": "Nocciole, noci, mandorle, castagne, pistacchi"
+      },
+      "grains": {
+        "description": "Cereali in granella, come raccolti o puliti. Farine e semole rientrano in «Farine & semole», le miscele per mangimi in «Mangimi & additivi per mangimi».",
+        "examples": "Frumento, mais, orzo, avena, segale, riso"
+      },
+      "legumes": {
+        "description": "Fagioli secchi, piselli, lenticchie e altri legumi.",
+        "examples": "Fagioli, lenticchie, ceci, piselli secchi, fagioli mungo"
+      },
+      "oilseeds": {
+        "description": "Semi e colture destinati alla produzione di olio. Gli oli alimentari pronti rientrano in «Oli vegetali».",
+        "examples": "Semi di girasole, lino, colza, soia, sesamo"
+      },
+      "mushrooms": {
+        "description": "Funghi freschi, secchi e altri prodotti a base di funghi. Indica nei dettagli del prodotto se sono freschi o secchi.",
+        "examples": "Pleurotus, champignon, finferli, porcini, funghi secchi"
+      },
+      "flowers": {
+        "description": "Fiori recisi, fiori in vaso e piante, arbusti e alberi ornamentali per giardini e paesaggistica. Semi e bulbi da fiore e piantine di colture rientrano in «Sementi & materiale di propagazione».",
+        "examples": "Rose, crisantemi, tulipani, fiori in vaso, arbusti ornamentali, tuie e altre conifere"
+      },
+      "spices": {
+        "description": "Erbe aromatiche da cucina fresche ed essiccate, spezie, condimenti e miscele di spezie, comprese le foglie di alloro e la menta da cucina. Dragoncello, coriandolo, aneto, prezzemolo e basilico vanno qui, non in «Verdura».",
+        "examples": "Dragoncello, coriandolo fresco, aneto, prezzemolo, basilico viola, foglie di alloro, khmeli-suneli, fieno greco blu, sale svano"
+      },
+      "medicinalPlants": {
+        "description": "Piante officinali e aromatiche e materie prime vegetali coltivate e vendute per uso medicinale o erboristico, compresa la menta destinata a tale uso. Le erbe da cucina rientrano in «Erbe & spezie»; il tè pronto e gli oli essenziali hanno categorie proprie.",
+        "examples": "Camomilla, iperico, rosa canina, lavanda, menta, fiori di tiglio, salvia"
+      },
+      "essentialOils": {
+        "description": "Oli essenziali e prodotti correlati. Gli oli alimentari come l'olio di girasole o d'oliva rientrano in «Oli vegetali».",
+        "examples": "Olio di rosa, olio di lavanda, olio di menta piperita, acqua di rose (idrolato)"
+      },
+      "honey": {
+        "description": "Miele, propoli, cera d'api, polline, pappa reale e altri prodotti dell'alveare. Arnie e attrezzi rientrano in «Attrezzature & strumenti per apicoltura».",
+        "examples": "Miele di acacia, miele di castagno, miele in favo, propoli, cera d'api, polline"
+      },
+      "dairy": {
+        "description": "Latte, panna, formaggi, yogurt, kefir, burro, ricotta e altri latticini.",
+        "examples": "Suluguni, formaggio imeretino, matsoni, burro, panna, latte vaccino e di capra"
+      },
+      "eggs": {
+        "description": "Solo uova da consumo. Il pollame vivo non è ammesso.",
+        "examples": "Uova di gallina, uova di quaglia, uova di anatra, uova da allevamento all'aperto"
+      },
+      "milledProducts": {
+        "description": "Farine e semole ottenute da cereali, legumi e altre colture.",
+        "examples": "Farina di frumento, farina di mais, grano saraceno, semola, fiocchi d'avena, semola di mais"
+      },
+      "driedFruit": {
+        "description": "Frutta e bacche essiccate. La churchkhela e le paste di frutta rientrano in «Dolci tradizionali».",
+        "examples": "Cachi essiccati, albicocche secche, prugne secche, uvetta, mele essiccate, fichi secchi"
+      },
+      "preserves": {
+        "description": "Marmellate, confetture, composte e frutta sciroppata, sottaceti, frutta e verdura marinate o in scatola e altri prodotti conservati.",
+        "examples": "Confettura di fichi, confettura di noci verdi, frutta sciroppata, jonjoli marinati, salsa tkemali, cetrioli sottaceto, pomodori in scatola"
+      },
+      "traditionalSweets": {
+        "description": "Churchkhela, gozinaki, tklapi (pasta di frutta), rotoli di frutta e altri dolci e prodotti di confetteria tradizionali a base di frutta, frutta a guscio, miele e altri ingredienti naturali. La confettura rientra in «Confetture, sottaceti & conserve», la frutta semplicemente essiccata in «Frutta essiccata».",
+        "examples": "Churchkhela, tklapi (pasta di frutta), pelamushi, gozinaki, noci nel miele"
+      },
+      "vegetableOils": {
+        "description": "Oli vegetali alimentari come l'olio di girasole, d'oliva, di noce e di lino. Gli oli essenziali hanno una categoria propria.",
+        "examples": "Olio di girasole, olio d'oliva, olio di noce, olio di lino, olio di semi di zucca"
+      },
+      "juices": {
+        "description": "Succhi di frutta, bacche e verdura, nettari, bevande analcoliche naturali, sciroppi e concentrati. Vino, superalcolici e acqua minerale hanno categorie proprie; le composte rientrano in «Confetture, sottaceti & conserve».",
+        "examples": "Succo di mela, succo di melograno, succo d'uva, limonata, sciroppo di frutta, succo concentrato"
+      },
+      "tea": {
+        "description": "Tè nero, verde, bianco, tisane e miscele pronte da infondere. Le erbe officinali grezze rientrano in «Piante officinali & aromatiche».",
+        "examples": "Tè nero georgiano, tè verde, tè bianco, miscele di tisane, tè di montagna"
+      },
+      "wine": {
+        "description": "Tutti i vini in un'unica categoria, indipendentemente da colore, metodo o stile. La chacha e gli altri superalcolici rientrano in «Superalcolici & distillati».",
+        "examples": "Saperavi, Rkatsiteli, vino in qvevri, spumante, vino amabile, vino sfuso"
+      },
+      "spirits": {
+        "description": "Distillati ottenuti da uva, frutta, bacche o cereali, e liquori. Il vino ha una categoria propria.",
+        "examples": "Chacha, brandy georgiano, acquavite di gelso, acquavite di corniolo, distillati di frutta, liquori"
+      },
+      "mineralWater": {
+        "description": "Acqua minerale frizzante e naturale.",
+        "examples": "Acqua minerale frizzante, acqua minerale naturale, acqua minerale di sorgente"
+      },
+      "fertilizers": {
+        "description": "Fertilizzanti organici, minerali e complessi, microelementi, biostimolanti e prodotti per la nutrizione delle piante. Fitofarmaci e pesticidi non rientrano in questa categoria.",
+        "examples": "Compost, letame, concime NPK, urea, miscele di microelementi, biostimolanti, umati"
+      },
+      "seeds": {
+        "description": "Sementi di ortaggi, frutta, cereali e altre colture, oltre a piantine, alberelli, bulbi e tuberi. Le piante ornamentali per giardini e paesaggistica rientrano in «Fiori & piante ornamentali».",
+        "examples": "Semi di pomodoro, patate da seme, alberelli da frutto, barbatelle di vite, piantine di fragola, bulbi da fiore"
+      },
+      "growingSubstrates": {
+        "description": "Agroperlite, vermiculite, torba, fibra di cocco, lana di roccia e miscele di coltivazione pronte.",
+        "examples": "Torba, fibra di cocco, agroperlite, vermiculite, lastre di lana di roccia, terriccio da semina"
+      },
+      "animalFeed": {
+        "description": "Mangimi composti, miscele di cereali da foraggio, alimenti per animali da allevamento e pollame, premiscele e additivi proteici e minerali. Gli animali vivi non sono ammessi.",
+        "examples": "Mangime composto, cereali da foraggio, crusca, fieno, premiscele, blocchi minerali"
+      },
+      "packaging": {
+        "description": "Scatole, cassette, sacchi, big bag, bottiglie, barattoli, contenitori alimentari, film da imballaggio e pallet.",
+        "examples": "Scatole di cartone, cassette di legno, cassette di plastica, big bag, barattoli di vetro, bottiglie PET, pallet"
+      },
+      "agriculturalSupplies": {
+        "description": "Film per serre e pacciamatura, tessuto non tessuto agricolo, reti di protezione, spago, tutori e altri materiali di consumo per la coltivazione.",
+        "examples": "Film pacciamante, film per serre, tessuto non tessuto, rete antigrandine, rete ombreggiante, spago, clip, tutori"
+      },
+      "irrigation": {
+        "description": "Irrigazione a goccia e a pioggia, pompe, filtri, tubi, manichette e centraline di irrigazione.",
+        "examples": "Manichetta a goccia, irrigatori, pompe idrauliche, filtri a dischi, tubi in PE, programmatori"
+      },
+      "greenhouses": {
+        "description": "Strutture per serre, telai e coperture, oltre a ventilazione, riscaldamento, raffrescamento, illuminazione e controllo del clima.",
+        "examples": "Serre in policarbonato, serre a tunnel, telai per serre, riscaldatori, lampade per coltivazione, centraline climatiche"
+      },
+      "agriculturalMachinery": {
+        "description": "Trattori, motocoltivatori, aratri, coltivatori, erpici, seminatrici, irroratrici, macchine da raccolta, attrezzi portati e macchine per frutteti e vigneti.",
+        "examples": "Trattore, motocoltivatore, aratro, coltivatore, seminatrice, atomizzatore per frutteto, vendemmiatrice"
+      },
+      "gardenTools": {
+        "description": "Forbici da potatura, troncarami, seghe da giardino, vanghe, rastrelli, biotrituratori e attrezzi per la cura delle piante.",
+        "examples": "Forbici da potatura, troncarami, sega da giardino, vanga, rastrello, biotrituratore, nebulizzatore manuale"
+      },
+      "processingEquipment": {
+        "description": "Macchine per selezione, calibratura, lavaggio, pulizia, frantumazione, macinazione, pressatura, essiccazione, riempimento e confezionamento, incluse attrezzature per vinificazione, caseificazione e lavorazione di frutta a guscio, frutta e verdura.",
+        "examples": "Essiccatoio per frutta, pigiatrice, torchio da vino, sgusciatrice per noci, caldaia da formaggio, imbottigliatrice, linea di selezione"
+      },
+      "storageEquipment": {
+        "description": "Celle frigorifere e di congelamento, refrigerazione industriale, magazzini per cereali, silos, ventilazione e controllo dell'umidità e sistemi di stoccaggio specializzati.",
+        "examples": "Cella frigorifera, gruppo frigorifero, silo per cereali, ventilazione del magazzino, umidificatore, sistema di stoccaggio per patate"
+      },
+      "beekeepingEquipment": {
+        "description": "Arnie, telaini, fogli cerei, smielatori, attrezzi da apiario e attrezzature per la lavorazione e il confezionamento dei prodotti dell'alveare. Il miele rientra in «Miele & prodotti dell'alveare».",
+        "examples": "Arnia, telaini, foglio cereo, smielatore, affumicatore, tuta da apicoltore, coltello disopercolatore"
+      }
+    },
+    "legacyCategoryGroup": "Non più disponibile"
   },
   "farm": {
     "createTitle": "Crea profilo azienda",
@@ -493,13 +679,15 @@
     "publishHint": "«Salva» mantiene una bozza. «Pubblica» invia la scheda a un amministratore per la moderazione prima del catalogo.",
     "requiredMark": "*",
     "requiredToPublish": "Obbligatorio per pubblicare",
-    "listingRequiredHint": "Per salvare una bozza serve un titolo. Categoria, unità, prezzo e valuta si possono completare dopo, prima della pubblicazione.",
+    "listingRequiredHint": "Per salvare una bozza serve un titolo. Categoria, unità, prezzo, valuta e stato della raccolta possono essere completati più tardi, prima della pubblicazione.",
+    "listingRequiredHintSupply": "Per salvare una bozza serve un titolo. Categoria, unità, prezzo, valuta e disponibilità possono essere completati più tardi, prima della pubblicazione.",
     "listingErrors": {
       "title": "Inserisci un vero titolo del prodotto prima di pubblicare.",
       "category": "Scegli una categoria prima di pubblicare.",
       "unit": "Scegli un’unità prima di pubblicare.",
       "priceFrom": "Inserisci un prezzo maggiore di zero prima di pubblicare.",
-      "priceCurrency": "Scegli GEL, EUR o USD prima di pubblicare."
+      "priceCurrency": "Scegli GEL, EUR o USD prima di pubblicare.",
+      "harvestStatus": "Scegli uno stato della raccolta (o la disponibilità) prima di pubblicare."
     },
     "pleaseWait": "Attendere…",
     "genericError": "Impossibile salvare il prodotto.",
@@ -508,7 +696,9 @@
     "moreActions": "Altre azioni",
     "markSoldOut": "Segna come esaurito",
     "markSoldOutConfirm": "Segnare questo raccolto come esaurito? La scheda prodotto resta. Foto, descrizione, certificati e cronologia vengono conservati.",
+    "markSoldOutConfirmSupply": "Segnare questo articolo come esaurito? La scheda prodotto resta. Foto, descrizione, certificati e cronologia vengono conservati.",
     "cardMetricsLabel": "Visualizzazioni del prodotto e iscritti al raccolto",
+    "cardMetricsLabelSupply": "Visualizzazioni del prodotto e iscritti alla disponibilità",
     "viewCount": "{count, plural, one {# visualizzazione} other {# visualizzazioni}}",
     "subscriberCount": "{count, plural, one {# iscritto} other {# iscritti}}",
     "delete": "Elimina",
@@ -530,7 +720,20 @@
       "box": "Cassetta",
       "liter": "Litro",
       "bottle": "Bottiglia",
-      "piece": "Pezzo"
+      "piece": "Pezzo",
+      "gram": "Grammo",
+      "milliliter": "Millilitro",
+      "bag": "Sacco",
+      "pack": "Confezione",
+      "dozen": "Dozzina",
+      "tray": "Vassoio",
+      "jar": "Barattolo",
+      "meter": "Metro",
+      "squareMeter": "Metro quadrato",
+      "cubicMeter": "Metro cubo",
+      "roll": "Rotolo",
+      "set": "Set",
+      "pallet": "Pallet"
     },
     "submitForReview": "Invia alla moderazione",
     "moderationLabel": "Moderazione",
@@ -749,7 +952,15 @@
     "publishLiveHint": "«Salva» e «Pubblica» aggiornano subito l’annuncio nel catalogo (senza ritirarlo).",
     "photoRequiredToPublish": "Per pubblicare è necessaria almeno una foto.",
     "stagedMediaError": "L'annuncio è stato salvato come bozza, ma alcuni file non sono stati caricati. Riprova in questa pagina. Non verrà creato un secondo annuncio.",
-    "continueDraft": "Continua a modificare questa bozza"
+    "continueDraft": "Continua a modificare questa bozza",
+    "categoryPlaceholder": "Seleziona una categoria",
+    "categoryGuideSummary": "Cosa rientra in questa categoria",
+    "categoryGuideExamples": "Esempi",
+    "categoryGuideEmpty": "Scegli una categoria per vedere cosa comprende.",
+    "categoryLegacyNotice": "Questo annuncio usa una categoria precedente non più disponibile. Resta visibile così com'è. Scegli una categoria attuale al prossimo aggiornamento.",
+    "unitsRecommended": "Consigliate per questa categoria",
+    "unitsOther": "Altre unità",
+    "harvestStatusUnavailable": "“{status}” non è disponibile per {category}. Scegli un altro stato."
   },
   "rfq": {
     "requestTitle": "Richiedi un preventivo",
@@ -1124,11 +1335,11 @@
     "privacyNotAccepted": "Il consenso all'Informativa sulla privacy non viene raccolto in fase di registrazione.",
     "legalLoadError": "Impossibile caricare i dettagli di accettazione legale.",
     "notificationsSettingsTitle": "Notifiche",
-    "notificationsSettingsSubtitle": "Scegli quali e-mail ricevere e gestisci gli avvisi di raccolta già creati.",
+    "notificationsSettingsSubtitle": "Scegli quali e-mail ricevere e gestisci gli avvisi sui prodotti già creati.",
     "emailNotificationsTitle": "Notifiche e-mail",
-    "harvestNotificationsTitle": "Avvisi di raccolta",
+    "harvestNotificationsTitle": "Avvisi sui prodotti",
     "harvestNotificationsHint": "Qui compaiono solo i prodotti che segui già. Una nuova iscrizione si attiva dalla scheda prodotto.",
-    "harvestNotificationsEmpty": "Nessun avviso di raccolta al momento.",
+    "harvestNotificationsEmpty": "Nessun avviso sui prodotti al momento.",
     "harvestNotificationsBrowse": "Apri il catalogo",
     "notificationsLoadError": "Impossibile caricare le impostazioni delle notifiche."
   },
@@ -1318,14 +1529,14 @@
   },
   "subscriptions": {
     "title": "Abbonamenti agli avvisi",
-    "subtitle": "Avvisi email attivi per catalogo, richieste di acquisto e aggiornamenti sul raccolto.",
+    "subtitle": "Avvisi email attivi per catalogo, richieste di acquisto e disponibilità dei prodotti.",
     "activeTitle": "Abbonamenti attivi",
-    "activeHint": "Già attivo: canali email e avvisi sul raccolto per prodotto.",
+    "activeHint": "Già attivo: canali email e avvisi sui prodotti.",
     "activeAlertsEmpty": "Nessun avviso email attivo per catalogo o richieste di acquisto.",
-    "harvestWatchesTitle": "Avvisi sul raccolto",
+    "harvestWatchesTitle": "Avvisi sui prodotti",
     "harvestWatchesHint": "Prodotti per cui chiedi un’email quando diventano disponibili o aprono il preordine.",
-    "harvestWatchesEmpty": "Nessun avviso sul raccolto. Attivali dalla scheda prodotto.",
-    "harvestWatchError": "Impossibile disattivare l’avviso sul raccolto.",
+    "harvestWatchesEmpty": "Nessun avviso sui prodotti. Attivali dalla scheda prodotto.",
+    "harvestWatchError": "Impossibile disattivare l’avviso sul prodotto.",
     "settingsTitle": "Impostazioni avvisi email",
     "settingsHint": "Attiva o modifica i filtri degli avvisi email per catalogo e richieste.",
     "channelsTitle": "Cosa seguire",
@@ -1344,7 +1555,7 @@
     "pleaseWait": "Salvataggio…",
     "genericError": "Impossibile salvare le impostazioni.",
     "inboxTitle": "Avvisi ricevuti",
-    "inboxHint": "Avvisi quando un raccolto seguito diventa disponibile o apre il preordine, e quando cambiano richieste di acquisto o offerte.",
+    "inboxHint": "Avvisi quando un prodotto che segui diventa disponibile o apre il preordine, e quando cambiano richieste di acquisto o offerte.",
     "inboxEmpty": "Ancora nessun avviso.",
     "markRead": "Segna come letto",
     "activeEmailTitle": "Avvisi email per catalogo e richieste di acquisto",
@@ -1369,6 +1580,9 @@
     "title": "Piano di raccolta",
     "formTitle": "Pianificazione della raccolta",
     "formSubtitle": "Aiuta gli acquirenti con stagionalità, volume previsto e preordini.",
+    "plantingTitle": "Periodo di semina e impianto",
+    "plantingSeason": "Mesi di semina e impianto",
+    "plantingFormSubtitle": "Indica agli acquirenti in quali mesi questo materiale di propagazione è adatto alla semina o all’impianto.",
     "seasonality": "Mesi di stagione",
     "selectAllMonths": "Tutti i mesi",
     "clearMonths": "Cancella",
@@ -1380,11 +1594,13 @@
     "statusLabel": "Stato della raccolta",
     "statusUnset": "Non impostato",
     "allStatuses": "Tutti gli stati di raccolta",
+    "allAvailability": "Qualsiasi disponibilità",
     "preorder": "Preordine",
     "preorderYes": "Preordini accettati",
     "preorderBadge": "Preordine",
     "preorderEnable": "Accetta preordini prima della raccolta",
     "filterInSeason": "In stagione ora",
+    "filterInPlantingSeason": "In periodo di semina ora",
     "filterPreorder": "Preordine disponibile",
     "alertsTitle": "Avvisi di raccolta",
     "alertsSubtitle": "Ricevi un avviso quando l’offerta diventa disponibile o apre i preordini.",
@@ -1423,9 +1639,21 @@
     "soldOutSubtitle": "Questo raccolto è esaurito. La scheda resta visibile — iscriviti agli avvisi di raccolto già esistenti.",
     "notifyWhenAvailable": "Avvisami quando è disponibile",
     "soldOutWatchHint": "Sono gli avvisi di raccolto già esistenti. Nessun abbonamento separato.",
+    "supplyAlertsTitle": "Avvisi di disponibilità",
+    "supplyAlertsSubtitle": "Ricevi un avviso quando questo articolo diventa disponibile.",
+    "supplySoldOutSubtitle": "Questo articolo è esaurito. La scheda resta visibile — iscriviti per ricevere un avviso quando tornerà disponibile.",
+    "supplyLoginToWatch": "Accedi per ricevere gli avvisi di disponibilità",
+    "supplyOwnerWatchHint": "Questo è il tuo annuncio: qui non servono avvisi di disponibilità.",
+    "supplyWatchHint": "Ti scriveremo quando cambia la disponibilità.",
+    "supplyWatchingHint": "Stai seguendo la disponibilità di questo articolo.",
+    "supplySoldOutWatchHint": "Sono gli avvisi di disponibilità già esistenti. Nessun abbonamento separato.",
     "soldOutWatching": "✓ Ti avviseremo quando sarà di nuovo disponibile",
     "soldOutLogin": "Accedi per ricevere l’avviso",
-    "forecastUnitHint": "Usa l’unità da Dati principali ({unit})."
+    "forecastUnitHint": "Usa l’unità da Dati principali ({unit}).",
+    "availabilityLabel": "Disponibilità",
+    "statusRequiredHint": "Obbligatorio per pubblicare. Indica cosa puoi offrire adesso.",
+    "statusMissingPrompt": "Questo annuncio è pubblicato senza stato della raccolta. Resta online — aggiungi uno stato così gli acquirenti sanno cosa è disponibile.",
+    "availabilityMissingPrompt": "Questo annuncio è pubblicato senza indicazione di disponibilità. Resta online — aggiungi la disponibilità così gli acquirenti sanno cosa puoi fornire."
   },
   "quality": {
     "title": "Qualità della scheda prodotto",

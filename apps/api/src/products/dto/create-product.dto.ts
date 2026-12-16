@@ -1,7 +1,7 @@
 import {
   isCurrencyCode,
   isHarvestStatus,
-  isProductCategory,
+  isSelectableProductCategory,
   isProductUnit,
   normalizeSeasonMonths,
 } from '@agrobridge/shared';
@@ -31,7 +31,7 @@ class ProductCategoryConstraint implements ValidatorConstraintInterface {
   validate(value: unknown) {
     return value === undefined || value === null || value === ''
       ? true
-      : typeof value === 'string' && isProductCategory(value);
+      : typeof value === 'string' && isSelectableProductCategory(value);
   }
 
   defaultMessage() {

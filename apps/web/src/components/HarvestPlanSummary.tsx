@@ -1,4 +1,4 @@
-import type { HarvestStatus, SeasonMonth } from '@agrobridge/shared';
+import type { CategorySeasonality, HarvestStatus, SeasonMonth } from '@agrobridge/shared';
 import { getTranslations } from 'next-intl/server';
 import { HarvestStatusBadge } from '@/components/HarvestStatusBadge';
 
@@ -10,6 +10,7 @@ type Props = {
   harvestStatus: HarvestStatus | null;
   preorderEnabled: boolean;
   unitLabel?: string | null;
+  seasonality: CategorySeasonality;
 };
 
 function formatDate(value: string | null, locale: string): string | null {
@@ -31,9 +32,31 @@ export async function HarvestPlanSummary({
   harvestStatus,
   preorderEnabled,
   unitLabel,
+  seasonality,
   locale,
 }: Props & { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'harvest' });
+  if (seasonality === 'none') return null;
+  if (seasonality === 'planting') {
+    if (seasonMonths.length === 0) return null;
+    return (
+      <section className="harvest-plan">
+        <div className="harvest-plan__header">
+          <h2 className="section-title">{t('plantingTitle')}</h2>
+        </div>
+        <dl className="account-details">
+          <div>
+            <dt>{t('plantingSeason')}</dt>
+            <dd>
+              {seasonMonths
+                .map((month) => t(`months.${month as SeasonMonth}`))
+                .join(', ')}
+            </dd>
+          </div>
+        </dl>
+      </section>
+    );
+  }
   const hasPlan =
     seasonMonths.length > 0 ||
     harvestStartAt ||

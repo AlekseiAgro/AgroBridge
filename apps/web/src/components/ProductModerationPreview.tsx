@@ -1,4 +1,4 @@
-import { formatListedPrice, type ProductDetail } from '@agrobridge/shared';
+import { categorySeasonality, formatListedPrice, type ProductDetail } from '@agrobridge/shared';
 import { getTranslations } from 'next-intl/server';
 import { CertificateBadges } from '@/components/CertificateBadges';
 import { HarvestPlanSummary } from '@/components/HarvestPlanSummary';
@@ -399,6 +399,7 @@ export async function ProductModerationPreview({ product, locale }: Props) {
         harvestStatus={product.harvestStatus}
         preorderEnabled={product.preorderEnabled}
         unitLabel={unitLabel}
+        seasonality={categorySeasonality(product.category)}
       />
     </div>
   );

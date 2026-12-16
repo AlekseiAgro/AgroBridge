@@ -115,7 +115,8 @@ describe('Update availability focus', () => {
     expect(harvest).toContain("'available'");
     expect(harvest).toContain("'limited'");
     expect(harvest).toContain("'soldOut'");
-    expect(form).toContain('HARVEST_STATUSES.map((status) => (');
+    expect(form).toContain('harvestStatusesForCategory(category)');
+    expect(form).toContain('harvestStatusOptions.map((status) => (');
     expect(form).toContain('value="save"');
     expect(form).toContain('value="publish"');
     expect(form).toContain("router.push('/dashboard/products')");

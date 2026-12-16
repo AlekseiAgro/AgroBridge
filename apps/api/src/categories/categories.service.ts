@@ -12,18 +12,18 @@ export class CategoriesService {
     return mergeCategoryConfigs(rows).filter((row) => row.enabled);
   }
 
+  /**
+   * Known category ids visible in the catalog, or null when no config rows
+   * exist (no filtering). A category without a config row counts as enabled,
+   * so adding a category never hides its listings; only an explicit
+   * `enabled: false` row hides one.
+   */
   async enabledIds(): Promise<string[] | null> {
     const rows = await this.prisma.categoryConfig.findMany();
     if (rows.length === 0) {
       return null;
     }
-    const enabled = rows.filter((row) => row.enabled).map((row) => row.id);
-    // If configs exist but somehow none match known categories, fall back to all.
-    if (enabled.length === 0 && rows.length < PRODUCT_CATEGORIES.length) {
-      return PRODUCT_CATEGORIES.filter(
-        (id) => !rows.some((row) => row.id === id && !row.enabled),
-      ) as string[];
-    }
-    return enabled;
+    const disabled = new Set(rows.filter((row) => !row.enabled).map((row) => row.id));
+    return PRODUCT_CATEGORIES.filter((id) => !disabled.has(id));
   }
 }

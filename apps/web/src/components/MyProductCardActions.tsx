@@ -28,9 +28,11 @@ function placeMenu(menu: HTMLDetailsElement | null, panel: HTMLElement | null) {
 type Props = {
   productId: string;
   harvestStatus: HarvestStatus | null;
+  /** Supplies and equipment use in-stock wording instead of harvest wording. */
+  supply?: boolean;
 };
 
-export function MyProductCardActions({ productId, harvestStatus }: Props) {
+export function MyProductCardActions({ productId, harvestStatus, supply = false }: Props) {
   const t = useTranslations('product');
   const router = useRouter();
   const menuRef = useRef<HTMLDetailsElement>(null);
@@ -77,7 +79,7 @@ export function MyProductCardActions({ productId, harvestStatus }: Props) {
   }
 
   async function onMarkSoldOut() {
-    if (!window.confirm(t('markSoldOutConfirm'))) {
+    if (!window.confirm(t(supply ? 'markSoldOutConfirmSupply' : 'markSoldOutConfirm'))) {
       return;
     }
     closeMenu();

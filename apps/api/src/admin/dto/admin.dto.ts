@@ -26,6 +26,7 @@ export class UpdateCategoryDto {
   @IsBoolean()
   enabled?: boolean;
 
+  /** Stored for compatibility; listings order by the approved taxonomy, not this value. */
   @IsOptional()
   @IsInt()
   @Min(0)

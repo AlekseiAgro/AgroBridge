@@ -1,8 +1,10 @@
 'use client';
 
-import { CATEGORY_DEFAULT_UNITS, PRODUCT_CATEGORIES, PRODUCT_UNITS } from '@agrobridge/shared';
+import { defaultUnitForCategory } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { FormEvent, useState } from 'react';
+import { CategoryOptions } from '@/components/CategoryOptions';
+import { UnitOptions } from '@/components/UnitOptions';
 import { useRouter } from '@/i18n/navigation';
 
 export function PurchaseRequestForm() {
@@ -12,7 +14,9 @@ export function PurchaseRequestForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [category, setCategory] = useState<(typeof PRODUCT_CATEGORIES)[number]>('fruits');
+  const [category, setCategory] = useState('');
+  const [unit, setUnit] = useState('');
+  const [unitTouched, setUnitTouched] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -63,16 +67,22 @@ export function PurchaseRequestForm() {
         <select
           name="category"
           value={category}
-          onChange={(event) =>
-            setCategory(event.target.value as (typeof PRODUCT_CATEGORIES)[number])
-          }
+          onChange={(event) => {
+            const nextCategory = event.target.value;
+            setCategory(nextCategory);
+            if (!unitTouched) setUnit(defaultUnitForCategory(nextCategory) ?? '');
+          }}
           required
         >
-          {PRODUCT_CATEGORIES.map((value) => (
-            <option key={value} value={value}>
-              {tc(`categories.${value}`)}
-            </option>
-          ))}
+          <option value="" disabled>
+            {tp('categoryPlaceholder')}
+          </option>
+          <CategoryOptions
+            current={category}
+            categoryLabel={(id) => tc(`categories.${id}`)}
+            groupLabel={(group) => tc(`categoryGroups.${group}`)}
+            legacyGroupLabel={tc('legacyCategoryGroup')}
+          />
         </select>
       </label>
 
@@ -83,13 +93,21 @@ export function PurchaseRequestForm() {
         </label>
         <label className="field">
           <span>{t('unit')}</span>
-          <select name="unit" defaultValue={CATEGORY_DEFAULT_UNITS[category]}>
+          <select
+            name="unit"
+            value={unit}
+            onChange={(event) => {
+              setUnitTouched(true);
+              setUnit(event.target.value);
+            }}
+          >
             <option value="">{tp('noUnit')}</option>
-            {PRODUCT_UNITS.map((unit) => (
-              <option key={unit} value={unit}>
-                {tp(`units.${unit}`)}
-              </option>
-            ))}
+            <UnitOptions
+              category={category}
+              unitLabel={(value) => tp(`units.${value}`)}
+              recommendedLabel={tp('unitsRecommended')}
+              otherLabel={tp('unitsOther')}
+            />
           </select>
         </label>
       </div>

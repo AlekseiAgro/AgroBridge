@@ -152,6 +152,17 @@ describe('MarketInsightService', () => {
     }
   });
 
+  it('has no market insight for supplies and equipment, but keeps it for produce', async () => {
+    for (const category of ['agriculturalMachinery', 'growingSubstrates', 'packaging', 'fertilizers', 'seeds']) {
+      prisma.product.findUnique.mockResolvedValue(publicProduct({ category }));
+      await expect(service.forProduct('p1', 'en')).rejects.toBeInstanceOf(NotFoundException);
+    }
+    for (const category of ['vegetables', 'fruits']) {
+      prisma.product.findUnique.mockResolvedValue(publicProduct({ category }));
+      await expect(service.forProduct('p1', 'en')).resolves.toMatchObject({ productId: 'p1' });
+    }
+  });
+
   it('rejects unpublished, unapproved, and internal draft titles', async () => {
     prisma.product.findUnique.mockResolvedValue(null);
     await expect(service.forProduct('missing', 'en')).rejects.toBeInstanceOf(NotFoundException);

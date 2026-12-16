@@ -1,7 +1,12 @@
 import { createHash } from 'crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { join } from 'path';
-import { PRODUCT_CATEGORIES } from '@agrobridge/shared';
+import {
+  LEGACY_PRODUCT_CATEGORIES,
+  PRODUCT_CATEGORIES,
+  SELECTABLE_PRODUCT_CATEGORIES,
+  isSelectableProductCategory,
+} from '@agrobridge/shared';
 import { INTERNAL_DRAFT_PRODUCT_TITLES } from '@agrobridge/shared';
 import {
   CATEGORY_MEDIA,
@@ -62,12 +67,16 @@ function messages(locale: string) {
 }
 
 describe('category media mapping', () => {
-  it('maps every ProductCategory id to a dedicated public asset', () => {
-    expect(Object.keys(CATEGORY_MEDIA).sort()).toEqual([...PRODUCT_CATEGORIES].sort());
-    for (const category of PRODUCT_CATEGORIES) {
-      const url = CATEGORY_MEDIA[category];
+  it('maps showcase and legacy category ids to existing public assets', () => {
+    for (const url of Object.values(CATEGORY_MEDIA)) {
       expect(url.startsWith('/images/')).toBe(true);
       expect(existsSync(publicFileFor(url))).toBe(true);
+    }
+    for (const category of [...SHOWCASE_CATEGORIES, ...LEGACY_PRODUCT_CATEGORIES]) {
+      expect(CATEGORY_MEDIA[category]).toBe(`/images/categories/${category}.jpg`);
+    }
+    for (const category of SELECTABLE_PRODUCT_CATEGORIES) {
+      expect(existsSync(publicFileFor(getCategoryMediaUrl(category)))).toBe(true);
     }
   });
 
@@ -80,13 +89,17 @@ describe('category media mapping', () => {
     expect(getCategoryMediaUrl('nut')).toBe('/images/categories/other.jpg');
     expect(resolveProductCategory('tea')).toBe('tea');
     expect(resolveProductCategory(null)).toBe('other');
+    expect(getCategoryMediaUrl('fertilizers')).toBe('/images/categories/other.jpg');
+    expect(resolveProductCategory('bayLeaf')).toBe('bayLeaf');
     expect(SHOWCASE_CATEGORIES).not.toContain('other');
-    expect(SHOWCASE_CATEGORIES).toHaveLength(PRODUCT_CATEGORIES.length - 1);
+    for (const category of SHOWCASE_CATEGORIES) {
+      expect(isSelectableProductCategory(category)).toBe(true);
+    }
   });
 
   it('does not share one image file across unrelated showcase categories', () => {
     const hashes = SHOWCASE_CATEGORIES.map((category) => {
-      const file = publicFileFor(CATEGORY_MEDIA[category]);
+      const file = publicFileFor(getCategoryMediaUrl(category));
       return { category, hash: sha256(file), bytes: statSync(file).size };
     });
 
@@ -109,17 +122,19 @@ describe('category media mapping', () => {
     expect(otherHash).not.toBe(heroHash);
 
     for (const category of SHOWCASE_CATEGORIES) {
-      expect(sha256(publicFileFor(CATEGORY_MEDIA[category]))).not.toBe(otherHash);
-      expect(sha256(publicFileFor(CATEGORY_MEDIA[category]))).not.toBe(heroHash);
+      expect(sha256(publicFileFor(getCategoryMediaUrl(category)))).not.toBe(otherHash);
+      expect(sha256(publicFileFor(getCategoryMediaUrl(category)))).not.toBe(heroHash);
     }
   });
 
-  it('stores one jpeg per category including other, with no leftover unused files', () => {
+  it('stores one jpeg per mapped category including other, with no leftover unused files', () => {
     const files = readdirSync(join(WEB_PUBLIC, 'images/categories')).filter((name) =>
       name.endsWith('.jpg'),
     );
     expect(files.sort()).toEqual(
-      [...SHOWCASE_CATEGORIES, 'other'].map((category) => `${category}.jpg`).sort(),
+      Object.values(CATEGORY_MEDIA)
+        .map((url) => url.replace('/images/categories/', ''))
+        .sort(),
     );
   });
 });
@@ -167,8 +182,10 @@ describe('category localization and catalog surfaces', () => {
       expect(catalog.noProductPhoto.trim().length).toBeGreaterThan(0);
       expect(catalog.noProductPhotoAlt.trim().length).toBeGreaterThan(0);
       expect(catalog.noProductPhotoAlt.toLowerCase()).not.toContain('category');
-      for (const key of CATEGORY_KEYS) {
+      for (const key of PRODUCT_CATEGORIES) {
         expect(catalog.categories[key].trim().length).toBeGreaterThan(0);
+      }
+      for (const key of CATEGORY_KEYS) {
         expect(catalog.categoryAlts[key].trim().length).toBeGreaterThan(0);
       }
       if (locale !== 'ru') {

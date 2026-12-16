@@ -113,6 +113,20 @@ describe('PurchaseRequestsService', () => {
     tx.purchaseRequest.updateMany.mockResolvedValue({ count: 1 });
   });
 
+  it('filters open requests by category including legacy aliases', async () => {
+    prisma.purchaseRequest.findMany.mockResolvedValue([]);
+
+    await service.listOpen({ category: 'spices' });
+    expect(prisma.purchaseRequest.findMany.mock.calls.at(-1)?.[0].where.category).toEqual({
+      in: ['spices', 'bayLeaf'],
+    });
+
+    await service.listOpen({ category: 'other' });
+    expect(prisma.purchaseRequest.findMany.mock.calls.at(-1)?.[0].where.category).toEqual({
+      in: ['other'],
+    });
+  });
+
   // Commit 23e31b6 opened buying and selling to every marketplace account. The role is no
   // longer what separates the two sides of a purchase request; ownership is.
   it('lets any signed-in marketplace account publish a purchase request', async () => {

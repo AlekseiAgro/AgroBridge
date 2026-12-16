@@ -41,5 +41,6 @@ export type EmailTemplateKey =
   | 'emailChangeCode'
   | 'passwordReset'
   | 'harvestAvailable'
+  | 'supplyAvailable'
   | 'harvestPreorderOpen'
   | 'chatMessage';
