@@ -7,11 +7,11 @@ import {
   PACKAGING_TYPES,
   DEFAULT_PRODUCT_CURRENCY,
   PRICE_CURRENCIES,
-  PRODUCT_CATEGORIES,
-  PRODUCT_UNITS,
   SEASON_MONTHS,
   computeProductQualityScore,
   defaultUnitForCategory,
+  harvestStatusesForCategory,
+  isSupplyCategory,
   listingRequirementIssues,
   publicationBlockedForMissingPhoto,
   publishedListingIssues,
@@ -26,11 +26,14 @@ import {
 } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { FormEvent, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { CategoryGuide } from '@/components/CategoryGuide';
+import { CategoryOptions } from '@/components/CategoryOptions';
 import { HarvestAvailabilityFocus } from '@/components/HarvestAvailabilityFocus';
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown';
 import { OriginPlaceInput } from '@/components/OriginPlaceInput';
 import { ProductQualityWidget } from '@/components/ProductQualityWidget';
 import { ProductStagedMedia } from '@/components/ProductStagedMedia';
+import { UnitOptions } from '@/components/UnitOptions';
 import { Link, useRouter } from '@/i18n/navigation';
 import { HARVEST_PLANNING_ID, HARVEST_STATUS_ID } from '@/lib/harvest-availability-focus';
 import { submitNewProduct } from '@/lib/submit-new-product';
@@ -103,6 +106,8 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
   const tc = useTranslations('catalog');
   const router = useRouter();
   const descriptionNoticeId = useId();
+  const categoryGuideId = useId();
+  const harvestHintId = useId();
   const [error, setError] = useState<string | null>(null);
   const [fieldIssues, setFieldIssues] = useState<ListingRequiredField[]>([]);
   const [success, setSuccess] = useState<string | null>(null);
@@ -225,6 +230,13 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
   }
 
   const suggestedUnit = useMemo(() => defaultUnitForCategory(category) ?? '', [category]);
+  const harvestStatusOptions = useMemo(() => {
+    const allowed = harvestStatusesForCategory(category);
+    return harvestStatus && !allowed.includes(harvestStatus)
+      ? [harvestStatus, ...allowed]
+      : allowed;
+  }, [category, harvestStatus]);
+  const publishedWithoutHarvestStatus = Boolean(initial?.isPublished && !initial.harvestStatus);
   const packagingWeights = useMemo(() => commaValues(packagingWeightsText), [packagingWeightsText]);
   const qualityScore = useMemo(
     () =>
@@ -248,7 +260,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
         maxAnnualProduction: numberOrNull(maxAnnualProduction),
         minQuantity: numberOrNull(minQuantity),
         maxQuantity: numberOrNull(maxQuantity),
-        attributes: {},
+        attributes: initial?.attributes ?? {},
         packagingTypes,
         packagingWeights,
         certificateCount: initial?.certificates.length ?? 0,
@@ -372,6 +384,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       unit: unit || null,
       priceFrom: parsedPriceFrom,
       priceCurrency,
+      harvestStatus: harvestStatus || null,
     };
     const listingIssues =
       intent === 'publish'
@@ -389,6 +402,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
                   unit: initial.unit,
                   priceFrom: initial.priceFrom,
                   priceCurrency: initial.priceCurrency,
+                  harvestStatus: initial.harvestStatus,
                 }
               : undefined,
           });
@@ -427,7 +441,8 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       maxAnnualProduction: parsedMaxAnnualProduction,
       minQuantity: parsedMinQuantity,
       maxQuantity: parsedMaxQuantity,
-      attributes: {},
+      // The form has no attribute fields; omitting them on edit keeps stored attributes.
+      ...(mode === 'create' ? { attributes: {} } : {}),
       packagingTypes,
       packagingWeights,
       palletSize: palletSize.trim(),
@@ -534,7 +549,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
     <div className="product-editor">
       <ProductQualityWidget score={qualityScore} compact />
       <form className="auth-form product-form" onSubmit={onSubmit}>
-      <fieldset className="field-group product-form__section">
+      <fieldset className="field-group product-form__section product-form__section--basics">
         <legend className="section-title">{t('formSections.basics')}</legend>
         <div className="field-row">
           <label className="field">
@@ -565,6 +580,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
               name="category"
               aria-required="true"
               aria-invalid={fieldIssues.includes('category')}
+              aria-describedby={categoryGuideId}
               value={category}
               onChange={(event) => {
                 const nextCategory = event.target.value;
@@ -572,19 +588,40 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
                 if (!unitTouched) setUnit(defaultUnitForCategory(nextCategory) ?? '');
               }}
             >
-              <option value="">{tc('allCategories')}</option>
-              {PRODUCT_CATEGORIES.map((value) => (
-                <option key={value} value={value}>
-                  {tc(`categories.${value}`)}
-                </option>
-              ))}
+              <option value="">{t('categoryPlaceholder')}</option>
+              <CategoryOptions
+                current={category}
+                categoryLabel={(id) => tc(`categories.${id}`)}
+                groupLabel={(group) => tc(`categoryGroups.${group}`)}
+                legacyGroupLabel={tc('legacyCategoryGroup')}
+              />
             </select>
           </label>
         </div>
+        <CategoryGuide id={categoryGuideId} category={category} />
         <div className="field-row">
           <label className="field">
-            <span>{t('variety')}</span>
-            <input value={variety} onChange={(event) => setVariety(event.target.value)} />
+            <span>
+              {isSupplyCategory(category) ? th('availabilityLabel') : th('statusLabel')}{' '}
+              <span className="field__required" title={t('requiredToPublish')}>
+                {t('requiredMark')}
+              </span>
+            </span>
+            <select
+              id={HARVEST_STATUS_ID}
+              aria-required="true"
+              aria-invalid={fieldIssues.includes('harvestStatus')}
+              aria-describedby={harvestHintId}
+              value={harvestStatus}
+              onChange={(event) => setHarvestStatus(event.target.value as HarvestStatus | '')}
+            >
+              <option value="">{th('statusUnset')}</option>
+              {harvestStatusOptions.map((status) => (
+                <option key={status} value={status}>
+                  {th(`status.${status}`)}
+                </option>
+              ))}
+            </select>
           </label>
           <label className="field">
             <span>
@@ -604,15 +641,28 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
               }}
             >
               <option value="">{t('noUnit')}</option>
-              {PRODUCT_UNITS.map((value) => (
-                <option key={value} value={value}>
-                  {t(`units.${value}`)}
-                  {suggestedUnit === value ? ` (${t('unitSuggested')})` : ''}
-                </option>
-              ))}
+              <UnitOptions
+                category={category}
+                unitLabel={(value) => t(`units.${value}`)}
+                recommendedLabel={t('unitsRecommended')}
+                otherLabel={t('unitsOther')}
+                suggestedUnit={suggestedUnit}
+                suggestedSuffix={t('unitSuggested')}
+              />
             </select>
           </label>
         </div>
+        <p className="field-hint" id={harvestHintId}>
+          {publishedWithoutHarvestStatus
+            ? isSupplyCategory(category)
+              ? th('availabilityMissingPrompt')
+              : th('statusMissingPrompt')
+            : th('statusRequiredHint')}
+        </p>
+        <label className="field">
+          <span>{t('variety')}</span>
+          <input value={variety} onChange={(event) => setVariety(event.target.value)} />
+        </label>
         <div className="field-row">
           <label className="field">
             <span>{t('country')}</span>
@@ -999,22 +1049,6 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
                   : t('noUnit'),
             })}
           </p>
-        </label>
-
-        <label className="field">
-          <span>{th('statusLabel')}</span>
-          <select
-            id={HARVEST_STATUS_ID}
-            value={harvestStatus}
-            onChange={(event) => setHarvestStatus(event.target.value as HarvestStatus | '')}
-          >
-            <option value="">{th('statusUnset')}</option>
-            {HARVEST_STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {th(`status.${status}`)}
-              </option>
-            ))}
-          </select>
         </label>
 
         <label className="role-option">

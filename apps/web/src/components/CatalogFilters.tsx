@@ -1,11 +1,8 @@
 'use client';
 
-import {
-  GEORGIA_REGIONS,
-  HARVEST_STATUSES,
-  PRODUCT_CATEGORIES,
-} from '@agrobridge/shared';
+import { GEORGIA_REGIONS, HARVEST_STATUSES } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
+import { CategoryOptions } from '@/components/CategoryOptions';
 import { useRouter } from '@/i18n/navigation';
 import { FormEvent, useState } from 'react';
 
@@ -102,11 +99,12 @@ export function CatalogFilters({
         </span>
         <select value={category} onChange={(e) => setCategory(e.target.value)} name="category">
           <option value="">{t('allCategories')}</option>
-          {PRODUCT_CATEGORIES.map((value) => (
-            <option key={value} value={value}>
-              {t(`categories.${value}`)}
-            </option>
-          ))}
+          <CategoryOptions
+            current={category}
+            categoryLabel={(id) => t(`categories.${id}`)}
+            groupLabel={(group) => t(`categoryGroups.${group}`)}
+            legacyGroupLabel={t('legacyCategoryGroup')}
+          />
         </select>
       </label>
       <label className="field">

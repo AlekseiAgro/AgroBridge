@@ -6484,6 +6484,79 @@ body {
   min-width: 0;
 }
 
+.category-guide {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.category-guide__summary {
+  padding: 0.6rem 0.8rem;
+  color: var(--brand-deep);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.category-guide__summary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+.category-guide__body {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0 0.8rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.category-guide__body p {
+  margin: 0;
+}
+
+.category-guide__name {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.category-guide__text,
+.category-guide__notice {
+  color: var(--muted);
+}
+
+.category-guide__label {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* Wide cabinet: the guide sits in the free space beside the basics section. */
+@container marketplace (min-width: 56rem) {
+  .cabinet-page--narrow:has(.category-guide) {
+    width: min(100%, 52rem);
+  }
+
+  .cabinet-page--narrow:has(.category-guide) > :not(.product-editor),
+  .cabinet-page--narrow:has(.category-guide) .product-editor > * {
+    max-width: 32rem;
+  }
+
+  .product-form__section--basics {
+    position: relative;
+  }
+
+  .product-form__section--basics > .category-guide {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 1.25rem);
+    width: 18rem;
+    max-height: 100%;
+    overflow: auto;
+  }
+}
+
 .product-media-section {
   min-width: 0;
 }

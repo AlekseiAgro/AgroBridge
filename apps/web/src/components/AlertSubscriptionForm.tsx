@@ -1,7 +1,13 @@
 'use client';
 
 import type { AlertSubscription } from '@agrobridge/shared';
-import { GEORGIA_REGIONS, PRODUCT_CATEGORIES } from '@agrobridge/shared';
+import {
+  CATEGORY_GROUPS,
+  GEORGIA_REGIONS,
+  canonicalProductCategory,
+  isSelectableProductCategory,
+  selectableCategoriesInGroup,
+} from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { FormEvent, useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
@@ -21,18 +27,19 @@ export function AlertSubscriptionForm({ initial }: Props) {
     initial.notifyPurchaseRequests,
   );
   const [allCategories, setAllCategories] = useState(initial.allCategories);
-  const [categories, setCategories] = useState<string[]>(initial.categories);
+  const [categories, setCategories] = useState<string[]>(() => [
+    ...new Set(initial.categories.map(canonicalProductCategory)),
+  ]);
+  const [legacyCategories] = useState(() =>
+    categories.filter((category) => !isSelectableProductCategory(category)),
+  );
   const [allRegions, setAllRegions] = useState(initial.allRegions);
   const [regions, setRegions] = useState<string[]>(initial.regions);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
 
-  function toggleValue(
-    list: string[],
-    value: string,
-    setter: (next: string[]) => void,
-  ) {
+  function toggleValue(list: string[], value: string, setter: (next: string[]) => void) {
     setter(list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
   }
 
@@ -115,16 +122,32 @@ export function AlertSubscriptionForm({ initial }: Props) {
         </label>
 
         {!allCategories ? (
-          <div className="chip-grid" role="group" aria-label={t('customCategories')}>
-            {PRODUCT_CATEGORIES.map((category) => (
-              <label key={category} className="check-row check-row--chip">
-                <input
-                  type="checkbox"
-                  checked={categories.includes(category)}
-                  onChange={() => toggleValue(categories, category, setCategories)}
-                />
-                <span>{tc(`categories.${category}`)}</span>
-              </label>
+          <div className="alert-category-groups">
+            {[
+              ...CATEGORY_GROUPS.map((group) => ({
+                key: group,
+                label: tc(`categoryGroups.${group}`),
+                ids: selectableCategoriesInGroup(group) as string[],
+              })),
+              ...(legacyCategories.length > 0
+                ? [{ key: 'legacy', label: tc('legacyCategoryGroup'), ids: legacyCategories }]
+                : []),
+            ].map((group) => (
+              <div key={group.key} role="group" aria-label={group.label}>
+                <p className="product-form__subheading">{group.label}</p>
+                <div className="chip-grid">
+                  {group.ids.map((category) => (
+                    <label key={category} className="check-row check-row--chip">
+                      <input
+                        type="checkbox"
+                        checked={categories.includes(category)}
+                        onChange={() => toggleValue(categories, category, setCategories)}
+                      />
+                      <span>{tc(`categories.${category}`)}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         ) : null}
