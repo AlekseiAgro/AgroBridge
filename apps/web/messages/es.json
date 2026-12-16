@@ -239,6 +239,7 @@
       "legumes": "Legumbres",
       "oilseeds": "Oleaginosas",
       "mushrooms": "Setas y hongos",
+      "flowers": "Flores y plantas ornamentales",
       "spices": "Hierbas y especias",
       "medicinalPlants": "Plantas medicinales y aromáticas",
       "essentialOils": "Aceites esenciales",
@@ -247,12 +248,13 @@
       "eggs": "Huevos",
       "milledProducts": "Harinas y sémolas",
       "driedFruit": "Frutas deshidratadas",
-      "preserves": "Conservas y productos en conserva",
+      "preserves": "Mermeladas, encurtidos y conservas",
       "traditionalSweets": "Dulces tradicionales",
       "vegetableOils": "Aceites vegetales",
       "juices": "Zumos y bebidas",
       "tea": "Té",
       "wine": "Vino",
+      "spirits": "Bebidas espirituosas y destilados",
       "mineralWater": "Agua mineral",
       "fertilizers": "Fertilizantes y nutrición vegetal",
       "seeds": "Semillas y material de plantación",
@@ -320,8 +322,8 @@
         "examples": "Manzanas, peras, melocotones, caquis, cítricos, uvas, granadas, kiwis"
       },
       "vegetables": {
-        "description": "Verduras frescas, tubérculos, raíces y hortalizas de hoja. Las verduras encurtidas o en conserva van en «Conservas y productos en conserva».",
-        "examples": "Tomates, pepinos, patatas, cebollas, pimientos, coles, zanahorias, berenjenas"
+        "description": "Verduras frescas, tubérculos, raíces y hortalizas de hoja como la lechuga y las espinacas. Las hierbas culinarias (estragón, cilantro, eneldo, perejil, albahaca) van en «Hierbas y especias»; las verduras encurtidas o en conserva, en «Mermeladas, encurtidos y conservas».",
+        "examples": "Tomates, pepinos, patatas, cebollas, pimientos, coles, zanahorias, berenjenas, lechuga, espinacas"
       },
       "berries": {
         "description": "Bayas frescas o congeladas. Las bayas secas van en «Frutas deshidratadas».",
@@ -347,12 +349,16 @@
         "description": "Setas frescas, secas y otros productos de setas. Indica en los detalles del producto si son frescas o secas.",
         "examples": "Setas de ostra, champiñones, rebozuelos, boletus, setas deshidratadas"
       },
+      "flowers": {
+        "description": "Flores cortadas, flores en maceta y plantas, arbustos y árboles ornamentales para jardines y paisajismo. Las semillas y bulbos de flores y los plantones de cultivos van en «Semillas y material de plantación».",
+        "examples": "Rosas, crisantemos, tulipanes, flores en maceta, arbustos ornamentales, tuyas y otras coníferas"
+      },
       "spices": {
-        "description": "Hierbas culinarias, especias, condimentos y mezclas de especias, incluidas las hojas de laurel.",
-        "examples": "Hojas de laurel, jmeli-suneli, fenogreco azul, semillas de cilantro, sal de Svanetia, pimiento rojo molido"
+        "description": "Hierbas culinarias frescas y secas, especias, condimentos y mezclas de especias, incluidas las hojas de laurel y la menta culinaria. El estragón, el cilantro, el eneldo, el perejil y la albahaca van aquí, no en «Verduras».",
+        "examples": "Estragón, cilantro fresco, eneldo, perejil, albahaca morada, hojas de laurel, jmeli-suneli, fenogreco azul, sal de Svanetia"
       },
       "medicinalPlants": {
-        "description": "Plantas medicinales y aromáticas y materias primas vegetales. El té elaborado y los aceites esenciales tienen sus propias categorías.",
+        "description": "Plantas medicinales y aromáticas y materias primas vegetales cultivadas y vendidas para uso medicinal o herbal, incluida la menta destinada a ese uso. Las hierbas culinarias van en «Hierbas y especias»; el té elaborado y los aceites esenciales tienen sus propias categorías.",
         "examples": "Manzanilla, hipérico, escaramujo, lavanda, menta, flor de tilo, salvia"
       },
       "essentialOils": {
@@ -380,11 +386,11 @@
         "examples": "Caquis secos, orejones de albaricoque, ciruelas pasas, pasas, manzanas secas, higos secos"
       },
       "preserves": {
-        "description": "Mermeladas, confituras, encurtidos, frutas y verduras marinadas o en conserva y otros productos en conserva.",
-        "examples": "Mermelada de higo, confitura de nueces verdes, jonjoli encurtido, salsa tkemali, pepinillos, tomates en conserva"
+        "description": "Mermeladas, confituras, compotas, encurtidos, frutas y verduras marinadas o en conserva y otros productos en conserva.",
+        "examples": "Mermelada de higo, confitura de nueces verdes, compota de frutas, jonjoli encurtido, salsa tkemali, pepinillos, tomates en conserva"
       },
       "traditionalSweets": {
-        "description": "Churchjela, láminas de fruta, rollos de fruta y otros dulces tradicionales elaborados con fruta, frutos secos e ingredientes naturales.",
+        "description": "Churchjela, gozinaki, tklapi (lámina de fruta), rollos de fruta y otros dulces y productos de confitería tradicionales elaborados con fruta, frutos secos, miel y otros ingredientes naturales. La mermelada va en «Mermeladas, encurtidos y conservas» y la fruta simplemente deshidratada en «Frutas deshidratadas».",
         "examples": "Churchjela, tklapi (lámina de fruta), pelamushi, gozinaki, nueces con miel"
       },
       "vegetableOils": {
@@ -392,7 +398,7 @@
         "examples": "Aceite de girasol, aceite de oliva, aceite de nuez, aceite de linaza, aceite de semilla de calabaza"
       },
       "juices": {
-        "description": "Zumos de frutas, bayas y verduras, néctares, bebidas naturales sin alcohol, siropes y concentrados. El vino y el agua mineral tienen sus propias categorías.",
+        "description": "Zumos de frutas, bayas y verduras, néctares, bebidas naturales sin alcohol, siropes y concentrados. El vino, las bebidas espirituosas y el agua mineral tienen sus propias categorías; las compotas van en «Mermeladas, encurtidos y conservas».",
         "examples": "Zumo de manzana, zumo de granada, mosto de uva, limonada, sirope de frutas, zumo concentrado"
       },
       "tea": {
@@ -400,8 +406,12 @@
         "examples": "Té negro georgiano, té verde, té blanco, mezclas de infusiones, té de montaña"
       },
       "wine": {
-        "description": "Todos los vinos en una sola categoría, sin importar el color, el método o el estilo.",
+        "description": "Todos los vinos en una sola categoría, sin importar el color, el método o el estilo. La chacha y otras bebidas espirituosas van en «Bebidas espirituosas y destilados».",
         "examples": "Saperavi, rkatsiteli, vino de qvevri, vino espumoso, vino semidulce, vino a granel"
+      },
+      "spirits": {
+        "description": "Bebidas espirituosas destiladas de uva, fruta, bayas o cereales, y licores. El vino tiene su propia categoría.",
+        "examples": "Chacha, brandy georgiano, aguardiente de mora, aguardiente de cornejo, destilados de fruta, licores"
       },
       "mineralWater": {
         "description": "Agua mineral con gas y sin gas.",
@@ -412,7 +422,7 @@
         "examples": "Compost, estiércol, abono NPK, urea, mezclas de micronutrientes, bioestimulantes, humatos"
       },
       "seeds": {
-        "description": "Semillas de hortalizas, frutales, cereales y otros cultivos, además de plántulas, plantones, bulbos y tubérculos.",
+        "description": "Semillas de hortalizas, frutales, cereales y otros cultivos, además de plántulas, plantones, bulbos y tubérculos. Las plantas ornamentales para jardines y paisajismo van en «Flores y plantas ornamentales».",
         "examples": "Semillas de tomate, patata de siembra, plantones de frutales, plantas de vid, plantas de fresa, bulbos de flores"
       },
       "growingSubstrates": {

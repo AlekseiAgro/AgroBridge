@@ -33,9 +33,9 @@ import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 const LEGACY_UNITS = ['kg', 'ton', 'box', 'piece', 'liter', 'bottle'];
 
 describe('catalog taxonomy', () => {
-  it('has 36 selectable categories in two groups, in the approved order', () => {
+  it('has 38 selectable categories in two groups, in the approved order', () => {
     expect(CATEGORY_GROUPS).toEqual(['products', 'supplies']);
-    expect(SELECTABLE_PRODUCT_CATEGORIES).toHaveLength(36);
+    expect(SELECTABLE_PRODUCT_CATEGORIES).toHaveLength(38);
     expect(
       SELECTABLE_PRODUCT_CATEGORIES.filter((id) => categoryGroupOf(id) === 'products'),
     ).toEqual([
@@ -47,6 +47,7 @@ describe('catalog taxonomy', () => {
       'legumes',
       'oilseeds',
       'mushrooms',
+      'flowers',
       'spices',
       'medicinalPlants',
       'essentialOils',
@@ -61,6 +62,7 @@ describe('catalog taxonomy', () => {
       'juices',
       'tea',
       'wine',
+      'spirits',
       'mineralWater',
     ]);
     expect(SELECTABLE_PRODUCT_CATEGORIES.filter(isSupplyCategory)).toEqual([
@@ -146,6 +148,30 @@ describe('catalog taxonomy', () => {
     expect(unitOptionsForCategory('seeds').recommended).toEqual(
       expect.arrayContaining(['kg', 'piece']),
     );
+  });
+
+  it('recommends kg for essential oils and keeps liter as their default', () => {
+    expect(defaultUnitForCategory('essentialOils')).toBe('liter');
+    expect(unitOptionsForCategory('essentialOils').recommended).toEqual([
+      'liter',
+      'kg',
+      'milliliter',
+      'bottle',
+    ]);
+  });
+
+  it('sells spirits like wine and flowers by the piece', () => {
+    expect(categoryGroupOf('spirits')).toBe('products');
+    expect(defaultUnitForCategory('spirits')).toBe('bottle');
+    expect(unitOptionsForCategory('spirits').recommended).toEqual(['bottle', 'liter']);
+    expect(categoryGroupOf('flowers')).toBe('products');
+    expect(defaultUnitForCategory('flowers')).toBe('piece');
+    expect(unitOptionsForCategory('flowers').recommended).toEqual(['piece', 'box', 'pack']);
+  });
+
+  it('offers no bunch or bale unit', () => {
+    expect(PRODUCT_UNITS).not.toContain('bunch');
+    expect(PRODUCT_UNITS).not.toContain('bale');
   });
 
   it('never restricts unit choice: recommended plus other is always every unit', () => {
@@ -454,6 +480,44 @@ describe('category labels and guide texts in all 7 locales', () => {
       expect(copied).toEqual([]);
     },
   );
+
+  it.each(['ka', 'ru', 'de', 'fr', 'it', 'es'] as const)(
+    '%s guide texts quote only real category names',
+    (locale) => {
+      const data = messages(locale);
+      const labels = new Set(Object.values(read(data, 'catalog.categories') as Nested));
+      const guides = read(data, 'catalog.categoryGuide') as Record<string, Record<string, string>>;
+      const unknown = Object.entries(guides).flatMap(([id, guide]) =>
+        Object.values(guide).flatMap((text) =>
+          [...text.matchAll(/[«„]\s?([^»“]+?)\s?[»“]/g)]
+            .map((match) => match[1])
+            .filter((quoted) => !labels.has(quoted))
+            .map((quoted) => `${id}: ${quoted}`),
+        ),
+      );
+      expect(unknown).toEqual([]);
+    },
+  );
+
+  it.each(LOCALES)('%s sends culinary herbs to Herbs & Spices from both neighbours', (locale) => {
+    const data = messages(locale);
+    const spices = read(data, 'catalog.categories.spices') as string;
+    for (const id of ['vegetables', 'medicinalPlants']) {
+      expect(read(data, `catalog.categoryGuide.${id}.description`)).toContain(spices);
+    }
+  });
+
+  it('uses the corrected category names', () => {
+    expect(read(messages('fr'), 'catalog.categories.nuts')).toBe('Fruits à coque');
+    expect(read(messages('en'), 'catalog.categories.preserves')).toBe(
+      'Preserves, Pickles & Canned Goods',
+    );
+    expect(read(messages('en'), 'catalog.categories.spirits')).toBe('Spirits & Distillates');
+    expect(read(messages('en'), 'catalog.categories.flowers')).toBe(
+      'Flowers & Ornamental Plants',
+    );
+    expect(read(messages('ka'), 'catalog.categories.spices')).toBe('მწვანილი და სანელებლები');
+  });
 });
 
 describe('web forms use the grouped taxonomy', () => {

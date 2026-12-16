@@ -65,6 +65,7 @@ export const CATALOG_CATEGORIES = [
   { id: 'legumes', group: 'products', defaultUnit: 'kg', units: ['kg', 'ton', 'bag'] },
   { id: 'oilseeds', group: 'products', defaultUnit: 'ton', units: ['ton', 'kg', 'bag'] },
   { id: 'mushrooms', group: 'products', defaultUnit: 'kg', units: ['kg', 'box'] },
+  { id: 'flowers', group: 'products', defaultUnit: 'piece', units: ['piece', 'box', 'pack'] },
   { id: 'spices', group: 'products', defaultUnit: 'kg', units: ['kg', 'gram', 'bag', 'pack'] },
   {
     id: 'medicinalPlants',
@@ -76,7 +77,7 @@ export const CATALOG_CATEGORIES = [
     id: 'essentialOils',
     group: 'products',
     defaultUnit: 'liter',
-    units: ['liter', 'milliliter', 'bottle'],
+    units: ['liter', 'kg', 'milliliter', 'bottle'],
   },
   { id: 'honey', group: 'products', defaultUnit: 'kg', units: ['kg', 'gram', 'liter', 'jar'] },
   { id: 'dairy', group: 'products', defaultUnit: 'kg', units: ['kg', 'liter', 'piece', 'bottle'] },
@@ -104,6 +105,7 @@ export const CATALOG_CATEGORIES = [
   },
   { id: 'tea', group: 'products', defaultUnit: 'kg', units: ['kg', 'gram', 'pack'] },
   { id: 'wine', group: 'products', defaultUnit: 'bottle', units: ['bottle', 'liter'] },
+  { id: 'spirits', group: 'products', defaultUnit: 'bottle', units: ['bottle', 'liter'] },
   {
     id: 'mineralWater',
     group: 'products',

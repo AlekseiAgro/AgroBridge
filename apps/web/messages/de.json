@@ -239,6 +239,7 @@
       "legumes": "Hülsenfrüchte",
       "oilseeds": "Ölsaaten",
       "mushrooms": "Pilze",
+      "flowers": "Blumen & Zierpflanzen",
       "spices": "Kräuter & Gewürze",
       "medicinalPlants": "Heil- & Aromapflanzen",
       "essentialOils": "Ätherische Öle",
@@ -247,12 +248,13 @@
       "eggs": "Eier",
       "milledProducts": "Mehl & Grütze",
       "driedFruit": "Trockenfrüchte",
-      "preserves": "Eingemachtes & Konserven",
+      "preserves": "Konfitüren, Eingelegtes & Konserven",
       "traditionalSweets": "Traditionelle Süßwaren",
       "vegetableOils": "Pflanzenöle",
       "juices": "Säfte & Getränke",
       "tea": "Tee",
       "wine": "Wein",
+      "spirits": "Spirituosen & Destillate",
       "mineralWater": "Mineralwasser",
       "fertilizers": "Dünger & Pflanzenernährung",
       "seeds": "Saatgut & Pflanzgut",
@@ -320,8 +322,8 @@
         "examples": "Äpfel, Birnen, Pfirsiche, Kakis, Zitrusfrüchte, Trauben, Granatäpfel, Kiwis"
       },
       "vegetables": {
-        "description": "Frisches Gemüse, Wurzelgemüse und Blattgemüse. Eingelegtes oder konserviertes Gemüse gehört zu „Eingemachtes & Konserven“.",
-        "examples": "Tomaten, Gurken, Kartoffeln, Zwiebeln, Paprika, Kohl, Karotten, Auberginen"
+        "description": "Frisches Gemüse, Wurzelgemüse und Blattgemüse wie Salat und Spinat. Küchenkräuter (Estragon, Koriander, Dill, Petersilie, Basilikum) gehören zu „Kräuter & Gewürze“, eingelegtes oder konserviertes Gemüse zu „Konfitüren, Eingelegtes & Konserven“.",
+        "examples": "Tomaten, Gurken, Kartoffeln, Zwiebeln, Paprika, Kohl, Karotten, Auberginen, Salat, Spinat"
       },
       "berries": {
         "description": "Frische oder tiefgekühlte Beeren. Getrocknete Beeren gehören zu „Trockenfrüchte“.",
@@ -347,12 +349,16 @@
         "description": "Frische, getrocknete und andere Pilzprodukte. Geben Sie in den Produktdetails an, ob sie frisch oder getrocknet sind.",
         "examples": "Austernpilze, Champignons, Pfifferlinge, Steinpilze, getrocknete Pilze"
       },
+      "flowers": {
+        "description": "Schnittblumen, Topfblumen sowie Zierpflanzen, Ziersträucher und Ziergehölze für Garten und Landschaftsbau. Blumensamen und Blumenzwiebeln sowie Jungpflanzen von Nutzkulturen gehören zu „Saatgut & Pflanzgut“.",
+        "examples": "Rosen, Chrysanthemen, Tulpen, Topfblumen, Ziersträucher, Thuja und andere Nadelgehölze"
+      },
       "spices": {
-        "description": "Küchenkräuter, Gewürze, Würzmittel und Gewürzmischungen, einschließlich Lorbeerblätter.",
-        "examples": "Lorbeerblätter, Chmeli-Suneli, Schabziger Klee, Koriandersamen, Swanetisches Salz, gemahlener roter Pfeffer"
+        "description": "Frische und getrocknete Küchenkräuter, Gewürze, Würzmittel und Gewürzmischungen, einschließlich Lorbeerblätter und Küchenminze. Estragon, Koriander, Dill, Petersilie und Basilikum gehören hierher, nicht zu „Gemüse“.",
+        "examples": "Estragon, Koriandergrün, Dill, Petersilie, Purpurbasilikum, Lorbeerblätter, Chmeli-Suneli, Schabziger Klee, Swanetisches Salz"
       },
       "medicinalPlants": {
-        "description": "Heil- und Aromapflanzen sowie pflanzliche Rohstoffe. Fertiger Tee und ätherische Öle haben eigene Kategorien.",
+        "description": "Heil- und Aromapflanzen sowie pflanzliche Rohstoffe, die für medizinische oder Kräuterzwecke angebaut und verkauft werden, auch Minze für diesen Zweck. Küchenkräuter gehören zu „Kräuter & Gewürze“; fertiger Tee und ätherische Öle haben eigene Kategorien.",
         "examples": "Kamille, Johanniskraut, Hagebutten, Lavendel, Minze, Lindenblüten, Salbei"
       },
       "essentialOils": {
@@ -380,11 +386,11 @@
         "examples": "Getrocknete Kakis, getrocknete Aprikosen, Backpflaumen, Rosinen, getrocknete Äpfel, getrocknete Feigen"
       },
       "preserves": {
-        "description": "Marmeladen, Konfitüren, Eingemachtes, Eingelegtes, marinierte und konservierte Früchte und Gemüse sowie andere haltbar gemachte Produkte.",
-        "examples": "Feigenkonfitüre, Konfitüre aus grünen Walnüssen, eingelegte Dschondscholi, Tkemali-Soße, Salzgurken, Dosentomaten"
+        "description": "Marmeladen, Konfitüren, Kompott, Eingemachtes, Eingelegtes, marinierte und konservierte Früchte und Gemüse sowie andere haltbar gemachte Produkte.",
+        "examples": "Feigenkonfitüre, Konfitüre aus grünen Walnüssen, Obstkompott, eingelegte Dschondscholi, Tkemali-Soße, Salzgurken, Dosentomaten"
       },
       "traditionalSweets": {
-        "description": "Tschurtschchela, Fruchtleder, Fruchtrollen und andere traditionelle Süßwaren aus Früchten, Nüssen und natürlichen Zutaten.",
+        "description": "Tschurtschchela, Gosinaki, Tklapi (Fruchtleder), Fruchtrollen und andere traditionelle Süß- und Konditorwaren aus Früchten, Nüssen, Honig und anderen natürlichen Zutaten. Konfitüre gehört zu „Konfitüren, Eingelegtes & Konserven“, einfache Trockenfrüchte zu „Trockenfrüchte“.",
         "examples": "Tschurtschchela, Tklapi (Fruchtleder), Pelamuschi, Gosinaki, Nüsse in Honig"
       },
       "vegetableOils": {
@@ -392,7 +398,7 @@
         "examples": "Sonnenblumenöl, Olivenöl, Walnussöl, Leinöl, Kürbiskernöl"
       },
       "juices": {
-        "description": "Frucht-, Beeren- und Gemüsesäfte, Nektare, natürliche Erfrischungsgetränke, Sirupe und Konzentrate. Wein und Mineralwasser haben eigene Kategorien.",
+        "description": "Frucht-, Beeren- und Gemüsesäfte, Nektare, natürliche Erfrischungsgetränke, Sirupe und Konzentrate. Wein, Spirituosen und Mineralwasser haben eigene Kategorien; Kompott gehört zu „Konfitüren, Eingelegtes & Konserven“.",
         "examples": "Apfelsaft, Granatapfelsaft, Traubensaft, Limonade, Fruchtsirup, Saftkonzentrat"
       },
       "tea": {
@@ -400,8 +406,12 @@
         "examples": "Georgischer Schwarztee, Grüntee, Weißtee, Kräuterteemischungen, Bergtee"
       },
       "wine": {
-        "description": "Alle Weine in einer Kategorie, unabhängig von Farbe, Herstellung oder Stil.",
+        "description": "Alle Weine in einer Kategorie, unabhängig von Farbe, Herstellung oder Stil. Tschatscha und andere Spirituosen gehören zu „Spirituosen & Destillate“.",
         "examples": "Saperavi, Rkatsiteli, Qvevri-Wein, Schaumwein, halbsüßer Wein, Fasswein"
+      },
+      "spirits": {
+        "description": "Destillierte Spirituosen aus Trauben, Obst, Beeren oder Getreide sowie Liköre. Wein hat eine eigene Kategorie.",
+        "examples": "Tschatscha, georgischer Brandy, Maulbeerbrand, Kornelkirschbrand, Obstbrände, Liköre"
       },
       "mineralWater": {
         "description": "Mineralwasser mit und ohne Kohlensäure.",
@@ -412,7 +422,7 @@
         "examples": "Kompost, Mist, NPK-Dünger, Harnstoff, Mikronährstoffmischungen, Biostimulanzien, Humate"
       },
       "seeds": {
-        "description": "Saatgut für Gemüse, Obst, Getreide und andere Kulturen sowie Jungpflanzen, Setzlinge, Zwiebeln und Knollen.",
+        "description": "Saatgut für Gemüse, Obst, Getreide und andere Kulturen sowie Jungpflanzen, Setzlinge, Zwiebeln und Knollen. Zierpflanzen für Garten und Landschaftsbau gehören zu „Blumen & Zierpflanzen“.",
         "examples": "Tomatensamen, Pflanzkartoffeln, Obstbaumsetzlinge, Rebpflanzen, Erdbeerpflanzen, Blumenzwiebeln"
       },
       "growingSubstrates": {

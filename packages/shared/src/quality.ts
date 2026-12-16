@@ -130,6 +130,8 @@ export const CATEGORY_ATTRIBUTE_FIELDS: Record<ProductCategory, CategoryAttribut
     { key: 'organic', type: 'boolean' },
     { key: 'raw', type: 'boolean' },
   ],
+  spirits: [{ key: 'alcoholPercent', type: 'number' }],
+  flowers: [{ key: 'varietyDetail', type: 'text' }],
   mineralWater: [
     { key: 'mineralization', type: 'text' },
     { key: 'sparkling', type: 'boolean' },

@@ -239,6 +239,7 @@
       "legumes": "Legumes",
       "oilseeds": "Oilseeds",
       "mushrooms": "Mushrooms",
+      "flowers": "Flowers & Ornamental Plants",
       "spices": "Herbs & Spices",
       "medicinalPlants": "Medicinal & Aromatic Plants",
       "essentialOils": "Essential Oils",
@@ -247,12 +248,13 @@
       "eggs": "Eggs",
       "milledProducts": "Flour & Groats",
       "driedFruit": "Dried Fruits",
-      "preserves": "Preserves & Conserved Products",
+      "preserves": "Preserves, Pickles & Canned Goods",
       "traditionalSweets": "Traditional Sweets",
       "vegetableOils": "Vegetable Oils",
       "juices": "Juices & Beverages",
       "tea": "Tea",
       "wine": "Wine",
+      "spirits": "Spirits & Distillates",
       "mineralWater": "Mineral Water",
       "fertilizers": "Fertilizers & Plant Nutrition",
       "seeds": "Seeds & Planting Material",
@@ -320,8 +322,8 @@
         "examples": "Apples, pears, peaches, persimmons, citrus fruit, grapes, pomegranates, kiwi"
       },
       "vegetables": {
-        "description": "Fresh vegetables, root crops and leafy greens. Pickled or canned vegetables belong in Preserves & Conserved Products.",
-        "examples": "Tomatoes, cucumbers, potatoes, onions, peppers, cabbage, carrots, aubergines"
+        "description": "Fresh vegetables, root crops and leafy vegetables such as lettuce and spinach. Culinary herbs (tarragon, coriander, dill, parsley, basil) belong in Herbs & Spices; pickled or canned vegetables belong in Preserves, Pickles & Canned Goods.",
+        "examples": "Tomatoes, cucumbers, potatoes, onions, peppers, cabbage, carrots, aubergines, lettuce, spinach"
       },
       "berries": {
         "description": "Fresh or frozen berries. Dried berries belong in Dried Fruits.",
@@ -347,12 +349,16 @@
         "description": "Fresh, dried and other mushroom products. State whether they are fresh or dried in the product details.",
         "examples": "Oyster mushrooms, champignons, chanterelles, porcini, dried mushrooms"
       },
+      "flowers": {
+        "description": "Cut flowers, potted flowers and ornamental plants, shrubs and trees for gardens and landscaping. Flower seeds and bulbs, and seedlings of crops, belong in Seeds & Planting Material.",
+        "examples": "Roses, chrysanthemums, tulips, potted flowers, ornamental shrubs, thuja and other conifers"
+      },
       "spices": {
-        "description": "Culinary herbs, spices, seasonings and spice blends, including bay leaves.",
-        "examples": "Bay leaves, khmeli-suneli, blue fenugreek, coriander seed, Svan salt, ground red pepper"
+        "description": "Fresh and dried culinary herbs, spices, seasonings and spice blends, including bay leaves and culinary mint. List tarragon, coriander, dill, parsley and basil here, not in Vegetables.",
+        "examples": "Tarragon, fresh coriander, dill, parsley, purple basil, bay leaves, khmeli-suneli, blue fenugreek, Svan salt"
       },
       "medicinalPlants": {
-        "description": "Medicinal and aromatic plants and raw botanical materials. Finished tea and essential oils have their own categories.",
+        "description": "Medicinal and aromatic plants and raw botanical materials grown and sold for medicinal or herbal use, including mint sold for that purpose. Culinary herbs belong in Herbs & Spices; finished tea and essential oils have their own categories.",
         "examples": "Chamomile, St John's wort, rose hips, lavender, mint, linden blossom, sage"
       },
       "essentialOils": {
@@ -380,11 +386,11 @@
         "examples": "Dried persimmons, dried apricots, prunes, raisins, dried apples, dried figs"
       },
       "preserves": {
-        "description": "Jams, preserves, confitures, pickles, marinated and canned fruit and vegetables, and other preserved products.",
-        "examples": "Fig jam, green walnut preserve, pickled jonjoli, tkemali sauce, pickled cucumbers, canned tomatoes"
+        "description": "Jams, preserves, confitures, compotes, pickles, marinated and canned fruit and vegetables, and other preserved products.",
+        "examples": "Fig jam, green walnut preserve, fruit compote, pickled jonjoli, tkemali sauce, pickled cucumbers, canned tomatoes"
       },
       "traditionalSweets": {
-        "description": "Churchkhela, fruit leather, fruit rolls and other traditional sweets made from fruit, nuts and natural ingredients.",
+        "description": "Churchkhela, gozinaki, tklapi (fruit leather), fruit rolls and other traditional sweets and confectionery made from fruit, nuts, honey and other natural ingredients. Jam belongs in Preserves, Pickles & Canned Goods; plain dried fruit in Dried Fruits.",
         "examples": "Churchkhela, tklapi (fruit leather), pelamushi, gozinaki, nuts in honey"
       },
       "vegetableOils": {
@@ -392,7 +398,7 @@
         "examples": "Sunflower oil, olive oil, walnut oil, flaxseed oil, pumpkin seed oil"
       },
       "juices": {
-        "description": "Fruit, berry and vegetable juices, nectars, natural soft drinks, syrups and concentrates. Wine and mineral water have their own categories.",
+        "description": "Fruit, berry and vegetable juices, nectars, natural soft drinks, syrups and concentrates. Wine, spirits and mineral water have their own categories; compotes belong in Preserves, Pickles & Canned Goods.",
         "examples": "Apple juice, pomegranate juice, grape juice, lemonade, fruit syrup, juice concentrate"
       },
       "tea": {
@@ -400,8 +406,12 @@
         "examples": "Georgian black tea, green tea, white tea, herbal tea blends, mountain tea"
       },
       "wine": {
-        "description": "All wine in one category, whatever its colour, method or style.",
+        "description": "All wine in one category, whatever its colour, method or style. Chacha and other spirits belong in Spirits & Distillates.",
         "examples": "Saperavi, Rkatsiteli, qvevri wine, sparkling wine, semi-sweet wine, bulk wine"
+      },
+      "spirits": {
+        "description": "Distilled spirits made from grapes, fruit, berries or grain, and liqueurs. Wine has its own category.",
+        "examples": "Chacha, Georgian brandy, mulberry vodka, cornelian cherry vodka, fruit distillates, liqueurs"
       },
       "mineralWater": {
         "description": "Sparkling and still mineral water.",
@@ -412,7 +422,7 @@
         "examples": "Compost, manure, NPK fertilizer, urea, micronutrient mixes, biostimulants, humates"
       },
       "seeds": {
-        "description": "Vegetable, fruit, grain and other crop seeds, and seedlings, saplings, bulbs and tubers.",
+        "description": "Vegetable, fruit, grain and other crop seeds, and seedlings, saplings, bulbs and tubers. Ornamental plants for gardens and landscaping belong in Flowers & Ornamental Plants.",
         "examples": "Tomato seeds, seed potatoes, fruit tree saplings, grapevine seedlings, strawberry plants, flower bulbs"
       },
       "growingSubstrates": {

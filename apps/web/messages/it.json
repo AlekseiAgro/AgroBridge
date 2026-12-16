@@ -239,6 +239,7 @@
       "legumes": "Legumi",
       "oilseeds": "Semi oleosi",
       "mushrooms": "Funghi",
+      "flowers": "Fiori & piante ornamentali",
       "spices": "Erbe & spezie",
       "medicinalPlants": "Piante officinali & aromatiche",
       "essentialOils": "Oli essenziali",
@@ -247,12 +248,13 @@
       "eggs": "Uova",
       "milledProducts": "Farine & semole",
       "driedFruit": "Frutta essiccata",
-      "preserves": "Conserve & prodotti conservati",
+      "preserves": "Confetture, sottaceti & conserve",
       "traditionalSweets": "Dolci tradizionali",
       "vegetableOils": "Oli vegetali",
       "juices": "Succhi & bevande",
       "tea": "Tè",
       "wine": "Vino",
+      "spirits": "Superalcolici & distillati",
       "mineralWater": "Acqua minerale",
       "fertilizers": "Fertilizzanti & nutrizione delle piante",
       "seeds": "Sementi & materiale di propagazione",
@@ -320,8 +322,8 @@
         "examples": "Mele, pere, pesche, cachi, agrumi, uva, melograni, kiwi"
       },
       "vegetables": {
-        "description": "Verdura fresca, ortaggi da radice e a foglia. Le verdure sottaceto o in scatola rientrano in «Conserve & prodotti conservati».",
-        "examples": "Pomodori, cetrioli, patate, cipolle, peperoni, cavoli, carote, melanzane"
+        "description": "Verdura fresca, ortaggi da radice e ortaggi a foglia come lattuga e spinaci. Le erbe aromatiche da cucina (dragoncello, coriandolo, aneto, prezzemolo, basilico) rientrano in «Erbe & spezie»; le verdure sottaceto o in scatola in «Confetture, sottaceti & conserve».",
+        "examples": "Pomodori, cetrioli, patate, cipolle, peperoni, cavoli, carote, melanzane, lattuga, spinaci"
       },
       "berries": {
         "description": "Bacche fresche o surgelate. Le bacche essiccate rientrano in «Frutta essiccata».",
@@ -347,12 +349,16 @@
         "description": "Funghi freschi, secchi e altri prodotti a base di funghi. Indica nei dettagli del prodotto se sono freschi o secchi.",
         "examples": "Pleurotus, champignon, finferli, porcini, funghi secchi"
       },
+      "flowers": {
+        "description": "Fiori recisi, fiori in vaso e piante, arbusti e alberi ornamentali per giardini e paesaggistica. Semi e bulbi da fiore e piantine di colture rientrano in «Sementi & materiale di propagazione».",
+        "examples": "Rose, crisantemi, tulipani, fiori in vaso, arbusti ornamentali, tuie e altre conifere"
+      },
       "spices": {
-        "description": "Erbe aromatiche da cucina, spezie, condimenti e miscele di spezie, comprese le foglie di alloro.",
-        "examples": "Foglie di alloro, khmeli-suneli, fieno greco blu, semi di coriandolo, sale svano, peperoncino rosso macinato"
+        "description": "Erbe aromatiche da cucina fresche ed essiccate, spezie, condimenti e miscele di spezie, comprese le foglie di alloro e la menta da cucina. Dragoncello, coriandolo, aneto, prezzemolo e basilico vanno qui, non in «Verdura».",
+        "examples": "Dragoncello, coriandolo fresco, aneto, prezzemolo, basilico viola, foglie di alloro, khmeli-suneli, fieno greco blu, sale svano"
       },
       "medicinalPlants": {
-        "description": "Piante officinali e aromatiche e materie prime vegetali. Il tè pronto e gli oli essenziali hanno categorie proprie.",
+        "description": "Piante officinali e aromatiche e materie prime vegetali coltivate e vendute per uso medicinale o erboristico, compresa la menta destinata a tale uso. Le erbe da cucina rientrano in «Erbe & spezie»; il tè pronto e gli oli essenziali hanno categorie proprie.",
         "examples": "Camomilla, iperico, rosa canina, lavanda, menta, fiori di tiglio, salvia"
       },
       "essentialOils": {
@@ -380,11 +386,11 @@
         "examples": "Cachi essiccati, albicocche secche, prugne secche, uvetta, mele essiccate, fichi secchi"
       },
       "preserves": {
-        "description": "Marmellate, confetture, sottaceti, frutta e verdura marinate o in scatola e altri prodotti conservati.",
-        "examples": "Confettura di fichi, confettura di noci verdi, jonjoli marinati, salsa tkemali, cetrioli sottaceto, pomodori in scatola"
+        "description": "Marmellate, confetture, composte e frutta sciroppata, sottaceti, frutta e verdura marinate o in scatola e altri prodotti conservati.",
+        "examples": "Confettura di fichi, confettura di noci verdi, frutta sciroppata, jonjoli marinati, salsa tkemali, cetrioli sottaceto, pomodori in scatola"
       },
       "traditionalSweets": {
-        "description": "Churchkhela, paste di frutta, rotoli di frutta e altri dolci tradizionali a base di frutta, noci e ingredienti naturali.",
+        "description": "Churchkhela, gozinaki, tklapi (pasta di frutta), rotoli di frutta e altri dolci e prodotti di confetteria tradizionali a base di frutta, frutta a guscio, miele e altri ingredienti naturali. La confettura rientra in «Confetture, sottaceti & conserve», la frutta semplicemente essiccata in «Frutta essiccata».",
         "examples": "Churchkhela, tklapi (pasta di frutta), pelamushi, gozinaki, noci nel miele"
       },
       "vegetableOils": {
@@ -392,7 +398,7 @@
         "examples": "Olio di girasole, olio d'oliva, olio di noce, olio di lino, olio di semi di zucca"
       },
       "juices": {
-        "description": "Succhi di frutta, bacche e verdura, nettari, bevande analcoliche naturali, sciroppi e concentrati. Vino e acqua minerale hanno categorie proprie.",
+        "description": "Succhi di frutta, bacche e verdura, nettari, bevande analcoliche naturali, sciroppi e concentrati. Vino, superalcolici e acqua minerale hanno categorie proprie; le composte rientrano in «Confetture, sottaceti & conserve».",
         "examples": "Succo di mela, succo di melograno, succo d'uva, limonata, sciroppo di frutta, succo concentrato"
       },
       "tea": {
@@ -400,8 +406,12 @@
         "examples": "Tè nero georgiano, tè verde, tè bianco, miscele di tisane, tè di montagna"
       },
       "wine": {
-        "description": "Tutti i vini in un'unica categoria, indipendentemente da colore, metodo o stile.",
+        "description": "Tutti i vini in un'unica categoria, indipendentemente da colore, metodo o stile. La chacha e gli altri superalcolici rientrano in «Superalcolici & distillati».",
         "examples": "Saperavi, Rkatsiteli, vino in qvevri, spumante, vino amabile, vino sfuso"
+      },
+      "spirits": {
+        "description": "Distillati ottenuti da uva, frutta, bacche o cereali, e liquori. Il vino ha una categoria propria.",
+        "examples": "Chacha, brandy georgiano, acquavite di gelso, acquavite di corniolo, distillati di frutta, liquori"
       },
       "mineralWater": {
         "description": "Acqua minerale frizzante e naturale.",
@@ -412,7 +422,7 @@
         "examples": "Compost, letame, concime NPK, urea, miscele di microelementi, biostimolanti, umati"
       },
       "seeds": {
-        "description": "Sementi di ortaggi, frutta, cereali e altre colture, oltre a piantine, alberelli, bulbi e tuberi.",
+        "description": "Sementi di ortaggi, frutta, cereali e altre colture, oltre a piantine, alberelli, bulbi e tuberi. Le piante ornamentali per giardini e paesaggistica rientrano in «Fiori & piante ornamentali».",
         "examples": "Semi di pomodoro, patate da seme, alberelli da frutto, barbatelle di vite, piantine di fragola, bulbi da fiore"
       },
       "growingSubstrates": {

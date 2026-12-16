@@ -234,11 +234,12 @@
       "fruits": "Fruits",
       "vegetables": "Légumes",
       "berries": "Baies",
-      "nuts": "Noix",
+      "nuts": "Fruits à coque",
       "grains": "Céréales",
       "legumes": "Légumineuses",
       "oilseeds": "Oléagineux",
       "mushrooms": "Champignons",
+      "flowers": "Fleurs & plantes ornementales",
       "spices": "Herbes & épices",
       "medicinalPlants": "Plantes médicinales & aromatiques",
       "essentialOils": "Huiles essentielles",
@@ -247,12 +248,13 @@
       "eggs": "Œufs",
       "milledProducts": "Farines & gruaux",
       "driedFruit": "Fruits séchés",
-      "preserves": "Conserves & produits conservés",
+      "preserves": "Confitures, pickles & conserves",
       "traditionalSweets": "Douceurs traditionnelles",
       "vegetableOils": "Huiles végétales",
       "juices": "Jus & boissons",
       "tea": "Thé",
       "wine": "Vin",
+      "spirits": "Spiritueux & eaux-de-vie",
       "mineralWater": "Eau minérale",
       "fertilizers": "Engrais & nutrition des plantes",
       "seeds": "Semences & plants",
@@ -320,15 +322,15 @@
         "examples": "Pommes, poires, pêches, kakis, agrumes, raisins, grenades, kiwis"
       },
       "vegetables": {
-        "description": "Légumes frais, légumes-racines et légumes-feuilles. Les légumes marinés ou en conserve relèvent de « Conserves & produits conservés ».",
-        "examples": "Tomates, concombres, pommes de terre, oignons, poivrons, choux, carottes, aubergines"
+        "description": "Légumes frais, légumes-racines et légumes-feuilles comme la laitue et les épinards. Les herbes culinaires (estragon, coriandre, aneth, persil, basilic) relèvent de « Herbes & épices » ; les légumes marinés ou en conserve, de « Confitures, pickles & conserves ».",
+        "examples": "Tomates, concombres, pommes de terre, oignons, poivrons, choux, carottes, aubergines, laitue, épinards"
       },
       "berries": {
         "description": "Baies fraîches ou surgelées. Les baies séchées relèvent de « Fruits séchés ».",
         "examples": "Fraises, framboises, mûres, myrtilles, groseilles, groseilles à maquereau"
       },
       "nuts": {
-        "description": "Noix en coque ou décortiquées. La tchourtchkhela et les autres douceurs aux noix relèvent de « Douceurs traditionnelles ».",
+        "description": "Fruits à coque, en coque ou décortiqués. La tchourtchkhela et les autres douceurs aux fruits à coque relèvent de « Douceurs traditionnelles ».",
         "examples": "Noisettes, noix, amandes, châtaignes, pistaches"
       },
       "grains": {
@@ -347,12 +349,16 @@
         "description": "Champignons frais, séchés et autres produits à base de champignons. Précisez dans les détails du produit s'ils sont frais ou séchés.",
         "examples": "Pleurotes, champignons de Paris, girolles, cèpes, champignons séchés"
       },
+      "flowers": {
+        "description": "Fleurs coupées, fleurs en pot et plantes, arbustes et arbres d'ornement pour jardins et aménagements paysagers. Les graines et bulbes de fleurs ainsi que les plants de cultures relèvent de « Semences & plants ».",
+        "examples": "Roses, chrysanthèmes, tulipes, fleurs en pot, arbustes d'ornement, thuyas et autres conifères"
+      },
       "spices": {
-        "description": "Herbes culinaires, épices, assaisonnements et mélanges d'épices, y compris les feuilles de laurier.",
-        "examples": "Feuilles de laurier, khmeli-souneli, fenugrec bleu, graines de coriandre, sel svane, piment rouge moulu"
+        "description": "Herbes culinaires fraîches et séchées, épices, assaisonnements et mélanges d'épices, y compris les feuilles de laurier et la menthe culinaire. L'estragon, la coriandre, l'aneth, le persil et le basilic se classent ici, pas dans « Légumes ».",
+        "examples": "Estragon, coriandre fraîche, aneth, persil, basilic pourpre, feuilles de laurier, khmeli-souneli, fenugrec bleu, sel svane"
       },
       "medicinalPlants": {
-        "description": "Plantes médicinales et aromatiques et matières premières végétales. Le thé fini et les huiles essentielles ont leurs propres catégories.",
+        "description": "Plantes médicinales et aromatiques et matières premières végétales cultivées et vendues pour un usage médicinal ou en herboristerie, y compris la menthe destinée à cet usage. Les herbes culinaires relèvent de « Herbes & épices » ; le thé fini et les huiles essentielles ont leurs propres catégories.",
         "examples": "Camomille, millepertuis, cynorrhodon, lavande, menthe, fleurs de tilleul, sauge"
       },
       "essentialOils": {
@@ -380,19 +386,19 @@
         "examples": "Kakis séchés, abricots secs, pruneaux, raisins secs, pommes séchées, figues séchées"
       },
       "preserves": {
-        "description": "Confitures, conserves, marmelades, pickles, fruits et légumes marinés ou en conserve, et autres produits conservés.",
-        "examples": "Confiture de figues, confiture de noix vertes, djondjoli marinés, sauce tkemali, cornichons, tomates en conserve"
+        "description": "Confitures, conserves, marmelades, compotes et fruits au sirop, pickles, fruits et légumes marinés ou en conserve, et autres produits conservés.",
+        "examples": "Confiture de figues, confiture de noix vertes, fruits au sirop, djondjoli marinés, sauce tkemali, cornichons, tomates en conserve"
       },
       "traditionalSweets": {
-        "description": "Tchourtchkhela, pâtes de fruits, rouleaux de fruits et autres douceurs traditionnelles à base de fruits, de noix et d'ingrédients naturels.",
-        "examples": "Tchourtchkhela, tklapi (pâte de fruits), pelamouchi, gozinaki, noix au miel"
+        "description": "Tchourtchkhela, gozinaki, tklapi (pâte de fruits), rouleaux de fruits et autres douceurs et confiseries traditionnelles à base de fruits, de fruits à coque, de miel et d'autres ingrédients naturels. La confiture relève de « Confitures, pickles & conserves », les fruits simplement séchés de « Fruits séchés ».",
+        "examples": "Tchourtchkhela, tklapi (pâte de fruits), pelamouchi, gozinaki, fruits à coque au miel"
       },
       "vegetableOils": {
         "description": "Huiles végétales alimentaires comme l'huile de tournesol, d'olive, de noix et de lin. Les huiles essentielles ont leur propre catégorie.",
         "examples": "Huile de tournesol, huile d'olive, huile de noix, huile de lin, huile de pépins de courge"
       },
       "juices": {
-        "description": "Jus de fruits, de baies et de légumes, nectars, boissons naturelles sans alcool, sirops et concentrés. Le vin et l'eau minérale ont leurs propres catégories.",
+        "description": "Jus de fruits, de baies et de légumes, nectars, boissons naturelles sans alcool, sirops et concentrés. Le vin, les spiritueux et l'eau minérale ont leurs propres catégories ; les compotes relèvent de « Confitures, pickles & conserves ».",
         "examples": "Jus de pomme, jus de grenade, jus de raisin, limonade, sirop de fruits, concentré de jus"
       },
       "tea": {
@@ -400,8 +406,12 @@
         "examples": "Thé noir géorgien, thé vert, thé blanc, mélanges de tisanes, thé des montagnes"
       },
       "wine": {
-        "description": "Tous les vins dans une seule catégorie, quels que soient la couleur, la méthode ou le style.",
+        "description": "Tous les vins dans une seule catégorie, quels que soient la couleur, la méthode ou le style. La tchatcha et les autres spiritueux relèvent de « Spiritueux & eaux-de-vie ».",
         "examples": "Saperavi, rkatsiteli, vin en qvevri, vin effervescent, vin demi-doux, vin en vrac"
+      },
+      "spirits": {
+        "description": "Spiritueux distillés à partir de raisin, de fruits, de baies ou de céréales, et liqueurs. Le vin a sa propre catégorie.",
+        "examples": "Tchatcha, brandy géorgien, eau-de-vie de mûre, eau-de-vie de cornouille, eaux-de-vie de fruits, liqueurs"
       },
       "mineralWater": {
         "description": "Eau minérale gazeuse et plate.",
@@ -412,7 +422,7 @@
         "examples": "Compost, fumier, engrais NPK, urée, mélanges d'oligo-éléments, biostimulants, humates"
       },
       "seeds": {
-        "description": "Semences de légumes, de fruits, de céréales et d'autres cultures, ainsi que plants, jeunes arbres, bulbes et tubercules.",
+        "description": "Semences de légumes, de fruits, de céréales et d'autres cultures, ainsi que plants, jeunes arbres, bulbes et tubercules. Les plantes d'ornement pour jardins et aménagements paysagers relèvent de « Fleurs & plantes ornementales ».",
         "examples": "Graines de tomate, pommes de terre de semence, jeunes arbres fruitiers, plants de vigne, plants de fraisier, bulbes de fleurs"
       },
       "growingSubstrates": {
