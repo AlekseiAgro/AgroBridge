@@ -54,7 +54,7 @@ function findChrome(): string | null {
 function settingsNotificationsFixture(css: string, emptyWatches: boolean): string {
   const harvest = emptyWatches
     ? `<div class="empty-state">
-            <p>Пока нет уведомлений об урожае.</p>
+            <p>Пока нет уведомлений о товарах.</p>
             <a class="button button--ghost" href="/catalog">Открыть каталог</a>
           </div>`
     : `<div class="harvest-watches">
@@ -115,7 +115,7 @@ function settingsNotificationsFixture(css: string, emptyWatches: boolean): strin
               <span class="settings-section-head__icon" aria-hidden></span>
               <div class="settings-section-head__copy">
                 <h2 class="section-title">Уведомления</h2>
-                <p class="settings-section-head__desc">Выберите, какие письма получать, и управляйте уже созданными подписками на урожай.</p>
+                <p class="settings-section-head__desc">Выберите, какие письма получать, и управляйте уже созданными подписками на товары.</p>
               </div>
             </div>
             <div class="settings-list">
@@ -127,7 +127,7 @@ function settingsNotificationsFixture(css: string, emptyWatches: boolean): strin
                 </div>
               </div>
               <div class="settings-row settings-row--stack">
-                <p class="settings-row__label">Уведомления об урожае</p>
+                <p class="settings-row__label">Уведомления о товарах</p>
                 <p class="settings-row__value">Здесь только товары, на которые вы уже подписаны. Новую подписку можно включить на странице товара.</p>
                 ${harvest}
               </div>
@@ -393,7 +393,7 @@ describe('Settings → Notifications', () => {
     expect(ru.cabinet.settingsSubtitle).toBe(
       'Профиль, пароль, безопасность аккаунта и юридические документы.',
     );
-    expect(ru.cabinet.harvestNotificationsTitle).toBe('Уведомления об урожае');
+    expect(ru.cabinet.harvestNotificationsTitle).toBe('Уведомления о товарах');
     expect(ru.harvest.alertsTitle).toBe('Уведомления об урожае');
     expect(ru.harvest.watch).toBe('Уведомить меня');
   });
