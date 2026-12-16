@@ -1,43 +1,4 @@
-export const PRODUCT_CATEGORIES = [
-  'fruits',
-  'vegetables',
-  'berries',
-  'nuts',
-  'wine',
-  'dairy',
-  'honey',
-  'mineralWater',
-  'spices',
-  'tea',
-  'bayLeaf',
-  'essentialOils',
-  'organic',
-  'other',
-] as const;
-
-export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
-
-export const PRODUCT_UNITS = ['kg', 'ton', 'box', 'liter', 'bottle', 'piece'] as const;
-
-export type ProductUnit = (typeof PRODUCT_UNITS)[number];
-
-/** Suggested sell unit for each product group (farmer can still override). */
-export const CATEGORY_DEFAULT_UNITS: Record<ProductCategory, ProductUnit> = {
-  fruits: 'kg',
-  vegetables: 'kg',
-  berries: 'kg',
-  nuts: 'kg',
-  wine: 'bottle',
-  dairy: 'kg',
-  honey: 'kg',
-  mineralWater: 'liter',
-  spices: 'kg',
-  tea: 'kg',
-  bayLeaf: 'kg',
-  essentialOils: 'liter',
-  organic: 'kg',
-  other: 'kg',
-};
+export * from './catalog-taxonomy';
 
 /** Canonical keys for Georgia's main administrative regions (+ Tbilisi). */
 export const GEORGIA_REGIONS = [
@@ -55,23 +16,6 @@ export const GEORGIA_REGIONS = [
 ] as const;
 
 export type GeorgiaRegion = (typeof GEORGIA_REGIONS)[number];
-
-export function isProductCategory(value: string): value is ProductCategory {
-  return (PRODUCT_CATEGORIES as readonly string[]).includes(value);
-}
-
-export function isProductUnit(value: string): value is ProductUnit {
-  return (PRODUCT_UNITS as readonly string[]).includes(value);
-}
-
-export function defaultUnitForCategory(
-  category: string | null | undefined,
-): ProductUnit | null {
-  if (!category || !isProductCategory(category)) {
-    return null;
-  }
-  return CATEGORY_DEFAULT_UNITS[category];
-}
 
 export function isGeorgiaRegion(value: string): value is GeorgiaRegion {
   return (GEORGIA_REGIONS as readonly string[]).includes(value);

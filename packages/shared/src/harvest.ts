@@ -1,3 +1,4 @@
+import { isSupplyCategory } from './catalog-taxonomy';
 import type { RatingSummary } from './rating';
 
 export const HARVEST_STATUSES = [
@@ -10,6 +11,26 @@ export type HarvestStatus = (typeof HARVEST_STATUSES)[number];
 
 export function isHarvestStatus(value: string): value is HarvestStatus {
   return (HARVEST_STATUSES as readonly string[]).includes(value);
+}
+
+/**
+ * Statuses a seller may choose for a category. Supplies and equipment are not
+ * grown, so they use the same field as "Availability" without `growing`.
+ */
+export function harvestStatusesForCategory(
+  category: string | null | undefined,
+): readonly HarvestStatus[] {
+  return isSupplyCategory(category)
+    ? HARVEST_STATUSES.filter((status) => status !== 'growing')
+    : HARVEST_STATUSES;
+}
+
+export function isHarvestStatusAllowedForCategory(
+  status: string | null | undefined,
+  category: string | null | undefined,
+): status is HarvestStatus {
+  if (!status || !isHarvestStatus(status)) return false;
+  return harvestStatusesForCategory(category).includes(status);
 }
 
 /**

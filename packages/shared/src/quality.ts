@@ -165,6 +165,65 @@ export const CATEGORY_ATTRIBUTE_FIELDS: Record<ProductCategory, CategoryAttribut
     { key: 'fresh', type: 'boolean' },
     { key: 'varietyDetail', type: 'text' },
   ],
+  grains: [
+    { key: 'grade', type: 'text' },
+    { key: 'moisturePercent', type: 'number' },
+    { key: 'organic', type: 'boolean' },
+  ],
+  legumes: [
+    { key: 'varietyDetail', type: 'text' },
+    { key: 'grade', type: 'text' },
+    { key: 'moisturePercent', type: 'number' },
+    { key: 'organic', type: 'boolean' },
+  ],
+  oilseeds: [
+    { key: 'grade', type: 'text' },
+    { key: 'moisturePercent', type: 'number' },
+    { key: 'organic', type: 'boolean' },
+  ],
+  mushrooms: [
+    { key: 'fresh', type: 'boolean' },
+    { key: 'dried', type: 'boolean' },
+    { key: 'organic', type: 'boolean' },
+  ],
+  medicinalPlants: [
+    { key: 'form', type: 'select', options: ['whole', 'ground', 'flakes'] },
+    { key: 'dried', type: 'boolean' },
+    { key: 'organic', type: 'boolean' },
+  ],
+  eggs: [
+    { key: 'grade', type: 'text' },
+    { key: 'organic', type: 'boolean' },
+  ],
+  milledProducts: [
+    { key: 'grade', type: 'text' },
+    { key: 'organic', type: 'boolean' },
+  ],
+  driedFruit: [
+    { key: 'varietyDetail', type: 'text' },
+    { key: 'moisturePercent', type: 'number' },
+    { key: 'organic', type: 'boolean' },
+  ],
+  preserves: [{ key: 'organic', type: 'boolean' }],
+  traditionalSweets: [{ key: 'organic', type: 'boolean' }],
+  vegetableOils: [
+    { key: 'extractionMethod', type: 'text' },
+    { key: 'organic', type: 'boolean' },
+  ],
+  juices: [{ key: 'organic', type: 'boolean' }],
+  fertilizers: [],
+  seeds: [],
+  growingSubstrates: [],
+  animalFeed: [],
+  packaging: [],
+  agriculturalSupplies: [],
+  irrigation: [],
+  greenhouses: [],
+  agriculturalMachinery: [],
+  gardenTools: [],
+  processingEquipment: [],
+  storageEquipment: [],
+  beekeepingEquipment: [],
 };
 
 export function attributeFieldsForCategory(

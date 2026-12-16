@@ -1,5 +1,6 @@
 import { isPriceCurrency } from './currency';
 import { isProductCategory, isProductUnit } from './catalog';
+import { isHarvestStatusAllowedForCategory } from './harvest';
 import { isInternalDraftProductTitle } from './product-titles';
 
 /** Minimal existing fields a published catalog listing must have. */
@@ -9,6 +10,7 @@ export const LISTING_REQUIRED_FIELDS = [
   'unit',
   'priceFrom',
   'priceCurrency',
+  'harvestStatus',
 ] as const;
 
 export type ListingRequiredField = (typeof LISTING_REQUIRED_FIELDS)[number];
@@ -19,10 +21,11 @@ export type ListingFields = {
   unit?: string | null;
   priceFrom?: number | null;
   priceCurrency?: string | null;
+  harvestStatus?: string | null;
 };
 
 export const PUBLISHED_LISTING_INCOMPLETE_MESSAGE =
-  'Published listings require a real title, category, unit, price, and currency';
+  'Published listings require a real title, category, unit, price, currency, and harvest status';
 
 export const PUBLICATION_PHOTO_REQUIRED_MESSAGE = 'At least 1 photo is required to publish';
 
@@ -80,6 +83,9 @@ export function listingRequirementIssues(product: ListingFields): ListingRequire
   }
   if (!hasListedCurrency(product.priceCurrency)) {
     issues.push('priceCurrency');
+  }
+  if (!isHarvestStatusAllowedForCategory(product.harvestStatus, product.category)) {
+    issues.push('harvestStatus');
   }
 
   return issues;
