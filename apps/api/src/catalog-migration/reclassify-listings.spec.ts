@@ -567,6 +567,21 @@ describe('catalog reclassification migration', () => {
       expect(preorderShownInCategory('fruits')).toBe(true);
     });
 
+    it('uses the build rule by default and fails pre-flight exactly when it hides a moved pre-order', async () => {
+      const db = fakeDatabase(rowsWithPreorder(), existingConfigs);
+      const lines: string[] = [];
+      await runCatalogReclassification({
+        prisma: db.prisma,
+        mode: 'dry-run',
+        log: (l) => lines.push(l),
+      });
+      const hidden = ['growingSubstrates', 'packaging'].some(
+        (category) => !preorderShownInCategory(category),
+      );
+      expect(lines.join('\n').includes('PRE-FLIGHT FAILED')).toBe(hidden);
+      expect(db.writes).toEqual([]);
+    });
+
     it('reports in the dry run when the build would hide a moved pre-order', async () => {
       const db = fakeDatabase(rowsWithPreorder(), existingConfigs);
       const lines: string[] = [];
