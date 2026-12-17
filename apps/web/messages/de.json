@@ -1068,7 +1068,8 @@
       "users": "Nutzer",
       "requests": "Anfragen",
       "deals": "Deals",
-      "categories": "Kategorien"
+      "categories": "Kategorien",
+      "notifications": "Zustellung von Benachrichtigungen"
     },
     "stats": {
       "pending": "Offen",
@@ -1197,6 +1198,17 @@
         "customDelivery": "Lieferdetails",
         "message": "Nachricht",
         "packaging": "Verpackung"
+      }
+    },
+    "notifications": {
+      "retryOnce": "Einmal erneut versuchen",
+      "deliveryDisabled": "„Benachrichtigen“-E-Mails sind auf diesem Server pausiert. Benachrichtigungen bleiben in der Warteschlange und werden versendet, sobald der Versand wieder aktiv ist.",
+      "states": {
+        "pending": "Wartend",
+        "sending": "Wird gesendet",
+        "sent": "Gesendet",
+        "failed": "Fehlgeschlagen",
+        "skipped": "Übersprungen"
       }
     }
   },
@@ -1679,7 +1691,12 @@
       "produced": "Voraussichtliches Chargendatum",
       "planting": "Voraussichtlich bereit ab",
       "supplies": "Voraussichtliches Lieferdatum"
-    }
+    },
+    "watchActive": "Beobachtet",
+    "watchNotifiedOn": "Benachrichtigt am {date}",
+    "watchDeliveryFailed": "Wir konnten Ihnen zu diesem Angebot keine E-Mail senden. Bitte prüfen Sie Ihre Benachrichtigungen.",
+    "watchAgain": "Erneut benachrichtigen",
+    "watchNotNeeded": "Dieses Angebot kann bereits bestellt werden, eine Benachrichtigung ist nicht nötig."
   },
   "quality": {
     "title": "Produktkarten-Qualität",

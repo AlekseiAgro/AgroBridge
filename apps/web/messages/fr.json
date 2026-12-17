@@ -1068,7 +1068,8 @@
       "users": "Utilisateurs",
       "requests": "Demandes",
       "deals": "Affaires",
-      "categories": "Catégories"
+      "categories": "Catégories",
+      "notifications": "Envoi des notifications"
     },
     "stats": {
       "pending": "En attente",
@@ -1197,6 +1198,17 @@
         "customDelivery": "Détails de livraison",
         "message": "Message",
         "packaging": "Emballage"
+      }
+    },
+    "notifications": {
+      "retryOnce": "Réessayer une fois",
+      "deliveryDisabled": "Les e-mails « Me prévenir » sont suspendus sur ce serveur. Les alertes restent en file d’attente et partiront dès que l’envoi sera réactivé.",
+      "states": {
+        "pending": "En attente",
+        "sending": "Envoi en cours",
+        "sent": "Envoyé",
+        "failed": "Échec",
+        "skipped": "Ignoré"
       }
     }
   },
@@ -1679,7 +1691,12 @@
       "produced": "Date prévue du lot",
       "planting": "Date prévue de disponibilité",
       "supplies": "Date de livraison prévue"
-    }
+    },
+    "watchActive": "Suivi",
+    "watchNotifiedOn": "Notifié le {date}",
+    "watchDeliveryFailed": "Nous n’avons pas pu vous envoyer d’e-mail concernant cette annonce. Consultez vos notifications.",
+    "watchAgain": "Me prévenir à nouveau",
+    "watchNotNeeded": "Cette annonce peut déjà être commandée : une alerte n’est pas nécessaire."
   },
   "quality": {
     "title": "Qualité de la fiche produit",

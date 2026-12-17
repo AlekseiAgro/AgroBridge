@@ -345,7 +345,9 @@ describe('Settings → Notifications', () => {
     expect(form).toContain("method: 'PUT'");
     expect(list).toContain("fetch(`/api/products/${productId}/watch`");
     expect(list).toContain("method: 'DELETE'");
-    expect(list).not.toContain("method: 'POST'");
+    expect(list.match(/method: 'POST'/g)).toHaveLength(1);
+    expect(list).toContain('async function rewatch(productId: string)');
+    expect(list).toContain('{item.canRewatch ? (');
 
     expect(product).toContain('HarvestWatchButton');
     expect(watch).toContain("fetch(`/api/products/${productId}/watch`");

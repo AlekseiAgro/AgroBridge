@@ -47,6 +47,7 @@ import { catalogDisplayDescription, catalogDisplayTitle } from '@/lib/catalog-di
 import { renderedProductTranslationDiffers } from '@/lib/product-translation';
 import { formatRegionLabel } from '@/lib/region';
 import { verifyEmailRedirectHref } from '@/lib/protected-next-path';
+import { showWatchSection } from '@/lib/harvest-watch-presentation';
 import { apiSupportsPreorderRequests, quoteRequestMode } from '@/lib/quote-request-mode';
 import { buildBreadcrumbJsonLd, buildProductPageJsonLd } from '@/lib/seo-jsonld';
 import { productPageMetadata } from '@/lib/seo-public-metadata';
@@ -718,29 +719,31 @@ export default async function ProductDetailPage({ params }: Props) {
           seasonality={seasonality}
         />
 
-        <section id="harvest-alerts" className="harvest-watch-section">
-          <h2 className="section-title">
-            {soldOut ? th('soldOutTitle') : supply ? th('supplyAlertsTitle') : th('alertsTitle')}
-          </h2>
-          <p className="page__subtitle">
-            {soldOut
-              ? supply
-                ? th('supplySoldOutSubtitle')
-                : th('soldOutSubtitle')
-              : supply
-                ? th('supplyAlertsSubtitle')
-                : th('alertsSubtitle')}
-          </p>
-          <HarvestWatchButton
-            productId={product.id}
-            initialWatching={Boolean(product.watching)}
-            isLoggedIn={Boolean(user)}
-            isOwner={Boolean(product.isOwner)}
-            unavailable={soldOut}
-            verifyHref={needsEmailVerification ? verifyWatchHref : undefined}
-            supply={supply}
-          />
-        </section>
+        {showWatchSection(product) ? (
+          <section id="harvest-alerts" className="harvest-watch-section">
+            <h2 className="section-title">
+              {soldOut ? th('soldOutTitle') : supply ? th('supplyAlertsTitle') : th('alertsTitle')}
+            </h2>
+            <p className="page__subtitle">
+              {soldOut
+                ? supply
+                  ? th('supplySoldOutSubtitle')
+                  : th('soldOutSubtitle')
+                : supply
+                  ? th('supplyAlertsSubtitle')
+                  : th('alertsSubtitle')}
+            </p>
+            <HarvestWatchButton
+              productId={product.id}
+              initialWatching={Boolean(product.watching)}
+              isLoggedIn={Boolean(user)}
+              isOwner={Boolean(product.isOwner)}
+              unavailable={soldOut}
+              verifyHref={needsEmailVerification ? verifyWatchHref : undefined}
+              supply={supply}
+            />
+          </section>
+        ) : null}
 
         {requestMode === 'blocked' ? null : canRequest ? (
           <div id="request-quote" className="product-request-anchor" style={{ marginTop: '1.75rem' }}>

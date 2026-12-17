@@ -1068,7 +1068,8 @@
       "users": "Utenti",
       "requests": "Richieste",
       "deals": "Affari",
-      "categories": "Categorie"
+      "categories": "Categorie",
+      "notifications": "Consegna delle notifiche"
     },
     "stats": {
       "pending": "In attesa",
@@ -1197,6 +1198,17 @@
         "customDelivery": "Dettagli di consegna",
         "message": "Messaggio",
         "packaging": "Imballaggio"
+      }
+    },
+    "notifications": {
+      "retryOnce": "Riprova una volta",
+      "deliveryDisabled": "Le email «Avvisami» sono sospese su questo server. Gli avvisi restano in coda e partiranno quando l’invio sarà riattivato.",
+      "states": {
+        "pending": "In attesa",
+        "sending": "Invio in corso",
+        "sent": "Inviato",
+        "failed": "Non riuscito",
+        "skipped": "Saltato"
       }
     }
   },
@@ -1679,7 +1691,12 @@
       "produced": "Data prevista del lotto",
       "planting": "Data prevista di disponibilità",
       "supplies": "Data di consegna prevista"
-    }
+    },
+    "watchActive": "Lo stai seguendo",
+    "watchNotifiedOn": "Avvisato il {date}",
+    "watchDeliveryFailed": "Non siamo riusciti a inviarti l’email su questo annuncio. Controlla le tue notifiche.",
+    "watchAgain": "Avvisami di nuovo",
+    "watchNotNeeded": "Questo annuncio si può già ordinare, quindi l’avviso non serve."
   },
   "quality": {
     "title": "Qualità della scheda prodotto",

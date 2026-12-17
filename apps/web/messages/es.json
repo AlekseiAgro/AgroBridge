@@ -1068,7 +1068,8 @@
       "users": "Usuarios",
       "requests": "Solicitudes",
       "deals": "Tratos",
-      "categories": "Categorías"
+      "categories": "Categorías",
+      "notifications": "Entrega de notificaciones"
     },
     "stats": {
       "pending": "Pendientes",
@@ -1197,6 +1198,17 @@
         "customDelivery": "Detalles de entrega",
         "message": "Mensaje",
         "packaging": "Embalaje"
+      }
+    },
+    "notifications": {
+      "retryOnce": "Reintentar una vez",
+      "deliveryDisabled": "Los correos de «Avisarme» están en pausa en este servidor. Los avisos quedan en cola y se enviarán cuando se reactive el envío.",
+      "states": {
+        "pending": "En espera",
+        "sending": "Enviando",
+        "sent": "Enviado",
+        "failed": "Fallido",
+        "skipped": "Omitido"
       }
     }
   },
@@ -1679,7 +1691,12 @@
       "produced": "Fecha prevista del lote",
       "planting": "Fecha prevista de disponibilidad",
       "supplies": "Fecha de entrega prevista"
-    }
+    },
+    "watchActive": "Siguiendo",
+    "watchNotifiedOn": "Notificado el {date}",
+    "watchDeliveryFailed": "No pudimos enviarle un correo sobre este anuncio. Revise sus notificaciones.",
+    "watchAgain": "Volver a avisarme",
+    "watchNotNeeded": "Este anuncio ya se puede pedir, por lo que no necesita un aviso."
   },
   "quality": {
     "title": "Calidad de la ficha del producto",
