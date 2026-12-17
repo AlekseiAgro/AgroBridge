@@ -1663,6 +1663,7 @@
     "preorderSection": "Pedido anticipado",
     "preorderAccept": "Aceptar pedidos anticipados",
     "preorderHint": "Los compradores pueden enviar solicitudes de suministro futuro, independientemente de la disponibilidad actual.",
+    "preorderSaveCategoryFirst": "Para activar los pedidos anticipados en esta categoría, guarda primero la categoría y después activa «Pedido anticipado».",
     "growingGuidance": "Elija «En cultivo» solo si está cultivando este producto actualmente.",
     "supplyPreorderRequestSubtitle": "Indique al vendedor qué volumen desea reservar del suministro futuro.",
     "supplyPreorderMessagePrefix": "El comprador solicita un pedido anticipado de suministro futuro."

@@ -173,7 +173,7 @@ describe('quality score without a season', () => {
 });
 
 describe('product payloads for supplies and equipment', () => {
-  function row(category: string) {
+  function row(category: string, supplyPreorderConfirmedCategory: string | null = category) {
     return {
       id: 'p1',
       ownerUserId: 'owner1',
@@ -195,6 +195,7 @@ describe('product payloads for supplies and equipment', () => {
       forecastQuantity: 800,
       harvestStatus: 'soldOut',
       preorderEnabled: true,
+      supplyPreorderConfirmedCategory,
       attributes: {},
       packagingTypes: [],
       packagingWeights: [],
@@ -223,7 +224,7 @@ describe('product payloads for supplies and equipment', () => {
   }
 
   it.each(['agriculturalMachinery', 'growingSubstrates', 'packaging', 'fertilizers'])(
-    '%s has no harvest plan or export opportunity but keeps pre-order on catalog cards and detail',
+    '%s has no harvest plan or export opportunity but keeps a confirmed pre-order on catalog cards and detail',
     (category) => {
       for (const payload of [
         mapProductSummary(row(category)),
@@ -236,6 +237,12 @@ describe('product payloads for supplies and equipment', () => {
         expect(payload.preorderEnabled).toBe(true);
         expect(payload.opportunity).toBeNull();
         expect(payload.harvestStatus).toBe('soldOut');
+      }
+      for (const payload of [
+        mapProductSummary(row(category, null)),
+        mapProductDetail(row(category, null), null, false, false, false),
+      ]) {
+        expect(payload.preorderEnabled).toBe(false);
       }
     },
   );

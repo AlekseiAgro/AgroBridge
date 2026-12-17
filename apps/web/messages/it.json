@@ -1663,6 +1663,7 @@
     "preorderSection": "Preordine",
     "preorderAccept": "Accetta preordini",
     "preorderHint": "Gli acquirenti possono inviare richieste per forniture future, indipendentemente dalla disponibilità attuale.",
+    "preorderSaveCategoryFirst": "Per attivare i preordini in questa categoria, salva prima la categoria, poi attiva «Preordine».",
     "growingGuidance": "Scegli «In coltivazione» solo se stai coltivando questo prodotto in questo momento.",
     "supplyPreorderRequestSubtitle": "Indica al venditore quale volume vuoi prenotare dalle forniture future.",
     "supplyPreorderMessagePrefix": "L’acquirente richiede un preordine su una fornitura futura."

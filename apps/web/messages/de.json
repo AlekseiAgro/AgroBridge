@@ -1663,6 +1663,7 @@
     "preorderSection": "Vorbestellung",
     "preorderAccept": "Vorbestellungen annehmen",
     "preorderHint": "Käufer können unabhängig von der aktuellen Verfügbarkeit Anfragen für künftige Lieferungen senden.",
+    "preorderSaveCategoryFirst": "Um Vorbestellungen für diese Kategorie zu aktivieren, speichern Sie zuerst die Kategorie und aktivieren Sie dann „Vorbestellung“.",
     "growingGuidance": "Wählen Sie „Im Anbau“ nur, wenn Sie diese Kultur derzeit anbauen.",
     "supplyPreorderRequestSubtitle": "Teilen Sie dem Verkäufer mit, welche Menge Sie aus künftigen Lieferungen reservieren möchten.",
     "supplyPreorderMessagePrefix": "Der Käufer fragt eine Vorbestellung für eine künftige Lieferung an."

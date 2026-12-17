@@ -43,6 +43,7 @@ import {
 } from '@/lib/harvest-availability-focus';
 import { submitNewProduct } from '@/lib/submit-new-product';
 import { type StagedPhoto, type StagedVideo } from '@/lib/staged-product-media';
+import { preorderAwaitsCategorySave } from '@/lib/supply-preorder-form';
 
 type Props = {
   mode: 'create' | 'edit';
@@ -166,6 +167,12 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
     initial?.harvestStatus ?? '',
   );
   const [preorderEnabled, setPreorderEnabled] = useState(initial?.preorderEnabled ?? false);
+  const awaitsCategorySave = preorderAwaitsCategorySave({
+    mode,
+    savedCategory: initial?.category,
+    category,
+  });
+  const preorderChecked = preorderEnabled && !awaitsCategorySave;
   const [stagedPhotos, setStagedPhotos] = useState<StagedPhoto[]>([]);
   const [coverClientId, setCoverClientId] = useState<string | null>(null);
   const [stagedVideo, setStagedVideo] = useState<StagedVideo | null>(null);
@@ -506,7 +513,7 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
             forecastQuantity,
           }
         : {}),
-      preorderEnabled,
+      preorderEnabled: preorderChecked,
       harvestStatus: harvestStatus || null,
       isPublished:
         mode === 'create'
@@ -1121,12 +1128,15 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
         <label className="role-option">
           <input
             type="checkbox"
-            checked={preorderEnabled}
+            checked={preorderChecked}
+            disabled={awaitsCategorySave}
             onChange={(event) => setPreorderEnabled(event.target.checked)}
           />
           <span>{th('preorderAccept')}</span>
         </label>
-        <p className="field-hint">{th('preorderHint')}</p>
+        <p className="field-hint">
+          {awaitsCategorySave ? th('preorderSaveCategoryFirst') : th('preorderHint')}
+        </p>
       </fieldset>
 
       {certificates ? (

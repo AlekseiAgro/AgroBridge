@@ -1,6 +1,7 @@
 import {
   computeProductQualityScore,
   effectiveHarvestPlan,
+  effectivePreorderEnabled,
   evaluateMarketOpportunity,
   hasMarketOpportunity,
   isCarrier,
@@ -101,6 +102,7 @@ export type ProductRowSlice = {
   forecastQuantity: Prisma.Decimal | number | null;
   harvestStatus: string | null;
   preorderEnabled: boolean;
+  supplyPreorderConfirmedCategory?: string | null;
   attributes: Prisma.JsonValue;
   packagingTypes: string[];
   packagingWeights: string[];
@@ -207,7 +209,7 @@ function productHarvestPlan(product: ProductRowSlice) {
     harvestStartAt: product.harvestStartAt,
     harvestEndAt: product.harvestEndAt,
     forecastQuantity: toNumberOrNull(product.forecastQuantity),
-    preorderEnabled: product.preorderEnabled,
+    preorderEnabled: effectivePreorderEnabled(product),
   });
 }
 
@@ -322,7 +324,7 @@ export function mapProductSummary(
           category: product.category,
           harvestStartAt: plan.harvestStartAt,
           harvestStatus: publicHarvestStatus(product.category, product.harvestStatus),
-          preorderEnabled: product.preorderEnabled,
+          preorderEnabled: plan.preorderEnabled,
           currentStock: toNumberOrNull(product.currentStock),
           maxQuantity: toNumberOrNull(product.maxQuantity),
           exportMarkets: product.farm?.exportMarkets ?? [],

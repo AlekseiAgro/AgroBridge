@@ -300,6 +300,49 @@ describe('AdminService', () => {
     expect(products.dispatchHarvestWatchNotifications).toHaveBeenCalled();
   });
 
+  it.each([
+    ['an unconfirmed supply pre-order', 'fertilizers', null, false],
+    ['a confirmed supply pre-order', 'fertilizers', 'fertilizers', true],
+    ['a supply pre-order confirmed for another category', 'packaging', 'fertilizers', false],
+    ['a crop pre-order', 'nuts', null, true],
+  ])(
+    'passes the pre-order buyers saw before approval for %s',
+    async (_label, category, confirmed, seen) => {
+      prisma.product.findUnique.mockResolvedValue({
+        id: 'p1',
+        title: 'Listing',
+        category,
+        isPublished: true,
+        moderationStatus: 'pending',
+        harvestStatus: 'available',
+        preorderEnabled: true,
+        supplyPreorderConfirmedCategory: confirmed,
+      });
+      prisma.product.update.mockResolvedValue({
+        id: 'p1',
+        title: 'Listing',
+        category,
+        isPublished: true,
+        moderationStatus: 'approved',
+        harvestStatus: 'available',
+        preorderEnabled: true,
+        supplyPreorderConfirmedCategory: confirmed,
+        moderationNote: null,
+        moderatedAt: new Date('2026-01-02T00:00:00.000Z'),
+        createdAt: new Date('2026-01-01T00:00:00.000Z'),
+        updatedAt: new Date('2026-01-02T00:00:00.000Z'),
+        owner: { id: 'u1', email: 'f@example.com', displayName: 'Nino', locale: 'en' },
+        farm: null,
+      });
+
+      await service.approve(admin, 'p1');
+
+      expect(products.dispatchHarvestWatchNotifications).toHaveBeenCalledWith(
+        expect.objectContaining({ productId: 'p1', previousPreorder: seen }),
+      );
+    },
+  );
+
   it('does not announce a draft-title listing to marketplace subscribers after approve', async () => {
     prisma.product.findUnique.mockResolvedValue({
       id: 'p1',

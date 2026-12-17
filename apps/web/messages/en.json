@@ -1663,6 +1663,7 @@
     "preorderSection": "Pre-order",
     "preorderAccept": "Accept pre-orders",
     "preorderHint": "Buyers can send requests for future supply, whatever the current availability.",
+    "preorderSaveCategoryFirst": "To enable pre-orders for this category, save the category first, then turn on Pre-order.",
     "growingGuidance": "Choose Growing only if you are currently cultivating this crop.",
     "supplyPreorderRequestSubtitle": "Tell the seller what volume you want to reserve from future supply.",
     "supplyPreorderMessagePrefix": "Buyer is requesting a pre-order for future supply."

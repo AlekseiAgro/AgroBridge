@@ -2,6 +2,7 @@ import {
   availabilityProfileOf,
   CATALOG_CATEGORIES,
   categoryHasMarketOpportunity,
+  isSupplyCategory,
   type AvailabilityProfile,
 } from './catalog-taxonomy';
 import type { RatingSummary } from './rating';
@@ -74,7 +75,8 @@ export type HarvestPlanFields<TDate = string | Date | null> = {
 /**
  * The harvest plan a listing shows and acts on for its category. Stored values
  * that do not apply to the category are kept in the database but never shown
- * or filtered on. Pre-order applies to every category and is never stripped.
+ * or filtered on. Pre-order is left as given; `effectivePreorderEnabled`
+ * decides whether a stored pre-order is shown.
  */
 export function effectiveHarvestPlan<T extends HarvestPlanFields<unknown>>(
   category: string | null | undefined,
@@ -89,6 +91,50 @@ export function effectiveHarvestPlan<T extends HarvestPlanFields<unknown>>(
     harvestEndAt: null,
     forecastQuantity: null,
   } as T;
+}
+
+export type SupplyPreorderFields = {
+  category: string | null | undefined;
+  preorderEnabled: boolean | null | undefined;
+  /** Left out means unconfirmed, so a query that does not select it can only hide a supply pre-order. */
+  supplyPreorderConfirmedCategory?: string | null;
+};
+
+/**
+ * Whether buyers see and can use a listing's pre-order. Supply pre-orders were
+ * hidden before pre-order applied to every category, so a stored flag on a
+ * supply listing counts only once the seller has turned it on for that exact
+ * category. Comparing with the current category means a category change made
+ * outside the seller save (such as a raw SQL script) cannot carry it over.
+ */
+export function effectivePreorderEnabled(product: SupplyPreorderFields): boolean {
+  if (product.preorderEnabled !== true) return false;
+  if (!isSupplyCategory(product.category)) return true;
+  return (
+    product.supplyPreorderConfirmedCategory != null &&
+    product.supplyPreorderConfirmedCategory === product.category
+  );
+}
+
+/**
+ * The supply category a seller save records as confirmed for pre-order, or
+ * null. Only an explicit `preorderEnabled: true` on a save that keeps the
+ * category (or creates the listing) confirms: a pre-order checked for another
+ * category never carries over, so moving into a supply category takes a second
+ * save that turns Pre-order on.
+ */
+export function nextSupplyPreorderConfirmation(args: {
+  previous: SupplyPreorderFields | null;
+  nextCategory: string | null | undefined;
+  nextPreorderEnabled: boolean;
+  requestedPreorderEnabled: boolean | undefined;
+}): string | null {
+  const nextCategory = args.nextCategory ?? null;
+  if (!args.nextPreorderEnabled || !nextCategory || !isSupplyCategory(nextCategory)) return null;
+  const previous = args.previous;
+  if (previous && (previous.category ?? null) !== nextCategory) return null;
+  if (previous && effectivePreorderEnabled(previous)) return nextCategory;
+  return args.requestedPreorderEnabled === true ? nextCategory : null;
 }
 
 export type HarvestPlanField = 'seasonMonths' | 'harvestDates' | 'forecastQuantity';

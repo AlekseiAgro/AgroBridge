@@ -1,6 +1,6 @@
 import { INTERNAL_DRAFT_PRODUCT_TITLES } from '@agrobridge/shared';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
-import { ProductsService } from './products.service';
+import { effectivePreorderWhere, ProductsService } from './products.service';
 
 describe('ProductsService', () => {
   const prisma = {
@@ -680,7 +680,7 @@ describe('ProductsService', () => {
       expect.arrayContaining([
         { category: 'fruits' },
         { harvestStatus: 'available' },
-        { preorderEnabled: true },
+        effectivePreorderWhere(),
         { seasonMonths: { has: new Date().getUTCMonth() + 1 } },
         {
           farm: {
@@ -1674,7 +1674,7 @@ describe('ProductsService', () => {
       prisma.product.findMany.mockResolvedValue([]);
       await service.catalog({ preorder: true, inSeason: true });
       const and = prisma.product.findMany.mock.calls.at(-1)?.[0]?.where.AND as unknown[];
-      expect(and).toEqual(expect.arrayContaining([{ preorderEnabled: true }]));
+      expect(and).toEqual(expect.arrayContaining([effectivePreorderWhere()]));
       const allowed = allowedCategories(and);
       expect(allowed).toHaveLength(1);
       const [seasonAllowed] = allowed;
@@ -1735,6 +1735,7 @@ describe('ProductsService', () => {
         category: 'agriculturalMachinery',
         harvestStatus: 'available',
         preorderEnabled: true,
+        supplyPreorderConfirmedCategory: 'agriculturalMachinery',
         isPublished: true,
         moderationStatus: 'approved',
         owner: { id: 'farmer1', displayName: 'Nino', email: 'n@example.com' },
@@ -1772,6 +1773,7 @@ describe('ProductsService', () => {
             category: 'growingSubstrates',
             harvestStatus: 'available',
             preorderEnabled: true,
+            supplyPreorderConfirmedCategory: 'growingSubstrates',
             ownerUserId: 'farmer1',
             images: photo,
             owner: { id: 'farmer1', displayName: 'Nino' },
