@@ -1,6 +1,8 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { LOCALES } from '@agrobridge/shared';
+import { recordIsDemo } from '../demo-data/demo-listing.guard';
+import { PrismaService } from '../prisma/prisma.service';
 
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 const INDEXNOW_TIMEOUT_MS = 10_000;
@@ -17,7 +19,10 @@ export class IndexNowService {
   private readonly logger = new Logger(IndexNowService.name);
   private fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis);
 
-  constructor(private readonly config: ConfigService) {}
+  constructor(
+    private readonly config: ConfigService,
+    @Optional() private readonly prisma?: PrismaService,
+  ) {}
 
   /** Tests replace the HTTP client so api.indexnow.org is never contacted. */
   setFetchForTests(fetchImpl: typeof fetch): void {
@@ -41,6 +46,7 @@ export class IndexNowService {
       if (!this.isEnabled()) return;
       const recordId = id.trim();
       if (!PUBLIC_RECORD_ID.test(recordId)) return;
+      if (await this.isDemoRecord(path, recordId)) return;
 
       const key = this.config.get<string>('INDEXNOW_KEY')?.trim() ?? '';
       const origin = this.webOrigin();
@@ -76,6 +82,22 @@ export class IndexNowService {
       key.length > 0 &&
       this.webOrigin() !== null
     );
+  }
+
+  private async isDemoRecord(path: PublicPath, id: string): Promise<boolean> {
+    if (!this.prisma || path === 'requests') return false;
+    if (path === 'products') {
+      const product = await this.prisma.product.findUnique({
+        where: { id },
+        select: { isDemo: true, farm: { select: { isDemo: true } } },
+      });
+      return recordIsDemo(product);
+    }
+    const farm = await this.prisma.farm.findUnique({
+      where: { id },
+      select: { isDemo: true },
+    });
+    return farm?.isDemo === true;
   }
 
   private webOrigin(): string | null {

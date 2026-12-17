@@ -486,6 +486,13 @@ describe('product JSON-LD', () => {
     expect(serialized).not.toContain('inventoryLevel');
     expect(serialized).not.toContain('priceSpecification');
   });
+
+  it('omits Product and Offer schema for a demo listing', () => {
+    const demo = fixedPriceProduct({ isDemo: true });
+    expect(buildProductJsonLd(demo, 'en')).toBeNull();
+    expect(buildProductPageJsonLd(demo, 'en', null)).toBeNull();
+    expect(JSON.stringify(buildProductJsonLd(demo, 'ka'))).not.toContain('Offer');
+  });
 });
 
 describe('farm JSON-LD', () => {
@@ -606,6 +613,11 @@ describe('farm JSON-LD', () => {
     expect(sellerId).toBe(farm?.['@id']);
     expect(sellerId).toBe(farmOrganizationId('farm12345'));
     expect(farm?.url).toBe('https://agrobridge.ge/fr/farms/farm12345');
+  });
+
+  it('omits Organization schema for a demo farm', () => {
+    expect(buildFarmJsonLd(publicFarm({ isDemo: true }), 'en')).toBeNull();
+    expect(buildFarmPageJsonLd(publicFarm({ isDemo: true }), 'en', null)).toBeNull();
   });
 });
 

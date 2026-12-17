@@ -1,6 +1,6 @@
-import { INTERNAL_DRAFT_PRODUCT_TITLES } from '@agrobridge/shared';
+import { INTERNAL_DRAFT_PRODUCT_TITLES, isWatchEligible } from '@agrobridge/shared';
 import { listingWatchEvent } from './harvest-watch-delivery.policy';
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { effectivePreorderWhere, ProductsService } from './products.service';
 
 describe('ProductsService', () => {
@@ -909,6 +909,91 @@ describe('ProductsService', () => {
     ]);
     expect(adminDetail.attributes).toEqual({ organic: true });
     expect(adminDetail.farm?.name).toBe('Kakheti Farm');
+  });
+
+  it('rejects a harvest watch on a demo listing', async () => {
+    prisma.product.findUnique.mockResolvedValue({
+      id: 'p1',
+      title: 'Hazelnuts',
+      isPublished: true,
+      moderationStatus: 'approved',
+      ownerUserId: 'seller',
+      category: 'nuts',
+      harvestStatus: 'soldOut',
+      preorderEnabled: false,
+      supplyPreorderConfirmedCategory: null,
+      isDemo: true,
+      farm: { isDemo: true },
+    });
+
+    await expect(
+      service.watchProduct(
+        { id: 'buyer', email: 'b@example.com', role: 'buyer', locale: 'en', displayName: null },
+        'p1',
+      ),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(prisma.harvestWatch.upsert).not.toHaveBeenCalled();
+  });
+
+  it('does not offer rewatch for a demo product or a demo farm', async () => {
+    const buyer = {
+      id: 'buyer',
+      email: 'b@example.com',
+      role: 'buyer' as const,
+      locale: 'en' as const,
+      displayName: null,
+    };
+    const watchedProduct = (isDemo: boolean, farmIsDemo: boolean) => ({
+      id: 'p1',
+      title: 'Hazelnuts',
+      isPublished: true,
+      moderationStatus: 'approved',
+      category: 'nuts',
+      harvestStatus: 'soldOut',
+      preorderEnabled: false,
+      supplyPreorderConfirmedCategory: null,
+      restockExpected: false,
+      expectedAvailableAt: null,
+      isDemo,
+      ownerUserId: 'seller',
+      owner: { id: 'seller', displayName: 'Nino' },
+      farm: {
+        id: 'f1',
+        name: 'Farm',
+        region: 'kakheti',
+        verificationStatus: 'approved',
+        isDemo: farmIsDemo,
+      },
+      images: [{ url: 'https://cdn.example/p1.jpg' }],
+    });
+    const eligible = watchedProduct(true, false);
+    expect(
+      isWatchEligible({ ...eligible, preorderEnabled: false }),
+    ).toBe(true);
+
+    prisma.harvestWatch.findMany.mockResolvedValue([
+      {
+        id: 'demo-product',
+        createdAt: new Date('2026-08-01T10:00:00.000Z'),
+        deliveryStatus: 'sent',
+        sentAt: new Date('2026-08-02T10:00:00.000Z'),
+        product: eligible,
+      },
+      {
+        id: 'demo-farm',
+        createdAt: new Date('2026-08-01T11:00:00.000Z'),
+        deliveryStatus: 'skipped',
+        sentAt: null,
+        product: { ...watchedProduct(false, true), id: 'p2' },
+      },
+    ]);
+
+    const result = await service.listMyWatches(buyer);
+
+    expect(result.map((item) => [item.id, item.canRewatch])).toEqual([
+      ['demo-product', false],
+      ['demo-farm', false],
+    ]);
   });
 
   it('keeps a crop expected date private in the watch list', async () => {

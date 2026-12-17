@@ -456,7 +456,8 @@ describe('server metadata wiring', () => {
     expect(helper).toContain('product.display?.description');
     expect(helper).toContain('openGraph');
     expect(helper).not.toContain('twitter');
-    expect(helper).not.toContain('alternates');
+    expect(helper).toContain('alternates: { canonical:');
+    expect(helper).not.toContain('languages:');
     expect(helper).not.toContain('application/ld+json');
     expect(helper).not.toContain('prisma');
     expect(helper).not.toContain('moderationNote');
@@ -841,5 +842,34 @@ describe('Open Graph site name and locale', () => {
     expect(ru.siteName).toBe('AgroBridge');
     expect(ru.locale).toBe('ru_RU');
     expect(ru.alternateLocale as string[]).toHaveLength(LOCALES.length - 1);
+  });
+
+  it('marks a demo product noindex, follow with a canonical and no hreflang', async () => {
+    const metadata = await productPageMetadata(
+      product({
+        isDemo: true,
+        images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')],
+      }),
+      'ka',
+    );
+    expect(metadata.robots).toEqual({ index: false, follow: true });
+    expect(metadata.alternates?.canonical).toBe('https://agrobridge.ge/ka/products/prod12345');
+    expect(metadata.alternates?.languages).toBeUndefined();
+    expect((metadata.openGraph as { alternateLocale?: unknown }).alternateLocale).toBeUndefined();
+
+    const farmMetadata = await farmPageMetadata(farm({ isDemo: true, verified: true }), 'de');
+    expect(farmMetadata.robots).toEqual({ index: false, follow: true });
+    expect(farmMetadata.alternates?.canonical).toBe('https://agrobridge.ge/de/farms/farm12345');
+    expect(farmMetadata.alternates?.languages).toBeUndefined();
+  });
+
+  it('leaves hreflang on a real product to the locale layout', async () => {
+    const metadata = await productPageMetadata(
+      product({ images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')] }),
+      'en',
+    );
+    expect(metadata.robots).toBeUndefined();
+    expect(metadata.alternates).toBeUndefined();
+    expect(metadata.title).toBeTruthy();
   });
 });

@@ -3,6 +3,7 @@ import { ChatService } from './chat.service';
 
 describe('ChatService', () => {
   const prisma = {
+    farm: { findUnique: jest.fn() },
     rfq: { findUnique: jest.fn() },
     user: { findUnique: jest.fn(), update: jest.fn() },
     conversation: {
@@ -53,6 +54,7 @@ describe('ChatService', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    prisma.farm.findUnique.mockResolvedValue(null);
     service = new ChatService(
       prisma as never,
       notifications as never,
@@ -185,6 +187,16 @@ describe('ChatService', () => {
     });
     expect(detail.id).toBe('conv1');
     expect(detail.messages).toEqual([]);
+  });
+
+  it('refuses to open a chat with a demo farm', async () => {
+    prisma.user.findUnique.mockResolvedValue({ id: farmer.id, role: 'farmer' });
+    prisma.farm.findUnique.mockResolvedValue({ isDemo: true });
+
+    await expect(
+      service.createOrGet(buyer, { farmerId: farmer.id }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(prisma.conversation.upsert).not.toHaveBeenCalled();
   });
 
   describe('message views', () => {

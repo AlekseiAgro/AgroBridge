@@ -22,6 +22,7 @@ import {
 import { MailService } from '../mail/mail.service';
 import { NotificationsService } from '../mail/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { recordIsDemo } from '../demo-data/demo-listing.guard';
 import {
   currentWatchEvent,
   decideAfterAttempt,
@@ -314,8 +315,9 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
             isPublished: true,
             moderationStatus: true,
             ownerUserId: true,
+            isDemo: true,
             owner: { select: { displayName: true } },
-            farm: { select: { name: true } },
+            farm: { select: { name: true, isDemo: true } },
             images: { take: 1, select: { id: true } },
           },
         },
@@ -332,7 +334,11 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
     if (renewed.count !== 1) return;
     const sending = { id: watch.id, deliveryStatus: S.sending, lastAttemptAt: leaseAt };
 
-    if (watch.user.blockedAt || watch.user.id === watch.product.ownerUserId) {
+    if (
+      watch.user.blockedAt ||
+      watch.user.id === watch.product.ownerUserId ||
+      recordIsDemo(watch.product)
+    ) {
       await this.prisma.harvestWatch.updateMany({
         where: sending,
         data: { deliveryStatus: S.skipped, nextAttemptAt: null },

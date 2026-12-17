@@ -726,6 +726,7 @@ async function seedFarmer(
     where: { ownerId: user.id },
     update: {
       name: farmer.farmName,
+      isDemo: true,
       region: farmer.region,
       description: farmer.farmDescription,
       verificationStatus: pendingReview
@@ -747,6 +748,7 @@ async function seedFarmer(
     create: {
       ownerId: user.id,
       name: farmer.farmName,
+      isDemo: true,
       region: farmer.region,
       description: farmer.farmDescription,
       verificationStatus: pendingReview
@@ -867,6 +869,7 @@ async function seedFarmer(
     data: {
       ownerUserId: user.id,
       farmId: farm.id,
+      isDemo: true,
       title: farmer.product.title,
       description: farmer.product.description,
       category,

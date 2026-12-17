@@ -1,6 +1,7 @@
 import {
   DEFAULT_LEGAL_LOCALE,
   DEFAULT_LOCALE,
+  isGenuineCatalogSupply,
   LEGAL_LOCALES,
   LOCALES,
   legalLocaleFor,
@@ -33,6 +34,8 @@ export type SitemapUrlEntry = {
 export type SitemapEntity = {
   id: string;
   updatedAt?: string | null;
+  /** Example seed listing. Kept in the catalog and omitted from the sitemap. */
+  isDemo?: boolean;
 };
 
 export type SitemapFarm = SitemapEntity & {
@@ -128,6 +131,7 @@ function entitiesFromUnknown(value: unknown): SitemapEntity[] {
     if (!item || typeof item !== 'object') continue;
     const id = readId(item);
     if (!isPublicRecordId(id) || seen.has(id)) continue;
+    if (!isGenuineCatalogSupply({ isDemo: 'isDemo' in item && item.isDemo === true })) continue;
     if ('status' in item && item.status !== undefined && item.status !== 'open') continue;
     seen.add(id);
     records.push({ id, updatedAt: readUpdatedAt(item) });
@@ -143,6 +147,7 @@ function farmsFromUnknown(value: unknown): SitemapFarm[] {
     if (!item || typeof item !== 'object') continue;
     const id = readId(item);
     if (!isPublicRecordId(id) || seen.has(id)) continue;
+    if (!isGenuineCatalogSupply({ isDemo: 'isDemo' in item && item.isDemo === true })) continue;
     const description = 'description' in item && typeof item.description === 'string' ? item.description : '';
     const productCount =
       'productCount' in item && typeof item.productCount === 'number' ? item.productCount : 0;
@@ -200,10 +205,11 @@ export function buildPublicSitemapEntries(
   }
 
   for (const product of records.products) {
+    if (!isGenuineCatalogSupply(product)) continue;
     entries.push(...entriesForPath(`/products/${product.id}`, sitemapLastModified(product.updatedAt)));
   }
   for (const farm of records.farms) {
-    if (!isSitemapFarm(farm)) continue;
+    if (!isGenuineCatalogSupply(farm) || !isSitemapFarm(farm)) continue;
     entries.push(...entriesForPath(`/farms/${farm.id}`, sitemapLastModified(farm.updatedAt)));
   }
   for (const request of records.requests) {

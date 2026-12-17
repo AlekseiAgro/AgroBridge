@@ -24,6 +24,7 @@ import {
 } from '@agrobridge/shared';
 import { CurrencyCode, Prisma, PurchaseQuoteStatus, PurchaseRequestStatus } from '@prisma/client';
 import type { AuthenticatedUser } from '../auth/auth.types';
+import { rejectDemoListing } from '../demo-data/demo-listing.guard';
 import { NotificationsService } from '../mail/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { CatalogTranslationService } from '../catalog/catalog-translation.service';
@@ -314,6 +315,7 @@ export class PurchaseRequestsService {
     if (!farm) {
       throw new BadRequestException('Create a farm profile before sending quotes');
     }
+    rejectDemoListing(farm.isDemo === true);
 
     const request = await this.prisma.purchaseRequest.findUnique({
       where: { id },

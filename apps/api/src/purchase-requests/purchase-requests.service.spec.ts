@@ -452,6 +452,15 @@ describe('PurchaseRequestsService', () => {
       prisma.purchaseRequest.findUnique.mockResolvedValue(requestRow({ quotes: [] }));
     });
 
+    it('rejects a quote from a demo farm', async () => {
+      prisma.farm.findUnique.mockResolvedValue({ id: 'farm-a', name: 'Farm farm-a', isDemo: true });
+
+      await expect(
+        service.createQuote(farmer, 'r1', { priceAmount: '12.5', currency: 'USD' } as never),
+      ).rejects.toBeInstanceOf(ForbiddenException);
+      expect(prisma.$transaction).not.toHaveBeenCalled();
+    });
+
     it('locks the open purchase request before inserting the quote', async () => {
       await service.createQuote(farmer, 'r1', { priceAmount: '12.5', currency: 'USD' } as never);
 

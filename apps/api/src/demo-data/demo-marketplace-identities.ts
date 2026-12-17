@@ -28,3 +28,15 @@ export function isDemoMarketplaceEmail(
   if (protect && normalized === protect) return false;
   return normalized.endsWith(`@${DEMO_MARKETPLACE_EMAIL_DOMAIN}`);
 }
+
+/**
+ * True for seed farmers and buyers. Admin is excluded even when ADMIN_EMAIL
+ * uses the demo domain. Names are never consulted.
+ */
+export function isDemoSeedAccount(user: {
+  email?: string | null;
+  role?: string | null;
+}): boolean {
+  if (user.role === 'admin') return false;
+  return isDemoMarketplaceEmail(user.email);
+}

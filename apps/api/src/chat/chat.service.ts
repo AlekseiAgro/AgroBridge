@@ -17,6 +17,7 @@ import { LocaleCode, Prisma, PurchaseQuoteStatus, PurchaseRequestStatus, UserRol
 import { NotificationsService } from '../mail/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { AuthenticatedUser } from '../auth/auth.types';
+import { rejectDemoListing } from '../demo-data/demo-listing.guard';
 import { CreateConversationDto } from './dto/create-conversation.dto';
 import { SendMessageDto } from './dto/send-message.dto';
 
@@ -81,6 +82,7 @@ export class ChatService {
     dto: CreateConversationDto,
   ): Promise<ConversationDetail> {
     const pair = await this.resolveParticipants(user, dto);
+    await this.assertFarmerIsNotDemo(pair.farmerId);
     const conversation = await this.prisma.conversation.upsert({
       where: {
         farmerId_buyerId: {
@@ -224,6 +226,7 @@ export class ChatService {
         : user;
 
     const conversation = await this.requireConversation(sender, conversationId);
+    await this.assertFarmerIsNotDemo(conversation.farmerId);
 
     const message = await this.prisma.message.create({
       data: {
@@ -249,6 +252,14 @@ export class ChatService {
     void this.notifyPeerAboutMessage(sender, conversation, text).catch(() => undefined);
 
     return this.toMessageView(full, sender, this.peerDeliveryCursors(conversation, sender.id));
+  }
+
+  private async assertFarmerIsNotDemo(farmerId: string): Promise<void> {
+    const farm = await this.prisma.farm.findUnique({
+      where: { ownerId: farmerId },
+      select: { isDemo: true },
+    });
+    rejectDemoListing(farm?.isDemo === true);
   }
 
   private async notifyPeerAboutMessage(

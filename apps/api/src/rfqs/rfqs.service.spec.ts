@@ -1,4 +1,9 @@
-import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common';
 import { RfqsService } from './rfqs.service';
 
 describe('RfqsService', () => {
@@ -69,6 +74,68 @@ describe('RfqsService', () => {
     await expect(
       service.create(farmer, { productId: 'p1', quantity: '100' }),
     ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('rejects a quote request for a demo product', async () => {
+    prisma.product.findUnique.mockResolvedValue({
+      id: 'p1',
+      title: 'Hazelnuts',
+      ownerUserId: farmer.id,
+      farmId: 'f1',
+      unit: 'kg',
+      isPublished: true,
+      moderationStatus: 'approved',
+      isDemo: true,
+      owner: {
+        id: farmer.id,
+        email: farmer.email,
+        locale: farmer.locale,
+        displayName: farmer.displayName,
+      },
+      farm: { id: 'f1', name: 'Demo farm', isDemo: true },
+    });
+
+    await expect(
+      service.create(buyer, { productId: 'p1', quantity: '100' }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(prisma.rfq.create).not.toHaveBeenCalled();
+  });
+
+  it('rejects a quote when the product is demo and its farm is not', async () => {
+    prisma.product.findUnique.mockResolvedValue({
+      id: 'p1',
+      title: 'Hazelnuts',
+      ownerUserId: farmer.id,
+      farmId: 'f1',
+      unit: 'kg',
+      category: 'nuts',
+      isPublished: true,
+      moderationStatus: 'approved',
+      isDemo: true,
+      harvestStatus: 'available',
+      preorderEnabled: false,
+      supplyPreorderConfirmedCategory: null,
+      images: [{ id: 'img1' }],
+      owner: {
+        id: farmer.id,
+        email: farmer.email,
+        locale: farmer.locale,
+        displayName: farmer.displayName,
+      },
+      farm: { id: 'f1', name: 'Real farm', isDemo: false },
+    });
+
+    await expect(
+      service.create(buyer, { productId: 'p1', quantity: '100' }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(prisma.product.findUnique).toHaveBeenCalledWith({
+      where: { id: 'p1' },
+      select: expect.objectContaining({
+        isDemo: true,
+        farm: { select: { id: true, name: true, isDemo: true } },
+      }),
+    });
+    expect(prisma.rfq.create).not.toHaveBeenCalled();
   });
 
   it('creates an RFQ for a published approved product with a real title', async () => {

@@ -18,6 +18,7 @@ import { CurrencyCode, Prisma, RfqStatus as PrismaRfqStatus } from '@prisma/clie
 import { NotificationsService } from '../mail/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { AuthenticatedUser } from '../auth/auth.types';
+import { recordIsDemo, rejectDemoListing } from '../demo-data/demo-listing.guard';
 import { CreateOfferDto } from './dto/create-offer.dto';
 import { CreateRfqDto } from './dto/create-rfq.dto';
 
@@ -33,6 +34,7 @@ const rfqInclude = {
     select: {
       id: true,
       title: true,
+      isDemo: true,
       ownerUserId: true,
       owner: { select: sellerSelect },
     },
@@ -43,6 +45,7 @@ const rfqInclude = {
       name: true,
       region: true,
       ownerId: true,
+      isDemo: true,
     },
   },
   buyer: {
@@ -80,9 +83,22 @@ export class RfqsService {
 
     const product = await this.prisma.product.findUnique({
       where: { id: dto.productId },
-      include: {
+      select: {
+        id: true,
+        title: true,
+        ownerUserId: true,
+        farmId: true,
+        unit: true,
+        category: true,
+        isPublished: true,
+        moderationStatus: true,
+        isDemo: true,
+        harvestStatus: true,
+        preorderEnabled: true,
+        supplyPreorderConfirmedCategory: true,
+        images: { select: { id: true } },
         owner: { select: sellerSelect },
-        farm: { select: { id: true, name: true } },
+        farm: { select: { id: true, name: true, isDemo: true } },
       },
     });
 
@@ -93,6 +109,7 @@ export class RfqsService {
     if (product.ownerUserId === user.id) {
       throw new BadRequestException('You cannot request a quote for your own product');
     }
+    rejectDemoListing(recordIsDemo(product));
 
     const preorderEnabled = effectivePreorderEnabled(product);
     // The buyer asked for future supply, but the seller has since closed pre-orders.
@@ -208,6 +225,7 @@ export class RfqsService {
   ): Promise<RfqSummary> {
     this.assertFarmer(user);
     const rfq = await this.requireSellerOwnedRfq(user, id);
+    rejectDemoListing(recordIsDemo(rfq.product) || rfq.farm?.isDemo === true);
 
     if (rfq.status !== PrismaRfqStatus.pending && rfq.status !== PrismaRfqStatus.offered) {
       throw new BadRequestException('Quotes can only be sent for pending or offered requests');
@@ -254,6 +272,7 @@ export class RfqsService {
   async accept(user: AuthenticatedUser, id: string): Promise<RfqSummary> {
     this.assertBuyer(user);
     const rfq = await this.requireBuyerOwnedRfq(user, id);
+    rejectDemoListing(recordIsDemo(rfq.product) || rfq.farm?.isDemo === true);
 
     if (rfq.status !== PrismaRfqStatus.offered || !rfq.offer) {
       throw new BadRequestException('Only offered requests can be accepted');
@@ -353,6 +372,7 @@ export class RfqsService {
 
   async complete(user: AuthenticatedUser, id: string): Promise<RfqSummary> {
     const rfq = await this.requireAccessibleRfq(user, id);
+    rejectDemoListing(recordIsDemo(rfq.product) || rfq.farm?.isDemo === true);
     const isBuyer = rfq.buyerId === user.id;
     const isSeller = this.isSeller(rfq, user);
 
