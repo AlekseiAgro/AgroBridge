@@ -6113,7 +6113,13 @@ body {
 }
 
 .field-hint--notice {
+  display: block;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--status-limited-border);
+  border-radius: 0.6rem;
+  background: var(--status-limited-bg);
   color: var(--status-limited-fg);
+  font-weight: 500;
 }
 
 .availability-prompt {
