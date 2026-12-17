@@ -833,7 +833,7 @@ const ka: Record<EmailTemplateKey, EmailTemplate> = {
   },
   rfqPreorderCreated: {
     subject: 'ახალი წინასწარი შეკვეთის მოთხოვნა: {{productTitle}}',
-    text: 'გამარჯობა, {{name}}!\n\n{{buyerName}}-მა გამოგზავნა წინასწარი შეკვეთის მოთხოვნა (მომავალი მიწოდება) პროდუქტზე {{productTitle}} ({{quantity}}{{unit}}).\n\nმოთხოვნის ნახვა: {{link}}\n\n— AgroBridge',
+    text: 'გამარჯობა, {{name}}!\n\nმიღებულია წინასწარი შეკვეთის მოთხოვნა მომავალი მიწოდებისთვის.\n\nმყიდველი: {{buyerName}}\n\nპროდუქტი: {{productTitle}} ({{quantity}}{{unit}})\n\nმოთხოვნის ნახვა: {{link}}\n\n— AgroBridge',
   },
   rfqOfferCreated: {
     subject: 'ახალი შეთავაზება: {{productTitle}}',
@@ -905,27 +905,27 @@ const ka: Record<EmailTemplateKey, EmailTemplate> = {
   },
   harvestPreorderOpen: {
     subject: "წინასწარი შეკვეთა გაიხსნა: {{productTitle}}",
-    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-მა გახსნა წინასწარი შეკვეთა {{productTitle}}-ზე.\n\nნახვა: {{link}}\n\n— AgroBridge",
+    text: "გამარჯობა, {{name}}!\n\nპროდუქტზე {{productTitle}} წინასწარი შეკვეთების მიღება დაიწყო.\n\nმწარმოებელი: {{farmName}}\n\nგანცხადების ნახვა: {{link}}\n\n— AgroBridge",
   },
   watchAvailable: {
     subject: "{{productTitle}} ახლა ხელმისაწვდომია",
-    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-ის {{productTitle}} — ახალი სტატუსი: {{statusLabel}}.\n\nნახვა: {{link}}\n\n— AgroBridge",
+    text: "გამარჯობა, {{name}}!\n\nპროდუქტის „{{productTitle}}“ ხელმისაწვდომობის სტატუსი შეიცვალა.\n\nმწარმოებელი: {{farmName}}\n\nახალი სტატუსი: {{statusLabel}}\n\nგანცხადების ნახვა: {{link}}\n\n— AgroBridge",
   },
   watchPreorderCrop: {
     subject: "გაიხსნა წინასწარი შეკვეთა მომავალ მოსავალზე: {{productTitle}}",
-    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-მა გახსნა წინასწარი შეკვეთა {{productTitle}}-ზე.\n\nნახვა: {{link}}\n\n— AgroBridge",
+    text: "გამარჯობა, {{name}}!\n\nპროდუქტზე „{{productTitle}}“ მომავალი მოსავლისთვის წინასწარი შეკვეთების მიღება დაიწყო.\n\nმწარმოებელი: {{farmName}}\n\nგანცხადების ნახვა: {{link}}\n\n— AgroBridge",
   },
   watchPreorderProduced: {
     subject: "გაიხსნა წინასწარი შეკვეთა შემდეგ პარტიაზე: {{productTitle}}",
-    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-მა გახსნა წინასწარი შეკვეთა {{productTitle}}-ზე.\n\nნახვა: {{link}}\n\n— AgroBridge",
+    text: "გამარჯობა, {{name}}!\n\nპროდუქტზე „{{productTitle}}“ შემდეგი პარტიისთვის წინასწარი შეკვეთების მიღება დაიწყო.\n\nმწარმოებელი: {{farmName}}\n\nგანცხადების ნახვა: {{link}}\n\n— AgroBridge",
   },
   watchReservationPlanting: {
-    subject: "გაიხსნა დაჯავშნა მომავალი სარგავი სეზონისთვის: {{productTitle}}",
-    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-მა გახსნა დაჯავშნა {{productTitle}}-ზე.\n\nნახვა: {{link}}\n\n— AgroBridge",
+    subject: "გაიხსნა დაჯავშნა მომავალი დარგვის სეზონისთვის: {{productTitle}}",
+    text: "გამარჯობა, {{name}}!\n\nპროდუქტზე „{{productTitle}}“ მომავალი დარგვის სეზონისთვის დაჯავშნა დაიწყო.\n\nმწარმოებელი: {{farmName}}\n\nგანცხადების ნახვა: {{link}}\n\n— AgroBridge",
   },
   watchPreorderSupplies: {
     subject: "გაიხსნა წინასწარი შეკვეთა შემდეგ მიწოდებაზე: {{productTitle}}",
-    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-მა გახსნა წინასწარი შეკვეთა {{productTitle}}-ზე.\n\nნახვა: {{link}}\n\n— AgroBridge",
+    text: "გამარჯობა, {{name}}!\n\nპროდუქტზე „{{productTitle}}“ მომავალი მიწოდებისთვის წინასწარი შეკვეთების მიღება დაიწყო.\n\nმწარმოებელი: {{farmName}}\n\nგანცხადების ნახვა: {{link}}\n\n— AgroBridge",
   },
   purchaseQuoteReceived: {
     subject: 'ახალი შეთავაზება: {{title}}',
