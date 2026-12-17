@@ -76,6 +76,8 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
   private sweeping = false;
   private stopping = false;
   private currentSweep: Promise<unknown> | null = null;
+  /** Rows this instance claimed but has not started, with the lease time the database stored. */
+  private readonly unstarted = new Map<string, Date>();
   private now: () => Date = () => new Date();
   private random: () => number = Math.random;
 
@@ -97,17 +99,21 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       this.logger.warn('Harvest watch delivery disabled (HARVEST_WATCH_DELIVERY_DISABLED)');
       return;
     }
-    this.timer = setInterval(() => {
-      this.currentSweep = this.sweep();
-    }, WATCH_SWEEP_INTERVAL_MS);
+    this.timer = setInterval(() => void this.sweep(), WATCH_SWEEP_INTERVAL_MS);
     this.timer.unref?.();
   }
 
-  /** Stops claiming new rows and lets the send in flight finish before exit. */
+  /**
+   * Stops claiming, hands rows not yet started back at once, then lets the send in
+   * flight finish (bounded: the platform may kill the process sooner).
+   */
   async onModuleDestroy() {
     this.stopping = true;
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
+    await this.releaseUnstarted().catch((error) => {
+      this.logger.error(`harvest-watch release failed error=${errorLabel(error)}`);
+    });
     if (!this.currentSweep) return;
     let timeout: NodeJS.Timeout | undefined;
     await Promise.race([
@@ -151,20 +157,27 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
    * One sweeper pass. Safe to run concurrently on several instances. Never
    * rejects: it runs from a timer, where an unhandled rejection would stop the API.
    */
-  async sweep(): Promise<{ recovered: number; processed: number }> {
-    if (this.sweeping || this.stopping) return { recovered: 0, processed: 0 };
+  sweep(): Promise<{ recovered: number; processed: number }> {
+    if (this.sweeping || this.stopping) return Promise.resolve({ recovered: 0, processed: 0 });
     this.sweeping = true;
+    const run = this.runSweep().finally(() => {
+      this.sweeping = false;
+    });
+    this.currentSweep = run;
+    return run;
+  }
+
+  private async runSweep(): Promise<{ recovered: number; processed: number }> {
     try {
       const recovered = await this.recoverStaleLeases();
-      const { ids, claimedAt } = await this.claimDue(
+      const claimed = await this.claimDue(
         this.mail.driver === 'smtp' ? WATCH_SWEEP_BATCH_SMTP : WATCH_SWEEP_BATCH,
       );
+      for (const row of claimed) this.unstarted.set(row.id, row.claimedAt);
       let processed = 0;
-      for (const [index, id] of ids.entries()) {
-        if (this.stopping) {
-          await this.releaseUnstarted(ids.slice(index), claimedAt);
-          break;
-        }
+      for (const { id, claimedAt } of claimed) {
+        if (this.stopping) break;
+        if (!this.unstarted.delete(id)) continue;
         await this.deliver(id, claimedAt).catch((error) => {
           this.logger.error(
             `harvest-watch delivery crashed watch=${id} error=${errorLabel(error)}`,
@@ -172,34 +185,43 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
         });
         processed += 1;
       }
+      if (this.stopping) await this.releaseUnstarted();
       return { recovered, processed };
     } catch (error) {
       this.logger.error(`harvest-watch sweep failed error=${errorLabel(error)}`);
       return { recovered: 0, processed: 0 };
-    } finally {
-      this.sweeping = false;
     }
   }
 
-  /** Claimed rows this instance will not reach before shutdown go back unspent. */
-  private async releaseUnstarted(ids: string[], claimedAt: Date): Promise<void> {
-    await this.prisma.harvestWatch.updateMany({
-      where: { id: { in: ids }, deliveryStatus: S.sending, lastAttemptAt: claimedAt },
-      data: { deliveryStatus: S.pending, attempts: { decrement: 1 } },
-    });
+  /** Claimed rows this instance will not start go back unspent, unless the lease moved on. */
+  private async releaseUnstarted(): Promise<void> {
+    const rows = [...this.unstarted.entries()];
+    this.unstarted.clear();
+    let released = 0;
+    for (const [id, claimedAt] of rows) {
+      const result = await this.prisma.harvestWatch.updateMany({
+        where: { id, deliveryStatus: S.sending, lastAttemptAt: claimedAt, sendStartedAt: null },
+        data: { deliveryStatus: S.pending, attempts: { decrement: 1 } },
+      });
+      released += result.count;
+    }
+    if (rows.length > 0) this.logger.log(`harvest-watch delivery released=${released}`);
   }
 
   /**
    * Claims due rows. Attempts are counted at claim, so a crash mid-send still
    * uses up the attempt.
    */
-  async claimDue(limit = WATCH_SWEEP_BATCH): Promise<{ ids: string[]; claimedAt: Date }> {
+  async claimDue(limit = WATCH_SWEEP_BATCH): Promise<Array<{ id: string; claimedAt: Date }>> {
     const now = this.now();
-    const rows = await this.prisma.$queryRaw<Array<{ id: string }>>`
+    // The lease is fenced on the value Postgres stored and returned, not on `now`,
+    // so the fence holds whatever the session time zone is.
+    const rows = await this.prisma.$queryRaw<Array<{ id: string; claimedAt: Date }>>`
       UPDATE "harvest_watches"
       SET "deliveryStatus" = 'sending'::"WatchDeliveryStatus",
           "attempts" = "attempts" + 1,
-          "lastAttemptAt" = ${now}
+          "lastAttemptAt" = ${now},
+          "sendStartedAt" = NULL
       WHERE "id" IN (
         SELECT "id" FROM "harvest_watches"
         WHERE "deliveryStatus" = 'pending'::"WatchDeliveryStatus"
@@ -208,8 +230,8 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
         LIMIT ${limit}
         FOR UPDATE SKIP LOCKED
       )
-      RETURNING "id"`;
-    return { ids: rows.map((row) => row.id), claimedAt: now };
+      RETURNING "id", "lastAttemptAt" AS "claimedAt"`;
+    return rows;
   }
 
   /** A "sending" row whose lease expired: the process died mid-attempt. */
@@ -220,19 +242,33 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       const rows = await tx.$queryRaw<
         Array<{ id: string; attempts: number; manualRetryUsed: boolean; unsent: boolean }>
       >`
-        SELECT "id", "attempts", "manualRetryUsed", "payload" IS NULL AS "unsent"
+        SELECT "id", "attempts", "manualRetryUsed", "sendStartedAt" IS NULL AS "unsent"
         FROM "harvest_watches"
         WHERE "deliveryStatus" = 'sending'::"WatchDeliveryStatus"
           AND "lastAttemptAt" < ${cutoff}
         LIMIT 50
         FOR UPDATE SKIP LOCKED`;
       for (const row of rows) {
-        // The email is stored before it is sent, so a row without one never reached
-        // the provider. Otherwise only Resend's idempotency key makes a retry safe.
-        const result: MailAttemptResult =
-          smtp && !row.unsent
-            ? { kind: 'ambiguous', errorClass: 'ambiguous', providerStatus: 'none' }
-            : { kind: 'temporary', errorClass: 'stale_lease', providerStatus: 'none' };
+        if (row.unsent) {
+          // The attempt never reached the provider: give it back and retry now.
+          await tx.harvestWatch.update({
+            where: { id: row.id },
+            data: {
+              deliveryStatus: S.pending,
+              attempts: { decrement: 1 },
+              nextAttemptAt: this.now(),
+              lastErrorClass: 'stale_lease',
+            },
+          });
+          this.logger.warn(
+            `harvest-watch delivery watch=${row.id} outcome=stale_unsent next=pending`,
+          );
+          continue;
+        }
+        // The provider call may have gone out. Only Resend's idempotency key makes a retry safe.
+        const result: MailAttemptResult = smtp
+          ? { kind: 'ambiguous', errorClass: 'ambiguous', providerStatus: 'none' }
+          : { kind: 'temporary', errorClass: 'stale_lease', providerStatus: 'none' };
         const decision = decideAfterAttempt({
           result,
           attempts: row.attempts,
@@ -323,6 +359,15 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       if (!payload) return;
     }
 
+    const marked = await this.prisma.harvestWatch.updateMany({
+      where: sending,
+      data: { sendStartedAt: this.now() },
+    });
+    if (marked.count !== 1) {
+      this.logger.warn(`harvest-watch delivery watch=${watch.id} outcome=fenced_out`);
+      return;
+    }
+
     const message = { to: payload.to, subject: payload.subject, text: payload.text };
     const started = Date.now();
     const result = await this.mail.sendSingleAttempt(message, {
@@ -336,7 +381,7 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       now: this.now(),
       random: this.random,
     });
-    await this.prisma.harvestWatch.updateMany({
+    const recorded = await this.prisma.harvestWatch.updateMany({
       where: sending,
       data: this.decisionData(decision, result),
     });
@@ -346,7 +391,7 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       attempt: watch.attempts,
       manual: watch.manualRetryUsed,
       result,
-      next: decision.status,
+      next: recorded.count === 1 ? decision.status : 'fenced_out',
       durationMs: Date.now() - started,
     });
   }

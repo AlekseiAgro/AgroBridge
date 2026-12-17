@@ -583,6 +583,8 @@ model HarvestWatch {
   attempts          Int                 @default(0)
   manualRetryUsed   Boolean             @default(false)
   lastAttemptAt     DateTime?
+  /// Set just before the provider call; null means this attempt never reached the provider.
+  sendStartedAt     DateTime?
   lastErrorClass    String?
   providerMessageId String?
   /// Rendered email and sender, so every retry sends an identical request.

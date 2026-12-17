@@ -99,6 +99,22 @@ describe('Resend single attempt', () => {
     });
   });
 
+  it('uses the stored sender when given, the configured one otherwise', async () => {
+    const service = buildService(RESEND_ENV);
+    const fetchImpl = jest.fn().mockResolvedValue(response(200, { id: 'em_1' }));
+    bindFetch(service, fetchImpl as never);
+    await service.sendSingleAttempt(MESSAGE, {
+      idempotencyKey: KEY,
+      from: 'Old <old@example.test>',
+    });
+    await service.sendSingleAttempt(MESSAGE, { idempotencyKey: KEY });
+    const senders = fetchImpl.mock.calls.map(
+      ([, init]) => (JSON.parse(String((init as RequestInit).body)) as { from: string }).from,
+    );
+    expect(senders).toEqual(['Old <old@example.test>', RESEND_ENV.MAIL_FROM]);
+    expect(service.fromAddress).toBe(RESEND_ENV.MAIL_FROM);
+  });
+
   it('never logs the recipient address', async () => {
     const service = buildService(RESEND_ENV);
     bindFetch(service, jest.fn().mockResolvedValue(response(503)) as never);
@@ -143,6 +159,20 @@ describe('SMTP single attempt', () => {
     const result = await buildService(SMTP_ENV).sendSingleAttempt(MESSAGE, { idempotencyKey: KEY });
     expect(result).toEqual({ kind: 'sent', providerMessageId: '<abc@smtp>', deduplicated: false });
     expect(sendMail).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses the stored sender when given, the configured one otherwise', async () => {
+    sendMail.mockResolvedValue({ messageId: '<abc@smtp>' });
+    const service = buildService(SMTP_ENV);
+    await service.sendSingleAttempt(MESSAGE, {
+      idempotencyKey: KEY,
+      from: 'Old <old@example.test>',
+    });
+    await service.sendSingleAttempt(MESSAGE, { idempotencyKey: KEY });
+    expect(sendMail.mock.calls.map(([opts]) => (opts as { from: string }).from)).toEqual([
+      'Old <old@example.test>',
+      SMTP_ENV.MAIL_FROM,
+    ]);
   });
 
   it('does not retry inside the transport and never logs the recipient', async () => {
