@@ -857,7 +857,7 @@ export class ProductsService {
           dto.preorderEnabled === undefined && !categoryChanged
             ? undefined
             : harvest.preorderEnabled,
-        restockExpected: dto.restockExpected,
+        restockExpected: dto.restockExpected ?? undefined,
         expectedAvailableAt,
         supplyPreorderConfirmedCategory,
         attributes,

@@ -88,6 +88,20 @@ describe('expected availability date', () => {
     );
   });
 
+  it('keeps a stored date on a crop listing private, since crops use the harvest window', () => {
+    const crop = row({ category: 'vegetables' });
+    expect(mapProductSummary(crop, null, { now: NOW }).expectedAvailableAt).toBeNull();
+    expect(mapProductDetail(crop, null, false, false, false).expectedAvailableAt).toBeNull();
+    expect(mapProductSummary(crop, null, { ownerView: true }).expectedAvailableAt).toBe(
+      '2027-03-01T00:00:00.000Z',
+    );
+    for (const category of ['seeds', 'fertilizers', 'other']) {
+      expect(
+        mapProductSummary(row({ category }), null, { now: NOW }).expectedAvailableAt,
+      ).toBe('2027-03-01T00:00:00.000Z');
+    }
+  });
+
   it('defaults older rows without the new columns', () => {
     const legacy = row({ restockExpected: undefined, expectedAvailableAt: undefined });
     const summary = mapProductSummary(legacy);
@@ -110,6 +124,12 @@ describe('request validation', () => {
     expect(await errors(UpdateProductDto, { expectedAvailableAt: '' })).toHaveLength(0);
     expect(await errors(UpdateProductDto, { expectedAvailableAt: '2020-01-01' })).toHaveLength(0);
     expect(await errors(UpdateProductDto, { expectedAvailableAt: 'soon' })).not.toHaveLength(0);
+    expect(
+      await errors(UpdateProductDto, { expectedAvailableAt: '2027-03-01T00:00:00.000Z' }),
+    ).toHaveLength(0);
+    for (const invalid of ['2027-02-30', '2027-13-01', '2027', '2027-03', '01/03/2027']) {
+      expect([invalid, (await errors(UpdateProductDto, { expectedAvailableAt: invalid })).length]).not.toEqual([invalid, 0]);
+    }
     expect(await errors(UpdateProductDto, { restockExpected: 'yes' })).not.toHaveLength(0);
   });
 

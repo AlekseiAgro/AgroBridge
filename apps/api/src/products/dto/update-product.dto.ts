@@ -11,12 +11,14 @@ import {
   IsArray,
   IsBoolean,
   IsDateString,
+  IsISO8601,
   IsInt,
   IsNumber,
   IsObject,
   IsOptional,
   IsString,
   Max,
+  Matches,
   MaxLength,
   Min,
   MinLength,
@@ -278,7 +280,8 @@ export class UpdateProductDto {
 
   @IsOptional()
   @ValidateIf((_, value) => value !== null && value !== undefined && value !== '')
-  @IsDateString()
+  @Matches(/^\d{4}-\d{2}-\d{2}(T|$)/)
+  @IsISO8601({ strict: true })
   expectedAvailableAt?: string | null;
 
   @IsOptional()

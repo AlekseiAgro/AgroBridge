@@ -1838,6 +1838,10 @@ describe('ProductsService', () => {
       data = prisma.product.update.mock.calls.at(-1)?.[0]?.data;
       expect(data.expectedAvailableAt).toBeUndefined();
       expect(data.restockExpected).toBeUndefined();
+
+      await service.update(farmer, 'p1', { restockExpected: null } as never);
+      data = prisma.product.update.mock.calls.at(-1)?.[0]?.data;
+      expect(data.restockExpected).toBeUndefined();
     });
 
     it('defaults both on create', async () => {

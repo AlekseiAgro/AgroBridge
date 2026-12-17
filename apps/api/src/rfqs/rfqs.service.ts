@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -90,6 +91,11 @@ export class RfqsService {
 
     if (product.ownerUserId === user.id) {
       throw new BadRequestException('You cannot request a quote for your own product');
+    }
+
+    // The buyer asked for future supply, but the seller has since closed pre-orders.
+    if (dto.isPreorder === true && !product.preorderEnabled) {
+      throw new ConflictException('This product no longer accepts pre-orders');
     }
 
     const decision = resolveRfqPreorder({

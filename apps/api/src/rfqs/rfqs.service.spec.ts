@@ -1,4 +1,4 @@
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { RfqsService } from './rfqs.service';
 
 describe('RfqsService', () => {
@@ -321,9 +321,11 @@ describe('RfqsService', () => {
       };
     }
 
-    const MATRIX: Array<[string | null, boolean, boolean | undefined, 'blocked' | boolean]> = [
+    const MATRIX: Array<
+      [string | null, boolean, boolean | undefined, 'blocked' | 'closed' | boolean]
+    > = [
       ['soldOut', false, undefined, 'blocked'],
-      ['soldOut', false, true, 'blocked'],
+      ['soldOut', false, true, 'closed'],
       ['soldOut', true, undefined, true],
       ['soldOut', true, false, true],
       ['growing', true, undefined, true],
@@ -334,8 +336,9 @@ describe('RfqsService', () => {
       ['available', true, true, true],
       ['limited', true, true, true],
       ['limited', true, undefined, false],
-      ['available', false, true, false],
-      ['growing', false, true, false],
+      ['available', false, true, 'closed'],
+      ['growing', false, true, 'closed'],
+      ['available', false, false, false],
       ['growing', false, undefined, false],
       [null, false, undefined, false],
     ];
@@ -359,6 +362,12 @@ describe('RfqsService', () => {
           await expect(service.create(buyer, dto)).rejects.toMatchObject({
             message: 'This product is currently unavailable',
           });
+          expect(prisma.rfq.create).not.toHaveBeenCalled();
+          return;
+        }
+        if (expected === 'closed') {
+          // The buyer chose future supply after the seller closed pre-orders.
+          await expect(service.create(buyer, dto)).rejects.toBeInstanceOf(ConflictException);
           expect(prisma.rfq.create).not.toHaveBeenCalled();
           return;
         }

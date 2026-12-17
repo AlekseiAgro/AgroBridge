@@ -2,6 +2,7 @@ import {
   computeProductQualityScore,
   effectiveHarvestPlan,
   effectivePreorderEnabled,
+  expectedDateApplies,
   evaluateMarketOpportunity,
   hasMarketOpportunity,
   isCarrier,
@@ -299,7 +300,9 @@ export function mapProductSummary(
     restockExpected: product.restockExpected ?? false,
     expectedAvailableAt: options.ownerView
       ? (product.expectedAvailableAt?.toISOString() ?? null)
-      : publicExpectedAvailableAt(product.expectedAvailableAt, options.now),
+      : expectedDateApplies(product.category)
+        ? publicExpectedAvailableAt(product.expectedAvailableAt, options.now)
+        : null,
     attributes: asAttributes(product.attributes),
     packagingTypes: filterKnown(product.packagingTypes, isPackagingType),
     packagingWeights: product.packagingWeights,

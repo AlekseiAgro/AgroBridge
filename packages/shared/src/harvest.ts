@@ -274,6 +274,14 @@ export function resolveRfqPreorder(args: {
   return { allowed: true, isPreorder: args.requested === true };
 }
 
+/**
+ * Crops plan with the harvest window instead. A date stored before a change to a
+ * crop category is kept but not shown.
+ */
+export function expectedDateApplies(category: string | null | undefined): boolean {
+  return !hasHarvestPlanning(category);
+}
+
 /** The expected date buyers see: only while it is still in the future. */
 export function publicExpectedAvailableAt(
   value: string | Date | null | undefined,
