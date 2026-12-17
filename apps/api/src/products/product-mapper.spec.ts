@@ -139,4 +139,26 @@ describe('mapProductDetail certificate visibility', () => {
     expect(detail).not.toHaveProperty('viewCount');
     expect(detail).not.toHaveProperty('watchCount');
   });
+
+  it('keeps a demo listing public but not verified', () => {
+    const summary = mapProductSummary({
+      ...product,
+      isDemo: true,
+      farm: {
+        id: 'f1',
+        name: 'Example farm',
+        region: 'kakheti',
+        verificationStatus: 'approved',
+        foundedYear: null,
+        farmSizeHectares: null,
+        ownershipType: null,
+        exportMarkets: [],
+        history: null,
+        isDemo: true,
+      },
+    });
+    expect(summary.isDemo).toBe(true);
+    expect(summary.farm?.verified).toBe(false);
+    expect(summary.farm?.verificationStatus).toBe('approved');
+  });
 });

@@ -4,6 +4,7 @@ import {
   isLocale,
   isPriceCurrency,
   isProductCategory,
+  isGenuineCatalogSupply,
   isPubliclyListedProduct,
   type Locale,
   type ProductImage,
@@ -84,7 +85,8 @@ export type ProductJsonLdSource = {
   priceDependsOnVolume?: boolean | null;
   harvestStatus?: string | null;
   preorderEnabled?: boolean | null;
-  farm?: { id: string } | null;
+  farm?: { id: string; isDemo?: boolean | null } | null;
+  isDemo?: boolean | null;
 };
 
 export type FarmJsonLdSource = {
@@ -96,6 +98,7 @@ export type FarmJsonLdSource = {
   foundedYear?: number | null;
   companyRegistryName?: string | null;
   photos?: Array<{ url?: string | null; sortOrder?: number | null }> | null;
+  isDemo?: boolean | null;
 };
 
 type JsonLdNode = Record<string, unknown>;
@@ -282,6 +285,7 @@ export function buildProductJsonLd(
   locale: string,
 ): JsonLdNode | null {
   if (!isLocale(locale)) return null;
+  if (!isGenuineCatalogSupply(product)) return null;
   if (!isPubliclyListedProduct(product)) return null;
 
   const name = redactPhoneLikeNumbers((product.display?.title?.trim() || product.title || '').trim());
@@ -323,6 +327,7 @@ export function buildProductJsonLd(
 
 export function buildFarmJsonLd(farm: FarmJsonLdSource, locale: string): JsonLdNode | null {
   if (!isLocale(locale)) return null;
+  if (!isGenuineCatalogSupply(farm)) return null;
   const id = farm.id.trim();
   const name = farm.name?.trim() ?? '';
   if (!id || !name) return null;

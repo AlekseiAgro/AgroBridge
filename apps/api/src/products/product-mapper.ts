@@ -47,6 +47,7 @@ export type ProductFarmSlice = {
   exportMarkets: string[];
   history: string | null;
   ownerId?: string;
+  isDemo?: boolean | null;
 };
 
 export type ProductMediaSlice = {
@@ -122,6 +123,7 @@ export type ProductRowSlice = {
   priceNegotiable: boolean;
   priceDependsOnVolume: boolean;
   isPublished: boolean;
+  isDemo?: boolean | null;
   moderationStatus: string;
   moderationNote: string | null;
   images: ProductMediaSlice[];
@@ -275,8 +277,10 @@ export function mapProductSummary(
     includePrivate: false,
   });
   const plan = productHarvestPlan(product);
+  const isDemo = product.isDemo === true || product.farm?.isDemo === true;
   return {
     id: product.id,
+    isDemo,
     title: product.title,
     description: product.description,
     category: product.category,
@@ -353,7 +357,8 @@ export function mapProductSummary(
           name: product.farm.name,
           region: product.farm.region,
           verificationStatus: product.farm.verificationStatus as VerificationStatus,
-          verified: product.farm.verificationStatus === 'approved',
+          verified: !isDemo && product.farm.verificationStatus === 'approved',
+          isDemo: product.farm.isDemo === true,
           foundedYear: product.farm.foundedYear,
           farmSizeHectares: toNumberOrNull(product.farm.farmSizeHectares),
           ownershipType: product.farm.ownershipType,

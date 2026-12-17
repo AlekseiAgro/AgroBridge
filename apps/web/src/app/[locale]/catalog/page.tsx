@@ -9,6 +9,7 @@ import { HarvestStatusBadge } from '@/components/HarvestStatusBadge';
 import { MarketOpportunityBadge } from '@/components/MarketOpportunityBadge';
 import { QualityScoreChip } from '@/components/QualityScoreChip';
 import { RatingStars } from '@/components/RatingStars';
+import { DemoListingNotice } from '@/components/DemoListingNotice';
 import { VerifiedBadge } from '@/components/VerifiedBadge';
 import { CardOriginalTitle } from '@/components/OriginalToggle';
 import { FarmLink } from '@/components/FarmLink';
@@ -139,6 +140,9 @@ export default async function CatalogPage({ params, searchParams }: Props) {
                   <Link href={`/products/${product.id}`} className="product-list__title">
                     {catalogDisplayTitle(product)}
                   </Link>
+                  {product.isDemo ? (
+                    <DemoListingNotice badge={t('demoBadge')} explanation={t('demoExplanation')} />
+                  ) : null}
                   <CardOriginalTitle
                     original={catalogOriginalTitle(product)}
                     showOriginalLabel={t('showOriginal')}
@@ -158,7 +162,9 @@ export default async function CatalogPage({ params, searchParams }: Props) {
                         .join(', ') || null
                     }
                     badge={
-                      product.farm ? <VerifiedBadge verified={product.farm.verified} /> : undefined
+                      product.farm ? (
+                        <VerifiedBadge verified={product.farm.verified && !product.isDemo} />
+                      ) : undefined
                     }
                   />
                   {product.category ? (

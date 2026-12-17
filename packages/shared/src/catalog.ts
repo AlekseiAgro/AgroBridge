@@ -51,8 +51,10 @@ export type FarmSummary = {
   region: string | null;
   description: string | null;
   verificationStatus: VerificationStatus;
-  /** True when verificationStatus === 'approved' (public Verified badge). */
+  /** True when verificationStatus === 'approved' and the farm is not a demo example. */
   verified: boolean;
+  /** Example farm from the demo seed. Visible, but not a real commercial offer. */
+  isDemo?: boolean;
   foundedYear: number | null;
   farmSizeHectares: number | null;
   /** Stable producer classification. Null when the farm has not chosen one. */
@@ -127,6 +129,8 @@ export type ProductImage = {
 
 export type ProductSummary = {
   id: string;
+  /** Example listing from the demo seed. Visible, but not a real commercial offer. */
+  isDemo?: boolean;
   title: string;
   description: string | null;
   category: string | null;
@@ -207,6 +211,7 @@ export type ProductSummary = {
     region: string | null;
     verificationStatus: VerificationStatus;
     verified: boolean;
+    isDemo?: boolean;
     foundedYear: number | null;
     farmSizeHectares: number | null;
     producerType: ProducerType | null;
@@ -253,3 +258,14 @@ export type CatalogQuery = {
   /** When true, only listings whose seasonMonths include the current month. */
   inSeason?: boolean;
 };
+
+/**
+ * True when a catalog row is real supply.
+ * Demo examples stay in the ordinary catalog and must not be treated as
+ * genuine supply in the sitemap or on future category landing pages.
+ */
+export function isGenuineCatalogSupply(
+  record: { isDemo?: boolean | null } | null | undefined,
+): boolean {
+  return record?.isDemo !== true;
+}

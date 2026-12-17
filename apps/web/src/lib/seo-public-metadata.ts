@@ -1,5 +1,6 @@
 import {
   formatListedPrice,
+  isGenuineCatalogSupply,
   isLocale,
   isProductCategory,
   isProductUnit,
@@ -22,8 +23,25 @@ import {
   productMetadataCopy,
   requestMetadataCopy,
 } from './seo-page-metadata';
-import { PRODUCTION_WEB_ORIGIN } from './seo-robots';
+import { noindexFollowRobots, PRODUCTION_WEB_ORIGIN } from './seo-robots';
 import { localizedPublicUrl, publicCanonicalLocale, publicPathLocales } from './seo-sitemap';
+
+function withDemoIndexing(
+  metadata: Metadata,
+  locale: string,
+  path: string,
+  isDemo: boolean | undefined,
+): Metadata {
+  if (isGenuineCatalogSupply({ isDemo }) || !isLocale(locale)) return metadata;
+  const openGraph = metadata.openGraph ? { ...metadata.openGraph } : undefined;
+  if (openGraph) delete openGraph.alternateLocale;
+  return {
+    ...metadata,
+    robots: noindexFollowRobots,
+    alternates: { canonical: localizedPublicUrl(locale, path) },
+    ...(openGraph ? { openGraph } : {}),
+  };
+}
 
 export const STATIC_SEO_PAGES = [
   'home',
@@ -209,12 +227,17 @@ export async function productPageMetadata(
       : null,
     season: season ? t('product.season', { months: season }) : null,
   });
-  return publicMetadata(
-    copy.title,
-    copy.description,
+  return withDemoIndexing(
+    publicMetadata(
+      copy.title,
+      copy.description,
+      locale,
+      `/products/${product.id}`,
+      productOpenGraphImages(product, redactPhoneLikeNumbers(title)),
+    ),
     locale,
     `/products/${product.id}`,
-    productOpenGraphImages(product, redactPhoneLikeNumbers(title)),
+    product.isDemo,
   );
 }
 
@@ -251,14 +274,19 @@ export async function farmPageMetadata(farm: FarmDetail, locale: string): Promis
       ? t('farm.categories', { categories: categories.join(', ') })
       : null,
     exports: markets.length ? t('farm.exports', { markets: markets.join(', ') }) : null,
-    verified: farm.verified ? t('farm.verified') : null,
+    verified: farm.verified && !farm.isDemo ? t('farm.verified') : null,
   });
-  return publicMetadata(
-    copy.title,
-    copy.description,
+  return withDemoIndexing(
+    publicMetadata(
+      copy.title,
+      copy.description,
+      locale,
+      `/farms/${farm.id}`,
+      farmOpenGraphImages(farm, name),
+    ),
     locale,
     `/farms/${farm.id}`,
-    farmOpenGraphImages(farm, name),
+    farm.isDemo,
   );
 }
 

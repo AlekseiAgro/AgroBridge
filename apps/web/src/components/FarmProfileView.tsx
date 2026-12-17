@@ -2,6 +2,7 @@ import { formatListedPrice, LOCALE_ENDONYM, type FarmDetail, type RatingSummary 
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { CertificateBadges } from '@/components/CertificateBadges';
+import { DemoListingNotice } from '@/components/DemoListingNotice';
 import { FarmCoverPhotos } from '@/components/FarmCoverPhotos';
 import { FarmPublicText } from '@/components/FarmPublicText';
 import { QualityScoreChip } from '@/components/QualityScoreChip';
@@ -83,8 +84,11 @@ export async function FarmProfileView({
             <div>
               <h1 className="farm-title-row">
                 {farm.name}
-                <VerifiedBadge verified={farm.verified} />
+                <VerifiedBadge verified={farm.verified && !farm.isDemo} />
               </h1>
+              {farm.isDemo ? (
+                <DemoListingNotice badge={tc('demoBadge')} explanation={tc('demoExplanation')} />
+              ) : null}
               <p className="page__subtitle">
                 {regionLabel}
                 {showOwnerLink ? (
@@ -189,6 +193,9 @@ export async function FarmProfileView({
                   <Link href={`/products/${product.id}`} className="product-list__title">
                     {product.display?.title?.trim() || formatProductTitle(product.title, locale)}
                   </Link>
+                  {product.isDemo ? (
+                    <DemoListingNotice badge={tc('demoBadge')} explanation={tc('demoExplanation')} />
+                  ) : null}
                   <p className="product-list__meta">
                     {product.category
                       ? tc(`categories.${product.category as 'fruits'}`)

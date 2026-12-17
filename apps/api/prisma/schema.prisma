@@ -301,6 +301,8 @@ model Farm {
   history                    String?
   /// Language of description, history, and exportMarkets. Name and producerType stay original.
   sourceLocale               LocaleCode         @default(en)
+  /// Example farm from the demo seed. Visible in the catalog, not a real business.
+  isDemo                     Boolean            @default(false)
   createdAt                  DateTime           @default(now())
   updatedAt                  DateTime           @updatedAt
 
@@ -482,6 +484,8 @@ model Product {
   priceNegotiable      Boolean          @default(false)
   priceDependsOnVolume Boolean          @default(false)
   isPublished          Boolean          @default(false)
+  /// Example product from the demo seed. Visible in the catalog, not a real offer.
+  isDemo               Boolean          @default(false)
   moderationStatus     ModerationStatus @default(draft)
   moderationNote       String?
   moderatedAt          DateTime?

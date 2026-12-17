@@ -12,6 +12,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import { CertificateBadges } from '@/components/CertificateBadges';
+import { DemoListingNotice } from '@/components/DemoListingNotice';
 import { HarvestPlanSummary } from '@/components/HarvestPlanSummary';
 import { HarvestStatusBadge } from '@/components/HarvestStatusBadge';
 import { HarvestWatchButton } from '@/components/HarvestWatchButton';
@@ -130,6 +131,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const seasonality = categorySeasonality(product.category);
   const editPath = ownerProductEditPath(Boolean(product.isOwner), product.id);
   const requestMode = quoteRequestMode(product);
+  const demoListing = product.isDemo === true;
 
   return (
     <div className="page">
@@ -191,6 +193,9 @@ export default async function ProductDetailPage({ params }: Props) {
                 expectedAvailableAt={product.expectedAvailableAt}
               />
             </h1>
+            {demoListing ? (
+              <DemoListingNotice badge={tc('demoBadge')} explanation={tc('demoExplanation')} />
+            ) : null}
             <TranslationMark
               display={productName}
               source={product.source?.title ?? product.title}
@@ -259,7 +264,9 @@ export default async function ProductDetailPage({ params }: Props) {
                       .join(', ') || null
                   }
                   badge={
-                    product.farm ? <VerifiedBadge verified={product.farm.verified} /> : undefined
+                    product.farm ? (
+                      <VerifiedBadge verified={product.farm.verified && !demoListing} />
+                    ) : undefined
                   }
                 />
                 <div className="product-list__rating product-list__rating--detail">
@@ -271,7 +278,7 @@ export default async function ProductDetailPage({ params }: Props) {
                     reviewsHref={`/users/${product.owner.id}/reviews`}
                   />
                 </div>
-                {requestMode === 'blocked' ? (
+                {demoListing ? null : requestMode === 'blocked' ? (
                   needsEmailVerification ? (
                     <Link href={verifyWatchHref} className="button button--ghost">
                       {tVerify('confirm')}
@@ -290,7 +297,21 @@ export default async function ProductDetailPage({ params }: Props) {
                     {tr('submitRequest')}
                   </a>
                 )}
-                {needsEmailVerification ? (
+                {demoListing ? (
+                  <div className="demo-contact">
+                    <button
+                      type="button"
+                      className="button button--ghost"
+                      disabled
+                      aria-describedby="demo-contact-note"
+                    >
+                      {t('messageSeller')}
+                    </button>
+                    <p id="demo-contact-note" className="demo-contact__note">
+                      {tc('demoContactUnavailable')}
+                    </p>
+                  </div>
+                ) : needsEmailVerification ? (
                   <Link href={verifyProductHref} className="button button--ghost">
                     {tVerify('confirm')}
                   </Link>
@@ -346,7 +367,9 @@ export default async function ProductDetailPage({ params }: Props) {
                       .join(', ') || null
                   }
                   badge={
-                    product.farm ? <VerifiedBadge verified={product.farm.verified} /> : undefined
+                    product.farm ? (
+                      <VerifiedBadge verified={product.farm.verified && !demoListing} />
+                    ) : undefined
                   }
                 />
                 <div className="product-list__rating product-list__rating--detail">
@@ -613,7 +636,7 @@ export default async function ProductDetailPage({ params }: Props) {
                     .filter(Boolean)
                     .join(', ') || null
                 }
-                badge={<VerifiedBadge verified={product.farm.verified} />}
+                badge={<VerifiedBadge verified={product.farm.verified && !demoListing} />}
               />
               <div className="product-list__rating product-list__rating--detail">
                 <span className="product-list__rating-label">{tc('sellerRating')}</span>
@@ -723,7 +746,7 @@ export default async function ProductDetailPage({ params }: Props) {
           seasonality={seasonality}
         />
 
-        {showWatchSection(product) ? (
+        {!demoListing && showWatchSection(product) ? (
           <section id="harvest-alerts" className="harvest-watch-section">
             <h2 className="section-title">
               {soldOut ? th('soldOutTitle') : supply ? th('supplyAlertsTitle') : th('alertsTitle')}
@@ -749,7 +772,7 @@ export default async function ProductDetailPage({ params }: Props) {
           </section>
         ) : null}
 
-        {requestMode === 'blocked' ? null : canRequest ? (
+        {demoListing || requestMode === 'blocked' ? null : canRequest ? (
           <div id="request-quote" className="product-request-anchor" style={{ marginTop: '1.75rem' }}>
             <RfqRequestForm
               productId={product.id}

@@ -37,6 +37,7 @@ import {
   VerificationStatus as PrismaVerificationStatus,
 } from '@prisma/client';
 import type { AuthenticatedUser } from '../auth/auth.types';
+import { isDemoSeedAccount } from '../demo-data/demo-marketplace-identities';
 import { PrismaService } from '../prisma/prisma.service';
 import { RatingsService } from '../ratings/ratings.service';
 import { StorageService } from '../storage/storage.service';
@@ -122,6 +123,7 @@ export class FarmsService {
           orderBy: { updatedAt: 'desc' },
           select: {
             id: true,
+            isDemo: true,
             ownerUserId: true,
             title: true,
             description: true,
@@ -256,6 +258,7 @@ export class FarmsService {
           orderBy: { updatedAt: 'desc' },
           select: {
             id: true,
+            isDemo: true,
             ownerUserId: true,
             title: true,
             description: true,
@@ -370,9 +373,11 @@ export class FarmsService {
     const history = dto.history?.trim() || null;
     const ownershipType = dto.ownershipType?.trim() || null;
     const exportMarkets = sanitizeStringArray(dto.exportMarkets, 50);
+    const demoAccount = isDemoSeedAccount(user);
     const farm = await this.prisma.farm.create({
       data: {
         ownerId: user.id,
+        isDemo: demoAccount,
         name: dto.name.trim(),
         region: dto.region?.trim() || null,
         description,
@@ -393,7 +398,7 @@ export class FarmsService {
     // Attach existing listings so the optional farm profile enriches them.
     await this.prisma.product.updateMany({
       where: { ownerUserId: user.id, farmId: null },
-      data: { farmId: farm.id },
+      data: demoAccount ? { farmId: farm.id, isDemo: true } : { farmId: farm.id },
     });
     await this.prisma.rfq.updateMany({
       where: { farmId: null, product: { ownerUserId: user.id } },
@@ -815,6 +820,7 @@ export class FarmsService {
     exportMarkets: string[];
     history: string | null;
     verificationStatus: PrismaVerificationStatus;
+    isDemo?: boolean | null;
     owner: { id: string; displayName: string | null };
     updatedAt: Date;
     images?: Array<{
@@ -826,6 +832,7 @@ export class FarmsService {
     _count: { products: number };
   }): FarmSummary {
     const verificationStatus = farm.verificationStatus as VerificationStatus;
+    const isDemo = farm.isDemo === true;
     return {
       id: farm.id,
       name: farm.name,
@@ -843,7 +850,8 @@ export class FarmsService {
       exportMarkets: farm.exportMarkets,
       history: farm.history,
       verificationStatus,
-      verified: verificationStatus === 'approved',
+      verified: !isDemo && verificationStatus === 'approved',
+      isDemo,
       owner: farm.owner,
       productCount: farm._count.products,
       photos: (farm.images ?? []).map((image) => this.toPhoto(image)),

@@ -424,6 +424,64 @@ describe('legal documents in the sitemap', () => {
     );
   });
 
+  it('excludes demo products and farms and keeps real supply', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [
+        { id: 'realproduct1', isDemo: false },
+        { id: 'demoproduct1', isDemo: true },
+      ],
+      farms: [
+        { id: 'realfarm001', description: 'Orchard', productCount: 1, isDemo: false },
+        { id: 'demofarm0001', description: 'Example orchard', productCount: 2, isDemo: true },
+      ],
+      requests: [],
+    });
+    const urls = entries.map((entry) => entry.url);
+    expect(urls.some((url) => url.includes('/products/realproduct1'))).toBe(true);
+    expect(urls.some((url) => url.includes('/products/demoproduct1'))).toBe(false);
+    expect(urls.some((url) => url.includes('/farms/realfarm001'))).toBe(true);
+    expect(urls.some((url) => url.includes('/farms/demofarm0001'))).toBe(false);
+  });
+
+  it('reads isDemo from the product and farm queries the sitemap fetches', async () => {
+    const products = readFileSync(join(__dirname, '../products/products.service.ts'), 'utf8');
+    const farms = readFileSync(join(__dirname, '../farms/farms.service.ts'), 'utf8');
+    const mapper = readFileSync(join(__dirname, '../products/product-mapper.ts'), 'utf8');
+    const farmSelect = products.slice(
+      products.indexOf('const productFarmSelect'),
+      products.indexOf('const productListInclude'),
+    );
+    const catalog = products.slice(products.indexOf('async catalog('), products.indexOf('async getById('));
+
+    expect(farmSelect).toContain('isDemo: true');
+    expect(catalog).toContain('include: productListInclude');
+    expect(catalog).not.toContain('select: productListInclude');
+    expect(mapper).toContain('product.isDemo === true || product.farm?.isDemo === true');
+
+    const list = farms.slice(farms.indexOf('async list()'), farms.indexOf('async getById('));
+    expect(list).toContain('this.prisma.farm.findMany({');
+    expect(list).toContain('include:');
+    expect(farms).toContain('const isDemo = farm.isDemo === true');
+
+    const records = await loadPublicSitemapRecordIds(async (path) => {
+      if (path === '/products') {
+        return [
+          { id: 'realproduct1', isDemo: false },
+          { id: 'demoproduct1', isDemo: true },
+        ];
+      }
+      if (path === '/farms') {
+        return [
+          { id: 'realfarm001', description: 'Orchard', productCount: 1, isDemo: false },
+          { id: 'demofarm0001', description: 'Example orchard', productCount: 2, isDemo: true },
+        ];
+      }
+      return [];
+    });
+    expect(records.products.map((item) => item.id)).toEqual(['realproduct1']);
+    expect(records.farms.map((item) => item.id)).toEqual(['realfarm001']);
+  });
+
   it('keeps hreflang for every UI locale on non-legal pages', () => {
     for (const path of LOCALIZED_STATIC_PATHS) {
       expect(publicPathLocales(path)).toEqual(LOCALES);

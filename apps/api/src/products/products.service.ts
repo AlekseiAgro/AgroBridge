@@ -71,6 +71,8 @@ import {
   WatchDeliveryStatus as PrismaWatchDeliveryStatus,
 } from '@prisma/client';
 import type { AuthenticatedUser } from '../auth/auth.types';
+import { isDemoSeedAccount } from '../demo-data/demo-marketplace-identities';
+import { recordIsDemo, rejectDemoListing } from '../demo-data/demo-listing.guard';
 import { IndexNowService } from '../indexnow/indexnow.service';
 import { NotificationsService } from '../mail/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -122,6 +124,7 @@ const productFarmSelect = {
   region: true,
   ownerId: true,
   verificationStatus: true,
+  isDemo: true,
   foundedYear: true,
   farmSizeHectares: true,
   ownershipType: true,
@@ -381,6 +384,7 @@ export class ProductsService {
               restockExpected: true,
               expectedAvailableAt: true,
               supplyPreorderConfirmedCategory: true,
+              isDemo: true,
               ownerUserId: true,
               owner: { select: productOwnerSelect },
               farm: {
@@ -389,6 +393,7 @@ export class ProductsService {
                   name: true,
                   region: true,
                   verificationStatus: true,
+                  isDemo: true,
                 },
               },
               images: {
@@ -421,6 +426,7 @@ export class ProductsService {
         notifiedAt:
           watch.deliveryStatus === 'sent' ? (watch.sentAt?.toISOString() ?? null) : null,
         canRewatch:
+          !recordIsDemo(watch.product) &&
           TERMINAL_WATCH_STATUSES.includes(watch.deliveryStatus) &&
           isWatchEligible({
             ...watch.product,
@@ -437,7 +443,10 @@ export class ProductsService {
               id: watch.product.farm.id,
               name: watch.product.farm.name,
               region: watch.product.farm.region,
-              verified: watch.product.farm.verificationStatus === 'approved',
+              verified:
+                watch.product.isDemo !== true &&
+                watch.product.farm.isDemo !== true &&
+                watch.product.farm.verificationStatus === 'approved',
             }
           : null,
       }));
@@ -615,6 +624,7 @@ export class ProductsService {
           [dto.title, dto.description, input.variety, input.originPlace].filter(Boolean).join('\n'),
           user.locale,
         ),
+        isDemo: isDemoSeedAccount(user) || farm?.isDemo === true,
       },
       include: productDetailInclude,
     });
@@ -997,6 +1007,8 @@ export class ProductsService {
         harvestStatus: true,
         preorderEnabled: true,
         supplyPreorderConfirmedCategory: true,
+        isDemo: true,
+        farm: { select: { isDemo: true } },
       },
     });
     if (!product || !isPubliclyListedProduct(product)) {
@@ -1005,6 +1017,7 @@ export class ProductsService {
     if (product.ownerUserId === user.id) {
       throw new ConflictException('You cannot watch your own product');
     }
+    rejectDemoListing(recordIsDemo(product));
     if (!isWatchEligible({ ...product, preorderEnabled: effectivePreorderEnabled(product) })) {
       throw new ConflictException(
         'This listing can already be ordered, so an alert is not needed.',

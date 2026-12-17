@@ -143,4 +143,18 @@ describe('IndexNowService', () => {
     expect(logged).toContain('IndexNow notification failed');
     expect(logged).not.toContain(KEY);
   });
+
+  it('does not notify IndexNow about a demo product', async () => {
+    process.env.NODE_ENV = 'production';
+    const fetchImpl = jest.fn().mockResolvedValue({ ok: true, status: 200 });
+    const prisma = {
+      product: { findUnique: jest.fn().mockResolvedValue({ isDemo: true, farm: { isDemo: true } }) },
+      farm: { findUnique: jest.fn() },
+    };
+    const service = new IndexNowService(enabledConfig(), prisma as never);
+    service.setFetchForTests(fetchImpl);
+
+    await expect(service.submitProduct(PRODUCT_ID)).resolves.toBeUndefined();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
 });
