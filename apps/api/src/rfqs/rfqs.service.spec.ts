@@ -382,6 +382,45 @@ describe('RfqsService', () => {
       },
     );
 
+    it('rejects a pre-order request for a supply pre-order the seller has not confirmed', async () => {
+      prisma.product.findUnique.mockResolvedValue({
+        ...listedProduct('available'),
+        category: 'fertilizers',
+        preorderEnabled: true,
+        supplyPreorderConfirmedCategory: null,
+      });
+      await expect(
+        service.create(buyer, { productId: 'p1', quantity: '100', isPreorder: true }),
+      ).rejects.toBeInstanceOf(ConflictException);
+
+      prisma.product.findUnique.mockResolvedValue({
+        ...listedProduct('soldOut'),
+        category: 'packaging',
+        preorderEnabled: true,
+        supplyPreorderConfirmedCategory: 'fertilizers',
+      });
+      await expect(
+        service.create(buyer, { productId: 'p1', quantity: '100' }),
+      ).rejects.toMatchObject({
+        message: 'This product is currently unavailable',
+      });
+      expect(prisma.rfq.create).not.toHaveBeenCalled();
+    });
+
+    it('accepts a pre-order request once the supply pre-order is confirmed for its category', async () => {
+      prisma.product.findUnique.mockResolvedValue({
+        ...listedProduct('soldOut'),
+        category: 'fertilizers',
+        preorderEnabled: true,
+        supplyPreorderConfirmedCategory: 'fertilizers',
+      });
+      prisma.rfq.create.mockImplementation(({ data }: { data: { isPreorder: boolean } }) =>
+        Promise.resolve(createdRow(data.isPreorder)),
+      );
+      const result = await service.create(buyer, { productId: 'p1', quantity: '100' });
+      expect(result.isPreorder).toBe(true);
+    });
+
     it('accepts the mobile payload without isPreorder', async () => {
       prisma.product.findUnique.mockResolvedValue({
         ...listedProduct('available'),

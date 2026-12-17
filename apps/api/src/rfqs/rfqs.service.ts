@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import {
   canTrade,
+  effectivePreorderEnabled,
   isPubliclyListedProduct,
   resolveRfqPreorder,
   type RfqOfferView,
@@ -93,14 +94,15 @@ export class RfqsService {
       throw new BadRequestException('You cannot request a quote for your own product');
     }
 
+    const preorderEnabled = effectivePreorderEnabled(product);
     // The buyer asked for future supply, but the seller has since closed pre-orders.
-    if (dto.isPreorder === true && !product.preorderEnabled) {
+    if (dto.isPreorder === true && !preorderEnabled) {
       throw new ConflictException('This product no longer accepts pre-orders');
     }
 
     const decision = resolveRfqPreorder({
       harvestStatus: product.harvestStatus,
-      preorderEnabled: product.preorderEnabled,
+      preorderEnabled,
       requested: dto.isPreorder,
     });
     if (!decision.allowed) {
