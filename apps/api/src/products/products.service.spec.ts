@@ -911,6 +911,44 @@ describe('ProductsService', () => {
     expect(adminDetail.farm?.name).toBe('Kakheti Farm');
   });
 
+  it('keeps a crop expected date private in the watch list', async () => {
+    const future = new Date(Date.now() + 30 * 86_400_000);
+    const row = (id: string, category: string) => ({
+      id,
+      createdAt: new Date(),
+      deliveryStatus: 'armed',
+      sentAt: null,
+      product: {
+        id: `p-${id}`,
+        title: 'Listing',
+        category,
+        isPublished: true,
+        moderationStatus: 'approved',
+        harvestStatus: 'soldOut',
+        preorderEnabled: true,
+        restockExpected: false,
+        expectedAvailableAt: future,
+        ownerUserId: 'seller1',
+        owner: { id: 'seller1', displayName: 'Nino' },
+        farm: { id: 'f1', name: 'Farm', region: 'kakheti', verificationStatus: 'approved' },
+        images: [{ url: 'https://cdn.example/p.jpg' }],
+      },
+    });
+    prisma.harvestWatch.findMany.mockResolvedValue([row('crop', 'vegetables'), row('jar', 'honey')]);
+    ratings.summariesForUsers.mockResolvedValue(new Map());
+
+    const [crop, jar] = await service.listMyWatches({
+      id: 'u1',
+      email: 'buyer@example.com',
+      role: 'buyer',
+      locale: 'en',
+      displayName: null,
+    });
+
+    expect(crop?.expectedAvailableAt).toBeNull();
+    expect(jar?.expectedAvailableAt).toBe(future.toISOString());
+  });
+
   it('lists harvest watches for the current user', async () => {
     const createdAt = new Date('2026-08-01T10:00:00.000Z');
     prisma.harvestWatch.findMany.mockResolvedValue([

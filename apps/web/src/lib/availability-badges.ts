@@ -1,4 +1,5 @@
 import {
+  expectedDateApplies,
   preorderLabelKey,
   publicExpectedAvailableAt,
   publicHarvestStatus,
@@ -32,7 +33,9 @@ export function availabilityBadgeParts(
   now: Date = new Date(),
 ): AvailabilityBadgeParts {
   const status = publicHarvestStatus(input.category, input.status);
-  const expectedAt = publicExpectedAvailableAt(input.expectedAvailableAt ?? null, now);
+  const expectedAt = expectedDateApplies(input.category)
+    ? publicExpectedAvailableAt(input.expectedAvailableAt ?? null, now)
+    : null;
   const preorderEnabled = input.preorderEnabled === true;
   return {
     status,
@@ -42,6 +45,13 @@ export function availabilityBadgeParts(
         ? { labelKey: restockLabelKey(input.category), expectedAt }
         : null,
   };
+}
+
+/** The expected date is a calendar day stored as UTC midnight; show that day everywhere. */
+export function formatExpectedDate(value: string, locale: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
 }
 
 export function hasAvailabilityBadges(parts: AvailabilityBadgeParts): boolean {

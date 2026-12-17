@@ -1,7 +1,10 @@
 import type { HarvestStatus } from '@agrobridge/shared';
 import { useLocale, useTranslations } from 'next-intl';
-import { availabilityBadgeParts, hasAvailabilityBadges } from '@/lib/availability-badges';
-import { formatCabinetDate } from '@/lib/quote-card-presentation';
+import {
+  availabilityBadgeParts,
+  formatExpectedDate,
+  hasAvailabilityBadges,
+} from '@/lib/availability-badges';
 
 type Props = {
   status: HarvestStatus | null | undefined;
@@ -69,7 +72,7 @@ export function HarvestStatusBadge({
       {expectedAt ? (
         // Server and browser ICU data can differ for some locales (ka).
         <span suppressHydrationWarning>
-          {` · ${t('expectedFrom', { date: formatCabinetDate(expectedAt, locale) })}`}
+          {` · ${t('expectedFrom', { date: formatExpectedDate(expectedAt, locale) })}`}
         </span>
       ) : null}
     </span>

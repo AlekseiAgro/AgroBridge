@@ -1,7 +1,10 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { CATALOG_CATEGORIES, availabilityProfileOf, restockLabelKey } from '@agrobridge/shared';
-import { availabilityBadgeParts } from '../../../web/src/lib/availability-badges';
+import {
+  availabilityBadgeParts,
+  formatExpectedDate,
+} from '../../../web/src/lib/availability-badges';
 
 const WEB_ROOT = join(__dirname, '../../../web');
 const readWeb = (path: string) => readFileSync(join(WEB_ROOT, path), 'utf8');
@@ -34,12 +37,13 @@ describe('availability badge parts', () => {
             const growingHidden = status === 'growing' && profile !== 'crop';
             expect(parts.status).toBe(growingHidden ? null : status);
             expect(parts.preorder !== null).toBe(preorderEnabled);
-            if (parts.preorder) expect(parts.preorder.expectedAt).toBe(FUTURE);
+            const shownDate = profile === 'crop' ? null : FUTURE;
+            if (parts.preorder) expect(parts.preorder.expectedAt).toBe(shownDate);
             const restockShown = status === 'soldOut' && !preorderEnabled && restockExpected;
             expect(parts.restock !== null).toBe(restockShown);
             if (parts.restock) {
               expect(parts.restock.labelKey).toBe(restockLabelKey(category));
-              expect(parts.restock.expectedAt).toBe(FUTURE);
+              expect(parts.restock.expectedAt).toBe(shownDate);
             }
           });
         }
@@ -60,6 +64,15 @@ describe('availability badge parts', () => {
       );
       expect(restock.restock).toEqual({ labelKey: 'restockLabel.produced', expectedAt: null });
     }
+  });
+
+  it('shows the stored calendar day in every time zone', () => {
+    const day = '2027-03-01T00:00:00.000Z';
+    expect(formatExpectedDate(day, 'en')).toBe('Mar 1, 2027');
+    expect(formatExpectedDate('not a date', 'en')).toBe('');
+    expect(readWeb('src/components/HarvestStatusBadge.tsx')).toContain(
+      'formatExpectedDate(expectedAt, locale)',
+    );
   });
 
   it('renders nothing for a listing without status, pre-order or flag', () => {
