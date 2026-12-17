@@ -24,13 +24,19 @@ type Props = {
   actions?: ReactNode;
   /** Public pages link to the producer's user profile; the owner dashboard does not. */
   showOwnerLink?: boolean;
+  /**
+   * Owner dashboard only. Public farm pages omit listing-completeness scores
+   * even when the payload still has them.
+   */
+  showListingAssessment?: boolean;
 };
 
 /**
  * Shared farm profile presentation. Used by the public `/farms/:id` page and by the
  * owner's "My Farm" view so the two cannot drift.
  *
- * It only renders fields the public catalog already exposes. Callers must pass a
+ * It only renders fields the public catalog already exposes, plus the owner's
+ * listing score when `showListingAssessment` is set. Callers must pass a
  * public-shaped `farm` (see `toPublicFarmProfile`); unpublished products are still
  * filtered here as a last line of defence.
  */
@@ -40,6 +46,7 @@ export async function FarmProfileView({
   ownerRating,
   actions,
   showOwnerLink = true,
+  showListingAssessment = false,
 }: Props) {
   const t = await getTranslations('farm');
   const tc = await getTranslations('catalog');
@@ -207,10 +214,15 @@ export async function FarmProfileView({
                   >
                     {listedPrice ?? tc('priceOnRequest')}
                   </p>
-                  <div className="product-quality-summary">
-                    <QualityScoreChip score={product.qualityScore} />
-                    <CertificateBadges badges={product.certificateBadges} />
-                  </div>
+                  {product.certificateBadges.length > 0 ||
+                  (showListingAssessment && product.qualityScore) ? (
+                    <div className="product-quality-summary">
+                      {showListingAssessment && product.qualityScore ? (
+                        <QualityScoreChip score={product.qualityScore} />
+                      ) : null}
+                      <CertificateBadges badges={product.certificateBadges} />
+                    </div>
+                  ) : null}
                 </div>
               </li>
             );

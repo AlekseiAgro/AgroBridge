@@ -94,8 +94,10 @@ describe('catalog listed price', () => {
     expect(actions).not.toContain('priceNegotiable');
     expect(actions).not.toContain('priceDependsOnVolume');
     expect(detail).not.toMatch(/1\.80|4\.50|7\.00|15\.00|24\.00/);
-    expect(detail).toContain('QualityScoreChip');
-    expect(detail).toContain('product-quality-summary--detail');
+    expect(detail).not.toContain('QualityScoreChip');
+    expect(detail).not.toContain('product-quality-summary--detail');
+    expect(detail).toContain('product.isOwner && product.qualityScore');
+    expect(detail).toContain('<ProductQualityWidget');
   });
 });
 

@@ -87,10 +87,14 @@ export async function ProductModerationPreview({ product, locale }: Props) {
               product.owner.displayName?.trim() || t('sellerFallback')
             )}
           </p>
-          <div className="product-insight-row">
-            <CertificateBadges badges={product.certificateBadges} />
-            <QualityScoreChip score={product.qualityScore} showTier />
-          </div>
+          {product.certificateBadges.length > 0 || product.qualityScore ? (
+            <div className="product-insight-row">
+              <CertificateBadges badges={product.certificateBadges} />
+              {product.qualityScore ? (
+                <QualityScoreChip score={product.qualityScore} showTier />
+              ) : null}
+            </div>
+          ) : null}
         </div>
         {listedPrice ? (
           <div className="product-detail-header__actions">

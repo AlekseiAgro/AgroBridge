@@ -32,7 +32,6 @@ import { ProductQualityWidget } from '@/components/ProductQualityWidget';
 import { JsonLd } from '@/components/JsonLd';
 import { PublicBreadcrumbs } from '@/components/PublicBreadcrumbs';
 import { ProductPhotoPlaceholder } from '@/components/ProductPhotoPlaceholder';
-import { QualityScoreChip } from '@/components/QualityScoreChip';
 import { RatingStars } from '@/components/RatingStars';
 import { RfqRequestForm } from '@/components/RfqRequestForm';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -208,7 +207,7 @@ export default async function ProductDetailPage({ params }: Props) {
               showTranslationLabel={tc('showingOriginal', { language: originalLanguage ?? '' })}
               originalLanguageLabel={tc('originalLanguage', { language: originalLanguage ?? '' })}
             />
-            {product.opportunity ? (
+            {product.isOwner && product.opportunity ? (
               <div className="product-opportunity-row">
                 <MarketOpportunityBadge opportunity={product.opportunity} />
               </div>
@@ -383,16 +382,19 @@ export default async function ProductDetailPage({ params }: Props) {
                 </div>
               </>
             )}
-            <div className="product-insight-row">
-              <CertificateBadges badges={product.certificateBadges} />
-              {hasMarketOpportunity(product.category) ? (
-                <MarketInsightButton productId={product.id} />
-              ) : null}
-            </div>
+            {product.certificateBadges.length > 0 ||
+            (product.isOwner && hasMarketOpportunity(product.category)) ? (
+              <div className="product-insight-row">
+                <CertificateBadges badges={product.certificateBadges} />
+                {product.isOwner && hasMarketOpportunity(product.category) ? (
+                  <MarketInsightButton productId={product.id} />
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
 
-        {product.isOwner ? (
+        {product.isOwner && product.qualityScore ? (
           <ProductQualityWidget score={product.qualityScore} showGuidance />
         ) : null}
 
@@ -711,12 +713,6 @@ export default async function ProductDetailPage({ params }: Props) {
           ) : null}
         </div>
         </OriginalToggleFrame>
-
-        {!product.isOwner ? (
-          <div className="product-quality-summary product-quality-summary--detail">
-            <QualityScoreChip score={product.qualityScore} showTier />
-          </div>
-        ) : null}
 
         {product.videos.length ? (
           <section className="product-detail-section">

@@ -243,19 +243,25 @@ describe('public harvest status', () => {
   });
 
   it.each(['honey', 'wine', 'dairy'])('still returns market opportunity for %s', (category) => {
-    expect(mapProductSummary(row(category, 'available')).opportunity).not.toBeNull();
+    expect(mapProductSummary(row(category, 'available'))).not.toHaveProperty('opportunity');
+    expect(
+      mapProductSummary(row(category, 'available'), null, { ownerView: true }).opportunity,
+    ).not.toBeNull();
   });
 
   it('builds market opportunity only from what buyers can see', () => {
     const soon = new Date(Date.now() + 21 * 24 * 60 * 60 * 1000);
     const honey = { ...row('honey', 'growing'), harvestStartAt: soon };
     const fruits = { ...row('fruits', 'growing'), harvestStartAt: soon };
-    expect(mapProductSummary(honey).opportunity?.weeksToSeason).toBeNull();
+    expect(mapProductSummary(honey)).not.toHaveProperty('opportunity');
     expect(mapProductSummary(honey, null, { ownerView: true }).opportunity?.weeksToSeason).toBeNull();
-    expect(mapProductSummary(honey).opportunity).toEqual(
-      mapProductSummary(row('honey', 'growing')).opportunity,
+    expect(mapProductSummary(honey, null, { ownerView: true }).opportunity).toEqual(
+      mapProductSummary(row('honey', 'growing'), null, { ownerView: true }).opportunity,
     );
-    expect(mapProductSummary(fruits).opportunity?.weeksToSeason).not.toBeNull();
+    expect(mapProductSummary(fruits)).not.toHaveProperty('opportunity');
+    expect(
+      mapProductSummary(fruits, null, { ownerView: true }).opportunity?.weeksToSeason,
+    ).not.toBeNull();
   });
 });
 

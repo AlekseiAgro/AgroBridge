@@ -209,6 +209,37 @@ export function toPublicQualityScore(score: ProductQualityScore): ProductQuality
   };
 }
 
+/** Score and tier without the owner's checklist. Same formula as the full score. */
+function summaryQualityScore(product: ProductRowSlice): ProductQualityScore {
+  return toPublicQualityScore(buildQualityScore(product));
+}
+
+/**
+ * Opportunity uses the harvest status buyers can see, including on owner
+ * payloads, so a hidden Growing value cannot change the signal.
+ */
+function marketOpportunityFor(product: ProductRowSlice): ProductSummary['opportunity'] {
+  if (!hasMarketOpportunity(product.category)) return null;
+  const plan = productHarvestPlan(product);
+  return evaluateMarketOpportunity({
+    id: product.id,
+    category: product.category,
+    harvestStartAt: plan.harvestStartAt,
+    harvestStatus: publicHarvestStatus(product.category, product.harvestStatus),
+    preorderEnabled: plan.preorderEnabled,
+    currentStock: toNumberOrNull(product.currentStock),
+    maxQuantity: toNumberOrNull(product.maxQuantity),
+    exportMarkets: product.farm?.exportMarkets ?? [],
+  });
+}
+
+function listingAssessment(product: ProductRowSlice, fullQuality: boolean) {
+  return {
+    qualityScore: fullQuality ? buildQualityScore(product) : summaryQualityScore(product),
+    opportunity: marketOpportunityFor(product),
+  };
+}
+
 function productHarvestPlan(product: ProductRowSlice) {
   return effectiveHarvestPlan(product.category, {
     seasonMonths: normalizeSeasonMonths(product.seasonMonths),
@@ -330,20 +361,8 @@ export function mapProductSummary(
     images: mapProductImages(product.images),
     videoCount: product.videos?.length ?? 0,
     certificateBadges: [...new Set(certificates.map((cert) => cert.type))],
-    // Catalog/list payloads never include fill tips — those are owner-only on detail.
-    qualityScore: toPublicQualityScore(buildQualityScore(product)),
-    opportunity: hasMarketOpportunity(product.category)
-      ? evaluateMarketOpportunity({
-          id: product.id,
-          category: product.category,
-          harvestStartAt: plan.harvestStartAt,
-          harvestStatus: publicHarvestStatus(product.category, product.harvestStatus),
-          preorderEnabled: plan.preorderEnabled,
-          currentStock: toNumberOrNull(product.currentStock),
-          maxQuantity: toNumberOrNull(product.maxQuantity),
-          exportMarkets: product.farm?.exportMarkets ?? [],
-        })
-      : null,
+    // List payloads keep the score and tier only. Fill tips stay on owner detail.
+    ...(options.ownerView ? listingAssessment(product, false) : {}),
     ownerUserId: product.ownerUserId,
     updatedAt: requireUpdatedAt(product.updatedAt),
     owner: {
@@ -382,11 +401,16 @@ export function mapProductDetail(
   const summary = mapProductSummary(product, sellerRating, {
     ownerView: includePrivateCertificates,
   });
-  const qualityScore = isOwner ? buildQualityScore(product) : summary.qualityScore;
+  const assessment =
+    isOwner
+      ? listingAssessment(product, true)
+      : includePrivateCertificates
+        ? listingAssessment(product, false)
+        : {};
 
   return {
     ...summary,
-    qualityScore,
+    ...assessment,
     createdAt: product.createdAt.toISOString(),
     updatedAt: product.updatedAt.toISOString(),
     watching,

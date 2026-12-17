@@ -43,8 +43,6 @@ describe('general catalog product cards', () => {
       '<HarvestStatusBadge',
       'preorderEnabled={product.preorderEnabled}',
       "listedPrice ?? t('priceOnRequest')",
-      '<MarketOpportunityBadge',
-      '<QualityScoreChip score={product.qualityScore} showTier />',
       '<CertificateBadges',
       "t('sellerRating')",
       'reviewsHref={`/users/${product.owner.id}/reviews`}',
@@ -52,6 +50,10 @@ describe('general catalog product cards', () => {
     ]) {
       expect(card).toContain(fragment);
     }
+    expect(card).not.toContain('MarketOpportunityBadge');
+    expect(card).not.toContain('QualityScoreChip');
+    expect(card).not.toContain('qualityScore');
+    expect(card).not.toContain('product.opportunity');
   });
 
   it('keep the full description on the product detail page', () => {

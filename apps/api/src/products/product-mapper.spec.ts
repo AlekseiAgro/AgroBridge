@@ -136,8 +136,27 @@ describe('mapProductDetail certificate visibility', () => {
     expect(detail.updatedAt).toBe('2026-01-01T00:00:00.000Z');
     expect(summary).not.toHaveProperty('viewCount');
     expect(summary).not.toHaveProperty('watchCount');
+    expect(summary).not.toHaveProperty('qualityScore');
+    expect(summary).not.toHaveProperty('opportunity');
     expect(detail).not.toHaveProperty('viewCount');
     expect(detail).not.toHaveProperty('watchCount');
+    expect(detail).not.toHaveProperty('qualityScore');
+    expect(detail).not.toHaveProperty('opportunity');
+  });
+
+  it('keeps the full quality score for the owner and the summary score for an admin', () => {
+    const owner = mapProductDetail(product, null, false, true, true);
+    const admin = mapProductDetail(product, null, false, false, true);
+    expect(owner.qualityScore?.suggestions.length).toBeGreaterThan(0);
+    expect(owner.qualityScore?.checklist.length).toBeGreaterThan(0);
+    expect(owner.opportunity).not.toBeNull();
+    expect(admin.qualityScore?.score).toBe(owner.qualityScore?.score);
+    expect(admin.qualityScore?.checklist).toEqual([]);
+    expect(admin.qualityScore?.suggestions).toEqual([]);
+    expect(admin.opportunity).toEqual(owner.opportunity);
+    const listed = mapProductSummary(product, null, { ownerView: true });
+    expect(listed.qualityScore).toEqual(admin.qualityScore);
+    expect(listed.opportunity).toEqual(admin.opportunity);
   });
 
   it('keeps a demo listing public but not verified', () => {

@@ -37,3 +37,23 @@ export function toPublicFarmProfile(farm: FarmDetail): FarmDetail {
     products,
   };
 }
+
+/**
+ * Copies the owner's listing assessment onto the public farm shape.
+ * Public `GET /farms/:id` omits those fields; My Farm still shows the score.
+ */
+export function withOwnerListingAssessment(publicFarm: FarmDetail, ownerFarm: FarmDetail): FarmDetail {
+  const owned = new Map(ownerFarm.products.map((product) => [product.id, product]));
+  return {
+    ...publicFarm,
+    products: publicFarm.products.map((product) => {
+      const source = owned.get(product.id);
+      if (!source || (!source.qualityScore && source.opportunity === undefined)) return product;
+      return {
+        ...product,
+        ...(source.qualityScore ? { qualityScore: source.qualityScore } : {}),
+        ...(source.opportunity !== undefined ? { opportunity: source.opportunity } : {}),
+      };
+    }),
+  };
+}

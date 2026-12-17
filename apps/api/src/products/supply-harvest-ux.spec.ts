@@ -235,9 +235,11 @@ describe('product payloads for supplies and equipment', () => {
         expect(payload.harvestEndAt).toBeNull();
         expect(payload.forecastQuantity).toBeNull();
         expect(payload.preorderEnabled).toBe(true);
-        expect(payload.opportunity).toBeNull();
+        expect(payload).not.toHaveProperty('opportunity');
+        expect(payload).not.toHaveProperty('qualityScore');
         expect(payload.harvestStatus).toBe('soldOut');
       }
+      expect(mapProductSummary(row(category), null, { ownerView: true }).opportunity).toBeNull();
       for (const payload of [
         mapProductSummary(row(category, null)),
         mapProductDetail(row(category, null), null, false, false, false),
@@ -252,7 +254,8 @@ describe('product payloads for supplies and equipment', () => {
     expect(seeds.seasonMonths).toEqual([5, 6]);
     expect(seeds.harvestStartAt).toBeNull();
     expect(seeds.preorderEnabled).toBe(true);
-    expect(seeds.opportunity).toBeNull();
+    expect(seeds).not.toHaveProperty('opportunity');
+    expect(mapProductSummary(row('seeds'), null, { ownerView: true }).opportunity).toBeNull();
   });
 
   it.each(['vegetables', 'fruits'])(
@@ -263,7 +266,8 @@ describe('product payloads for supplies and equipment', () => {
       expect(produce.harvestStartAt).toBe('2027-05-01T00:00:00.000Z');
       expect(produce.forecastQuantity).toBe(800);
       expect(produce.preorderEnabled).toBe(true);
-      expect(produce.opportunity).not.toBeNull();
+      expect(produce).not.toHaveProperty('opportunity');
+      expect(mapProductSummary(row(category), null, { ownerView: true }).opportunity).not.toBeNull();
     },
   );
 });
@@ -280,9 +284,10 @@ describe('web harvest UX is limited to categories that have a harvest', () => {
 
   it('hides export opportunity and market insight for supplies on the product page and cards', () => {
     expect(badge).toContain('if (!opportunity) return null;');
-    expect(productPage).toContain('hasMarketOpportunity(product.category) ? (');
-    expect(productPage).toContain('{product.opportunity ? (');
-    expect(catalogPage).toContain('{product.opportunity ? (');
+    expect(productPage).toContain('product.isOwner && hasMarketOpportunity(product.category)');
+    expect(productPage).toContain('product.isOwner && product.opportunity');
+    expect(catalogPage).not.toContain('MarketOpportunityBadge');
+    expect(catalogPage).not.toContain('QualityScoreChip');
   });
 
   it('uses availability alerts instead of harvest alerts for supplies', () => {

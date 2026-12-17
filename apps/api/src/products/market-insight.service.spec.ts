@@ -2,6 +2,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { evaluateMarketOpportunity } from '@agrobridge/shared';
 import { NotFoundException } from '@nestjs/common';
+import type { AuthenticatedUser } from '../auth/auth.types';
 import { MarketInsightService } from './market-insight.service';
 
 const MESSAGES_DIR = join(__dirname, '../../../web/messages');
@@ -42,9 +43,25 @@ function messages(locale: string) {
   };
 }
 
+const owner: AuthenticatedUser = {
+  id: 'owner-1',
+  email: 'owner@example.com',
+  role: 'farmer',
+  sellerType: null,
+  buyerType: null,
+  locale: 'en',
+  displayName: 'Owner',
+  avatarUrl: null,
+  emailVerified: true,
+};
+
+const stranger: AuthenticatedUser = { ...owner, id: 'buyer-2', role: 'buyer', email: 'buyer@example.com' };
+const admin: AuthenticatedUser = { ...owner, id: 'admin-1', role: 'admin', email: 'admin@example.com' };
+
 function publicProduct(overrides: Record<string, unknown> = {}) {
   return {
     id: 'p1',
+    ownerUserId: 'owner-1',
     title: 'White Seedless Grapes',
     category: 'fruits',
     variety: 'Superior',
@@ -105,7 +122,7 @@ describe('MarketInsightService', () => {
   it('returns a localized listing signal for a public product', async () => {
     prisma.product.findUnique.mockResolvedValue(publicProduct());
 
-    const insight = await service.forProduct('p1', 'ru');
+    const insight = await service.forProduct('p1', owner, 'ru');
     expect(insight.productId).toBe('p1');
     expect(insight.source).toBe('heuristic');
     expect(insight.summary).toContain('Superior');
@@ -120,16 +137,16 @@ describe('MarketInsightService', () => {
 
   it('falls back to GEL only when the stored product currency is missing', async () => {
     prisma.product.findUnique.mockResolvedValue(publicProduct({ priceCurrency: null }));
-    const missing = await service.forProduct('p1', 'en');
+    const missing = await service.forProduct('p1', owner, 'en');
     expect(missing.highlights.some((item) => item.includes('Listed price: 0.85 GEL'))).toBe(true);
     expect(missing.highlights.some((item) => item.includes('EUR'))).toBe(false);
 
     prisma.product.findUnique.mockResolvedValue(publicProduct({ priceCurrency: 'EUR' }));
-    const euro = await service.forProduct('p1', 'en');
+    const euro = await service.forProduct('p1', owner, 'en');
     expect(euro.highlights.some((item) => item.includes('Listed price: 0.85 EUR'))).toBe(true);
 
     prisma.product.findUnique.mockResolvedValue(publicProduct({ priceCurrency: 'USD' }));
-    const usd = await service.forProduct('p1', 'en');
+    const usd = await service.forProduct('p1', owner, 'en');
     expect(usd.highlights.some((item) => item.includes('Listed price: 0.85 USD'))).toBe(true);
   });
 
@@ -137,7 +154,7 @@ describe('MarketInsightService', () => {
     prisma.product.findUnique.mockResolvedValue(publicProduct());
 
     for (const locale of LOCALES) {
-      const insight = await service.forProduct('p1', locale);
+      const insight = await service.forProduct('p1', owner, locale);
       const blob = `${insight.summary}\n${insight.highlights.join('\n')}`;
       expect(insight.source).toBe('heuristic');
       expect(blob).not.toMatch(/\+\d+%/);
@@ -155,25 +172,25 @@ describe('MarketInsightService', () => {
   it('has no market insight for supplies and equipment, but keeps it for produce', async () => {
     for (const category of ['agriculturalMachinery', 'growingSubstrates', 'packaging', 'fertilizers', 'seeds']) {
       prisma.product.findUnique.mockResolvedValue(publicProduct({ category }));
-      await expect(service.forProduct('p1', 'en')).rejects.toBeInstanceOf(NotFoundException);
+      await expect(service.forProduct('p1', owner, 'en')).rejects.toBeInstanceOf(NotFoundException);
     }
     for (const category of ['vegetables', 'fruits']) {
       prisma.product.findUnique.mockResolvedValue(publicProduct({ category }));
-      await expect(service.forProduct('p1', 'en')).resolves.toMatchObject({ productId: 'p1' });
+      await expect(service.forProduct('p1', owner, 'en')).resolves.toMatchObject({ productId: 'p1' });
     }
   });
 
   it('ignores harvest data and Growing that a produced category no longer shows', async () => {
     prisma.product.findUnique.mockResolvedValue(publicProduct());
-    const fruits = await service.forProduct('p1', 'en');
+    const fruits = await service.forProduct('p1', owner, 'en');
     expect(fruits.opportunity.weeksToSeason).not.toBeNull();
 
     prisma.product.findUnique.mockResolvedValue(publicProduct({ category: 'honey' }));
-    const honey = await service.forProduct('p1', 'en');
+    const honey = await service.forProduct('p1', owner, 'en');
     prisma.product.findUnique.mockResolvedValue(
       publicProduct({ category: 'honey', harvestStartAt: null, harvestStatus: null }),
     );
-    const honeyWithoutHidden = await service.forProduct('p1', 'en');
+    const honeyWithoutHidden = await service.forProduct('p1', owner, 'en');
 
     expect(honey.opportunity.weeksToSeason).toBeNull();
     expect(honey.summary).toBe(honeyWithoutHidden.summary);
@@ -181,24 +198,50 @@ describe('MarketInsightService', () => {
     expect(honey.opportunity).toEqual(honeyWithoutHidden.opportunity);
   });
 
-  it('rejects unpublished, unapproved, and internal draft titles', async () => {
+  it('allows only the owner and admins, including draft and pending listings', async () => {
     prisma.product.findUnique.mockResolvedValue(null);
-    await expect(service.forProduct('missing', 'en')).rejects.toBeInstanceOf(NotFoundException);
+    const missing = await service.forProduct('missing', owner, 'en').catch((error: unknown) => error);
+
+    prisma.product.findUnique.mockResolvedValue(publicProduct());
+    const anonymous = await service.forProduct('p1', null, 'en').catch((error: unknown) => error);
+    const unrelated = await service.forProduct('p1', stranger, 'en').catch((error: unknown) => error);
 
     prisma.product.findUnique.mockResolvedValue(
-      publicProduct({ isPublished: false, moderationStatus: 'approved' }),
+      publicProduct({ isPublished: false, moderationStatus: 'draft' }),
     );
-    await expect(service.forProduct('p1', 'en')).rejects.toBeInstanceOf(NotFoundException);
+    const hiddenDraft = await service.forProduct('p1', stranger, 'en').catch((error: unknown) => error);
+
+    for (const error of [missing, anonymous, unrelated, hiddenDraft]) {
+      expect(error).toBeInstanceOf(NotFoundException);
+      expect((error as NotFoundException).message).toBe('Product not found');
+      expect(JSON.stringify(error)).not.toMatch(/insight|Superior|Kakheti|draft/i);
+    }
+
+    for (const status of [
+      { isPublished: false, moderationStatus: 'draft' },
+      { isPublished: false, moderationStatus: 'pending' },
+      { isPublished: true, moderationStatus: 'approved' },
+      { title: 'Новый товар', isPublished: false, moderationStatus: 'draft' },
+    ]) {
+      prisma.product.findUnique.mockResolvedValue(publicProduct(status));
+      await expect(service.forProduct('p1', owner, 'ka')).resolves.toMatchObject({
+        productId: 'p1',
+        source: 'heuristic',
+      });
+      await expect(service.forProduct('p1', admin, 'en')).resolves.toMatchObject({
+        productId: 'p1',
+      });
+    }
 
     prisma.product.findUnique.mockResolvedValue(
-      publicProduct({ isPublished: true, moderationStatus: 'pending' }),
+      publicProduct({
+        ownerUserId: 'someone-else',
+        isPublished: false,
+        moderationStatus: 'pending',
+      }),
     );
-    await expect(service.forProduct('p1', 'en')).rejects.toBeInstanceOf(NotFoundException);
-
-    prisma.product.findUnique.mockResolvedValue(
-      publicProduct({ title: 'Новый товар', isPublished: true, moderationStatus: 'approved' }),
-    );
-    await expect(service.forProduct('p1', 'en')).rejects.toBeInstanceOf(NotFoundException);
+    await expect(service.forProduct('p1', owner, 'en')).rejects.toBeInstanceOf(NotFoundException);
+    await expect(service.forProduct('p1', admin, 'en')).resolves.toMatchObject({ productId: 'p1' });
   });
 });
 

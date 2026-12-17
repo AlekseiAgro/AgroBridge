@@ -1,6 +1,10 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { isPublicFarmProduct, toPublicFarmProfile } from '../../../web/src/lib/farm-profile';
+import {
+  isPublicFarmProduct,
+  toPublicFarmProfile,
+  withOwnerListingAssessment,
+} from '../../../web/src/lib/farm-profile';
 import {
   verificationPresentation,
   type VerificationPresentation,
@@ -196,6 +200,34 @@ describe('toPublicFarmProfile', () => {
     expect(visible.name).toBe('Kakheti Farm');
     expect(visible.photos).toHaveLength(1);
   });
+
+  it('copies owner assessment onto a public farm shape that omitted it', () => {
+    const live = product({
+      id: 'live',
+      isPublished: true,
+      moderationStatus: 'approved',
+      images: [{ id: 'img', url: '/p.jpg', sortOrder: 0, isPrimary: true, kind: 'photo' }],
+    });
+    const { qualityScore: _score, opportunity: _opportunity, ...publicProduct } = live;
+    const visible = {
+      ...toPublicFarmProfile(farm({ products: [live] })),
+      products: [publicProduct],
+    };
+    const owned = farm({
+      products: [
+        {
+          ...live,
+          qualityScore: { score: 72, tier: 'good', checklist: [], suggestions: [] },
+          opportunity: null,
+        },
+      ],
+    });
+    const merged = withOwnerListingAssessment(visible, owned);
+    expect(visible.products[0]).not.toHaveProperty('qualityScore');
+    expect(visible.products[0]).not.toHaveProperty('opportunity');
+    expect(merged.products[0]?.qualityScore?.score).toBe(72);
+    expect(merged.products[0]?.opportunity).toBeNull();
+  });
 });
 
 describe('My Farm view/edit UX', () => {
@@ -204,6 +236,8 @@ describe('My Farm view/edit UX', () => {
     expect(ownerWorkspace).toContain('if (editing) return null');
     expect(farmPage).toContain('<FarmOwnerView>');
     expect(farmPage).toContain('<FarmProfileView');
+    expect(farmPage).toContain('showListingAssessment');
+    expect(farmPage).toContain('withOwnerListingAssessment');
     expect(farmPage).toContain('<FarmOwnerEditor>');
     expect(farmPage).toContain('<FarmForm');
     expect(farmPage.indexOf('<FarmOwnerView>')).toBeLessThan(farmPage.indexOf('<FarmOwnerEditor>'));
@@ -267,6 +301,7 @@ describe('My Farm view/edit UX', () => {
 describe('public farm profile sharing', () => {
   it('renders the public farm page through the shared profile view', () => {
     expect(publicPage).toContain('<FarmProfileView');
+    expect(publicPage).not.toContain('showListingAssessment');
     expect(publicPage).not.toContain('<FarmForm');
     expect(publicPage).not.toContain('<FarmEditButton');
     expect(publicPage).not.toContain('ProducerVerificationPanel');

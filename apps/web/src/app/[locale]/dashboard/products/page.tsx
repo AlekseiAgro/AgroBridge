@@ -187,10 +187,14 @@ export default async function DashboardProductsPage({ params, searchParams }: Pr
                         </span>
                       </p>
                     </div>
-                    <div className="product-quality-summary">
-                      <QualityScoreChip score={product.qualityScore} />
-                      <CertificateBadges badges={product.certificateBadges} />
-                    </div>
+                    {product.qualityScore || product.certificateBadges.length > 0 ? (
+                      <div className="product-quality-summary">
+                        {product.qualityScore ? (
+                          <QualityScoreChip score={product.qualityScore} />
+                        ) : null}
+                        <CertificateBadges badges={product.certificateBadges} />
+                      </div>
+                    ) : null}
                     {meta ? <p className="product-list__meta">{meta}</p> : null}
                     {product.availabilityPrompt ? (
                       <AvailabilityPromptNotice
