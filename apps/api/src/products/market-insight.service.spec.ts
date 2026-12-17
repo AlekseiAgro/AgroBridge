@@ -163,6 +163,24 @@ describe('MarketInsightService', () => {
     }
   });
 
+  it('ignores harvest data and Growing that a produced category no longer shows', async () => {
+    prisma.product.findUnique.mockResolvedValue(publicProduct());
+    const fruits = await service.forProduct('p1', 'en');
+    expect(fruits.opportunity.weeksToSeason).not.toBeNull();
+
+    prisma.product.findUnique.mockResolvedValue(publicProduct({ category: 'honey' }));
+    const honey = await service.forProduct('p1', 'en');
+    prisma.product.findUnique.mockResolvedValue(
+      publicProduct({ category: 'honey', harvestStartAt: null, harvestStatus: null }),
+    );
+    const honeyWithoutHidden = await service.forProduct('p1', 'en');
+
+    expect(honey.opportunity.weeksToSeason).toBeNull();
+    expect(honey.summary).toBe(honeyWithoutHidden.summary);
+    expect(honey.highlights).toEqual(honeyWithoutHidden.highlights);
+    expect(honey.opportunity).toEqual(honeyWithoutHidden.opportunity);
+  });
+
   it('rejects unpublished, unapproved, and internal draft titles', async () => {
     prisma.product.findUnique.mockResolvedValue(null);
     await expect(service.forProduct('missing', 'en')).rejects.toBeInstanceOf(NotFoundException);

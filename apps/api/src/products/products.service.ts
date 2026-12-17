@@ -171,13 +171,16 @@ type ProductWithOwnerAndImages = Prisma.ProductGetPayload<{
   include: typeof productDetailInclude;
 }>;
 
-/** Stored category ids whose listings never show Growing to buyers. */
-const NO_GROWING_CATEGORIES = PRODUCT_CATEGORIES.filter((id) => !allowsGrowing(id));
-/** Categories whose listings never show season months. */
-const NO_SEASON_CATEGORIES = PRODUCT_CATEGORIES.filter((id) => !hasSeasonMonths(id));
+/**
+ * Stored category ids whose listings show Growing to buyers. An allow-list, so a
+ * stored id outside the taxonomy behaves like the public mask (no Growing).
+ */
+const GROWING_CATEGORIES = PRODUCT_CATEGORIES.filter((id) => allowsGrowing(id));
+/** Categories whose listings show season months. */
+const SEASON_CATEGORIES = PRODUCT_CATEGORIES.filter((id) => hasSeasonMonths(id));
 
-function categoryOutside(ids: readonly string[]): Prisma.ProductWhereInput {
-  return { OR: [{ category: null }, { category: { notIn: [...ids] } }] };
+function categoryWithin(ids: readonly string[]): Prisma.ProductWhereInput {
+  return { OR: [{ category: null }, { category: { in: [...ids] } }] };
 }
 
 @Injectable()
@@ -250,7 +253,7 @@ export class ProductsService {
     if (harvestStatus) {
       and.push({ harvestStatus: harvestStatus });
       if (harvestStatus === 'growing') {
-        and.push(categoryOutside(NO_GROWING_CATEGORIES));
+        and.push(categoryWithin(GROWING_CATEGORIES));
       }
     }
 
@@ -261,7 +264,7 @@ export class ProductsService {
     if (inSeason) {
       and.push(
         { seasonMonths: { has: new Date().getUTCMonth() + 1 } },
-        categoryOutside(NO_SEASON_CATEGORIES),
+        categoryWithin(SEASON_CATEGORIES),
       );
     }
 

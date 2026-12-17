@@ -110,6 +110,87 @@ describe('FarmsService', () => {
     });
   });
 
+  it('shows the owner the stored status of their own products', async () => {
+    const product = {
+      id: 'p1',
+      ownerUserId: 'u1',
+      title: 'Honey',
+      description: null,
+      category: 'honey',
+      variety: null,
+      country: 'Georgia',
+      originPlace: null,
+      unit: 'kg',
+      minQuantity: null,
+      maxQuantity: null,
+      currentStock: null,
+      monthlyProduction: null,
+      maxAnnualProduction: null,
+      seasonMonths: [],
+      harvestStartAt: null,
+      harvestEndAt: null,
+      forecastQuantity: null,
+      harvestStatus: 'growing',
+      preorderEnabled: false,
+      attributes: {},
+      packagingTypes: [],
+      packagingWeights: [],
+      palletSize: null,
+      incoterms: [],
+      carriers: [],
+      customDelivery: null,
+      nearestPort: null,
+      deliveryAvailable: false,
+      leadTimeDays: null,
+      priceFrom: 10,
+      priceCurrency: 'GEL',
+      priceNegotiable: false,
+      priceDependsOnVolume: false,
+      isPublished: true,
+      moderationStatus: 'approved',
+      moderationNote: null,
+      images: [],
+      videos: [],
+      certificates: [],
+      createdAt: new Date('2026-01-01T00:00:00.000Z'),
+      updatedAt: new Date('2026-01-01T00:00:00.000Z'),
+    };
+    prisma.farm.findUnique.mockResolvedValue({
+      id: 'farm1',
+      ownerId: 'u1',
+      name: 'Test Farm',
+      region: null,
+      description: null,
+      foundedYear: null,
+      farmSizeHectares: null,
+      ownershipType: null,
+      exportMarkets: [],
+      history: null,
+      verificationStatus: 'unverified',
+      verificationNote: null,
+      verifiedAt: null,
+      companyRegistrationNumber: null,
+      companyRegistryValid: null,
+      createdAt: new Date(),
+      updatedAt: new Date('2026-01-02T00:00:00.000Z'),
+      owner: { id: 'u1', displayName: 'Nino' },
+      documents: [],
+      images: [],
+      products: [product],
+      _count: { products: 1 },
+    });
+
+    const farm = await service.getMine({
+      id: 'u1',
+      email: 'f@example.com',
+      role: 'farmer',
+      locale: 'ka',
+      displayName: 'Nino',
+    });
+
+    expect(farm?.products[0].harvestStatus).toBe('growing');
+  });
+
   it('stores a producer type and leaves legacy ownership text unchanged', async () => {
     const farmer = {
       id: 'u1',

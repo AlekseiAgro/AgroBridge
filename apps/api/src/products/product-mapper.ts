@@ -320,8 +320,8 @@ export function mapProductSummary(
       ? evaluateMarketOpportunity({
           id: product.id,
           category: product.category,
-          harvestStartAt: product.harvestStartAt,
-          harvestStatus: product.harvestStatus,
+          harvestStartAt: plan.harvestStartAt,
+          harvestStatus: publicHarvestStatus(product.category, product.harvestStatus),
           preorderEnabled: product.preorderEnabled,
           currentStock: toNumberOrNull(product.currentStock),
           maxQuantity: toNumberOrNull(product.maxQuantity),

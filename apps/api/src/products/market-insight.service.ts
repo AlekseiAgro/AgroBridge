@@ -1,11 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   DEFAULT_PRODUCT_CURRENCY,
+  effectiveHarvestPlan,
   evaluateMarketOpportunity,
   hasMarketOpportunity,
   isLocale,
   isPubliclyListedProduct,
   localizeProductTitle,
+  publicHarvestStatus,
   type Locale,
   type ProductMarketInsight,
 } from '@agrobridge/shared';
@@ -225,7 +227,19 @@ export class MarketInsightService {
     return this.buildInsight(product, locale);
   }
 
-  private buildInsight(product: InsightProduct, locale: Locale): ProductMarketInsight {
+  private buildInsight(stored: InsightProduct, locale: Locale): ProductMarketInsight {
+    // Harvest data and Growing that the category no longer shows stay out of the insight.
+    const product = {
+      ...stored,
+      harvestStartAt: effectiveHarvestPlan(stored.category, {
+        seasonMonths: [],
+        harvestStartAt: stored.harvestStartAt,
+        harvestEndAt: null,
+        forecastQuantity: null,
+        preorderEnabled: stored.preorderEnabled,
+      }).harvestStartAt,
+      harvestStatus: publicHarvestStatus(stored.category, stored.harvestStatus),
+    };
     const category = product.category ?? 'other';
     const origin =
       product.originPlace ||

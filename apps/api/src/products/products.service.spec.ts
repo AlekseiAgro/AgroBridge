@@ -1664,9 +1664,9 @@ describe('ProductsService', () => {
       expect(prisma.product.update).not.toHaveBeenCalled();
     });
 
-    function excludedCategories(and: unknown[]): string[][] {
-      return (and as Array<{ OR?: Array<{ category?: { notIn?: string[] } }> }>)
-        .map((clause) => clause.OR?.find((branch) => branch.category?.notIn)?.category?.notIn)
+    function allowedCategories(and: unknown[]): string[][] {
+      return (and as Array<{ OR?: Array<{ category?: { in?: string[] } }> }>)
+        .map((clause) => clause.OR?.find((branch) => branch.category?.in)?.category?.in)
         .filter((ids): ids is string[] => Array.isArray(ids));
     }
 
@@ -1675,14 +1675,14 @@ describe('ProductsService', () => {
       await service.catalog({ preorder: true, inSeason: true });
       const and = prisma.product.findMany.mock.calls.at(-1)?.[0]?.where.AND as unknown[];
       expect(and).toEqual(expect.arrayContaining([{ preorderEnabled: true }]));
-      const notIn = excludedCategories(and);
-      expect(notIn).toHaveLength(1);
-      const [seasonExcluded] = notIn;
+      const allowed = allowedCategories(and);
+      expect(allowed).toHaveLength(1);
+      const [seasonAllowed] = allowed;
       for (const id of ['agriculturalMachinery', 'fertilizers', 'packaging', 'honey', 'wine', 'other']) {
-        expect(seasonExcluded).toContain(id);
+        expect(seasonAllowed).not.toContain(id);
       }
       for (const id of ['seeds', 'vegetables', 'fruits', 'spices', 'flowers', 'bayLeaf']) {
-        expect(seasonExcluded).not.toContain(id);
+        expect(seasonAllowed).toContain(id);
       }
     });
 
@@ -1690,13 +1690,18 @@ describe('ProductsService', () => {
       prisma.product.findMany.mockResolvedValue([]);
       await service.catalog({ harvestStatus: 'growing' });
       const and = prisma.product.findMany.mock.calls.at(-1)?.[0]?.where.AND as unknown[];
-      const [growingExcluded] = excludedCategories(and);
-      for (const id of ['honey', 'wine', 'seeds', 'fertilizers', 'other', 'organic']) {
-        expect(growingExcluded).toContain(id);
+      const [growingAllowed] = allowedCategories(and);
+      for (const id of ['honey', 'wine', 'seeds', 'fertilizers', 'other', 'organic', 'unknownCategory']) {
+        expect(growingAllowed).not.toContain(id);
       }
       for (const id of ['fruits', 'vegetables', 'tea', 'bayLeaf']) {
-        expect(growingExcluded).not.toContain(id);
+        expect(growingAllowed).toContain(id);
       }
+      expect(and).toEqual(
+        expect.arrayContaining([
+          { OR: [{ category: null }, { category: { in: growingAllowed } }] },
+        ]),
+      );
     });
 
     it('sends availability wording and the pre-order alert when a supply comes back in stock with pre-orders', async () => {
