@@ -687,7 +687,7 @@
       "unit": "Elige una unidad antes de publicar.",
       "priceFrom": "Indica un precio mayor que cero antes de publicar.",
       "priceCurrency": "Elige GEL, EUR o USD antes de publicar.",
-      "harvestStatus": "Elige un estado de la cosecha (o la disponibilidad) antes de publicar."
+      "harvestStatus": "Elija un estado de la cosecha (o la disponibilidad) antes de publicar."
     },
     "pleaseWait": "Espera…",
     "genericError": "No se pudo guardar el producto.",
@@ -960,7 +960,7 @@
     "categoryLegacyNotice": "Este anuncio usa una categoría anterior que ya no está disponible. Sigue visible tal como está. Elige una categoría actual en tu próxima actualización.",
     "unitsRecommended": "Recomendadas para esta categoría",
     "unitsOther": "Otras unidades",
-    "harvestStatusUnavailable": "«{status}» no está disponible para {category}. Elige otro estado."
+    "harvestStatusUnavailable": "«{status}» no está disponible para {category}. Elija otro estado."
   },
   "rfq": {
     "requestTitle": "Solicitar cotización",
@@ -1630,7 +1630,7 @@
     "status": {
       "growing": "En cultivo",
       "available": "Disponible",
-      "limited": "Limitado",
+      "limited": "Cantidad limitada",
       "soldOut": "Agotado"
     },
     "months": {
@@ -1647,9 +1647,9 @@
       "11": "nov",
       "12": "dic"
     },
-    "ownerWatchHint": "Este es tu anuncio, no necesitas alertas de cosecha aquí.",
+    "ownerWatchHint": "Este es su anuncio, no necesita alertas de cosecha aquí.",
     "soldOutTitle": "No disponible ahora",
-    "soldOutSubtitle": "Esta cosecha está agotada. La ficha sigue visible: suscríbete a las alertas de cosecha que ya existen.",
+    "soldOutSubtitle": "Esta cosecha está agotada. La ficha sigue visible: suscríbase para recibir un aviso cuando vuelva a estar disponible.",
     "notifyWhenAvailable": "Avisarme cuando esté disponible",
     "soldOutWatchHint": "Son las alertas de cosecha que ya existen. No hay otra suscripción.",
     "supplyAlertsTitle": "Avisos de disponibilidad",
@@ -1660,13 +1660,13 @@
     "supplyWatchHint": "Le escribiremos cuando cambie la disponibilidad.",
     "supplyWatchingHint": "Está siguiendo la disponibilidad de este artículo.",
     "supplySoldOutWatchHint": "Son los avisos de disponibilidad que ya existen. No hay otra suscripción.",
-    "soldOutWatching": "✓ Te avisaremos cuando vuelva a estar disponible",
-    "soldOutLogin": "Inicia sesión para recibir el aviso",
-    "forecastUnitHint": "Usa la unidad de Datos básicos ({unit}).",
+    "soldOutWatching": "✓ Le avisaremos cuando vuelva a estar disponible",
+    "soldOutLogin": "Inicie sesión para recibir el aviso",
+    "forecastUnitHint": "Use la unidad de Datos básicos ({unit}).",
     "availabilityLabel": "Disponibilidad",
-    "statusRequiredHint": "Obligatorio para publicar. Indica lo que puedes ofrecer ahora.",
-    "statusMissingPrompt": "Este anuncio está publicado sin estado de la cosecha. Sigue publicado: añade un estado para que los compradores sepan qué está disponible.",
-    "availabilityMissingPrompt": "Este anuncio está publicado sin indicar la disponibilidad. Sigue publicado: añade la disponibilidad para que los compradores sepan qué puedes suministrar.",
+    "statusRequiredHint": "Obligatorio para publicar. Indique lo que puede ofrecer ahora.",
+    "statusMissingPrompt": "Este anuncio está publicado sin estado de la cosecha. Sigue publicado: añada un estado para que los compradores sepan qué está disponible.",
+    "availabilityMissingPrompt": "Este anuncio está publicado sin indicar la disponibilidad. Sigue publicado: añada la disponibilidad para que los compradores sepan qué puede suministrar.",
     "preorderLabel": {
       "generic": "Pedido anticipado disponible",
       "crop": "Pedido anticipado para la próxima cosecha",
@@ -1696,7 +1696,14 @@
     "watchNotifiedOn": "Notificado el {date}",
     "watchDeliveryFailed": "No pudimos enviarle un correo sobre este anuncio. Revise sus notificaciones.",
     "watchAgain": "Volver a avisarme",
-    "watchNotNeeded": "Este anuncio ya se puede pedir, por lo que no necesita un aviso."
+    "watchNotNeeded": "Este anuncio ya se puede pedir, por lo que no necesita un aviso.",
+    "expectedFrom": "Previsto a partir del {date}",
+    "restockLabel": {
+      "crop": "El vendedor prevé una nueva cosecha",
+      "produced": "El vendedor prevé un nuevo lote",
+      "planting": "El vendedor prevé nuevas existencias",
+      "supplies": "El vendedor prevé reponer existencias"
+    }
   },
   "quality": {
     "title": "Calidad de la ficha del producto",

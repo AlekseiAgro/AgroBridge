@@ -9,6 +9,8 @@ type Props = {
   forecastQuantity: number | null;
   harvestStatus: HarvestStatus | null;
   preorderEnabled: boolean;
+  restockExpected?: boolean | null;
+  expectedAvailableAt?: string | null;
   category?: string | null;
   unitLabel?: string | null;
   seasonality: CategorySeasonality;
@@ -32,6 +34,8 @@ export async function HarvestPlanSummary({
   forecastQuantity,
   harvestStatus,
   preorderEnabled,
+  restockExpected = false,
+  expectedAvailableAt = null,
   category = null,
   unitLabel,
   seasonality,
@@ -82,6 +86,8 @@ export async function HarvestPlanSummary({
           status={harvestStatus}
           preorderEnabled={preorderEnabled}
           category={category}
+          restockExpected={restockExpected}
+          expectedAvailableAt={expectedAvailableAt}
         />
       </div>
       <dl className="account-details">

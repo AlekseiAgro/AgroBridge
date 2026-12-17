@@ -926,6 +926,8 @@ describe('ProductsService', () => {
           moderationStatus: 'approved',
           harvestStatus: 'growing',
           preorderEnabled: true,
+          restockExpected: true,
+          expectedAvailableAt: new Date('2020-01-01T00:00:00.000Z'),
           ownerUserId: 'seller1',
           owner: { id: 'seller1', displayName: 'Nino' },
           farm: {
@@ -963,6 +965,8 @@ describe('ProductsService', () => {
         productTitle: 'Hazelnuts',
         harvestStatus: 'growing',
         preorderEnabled: true,
+        restockExpected: true,
+        expectedAvailableAt: null,
         createdAt: createdAt.toISOString(),
         deliveryStatus: 'armed',
         notifiedAt: null,

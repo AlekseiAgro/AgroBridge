@@ -187,6 +187,8 @@ export default async function ProductDetailPage({ params }: Props) {
                 status={product.harvestStatus}
                 preorderEnabled={product.preorderEnabled}
                 category={product.category}
+                restockExpected={product.restockExpected}
+                expectedAvailableAt={product.expectedAvailableAt}
               />
             </h1>
             <TranslationMark
@@ -714,6 +716,8 @@ export default async function ProductDetailPage({ params }: Props) {
           forecastQuantity={product.forecastQuantity}
           harvestStatus={product.harvestStatus}
           preorderEnabled={product.preorderEnabled}
+          restockExpected={product.restockExpected}
+          expectedAvailableAt={product.expectedAvailableAt}
           category={product.category}
           unitLabel={unitLabel}
           seasonality={seasonality}

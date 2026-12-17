@@ -116,7 +116,7 @@ describe('public product UI localization (S1)', () => {
 
     const harvest = source('components/HarvestStatusBadge.tsx');
     expect(harvest).toContain("useTranslations('harvest')");
-    expect(harvest).toContain('preorderLabelKey(category)');
+    expect(harvest).toContain('t(parts.preorder.labelKey)');
 
     const detail = source('app/[locale]/products/[id]/page.tsx');
     expect(detail).toContain("t('sections.attributes')");

@@ -1630,7 +1630,7 @@
     "status": {
       "growing": "Im Anbau",
       "available": "Verfügbar",
-      "limited": "Begrenzt",
+      "limited": "Begrenzte Menge",
       "soldOut": "Ausverkauft"
     },
     "months": {
@@ -1649,7 +1649,7 @@
     },
     "ownerWatchHint": "Das ist Ihr Angebot – Erntebenachrichtigungen sind hier nicht nötig.",
     "soldOutTitle": "Derzeit nicht verfügbar",
-    "soldOutSubtitle": "Diese Ernte ist ausverkauft. Das Angebot bleibt sichtbar — abonnieren Sie die bestehende Erntebenachrichtigung.",
+    "soldOutSubtitle": "Diese Ernte ist ausverkauft. Das Angebot bleibt sichtbar — abonnieren Sie eine Benachrichtigung, sobald sie wieder verfügbar ist.",
     "notifyWhenAvailable": "Benachrichtigen, wenn verfügbar",
     "soldOutWatchHint": "Das sind die bestehenden Erntebenachrichtigungen. Kein separates Abo.",
     "supplyAlertsTitle": "Verfügbarkeitsbenachrichtigungen",
@@ -1696,7 +1696,14 @@
     "watchNotifiedOn": "Benachrichtigt am {date}",
     "watchDeliveryFailed": "Wir konnten Ihnen zu diesem Angebot keine E-Mail senden. Bitte prüfen Sie Ihre Benachrichtigungen.",
     "watchAgain": "Erneut benachrichtigen",
-    "watchNotNeeded": "Dieses Angebot kann bereits bestellt werden, eine Benachrichtigung ist nicht nötig."
+    "watchNotNeeded": "Dieses Angebot kann bereits bestellt werden, eine Benachrichtigung ist nicht nötig.",
+    "expectedFrom": "Voraussichtlich ab {date}",
+    "restockLabel": {
+      "crop": "Der Verkäufer erwartet eine neue Ernte",
+      "produced": "Der Verkäufer erwartet eine neue Charge",
+      "planting": "Der Verkäufer erwartet neuen Bestand",
+      "supplies": "Der Verkäufer erwartet Nachschub"
+    }
   },
   "quality": {
     "title": "Produktkarten-Qualität",

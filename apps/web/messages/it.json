@@ -1630,7 +1630,7 @@
     "status": {
       "growing": "In coltivazione",
       "available": "Disponibile",
-      "limited": "Limitato",
+      "limited": "Quantità limitata",
       "soldOut": "Esaurito"
     },
     "months": {
@@ -1649,7 +1649,7 @@
     },
     "ownerWatchHint": "Questo è il tuo annuncio: qui non servono avvisi sul raccolto.",
     "soldOutTitle": "Attualmente non disponibile",
-    "soldOutSubtitle": "Questo raccolto è esaurito. La scheda resta visibile — iscriviti agli avvisi di raccolto già esistenti.",
+    "soldOutSubtitle": "Questo raccolto è esaurito. La scheda resta visibile — iscriviti per ricevere un avviso quando tornerà disponibile.",
     "notifyWhenAvailable": "Avvisami quando è disponibile",
     "soldOutWatchHint": "Sono gli avvisi di raccolto già esistenti. Nessun abbonamento separato.",
     "supplyAlertsTitle": "Avvisi di disponibilità",
@@ -1696,7 +1696,14 @@
     "watchNotifiedOn": "Avvisato il {date}",
     "watchDeliveryFailed": "Non siamo riusciti a inviarti l’email su questo annuncio. Controlla le tue notifiche.",
     "watchAgain": "Avvisami di nuovo",
-    "watchNotNeeded": "Questo annuncio si può già ordinare, quindi l’avviso non serve."
+    "watchNotNeeded": "Questo annuncio si può già ordinare, quindi l’avviso non serve.",
+    "expectedFrom": "Previsto dal {date}",
+    "restockLabel": {
+      "crop": "Il venditore prevede un nuovo raccolto",
+      "produced": "Il venditore prevede un nuovo lotto",
+      "planting": "Il venditore prevede nuove disponibilità",
+      "supplies": "Il venditore prevede un rifornimento"
+    }
   },
   "quality": {
     "title": "Qualità della scheda prodotto",

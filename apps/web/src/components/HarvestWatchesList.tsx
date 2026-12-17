@@ -136,6 +136,8 @@ export function HarvestWatchesList({ initial }: Props) {
                   status={item.harvestStatus}
                   preorderEnabled={item.preorderEnabled}
                   category={item.category}
+                  restockExpected={item.restockExpected}
+                  expectedAvailableAt={item.expectedAvailableAt}
                 />
                 {delivery.kind === 'active' ? (
                   <p className="harvest-watches__delivery">{th('watchActive')}</p>

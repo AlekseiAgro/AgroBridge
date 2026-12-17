@@ -113,14 +113,15 @@ describe('Available / Pre-order presentation', () => {
   it('does not change harvest status copy', () => {
     expect(read(messages('en'), 'harvest.status.available')).toBe('Available');
     expect(read(messages('en'), 'harvest.status.growing')).toBe('Growing');
-    expect(read(messages('en'), 'harvest.status.limited')).toBe('Limited');
+    expect(read(messages('en'), 'harvest.status.limited')).toBe('Limited stock');
     expect(read(messages('en'), 'harvest.status.soldOut')).toBe('Sold out');
   });
 
   it('wires the badge to the profile pre-order label', () => {
     const badge = source('components/HarvestStatusBadge.tsx');
-    expect(badge).toContain('preorderLabelKey(category)');
+    expect(badge).toContain('availabilityBadgeParts({');
     expect(badge).toContain('preorderEnabled');
+    expect(source('lib/availability-badges.ts')).toContain('preorderLabelKey(input.category)');
   });
 });
 
