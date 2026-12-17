@@ -149,6 +149,13 @@ export type ProductSummary = {
   forecastQuantity: number | null;
   harvestStatus: HarvestStatus | null;
   preorderEnabled: boolean;
+  /** The seller expects more stock. Optional; never required. */
+  restockExpected: boolean;
+  /**
+   * Optional expected availability date. Public responses include it only
+   * while it is in the future; owners always see the stored value.
+   */
+  expectedAvailableAt: string | null;
   attributes: Record<string, unknown>;
   packagingTypes: PackagingType[];
   packagingWeights: string[];

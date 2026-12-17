@@ -465,6 +465,8 @@ model Product {
   forecastQuantity     Decimal?         @db.Decimal(12, 2)
   harvestStatus        HarvestStatus?
   preorderEnabled      Boolean          @default(false)
+  restockExpected      Boolean          @default(false)
+  expectedAvailableAt  DateTime?
   attributes           Json             @default("{}")
   packagingTypes       String[]         @default([])
   packagingWeights     String[]         @default([])
@@ -634,6 +636,7 @@ model Rfq {
   quantity    String
   unit        String?
   message     String?
+  isPreorder  Boolean   @default(false)
   status      RfqStatus @default(pending)
   completedAt DateTime?
   createdAt   DateTime  @default(now())

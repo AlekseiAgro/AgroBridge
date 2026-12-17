@@ -1,12 +1,15 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import {
   canTrade,
+  effectivePreorderEnabled,
   isPubliclyListedProduct,
+  resolveRfqPreorder,
   type RfqOfferView,
   type RfqSummary,
   type RfqStatus,
@@ -91,7 +94,18 @@ export class RfqsService {
       throw new BadRequestException('You cannot request a quote for your own product');
     }
 
-    if (product.harvestStatus === 'soldOut') {
+    const preorderEnabled = effectivePreorderEnabled(product);
+    // The buyer asked for future supply, but the seller has since closed pre-orders.
+    if (dto.isPreorder === true && !preorderEnabled) {
+      throw new ConflictException('This product no longer accepts pre-orders');
+    }
+
+    const decision = resolveRfqPreorder({
+      harvestStatus: product.harvestStatus,
+      preorderEnabled,
+      requested: dto.isPreorder,
+    });
+    if (!decision.allowed) {
       throw new BadRequestException('This product is currently unavailable');
     }
 
@@ -103,6 +117,7 @@ export class RfqsService {
         quantity: dto.quantity.trim(),
         unit: dto.unit || product.unit || null,
         message: dto.message?.trim() || null,
+        isPreorder: decision.isPreorder,
         status: PrismaRfqStatus.pending,
       },
       include: rfqInclude,
@@ -115,6 +130,7 @@ export class RfqsService {
       quantity: rfq.quantity,
       unit: rfq.unit,
       rfqId: rfq.id,
+      isPreorder: rfq.isPreorder,
     });
 
     return this.toSummary(rfq, user);
@@ -132,11 +148,17 @@ export class RfqsService {
     return items.map((item) => this.toSummary(item, user));
   }
 
-  async listInbox(user: AuthenticatedUser): Promise<RfqSummary[]> {
+  async listInbox(
+    user: AuthenticatedUser,
+    filter: { preorder?: boolean } = {},
+  ): Promise<RfqSummary[]> {
     this.assertFarmer(user);
 
     const items = await this.prisma.rfq.findMany({
-      where: { product: { ownerUserId: user.id } },
+      where: {
+        product: { ownerUserId: user.id },
+        ...(filter.preorder ? { isPreorder: true } : {}),
+      },
       orderBy: { createdAt: 'desc' },
       include: rfqInclude,
     });
@@ -418,9 +440,7 @@ export class RfqsService {
       email: rfq.product.owner.email,
     };
     const isParticipant =
-      rfq.buyerId === viewer.id ||
-      rfq.product.ownerUserId === viewer.id ||
-      viewer.role === 'admin';
+      rfq.buyerId === viewer.id || rfq.product.ownerUserId === viewer.id || viewer.role === 'admin';
     const myRating = rfq.ratings.find((rating) => rating.fromUserId === viewer.id) ?? null;
     const counterpartyRating =
       rfq.ratings.find((rating) => rating.fromUserId !== viewer.id) ?? null;
@@ -431,6 +451,7 @@ export class RfqsService {
       quantity: rfq.quantity,
       unit: rfq.unit,
       message: rfq.message,
+      isPreorder: rfq.isPreorder,
       createdAt: rfq.createdAt.toISOString(),
       updatedAt: rfq.updatedAt.toISOString(),
       completedAt: rfq.completedAt?.toISOString() ?? null,

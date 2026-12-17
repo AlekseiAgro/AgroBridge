@@ -551,6 +551,8 @@ export class ProductsService {
         forecastQuantity: harvest.forecastQuantity,
         harvestStatus: harvest.harvestStatus,
         preorderEnabled: harvest.preorderEnabled,
+        restockExpected: dto.restockExpected ?? false,
+        expectedAvailableAt: this.normalizeExpectedAvailableAt(dto.expectedAvailableAt) ?? null,
         supplyPreorderConfirmedCategory: nextSupplyPreorderConfirmation({
           previous: null,
           nextCategory: dto.category || null,
@@ -823,6 +825,7 @@ export class ProductsService {
 
     const previousStatus = product.harvestStatus;
     const wasPublic = isPubliclyListedProduct(product);
+    const expectedAvailableAt = this.normalizeExpectedAvailableAt(dto.expectedAvailableAt);
 
     const updated = await this.prisma.product.update({
       where: { id: product.id },
@@ -854,6 +857,8 @@ export class ProductsService {
           dto.preorderEnabled === undefined && !categoryChanged
             ? undefined
             : harvest.preorderEnabled,
+        restockExpected: dto.restockExpected ?? undefined,
+        expectedAvailableAt,
         supplyPreorderConfirmedCategory,
         attributes,
         packagingTypes,
@@ -909,7 +914,9 @@ export class ProductsService {
     const publicContentChanged =
       contentChanged ||
       harvest.harvestStatus !== product.harvestStatus ||
-      effectivePreorderEnabled(updated) !== previousPreorder;
+      effectivePreorderEnabled(updated) !== previousPreorder ||
+      updated.restockExpected !== product.restockExpected ||
+      updated.expectedAvailableAt?.getTime() !== product.expectedAvailableAt?.getTime();
     if ((wasPublic && isPublic && publicContentChanged) || (wasPublic && !isPublic)) {
       this.notifyIndexNowProduct(updated.id);
     }
@@ -1609,6 +1616,12 @@ export class ProductsService {
     }
 
     return { minQuantity: min, maxQuantity: max };
+  }
+
+  /** `undefined` leaves the stored date untouched; empty clears it. Past dates are accepted. */
+  private normalizeExpectedAvailableAt(value: string | null | undefined): Date | null | undefined {
+    if (value === undefined) return undefined;
+    return value ? new Date(value) : null;
   }
 
   private normalizeOptionalString(value: unknown): string | null {

@@ -15,6 +15,10 @@ const en: Record<EmailTemplateKey, EmailTemplate> = {
     subject: 'New quote request for {{productTitle}}',
     text: 'Hello {{name}},\n\n{{buyerName}} requested a quote for {{productTitle}} ({{quantity}}{{unit}}).\n\nView request: {{link}}\n\n— AgroBridge',
   },
+  rfqPreorderCreated: {
+    subject: 'New pre-order request for {{productTitle}}',
+    text: 'Hello {{name}},\n\n{{buyerName}} sent a pre-order request (future supply) for {{productTitle}} ({{quantity}}{{unit}}).\n\nView request: {{link}}\n\n— AgroBridge',
+  },
   rfqOfferCreated: {
     subject: 'New offer for {{productTitle}}',
     text: 'Hello {{name}},\n\n{{farmName}} sent an offer for {{productTitle}}: {{priceAmount}} {{currency}}.\n\nView offer: {{link}}\n\n— AgroBridge',
@@ -134,6 +138,10 @@ const ru: Record<EmailTemplateKey, EmailTemplate> = {
   rfqCreated: {
     subject: 'Новый запрос цены: {{productTitle}}',
     text: 'Здравствуйте, {{name}}!\n\n{{buyerName}} запросил(а) цену на {{productTitle}} ({{quantity}}{{unit}}).\n\nОткрыть запрос: {{link}}\n\n— AgroBridge',
+  },
+  rfqPreorderCreated: {
+    subject: 'Новый запрос предзаказа: {{productTitle}}',
+    text: 'Здравствуйте, {{name}}!\n\n{{buyerName}} отправил(а) запрос предзаказа (будущая поставка) на {{productTitle}} ({{quantity}}{{unit}}).\n\nОткрыть запрос: {{link}}\n\n— AgroBridge',
   },
   rfqOfferCreated: {
     subject: 'Новое предложение: {{productTitle}}',
@@ -255,6 +263,10 @@ const de: Record<EmailTemplateKey, EmailTemplate> = {
     subject: 'Neue Preisanfrage für {{productTitle}}',
     text: 'Hallo {{name}},\n\n{{buyerName}} hat eine Preisanfrage für {{productTitle}} gestellt ({{quantity}}{{unit}}).\n\nAnfrage ansehen: {{link}}\n\n— AgroBridge',
   },
+  rfqPreorderCreated: {
+    subject: 'Neue Vorbestellungsanfrage für {{productTitle}}',
+    text: 'Hallo {{name}},\n\n{{buyerName}} hat eine Vorbestellungsanfrage (künftige Lieferung) für {{productTitle}} gestellt ({{quantity}}{{unit}}).\n\nAnfrage ansehen: {{link}}\n\n— AgroBridge',
+  },
   rfqOfferCreated: {
     subject: 'Neues Angebot für {{productTitle}}',
     text: 'Hallo {{name}},\n\n{{farmName}} hat ein Angebot für {{productTitle}} gesendet: {{priceAmount}} {{currency}}.\n\nAngebot ansehen: {{link}}\n\n— AgroBridge',
@@ -374,6 +386,10 @@ const fr: Record<EmailTemplateKey, EmailTemplate> = {
   rfqCreated: {
     subject: 'Nouvelle demande de devis : {{productTitle}}',
     text: 'Bonjour {{name}},\n\n{{buyerName}} a demandé un devis pour {{productTitle}} ({{quantity}}{{unit}}).\n\nVoir la demande : {{link}}\n\n— AgroBridge',
+  },
+  rfqPreorderCreated: {
+    subject: 'Nouvelle demande de précommande : {{productTitle}}',
+    text: 'Bonjour {{name}},\n\n{{buyerName}} a envoyé une demande de précommande (approvisionnement futur) pour {{productTitle}} ({{quantity}}{{unit}}).\n\nVoir la demande : {{link}}\n\n— AgroBridge',
   },
   rfqOfferCreated: {
     subject: 'Nouvelle offre : {{productTitle}}',
@@ -495,6 +511,10 @@ const it: Record<EmailTemplateKey, EmailTemplate> = {
     subject: 'Nuova richiesta di preventivo: {{productTitle}}',
     text: 'Ciao {{name}},\n\n{{buyerName}} ha richiesto un preventivo per {{productTitle}} ({{quantity}}{{unit}}).\n\nVedi richiesta: {{link}}\n\n— AgroBridge',
   },
+  rfqPreorderCreated: {
+    subject: 'Nuova richiesta di preordine: {{productTitle}}',
+    text: 'Ciao {{name}},\n\n{{buyerName}} ha inviato una richiesta di preordine (fornitura futura) per {{productTitle}} ({{quantity}}{{unit}}).\n\nVedi richiesta: {{link}}\n\n— AgroBridge',
+  },
   rfqOfferCreated: {
     subject: 'Nuova offerta: {{productTitle}}',
     text: 'Ciao {{name}},\n\n{{farmName}} ha inviato un’offerta per {{productTitle}}: {{priceAmount}} {{currency}}.\n\nVedi offerta: {{link}}\n\n— AgroBridge',
@@ -615,6 +635,10 @@ const es: Record<EmailTemplateKey, EmailTemplate> = {
     subject: 'Nueva solicitud de precio: {{productTitle}}',
     text: 'Hola {{name}},\n\n{{buyerName}} solicitó un precio para {{productTitle}} ({{quantity}}{{unit}}).\n\nVer solicitud: {{link}}\n\n— AgroBridge',
   },
+  rfqPreorderCreated: {
+    subject: 'Nueva solicitud de pedido anticipado: {{productTitle}}',
+    text: 'Hola {{name}},\n\n{{buyerName}} envió una solicitud de pedido anticipado (suministro futuro) para {{productTitle}} ({{quantity}}{{unit}}).\n\nVer solicitud: {{link}}\n\n— AgroBridge',
+  },
   rfqOfferCreated: {
     subject: 'Nueva oferta: {{productTitle}}',
     text: 'Hola {{name}},\n\n{{farmName}} envió una oferta para {{productTitle}}: {{priceAmount}} {{currency}}.\n\nVer oferta: {{link}}\n\n— AgroBridge',
@@ -734,6 +758,10 @@ const ka: Record<EmailTemplateKey, EmailTemplate> = {
   rfqCreated: {
     subject: 'ახალი ფასის მოთხოვნა: {{productTitle}}',
     text: 'გამარჯობა, {{name}}!\n\n{{buyerName}}-მა მოითხოვა ფასი პროდუქტზე {{productTitle}} ({{quantity}}{{unit}}).\n\nმოთხოვნის ნახვა: {{link}}\n\n— AgroBridge',
+  },
+  rfqPreorderCreated: {
+    subject: 'ახალი წინასწარი შეკვეთის მოთხოვნა: {{productTitle}}',
+    text: 'გამარჯობა, {{name}}!\n\n{{buyerName}}-მა გამოგზავნა წინასწარი შეკვეთის მოთხოვნა (მომავალი მიწოდება) პროდუქტზე {{productTitle}} ({{quantity}}{{unit}}).\n\nმოთხოვნის ნახვა: {{link}}\n\n— AgroBridge',
   },
   rfqOfferCreated: {
     subject: 'ახალი შეთავაზება: {{productTitle}}',

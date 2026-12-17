@@ -46,6 +46,8 @@ export type RfqSummary = {
   quantity: string;
   unit: string | null;
   message: string | null;
+  /** Request for future supply. Requests created before this field existed are false. */
+  isPreorder: boolean;
   createdAt: string;
   updatedAt: string;
   completedAt: string | null;

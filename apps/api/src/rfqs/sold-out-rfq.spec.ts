@@ -60,7 +60,7 @@ describe('sold-out product blocks new RFQs', () => {
   });
 
   it('rejects sold-out RFQ creation in the service, not only in the page', () => {
-    expect(service).toContain("product.harvestStatus === 'soldOut'");
+    expect(service).toContain('resolveRfqPreorder({');
     expect(service).toContain('This product is currently unavailable');
     expect(service).toContain('You cannot request a quote for your own product');
     expect(serviceSpec).toContain("it('rejects a direct RFQ create when the product is sold out'");

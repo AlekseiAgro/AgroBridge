@@ -1,5 +1,6 @@
 import { isProductUnit } from '@agrobridge/shared';
 import {
+  IsBoolean,
   IsOptional,
   IsString,
   MaxLength,
@@ -42,4 +43,9 @@ export class CreateRfqDto {
   @IsString()
   @MaxLength(2000)
   message?: string;
+
+  /** Buyer's choice of future supply; the server decides from the listing when there is no choice. */
+  @IsOptional()
+  @IsBoolean()
+  isPreorder?: boolean;
 }
