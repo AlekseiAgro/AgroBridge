@@ -37,7 +37,11 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
   const config = { get: () => undefined } as unknown as ConfigService;
 
   function buildDelivery(driver: 'resend' | 'smtp' = 'resend', client: PrismaClient = prisma) {
-    const mail = { driver, sendSingleAttempt: jest.fn().mockResolvedValue(SENT) };
+    const mail = {
+      driver,
+      fromAddress: 'AgroBridge <alerts@example.test>',
+      sendSingleAttempt: jest.fn().mockResolvedValue(SENT),
+    };
     const notifications = new NotificationsService(mail as never, config, client as never);
     const service = new HarvestWatchDeliveryService(
       client as never,
@@ -170,6 +174,7 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
     expect(mail.sendSingleAttempt).toHaveBeenCalledTimes(1);
     expect(mail.sendSingleAttempt.mock.calls[0][1]).toEqual({
       idempotencyKey: `harvest-watch/${w.id}/${sent.armedAt.getTime()}`,
+      from: 'AgroBridge <alerts@example.test>',
     });
     expect(await inAppCount(w.userId)).toBe(1);
   });
@@ -224,7 +229,7 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
     }
     expect((await row(w.id)).deliveryStatus).toBe('failed');
 
-    await service.retryOnce(w.id);
+    await service.retryOnce(w.id, 'admin-1');
     expect(await row(w.id)).toEqual(
       expect.objectContaining({ deliveryStatus: 'pending', manualRetryUsed: true }),
     );
@@ -232,7 +237,7 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
     expect(await row(w.id)).toEqual(
       expect.objectContaining({ deliveryStatus: 'failed', attempts: 4 }),
     );
-    await expect(service.retryOnce(w.id)).rejects.toBeInstanceOf(ConflictException);
+    await expect(service.retryOnce(w.id, 'admin-1')).rejects.toBeInstanceOf(ConflictException);
     advance(24 * 60 * MIN);
     await service.sweep();
     expect(mail.sendSingleAttempt).toHaveBeenCalledTimes(4);
@@ -251,7 +256,7 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
         lastErrorClass: 'invalid_request',
       }),
     );
-    await expect(other.retryOnce(w2.id)).rejects.toBeInstanceOf(ConflictException);
+    await expect(other.retryOnce(w2.id, 'admin-1')).rejects.toBeInstanceOf(ConflictException);
   });
 
   it('SMTP: an ambiguous outcome fails without automatic retry; one manual retry can send it', async () => {
@@ -273,7 +278,7 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
     await service.sweep();
     expect(mail.sendSingleAttempt).toHaveBeenCalledTimes(1);
 
-    await service.retryOnce(w.id);
+    await service.retryOnce(w.id, 'admin-1');
     await service.sweep();
     expect(await row(w.id)).toEqual(
       expect.objectContaining({ deliveryStatus: 'sent', attempts: 2, manualRetryUsed: true }),
@@ -345,15 +350,13 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
       await becomeAvailable(a.service, product.id);
       advance(WATCH_DEBOUNCE_MS);
 
-      const [claimedA, claimedB] = await Promise.all([
-        a.service.claimDue(8),
-        b.service.claimDue(8),
-      ]);
+      const [leaseA, leaseB] = await Promise.all([a.service.claimDue(8), b.service.claimDue(8)]);
+      const [claimedA, claimedB] = [leaseA.ids, leaseB.ids];
       expect(claimedA.filter((id) => claimedB.includes(id))).toEqual([]);
       expect(new Set([...claimedA, ...claimedB]).size).toBe(12);
       await Promise.all([
-        ...claimedA.map((id) => a.service.deliver(id)),
-        ...claimedB.map((id) => b.service.deliver(id)),
+        ...claimedA.map((id) => a.service.deliver(id, leaseA.claimedAt)),
+        ...claimedB.map((id) => b.service.deliver(id, leaseB.claimedAt)),
       ]);
       await Promise.all([a.service.sweep(), b.service.sweep()]);
 
@@ -397,27 +400,123 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
     expect((await row(w.id)).deliveryStatus).toBe('pending');
   });
 
-  it('recovers a stale lease: Resend retries, SMTP fails as ambiguous', async () => {
+  it('recovers a stale lease: Resend retries, SMTP fails as ambiguous only after the email was stored', async () => {
     const resend = buildDelivery('resend');
     const smtp = buildDelivery('smtp');
     const product = await createListing({ harvestStatus: 'available' });
-    const [w1, w2] = [await watch(product.id), await watch(product.id)];
+    const [w1, w2, w3] = [
+      await watch(product.id),
+      await watch(product.id),
+      await watch(product.id),
+    ];
     const stale = {
       deliveryStatus: 'sending' as const,
       attempts: 1,
       lastAttemptAt: new Date(clock.getTime() - WATCH_SENDING_LEASE_MS - MIN),
     };
-    await prisma.harvestWatch.update({ where: { id: w1.id }, data: stale });
+    const stored = { to: 'buyer@example.com', subject: 'Subject', text: 'Body' };
+    await prisma.harvestWatch.update({ where: { id: w1.id }, data: { ...stale, payload: stored } });
     await resend.service.recoverStaleLeases();
     expect(await row(w1.id)).toEqual(
       expect.objectContaining({ deliveryStatus: 'pending', lastErrorClass: 'stale_lease' }),
     );
 
-    await prisma.harvestWatch.update({ where: { id: w2.id }, data: stale });
+    await prisma.harvestWatch.update({ where: { id: w2.id }, data: { ...stale, payload: stored } });
     await smtp.service.recoverStaleLeases();
     expect(await row(w2.id)).toEqual(
-      expect.objectContaining({ deliveryStatus: 'failed', lastErrorClass: 'stale_lease' }),
+      expect.objectContaining({ deliveryStatus: 'failed', lastErrorClass: 'ambiguous' }),
     );
+
+    await prisma.harvestWatch.update({ where: { id: w3.id }, data: stale });
+    await smtp.service.recoverStaleLeases();
+    expect(await row(w3.id)).toEqual(
+      expect.objectContaining({ deliveryStatus: 'pending', lastErrorClass: 'stale_lease' }),
+    );
+  });
+
+  it('retries with the stored sender even after the From address changes', async () => {
+    const { service, mail } = buildDelivery();
+    mail.sendSingleAttempt.mockResolvedValueOnce(UNAVAILABLE);
+    const product = await createListing();
+    await watch(product.id);
+    await becomeAvailable(service, product.id);
+    advance(WATCH_DEBOUNCE_MS);
+    await service.sweep();
+    mail.fromAddress = 'Renamed <new@example.test>';
+    advance(15 * MIN);
+    await service.sweep();
+    const senders = mail.sendSingleAttempt.mock.calls.map(([, opts]) => opts.from);
+    expect(senders).toEqual([
+      'AgroBridge <alerts@example.test>',
+      'AgroBridge <alerts@example.test>',
+    ]);
+  });
+
+  it('leaves a row alone once another instance has taken over its lease', async () => {
+    const { service, mail } = buildDelivery();
+    const product = await createListing();
+    const w = await watch(product.id);
+    await becomeAvailable(service, product.id);
+    advance(WATCH_DEBOUNCE_MS);
+    const lease = await service.claimDue();
+    expect(lease.ids).toEqual([w.id]);
+    const takenOver = new Date(clock.getTime() + MIN);
+    await prisma.harvestWatch.update({ where: { id: w.id }, data: { lastAttemptAt: takenOver } });
+
+    await service.deliver(w.id, lease.claimedAt);
+    expect(mail.sendSingleAttempt).not.toHaveBeenCalled();
+    expect(await row(w.id)).toEqual(
+      expect.objectContaining({
+        deliveryStatus: 'sending',
+        lastAttemptAt: takenOver,
+        payload: null,
+      }),
+    );
+  });
+
+  it('claims a smaller batch over SMTP', async () => {
+    const { service, mail } = buildDelivery('smtp');
+    const product = await createListing();
+    for (let i = 0; i < 7; i += 1) await watch(product.id);
+    await becomeAvailable(service, product.id);
+    advance(WATCH_DEBOUNCE_MS);
+    expect(await service.sweep()).toEqual({ recovered: 0, processed: 5 });
+    expect(mail.sendSingleAttempt).toHaveBeenCalledTimes(5);
+  });
+
+  it('on shutdown finishes the send in flight and returns the rest of the batch unspent', async () => {
+    const { service, mail } = buildDelivery();
+    const product = await createListing();
+    const [w1, w2] = [await watch(product.id), await watch(product.id)];
+    await becomeAvailable(service, product.id);
+    advance(WATCH_DEBOUNCE_MS);
+    let shutdown: Promise<void> | undefined;
+    mail.sendSingleAttempt.mockImplementationOnce(async () => {
+      shutdown = service.onModuleDestroy();
+      return SENT;
+    });
+
+    expect(await service.sweep()).toEqual({ recovered: 0, processed: 1 });
+    await shutdown;
+    const rows = await Promise.all([row(w1.id), row(w2.id)]);
+    expect(rows.map((r) => r.deliveryStatus).sort()).toEqual(['pending', 'sent']);
+    expect(rows.find((r) => r.deliveryStatus === 'pending')?.attempts).toBe(0);
+    expect(await service.sweep()).toEqual({ recovered: 0, processed: 0 });
+  });
+
+  it('a database error during a sweep is logged by code and never rejects', async () => {
+    const { service } = buildDelivery();
+    const failure = Object.assign(new Error('connect failed for buyer@example.com'), {
+      code: 'P1001',
+    });
+    jest.spyOn(service, 'recoverStaleLeases').mockRejectedValueOnce(failure);
+    const log = jest
+      .spyOn((service as unknown as { logger: { error: (m: string) => void } }).logger, 'error')
+      .mockImplementation(() => undefined);
+
+    await expect(service.sweep()).resolves.toEqual({ recovered: 0, processed: 0 });
+    expect(log).toHaveBeenCalledWith('harvest-watch sweep failed error=P1001');
+    expect(JSON.stringify(log.mock.calls)).not.toContain('buyer@example.com');
   });
 
   it('skips a blocked recipient and sends nothing after an unwatch', async () => {

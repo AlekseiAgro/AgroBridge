@@ -29,13 +29,24 @@ import {
   watchIdempotencyKey,
   WATCH_DEBOUNCE_MS,
   WATCH_MAX_AUTOMATIC_ATTEMPTS,
+  PERMANENT_WATCH_ERROR_CLASSES,
   WATCH_SENDING_LEASE_MS,
+  WATCH_SHUTDOWN_GRACE_MS,
   WATCH_SWEEP_BATCH,
+  WATCH_SWEEP_BATCH_SMTP,
   WATCH_SWEEP_INTERVAL_MS,
   type MailAttemptResult,
 } from './harvest-watch-delivery.policy';
 
-type StoredPayload = { to: string; subject: string; text: string };
+type StoredPayload = { to: string; subject: string; text: string; from?: string };
+
+/** Error name or Prisma code only: messages can echo query arguments, including addresses. */
+function errorLabel(error: unknown): string {
+  if (error && typeof error === 'object' && 'code' in error && typeof error.code === 'string') {
+    return error.code;
+  }
+  return error instanceof Error ? error.name : 'unknown';
+}
 
 const S = PrismaWatchDeliveryStatus;
 
@@ -63,6 +74,8 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
   private readonly logger = new Logger(HarvestWatchDeliveryService.name);
   private timer: NodeJS.Timeout | null = null;
   private sweeping = false;
+  private stopping = false;
+  private currentSweep: Promise<unknown> | null = null;
   private now: () => Date = () => new Date();
   private random: () => number = Math.random;
 
@@ -84,13 +97,26 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       this.logger.warn('Harvest watch delivery disabled (HARVEST_WATCH_DELIVERY_DISABLED)');
       return;
     }
-    this.timer = setInterval(() => void this.sweep(), WATCH_SWEEP_INTERVAL_MS);
+    this.timer = setInterval(() => {
+      this.currentSweep = this.sweep();
+    }, WATCH_SWEEP_INTERVAL_MS);
     this.timer.unref?.();
   }
 
-  onModuleDestroy() {
+  /** Stops claiming new rows and lets the send in flight finish before exit. */
+  async onModuleDestroy() {
+    this.stopping = true;
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
+    if (!this.currentSweep) return;
+    let timeout: NodeJS.Timeout | undefined;
+    await Promise.race([
+      this.currentSweep,
+      new Promise((resolve) => {
+        timeout = setTimeout(resolve, WATCH_SHUTDOWN_GRACE_MS);
+      }),
+    ]);
+    clearTimeout(timeout);
   }
 
   /**
@@ -121,31 +147,53 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
     return result.count;
   }
 
-  /** One sweeper pass. Safe to run concurrently on several instances. */
+  /**
+   * One sweeper pass. Safe to run concurrently on several instances. Never
+   * rejects: it runs from a timer, where an unhandled rejection would stop the API.
+   */
   async sweep(): Promise<{ recovered: number; processed: number }> {
-    if (this.sweeping) return { recovered: 0, processed: 0 };
+    if (this.sweeping || this.stopping) return { recovered: 0, processed: 0 };
     this.sweeping = true;
     try {
       const recovered = await this.recoverStaleLeases();
-      const claimed = await this.claimDue();
-      for (const id of claimed) {
-        await this.deliver(id).catch((error) => {
+      const { ids, claimedAt } = await this.claimDue(
+        this.mail.driver === 'smtp' ? WATCH_SWEEP_BATCH_SMTP : WATCH_SWEEP_BATCH,
+      );
+      let processed = 0;
+      for (const [index, id] of ids.entries()) {
+        if (this.stopping) {
+          await this.releaseUnstarted(ids.slice(index), claimedAt);
+          break;
+        }
+        await this.deliver(id, claimedAt).catch((error) => {
           this.logger.error(
-            `harvest-watch delivery crashed watch=${id} detail=${error instanceof Error ? error.message : 'unknown'}`,
+            `harvest-watch delivery crashed watch=${id} error=${errorLabel(error)}`,
           );
         });
+        processed += 1;
       }
-      return { recovered, processed: claimed.length };
+      return { recovered, processed };
+    } catch (error) {
+      this.logger.error(`harvest-watch sweep failed error=${errorLabel(error)}`);
+      return { recovered: 0, processed: 0 };
     } finally {
       this.sweeping = false;
     }
+  }
+
+  /** Claimed rows this instance will not reach before shutdown go back unspent. */
+  private async releaseUnstarted(ids: string[], claimedAt: Date): Promise<void> {
+    await this.prisma.harvestWatch.updateMany({
+      where: { id: { in: ids }, deliveryStatus: S.sending, lastAttemptAt: claimedAt },
+      data: { deliveryStatus: S.pending, attempts: { decrement: 1 } },
+    });
   }
 
   /**
    * Claims due rows. Attempts are counted at claim, so a crash mid-send still
    * uses up the attempt.
    */
-  async claimDue(limit = WATCH_SWEEP_BATCH): Promise<string[]> {
+  async claimDue(limit = WATCH_SWEEP_BATCH): Promise<{ ids: string[]; claimedAt: Date }> {
     const now = this.now();
     const rows = await this.prisma.$queryRaw<Array<{ id: string }>>`
       UPDATE "harvest_watches"
@@ -161,28 +209,30 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
         FOR UPDATE SKIP LOCKED
       )
       RETURNING "id"`;
-    return rows.map((row) => row.id);
+    return { ids: rows.map((row) => row.id), claimedAt: now };
   }
 
   /** A "sending" row whose lease expired: the process died mid-attempt. */
   async recoverStaleLeases(): Promise<number> {
     const cutoff = new Date(this.now().getTime() - WATCH_SENDING_LEASE_MS);
-    const ambiguous = this.mail.driver === 'smtp';
+    const smtp = this.mail.driver === 'smtp';
     return this.prisma.$transaction(async (tx) => {
       const rows = await tx.$queryRaw<
-        Array<{ id: string; attempts: number; manualRetryUsed: boolean }>
+        Array<{ id: string; attempts: number; manualRetryUsed: boolean; unsent: boolean }>
       >`
-        SELECT "id", "attempts", "manualRetryUsed" FROM "harvest_watches"
+        SELECT "id", "attempts", "manualRetryUsed", "payload" IS NULL AS "unsent"
+        FROM "harvest_watches"
         WHERE "deliveryStatus" = 'sending'::"WatchDeliveryStatus"
           AND "lastAttemptAt" < ${cutoff}
         LIMIT 50
         FOR UPDATE SKIP LOCKED`;
       for (const row of rows) {
-        const result: MailAttemptResult = {
-          kind: ambiguous ? 'ambiguous' : 'temporary',
-          errorClass: 'stale_lease',
-          providerStatus: 'none',
-        };
+        // The email is stored before it is sent, so a row without one never reached
+        // the provider. Otherwise only Resend's idempotency key makes a retry safe.
+        const result: MailAttemptResult =
+          smtp && !row.unsent
+            ? { kind: 'ambiguous', errorClass: 'ambiguous', providerStatus: 'none' }
+            : { kind: 'temporary', errorClass: 'stale_lease', providerStatus: 'none' };
         const decision = decideAfterAttempt({
           result,
           attempts: row.attempts,
@@ -208,7 +258,8 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
     });
   }
 
-  async deliver(watchId: string): Promise<void> {
+  /** `claimedAt` is this instance's lease; the row is skipped if the lease has moved on. */
+  async deliver(watchId: string, claimedAt: Date): Promise<void> {
     const watch = await this.prisma.harvestWatch.findUnique({
       where: { id: watchId },
       include: {
@@ -233,7 +284,15 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       },
     });
     if (!watch || watch.deliveryStatus !== S.sending) return;
-    const sending = { id: watch.id, deliveryStatus: S.sending };
+    // Renew the lease for this row, and fence every later write on it, so a row
+    // another instance recovered (or recovered and re-claimed) is left alone.
+    const leaseAt = this.now();
+    const renewed = await this.prisma.harvestWatch.updateMany({
+      where: { id: watch.id, deliveryStatus: S.sending, lastAttemptAt: claimedAt },
+      data: { lastAttemptAt: leaseAt },
+    });
+    if (renewed.count !== 1) return;
+    const sending = { id: watch.id, deliveryStatus: S.sending, lastAttemptAt: leaseAt };
 
     if (watch.user.blockedAt || watch.user.id === watch.product.ownerUserId) {
       await this.prisma.harvestWatch.updateMany({
@@ -260,7 +319,7 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
 
     let payload = watch.payload as unknown as StoredPayload | null;
     if (!payload) {
-      payload = await this.renderAndRecordEvent(watch, event);
+      payload = await this.renderAndRecordEvent(watch, event, sending);
       if (!payload) return;
     }
 
@@ -268,6 +327,7 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
     const started = Date.now();
     const result = await this.mail.sendSingleAttempt(message, {
       idempotencyKey: watchIdempotencyKey(watch.id, watch.armedAt),
+      from: payload.from,
     });
     const decision = decideAfterAttempt({
       result,
@@ -313,6 +373,7 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       };
     },
     event: PrismaWatchEventType,
+    sending: Prisma.HarvestWatchWhereInput,
   ): Promise<StoredPayload | null> {
     let rendered;
     try {
@@ -332,7 +393,7 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
         providerStatus: 'none',
       };
       await this.prisma.harvestWatch.updateMany({
-        where: { id: watch.id, deliveryStatus: S.sending },
+        where: sending,
         data: this.decisionData({ status: 'failed' }, result),
       });
       this.logAttempt({
@@ -347,10 +408,12 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       return null;
     }
 
-    const payload: StoredPayload = rendered.email;
+    // The sender is stored too: a retry with a different From would not match
+    // the idempotency key's original request.
+    const payload: StoredPayload = { ...rendered.email, from: this.mail.fromAddress };
     const recorded = await this.prisma.$transaction(async (tx) => {
       const updated = await tx.harvestWatch.updateMany({
-        where: { id: watch.id, deliveryStatus: S.sending, payload: { equals: Prisma.DbNull } },
+        where: { ...sending, payload: { equals: Prisma.DbNull } },
         data: { payload, eventType: event },
       });
       if (updated.count !== 1) return false;
@@ -413,7 +476,8 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       result.kind === 'sent'
         ? `outcome=sent deduplicated=${result.deduplicated}`
         : `outcome=${result.kind} class=${result.errorClass} status=${result.providerStatus}`;
-    const line = `harvest-watch delivery watch=${args.watchId} product=${args.productId ?? '-'} attempt=${args.attempt}/${WATCH_MAX_AUTOMATIC_ATTEMPTS} manual=${args.manual} driver=${this.mail.driver} ${detail} next=${args.next} durationMs=${args.durationMs}`;
+    const attempt = args.manual ? 'manual' : `${args.attempt}/${WATCH_MAX_AUTOMATIC_ATTEMPTS}`;
+    const line = `harvest-watch delivery watch=${args.watchId} product=${args.productId ?? '-'} attempt=${attempt} driver=${this.mail.driver} ${detail} next=${args.next} durationMs=${args.durationMs}`;
     if (result.kind !== 'sent' && result.errorClass === 'credentials') {
       this.logger.error(line);
     } else if (result.kind === 'sent') {
@@ -472,7 +536,10 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
    * Admin "Retry once": schedules exactly one more attempt for a failed event,
    * with the same idempotency key and stored payload.
    */
-  async retryOnce(watchId: string): Promise<{ id: string; deliveryStatus: 'pending' }> {
+  async retryOnce(
+    watchId: string,
+    adminUserId: string,
+  ): Promise<{ id: string; deliveryStatus: 'pending' }> {
     const watch = await this.prisma.harvestWatch.findUnique({
       where: { id: watchId },
       select: { id: true, deliveryStatus: true, manualRetryUsed: true, lastErrorClass: true },
@@ -482,7 +549,15 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       throw new ConflictException('This delivery cannot be retried');
     }
     const updated = await this.prisma.harvestWatch.updateMany({
-      where: { id: watchId, deliveryStatus: S.failed, manualRetryUsed: false },
+      where: {
+        id: watchId,
+        deliveryStatus: S.failed,
+        manualRetryUsed: false,
+        OR: [
+          { lastErrorClass: null },
+          { lastErrorClass: { notIn: [...PERMANENT_WATCH_ERROR_CLASSES] } },
+        ],
+      },
       data: {
         deliveryStatus: S.pending,
         manualRetryUsed: true,
@@ -491,6 +566,7 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
       },
     });
     if (updated.count !== 1) throw new ConflictException('This delivery cannot be retried');
+    this.logger.log(`harvest-watch delivery watch=${watchId} retry-once admin=${adminUserId}`);
     return { id: watchId, deliveryStatus: 'pending' };
   }
 }

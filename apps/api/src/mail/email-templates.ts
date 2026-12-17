@@ -105,7 +105,7 @@ const en: Record<EmailTemplateKey, EmailTemplate> = {
   },
   watchReservationPlanting: {
     subject: "Reservations open for the next planting season: {{productTitle}}",
-    text: "Hello {{name}},\n\n{{farmName}} opened pre-orders for {{productTitle}}.\n\nView listing: {{link}}\n\n— AgroBridge",
+    text: "Hello {{name}},\n\n{{farmName}} opened reservations for {{productTitle}}.\n\nView listing: {{link}}\n\n— AgroBridge",
   },
   watchPreorderSupplies: {
     subject: "Pre-orders open for the next delivery: {{productTitle}}",
@@ -241,7 +241,7 @@ const ru: Record<EmailTemplateKey, EmailTemplate> = {
   },
   watchReservationPlanting: {
     subject: "Открыто бронирование на следующий сезон посадки: {{productTitle}}",
-    text: "Здравствуйте, {{name}}!\n\n{{farmName}} открыл(а) предзаказ на {{productTitle}}.\n\nОткрыть объявление: {{link}}\n\n— AgroBridge",
+    text: "Здравствуйте, {{name}}!\n\n{{farmName}} открыл(а) бронирование на {{productTitle}}.\n\nОткрыть объявление: {{link}}\n\n— AgroBridge",
   },
   watchPreorderSupplies: {
     subject: "Открыт предзаказ на следующую поставку: {{productTitle}}",
@@ -377,7 +377,7 @@ const de: Record<EmailTemplateKey, EmailTemplate> = {
   },
   watchReservationPlanting: {
     subject: "Reservierungen für die nächste Pflanzsaison geöffnet: {{productTitle}}",
-    text: "Hallo {{name}},\n\n{{farmName}} hat Vorbestellungen für {{productTitle}} geöffnet.\n\nAngebot ansehen: {{link}}\n\n— AgroBridge",
+    text: "Hallo {{name}},\n\n{{farmName}} hat Reservierungen für {{productTitle}} geöffnet.\n\nAngebot ansehen: {{link}}\n\n— AgroBridge",
   },
   watchPreorderSupplies: {
     subject: "Vorbestellungen für die nächste Lieferung geöffnet: {{productTitle}}",
@@ -513,7 +513,7 @@ const fr: Record<EmailTemplateKey, EmailTemplate> = {
   },
   watchReservationPlanting: {
     subject: "Réservations ouvertes pour la prochaine saison de plantation : {{productTitle}}",
-    text: "Bonjour {{name}},\n\n{{farmName}} a ouvert les précommandes pour {{productTitle}}.\n\nVoir l'annonce : {{link}}\n\n— AgroBridge",
+    text: "Bonjour {{name}},\n\n{{farmName}} a ouvert les réservations pour {{productTitle}}.\n\nVoir l'annonce : {{link}}\n\n— AgroBridge",
   },
   watchPreorderSupplies: {
     subject: "Précommandes ouvertes pour la prochaine livraison : {{productTitle}}",
@@ -649,7 +649,7 @@ const it: Record<EmailTemplateKey, EmailTemplate> = {
   },
   watchReservationPlanting: {
     subject: "Prenotazioni aperte per la prossima stagione di impianto: {{productTitle}}",
-    text: "Ciao {{name}},\n\n{{farmName}} ha aperto i preordini per {{productTitle}}.\n\nVedi l'annuncio: {{link}}\n\n— AgroBridge",
+    text: "Ciao {{name}},\n\n{{farmName}} ha aperto le prenotazioni per {{productTitle}}.\n\nVedi l'annuncio: {{link}}\n\n— AgroBridge",
   },
   watchPreorderSupplies: {
     subject: "Preordini aperti per la prossima consegna: {{productTitle}}",
@@ -768,8 +768,8 @@ const es: Record<EmailTemplateKey, EmailTemplate> = {
     text: 'Hola {{name}},\n\nRecibimos una solicitud para restablecer la contraseña de tu cuenta AgroBridge.\n\nElige una nueva contraseña con este enlace (caduca en {{expiresMinutes}} minutos):\n{{link}}\n\nSi no fuiste tú, ignora este correo. Tu contraseña no cambiará.\n\n— AgroBridge',
   },
   harvestPreorderOpen: {
-    subject: "Preventa abierta: {{productTitle}}",
-    text: "Hola {{name}},\n\n{{farmName}} abrió la preventa de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
+    subject: "Pedidos anticipados abiertos: {{productTitle}}",
+    text: "Hola {{name}},\n\n{{farmName}} abrió los pedidos anticipados de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
   },
   watchAvailable: {
     subject: "{{productTitle}} ya está disponible",
@@ -777,19 +777,19 @@ const es: Record<EmailTemplateKey, EmailTemplate> = {
   },
   watchPreorderCrop: {
     subject: "Pedidos anticipados abiertos para la próxima cosecha: {{productTitle}}",
-    text: "Hola {{name}},\n\n{{farmName}} abrió la preventa de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
+    text: "Hola {{name}},\n\n{{farmName}} abrió los pedidos anticipados de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
   },
   watchPreorderProduced: {
     subject: "Pedidos anticipados abiertos para el próximo lote: {{productTitle}}",
-    text: "Hola {{name}},\n\n{{farmName}} abrió la preventa de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
+    text: "Hola {{name}},\n\n{{farmName}} abrió los pedidos anticipados de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
   },
   watchReservationPlanting: {
     subject: "Reservas abiertas para la próxima temporada de plantación: {{productTitle}}",
-    text: "Hola {{name}},\n\n{{farmName}} abrió la preventa de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
+    text: "Hola {{name}},\n\n{{farmName}} abrió las reservas de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
   },
   watchPreorderSupplies: {
     subject: "Pedidos anticipados abiertos para la próxima entrega: {{productTitle}}",
-    text: "Hola {{name}},\n\n{{farmName}} abrió la preventa de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
+    text: "Hola {{name}},\n\n{{farmName}} abrió los pedidos anticipados de {{productTitle}}.\n\nVer anuncio: {{link}}\n\n— AgroBridge",
   },
   purchaseQuoteReceived: {
     subject: 'Nueva oferta para {{title}}',
@@ -909,7 +909,7 @@ const ka: Record<EmailTemplateKey, EmailTemplate> = {
   },
   watchAvailable: {
     subject: "{{productTitle}} ახლა ხელმისაწვდომია",
-    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-ის {{productTitle}} ახლა {{statusLabel}} სტატუსშია.\n\nნახვა: {{link}}\n\n— AgroBridge",
+    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-ის {{productTitle}} — ახალი სტატუსი: {{statusLabel}}.\n\nნახვა: {{link}}\n\n— AgroBridge",
   },
   watchPreorderCrop: {
     subject: "გაიხსნა წინასწარი შეკვეთა მომავალ მოსავალზე: {{productTitle}}",
@@ -921,7 +921,7 @@ const ka: Record<EmailTemplateKey, EmailTemplate> = {
   },
   watchReservationPlanting: {
     subject: "გაიხსნა დაჯავშნა მომავალი სარგავი სეზონისთვის: {{productTitle}}",
-    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-მა გახსნა წინასწარი შეკვეთა {{productTitle}}-ზე.\n\nნახვა: {{link}}\n\n— AgroBridge",
+    text: "გამარჯობა, {{name}}!\n\n{{farmName}}-მა გახსნა დაჯავშნა {{productTitle}}-ზე.\n\nნახვა: {{link}}\n\n— AgroBridge",
   },
   watchPreorderSupplies: {
     subject: "გაიხსნა წინასწარი შეკვეთა შემდეგ მიწოდებაზე: {{productTitle}}",

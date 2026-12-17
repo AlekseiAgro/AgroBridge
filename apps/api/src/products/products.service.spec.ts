@@ -2040,6 +2040,14 @@ describe('ProductsService', () => {
     expect(listed).toHaveLength(1);
     expect(listed[0].viewCount).toBe(124);
     expect(listed[0].watchCount).toBe(8);
+    expect(prisma.harvestWatch.groupBy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          productId: { in: ['p1'] },
+          deliveryStatus: { notIn: ['sent', 'failed', 'skipped'] },
+        },
+      }),
+    );
     expect(JSON.stringify(listed)).not.toContain('visitorKey');
     expect(JSON.stringify(listed)).not.toContain('viewerUserId');
     expect(listed[0]).not.toHaveProperty('harvestWatches');

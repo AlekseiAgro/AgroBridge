@@ -69,14 +69,19 @@ export class MailService implements OnModuleInit {
     return this.settings.driver;
   }
 
+  get fromAddress(): string {
+    return this.settings.from;
+  }
+
   /**
    * Exactly one provider request, no inner retry, nothing about the recipient
    * in the logs. The caller owns retry scheduling.
    */
   async sendSingleAttempt(
     message: MailMessage,
-    opts: { idempotencyKey: string },
+    opts: { idempotencyKey: string; from?: string },
   ): Promise<MailAttemptResult> {
+    const from = opts.from ?? this.settings.from;
     if (this.settings.driver === 'console') {
       this.logConsole(message, { hideRecipient: true });
       return { kind: 'sent', providerMessageId: null, deduplicated: false };
@@ -86,7 +91,7 @@ export class MailService implements OnModuleInit {
       try {
         const { id } = await sendResendHttp({
           apiKey: this.settings.apiKey,
-          from: this.settings.from,
+          from,
           message,
           fetchImpl: this.fetchImpl,
           idempotencyKey: opts.idempotencyKey,
@@ -103,7 +108,7 @@ export class MailService implements OnModuleInit {
     }
     try {
       const info = (await transporter.sendMail({
-        from: this.settings.from,
+        from,
         to: message.to,
         subject: message.subject,
         text: message.text,

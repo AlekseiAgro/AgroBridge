@@ -79,25 +79,25 @@ const HARVEST_STATUS_LABELS: Record<Locale, Record<string, string>> = {
     soldOut: 'გაყიდულია',
   },
   de: {
-    growing: 'wächst',
+    growing: 'im Anbau',
     available: 'verfügbar',
     limited: 'begrenzt',
     soldOut: 'ausverkauft',
   },
   fr: {
-    growing: 'en croissance',
+    growing: 'en culture',
     available: 'disponible',
     limited: 'limité',
     soldOut: 'épuisé',
   },
   it: {
-    growing: 'in crescita',
+    growing: 'in coltivazione',
     available: 'disponibile',
     limited: 'limitato',
     soldOut: 'esaurito',
   },
   es: {
-    growing: 'en crecimiento',
+    growing: 'en cultivo',
     available: 'disponible',
     limited: 'limitado',
     soldOut: 'agotado',
@@ -1469,13 +1469,13 @@ export class NotificationsService {
       case 'ka':
         return `${farmName}: გაიხსნა წინასწარი შეკვეთა.`;
       case 'de':
-        return `${farmName}: Vorverkauf ist geöffnet.`;
+        return `${farmName}: Vorbestellungen sind geöffnet.`;
       case 'fr':
         return `${farmName} : précommandes ouvertes.`;
       case 'it':
         return `${farmName}: preordini aperti.`;
       case 'es':
-        return `${farmName}: preventa abierta.`;
+        return `${farmName}: pedidos anticipados abiertos.`;
       default:
         return `${farmName}: pre-orders are now open.`;
     }

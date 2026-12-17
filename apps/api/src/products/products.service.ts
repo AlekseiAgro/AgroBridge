@@ -1743,7 +1743,10 @@ export class ProductsService {
       }),
       this.prisma.harvestWatch.groupBy({
         by: ['productId'],
-        where: { productId: { in: productIds } },
+        where: {
+          productId: { in: productIds },
+          deliveryStatus: { notIn: [...TERMINAL_WATCH_STATUSES] },
+        },
         _count: { _all: true },
       }),
     ]);

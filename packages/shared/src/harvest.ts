@@ -339,7 +339,6 @@ export type HarvestWatchStatus = {
   productId: string;
 };
 
-/** Active harvest-alert watch owned by the current user. */
 export const WATCH_DELIVERY_STATUSES = [
   'armed',
   'pending',
@@ -351,6 +350,7 @@ export const WATCH_DELIVERY_STATUSES = [
 export type WatchDeliveryStatus = (typeof WATCH_DELIVERY_STATUSES)[number];
 export type WatchEventType = 'available' | 'preorder';
 
+/** Harvest-alert watch owned by the current user, in any delivery state. */
 export type HarvestWatchItem = {
   id: string;
   productId: string;

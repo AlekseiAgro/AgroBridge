@@ -8,6 +8,13 @@ export const WATCH_MAX_AUTOMATIC_ATTEMPTS = 3;
 export const WATCH_SENDING_LEASE_MS = 10 * 60_000;
 export const WATCH_SWEEP_INTERVAL_MS = 60_000;
 export const WATCH_SWEEP_BATCH = 20;
+/**
+ * SMTP sends can take about 40 s each when the server is slow, so a smaller
+ * batch keeps the last claimed row well inside its lease.
+ */
+export const WATCH_SWEEP_BATCH_SMTP = 5;
+/** How long shutdown waits for an in-flight send before the process exits. */
+export const WATCH_SHUTDOWN_GRACE_MS = 20_000;
 
 export type WatchErrorClass =
   | 'rate_limited'

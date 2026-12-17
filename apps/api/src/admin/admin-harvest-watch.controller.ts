@@ -1,4 +1,6 @@
 import { Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import type { AuthenticatedUser } from '../auth/auth.types';
+import { CurrentUser } from '../auth/current-user.decorator';
 import { EmailVerifiedGuard } from '../auth/email-verified.guard';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Roles } from '../auth/roles.decorator';
@@ -17,7 +19,7 @@ export class AdminHarvestWatchController {
   }
 
   @Post(':id/retry')
-  retryOnce(@Param('id') id: string) {
-    return this.watchDelivery.retryOnce(id);
+  retryOnce(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    return this.watchDelivery.retryOnce(id, user.id);
   }
 }

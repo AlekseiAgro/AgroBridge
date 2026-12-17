@@ -555,7 +555,6 @@ model ProductView {
   @@map("product_views")
 }
 
-/// Buyer opt-in alerts when a product becomes available or opens pre-orders.
 enum WatchDeliveryStatus {
   armed
   pending
@@ -570,6 +569,7 @@ enum WatchEventType {
   preorder
 }
 
+/// Buyer opt-in alerts when a product becomes available or opens pre-orders.
 model HarvestWatch {
   id                String              @id @default(cuid())
   userId            String
@@ -585,7 +585,7 @@ model HarvestWatch {
   lastAttemptAt     DateTime?
   lastErrorClass    String?
   providerMessageId String?
-  /// Rendered email, so every retry sends an identical request.
+  /// Rendered email and sender, so every retry sends an identical request.
   payload           Json?
   sentAt            DateTime?
   failedAt          DateTime?
