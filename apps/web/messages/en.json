@@ -1005,7 +1005,8 @@
     "delete": "Delete",
     "deleteConfirm": "Are you sure you want to delete this request? This cannot be undone.",
     "preorderRequestLabel": "Pre-order request",
-    "preorderRequestsOnly": "Pre-order requests only"
+    "preorderRequestsOnly": "Pre-order requests only",
+    "preorderClosed": "The seller no longer accepts pre-orders for this product. Reload the page to see the current options."
   },
   "chat": {
     "listTitle": "Messages",

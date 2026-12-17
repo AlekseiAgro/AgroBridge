@@ -1005,7 +1005,8 @@
     "delete": "Löschen",
     "deleteConfirm": "Diese Anfrage wirklich löschen? Das kann nicht rückgängig gemacht werden.",
     "preorderRequestLabel": "Vorbestellungsanfrage",
-    "preorderRequestsOnly": "Nur Vorbestellungsanfragen"
+    "preorderRequestsOnly": "Nur Vorbestellungsanfragen",
+    "preorderClosed": "Der Verkäufer nimmt für dieses Produkt keine Vorbestellungen mehr an. Laden Sie die Seite neu, um die aktuellen Optionen zu sehen."
   },
   "chat": {
     "listTitle": "Nachrichten",

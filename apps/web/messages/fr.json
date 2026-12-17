@@ -1005,7 +1005,8 @@
     "delete": "Supprimer",
     "deleteConfirm": "Supprimer vraiment cette demande ? Cette action est irréversible.",
     "preorderRequestLabel": "Demande de précommande",
-    "preorderRequestsOnly": "Demandes de précommande uniquement"
+    "preorderRequestsOnly": "Demandes de précommande uniquement",
+    "preorderClosed": "Le vendeur n’accepte plus de précommandes pour ce produit. Rechargez la page pour voir les options actuelles."
   },
   "chat": {
     "listTitle": "Messages",

@@ -1005,7 +1005,8 @@
     "delete": "Eliminar",
     "deleteConfirm": "¿Seguro que quieres eliminar esta solicitud? No se puede deshacer.",
     "preorderRequestLabel": "Solicitud de pedido anticipado",
-    "preorderRequestsOnly": "Solo solicitudes de pedido anticipado"
+    "preorderRequestsOnly": "Solo solicitudes de pedido anticipado",
+    "preorderClosed": "El vendedor ya no acepta pedidos anticipados para este producto. Vuelva a cargar la página para ver las opciones actuales."
   },
   "chat": {
     "listTitle": "Mensajes",

@@ -29,7 +29,26 @@ describe('quote request mode on the product page', () => {
     [null, true, 'future'],
     ['soldOut', true, 'future'],
   ] as const)('%s with pre-order %s → %s', (harvestStatus, preorderEnabled, mode) => {
-    expect(quoteRequestMode({ harvestStatus, preorderEnabled })).toBe(mode);
+    expect(quoteRequestMode({ harvestStatus, preorderEnabled, expectedAvailableAt: null })).toBe(
+      mode,
+    );
+  });
+
+  it('keeps Sold out blocked against an API without pre-order requests', () => {
+    expect(quoteRequestMode({ harvestStatus: 'soldOut', preorderEnabled: true })).toBe('blocked');
+    expect(quoteRequestMode({ harvestStatus: 'growing', preorderEnabled: true })).toBe('future');
+  });
+
+  it('explains a closed pre-order instead of showing the raw API error', () => {
+    const form = readWeb('components/RfqRequestForm.tsx');
+    expect(form).toContain("response.status === 409 && payload.isPreorder");
+    expect(form).toContain("t('preorderClosed')");
+    for (const locale of LOCALES) {
+      const messages = JSON.parse(
+        readFileSync(join(__dirname, `../../../web/messages/${locale}.json`), 'utf8'),
+      );
+      expect(messages.rfq.preorderClosed.trim().length).toBeGreaterThan(0);
+    }
   });
 
   it('detects API support from the product payload', () => {
@@ -168,7 +187,11 @@ describe('seller inbox pre-order requests', () => {
     expect(readWeb('app/[locale]/dashboard/inbox/[id]/page.tsx')).toContain(
       "t('preorderRequestLabel')",
     );
-    expect(readWeb('app/[locale]/dashboard/inbox/page.tsx')).toContain("t('preorderRequestsOnly')");
+    const inbox = readWeb('app/[locale]/dashboard/inbox/page.tsx');
+    expect(inbox).toContain("t('preorderRequestsOnly')");
+    // The toggle keeps the other inbox filters.
+    expect(inbox).toContain('...(query.status ? { status: query.status } : {})');
+    expect(inbox).toContain('...(query.needsRating ? { needsRating: query.needsRating } : {})');
   });
 
   it('no longer adds the text prefix when the API supports pre-order requests', () => {

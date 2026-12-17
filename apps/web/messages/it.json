@@ -1005,7 +1005,8 @@
     "delete": "Elimina",
     "deleteConfirm": "Eliminare davvero questa richiesta? L'azione non si può annullare.",
     "preorderRequestLabel": "Richiesta di preordine",
-    "preorderRequestsOnly": "Solo richieste di preordine"
+    "preorderRequestsOnly": "Solo richieste di preordine",
+    "preorderClosed": "Il venditore non accetta più preordini per questo prodotto. Ricarica la pagina per vedere le opzioni attuali."
   },
   "chat": {
     "listTitle": "Messaggi",

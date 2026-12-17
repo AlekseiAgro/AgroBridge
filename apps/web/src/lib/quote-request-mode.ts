@@ -12,6 +12,10 @@ export function quoteRequestMode(product: {
   harvestStatus: string | null | undefined;
   preorderEnabled: boolean | null | undefined;
 }): QuoteRequestMode {
+  // An API without pre-order requests still rejects every Sold out request.
+  if (product.harvestStatus === 'soldOut' && !apiSupportsPreorderRequests(product)) {
+    return 'blocked';
+  }
   const preorderEnabled = product.preorderEnabled === true;
   const decision = resolveRfqPreorder({
     harvestStatus: product.harvestStatus ?? null,

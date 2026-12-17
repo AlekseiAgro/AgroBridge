@@ -37,7 +37,14 @@ export default async function FarmerInboxPage({ params, searchParams }: Props) {
         <p className="page__subtitle">{t('inboxSubtitle')}</p>
         <p>
           <Link
-            href={query.preorder === '1' ? '/dashboard/inbox' : '/dashboard/inbox?preorder=1'}
+            href={{
+              pathname: '/dashboard/inbox',
+              query: {
+                ...(query.status ? { status: query.status } : {}),
+                ...(query.needsRating ? { needsRating: query.needsRating } : {}),
+                ...(query.preorder === '1' ? {} : { preorder: '1' }),
+              },
+            }}
             className={`button ${query.preorder === '1' ? 'button--primary' : 'button--ghost'}`}
             aria-current={query.preorder === '1' ? 'page' : undefined}
           >

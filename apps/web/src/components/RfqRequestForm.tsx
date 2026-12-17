@@ -55,7 +55,11 @@ export function RfqRequestForm({
       });
       const data = (await response.json()) as { message?: string; id?: string };
       if (!response.ok) {
-        setError(data.message ?? t('genericError'));
+        setError(
+          response.status === 409 && payload.isPreorder
+            ? t('preorderClosed')
+            : (data.message ?? t('genericError')),
+        );
         return;
       }
       router.push(`/dashboard/rfqs/${data.id}`);
