@@ -80,7 +80,8 @@ describe('My Products availability card', () => {
   it('marks the current harvest soldOut through the existing PATCH product endpoint', () => {
     expect(actions).toContain("method: 'PATCH'");
     expect(actions).toContain('`/api/products/${productId}`');
-    expect(actions).toContain("JSON.stringify({ harvestStatus: 'soldOut' })");
+    expect(actions).toContain('JSON.stringify({ harvestStatus })');
+    expect(actions).toContain("await setStatus('soldOut')");
     expect(actions).toContain(
       "t(supply ? 'markSoldOutConfirmSupply' : 'markSoldOutConfirm')",
     );

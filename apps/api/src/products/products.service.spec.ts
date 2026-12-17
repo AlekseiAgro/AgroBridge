@@ -2097,6 +2097,31 @@ describe('ProductsService', () => {
     expect(prisma.harvestWatch.findMany).not.toHaveBeenCalled();
   });
 
+  it('attaches the private availability prompt on listMine from the stored values', async () => {
+    prisma.product.findMany.mockResolvedValue([
+      productRow({ id: 'honey', category: 'honey', harvestStatus: 'growing' }),
+      productRow({
+        id: 'veg',
+        category: 'vegetables',
+        harvestStatus: 'available',
+        expectedAvailableAt: null,
+      }),
+      productRow({ id: 'draft', category: 'vegetables', harvestStatus: null }),
+    ]);
+    prisma.productView.groupBy.mockResolvedValue([]);
+    prisma.harvestWatch.groupBy.mockResolvedValue([]);
+
+    const listed = await service.listMine(farmer);
+
+    expect(listed.map((item) => [item.id, item.availabilityPrompt])).toEqual([
+      ['honey', 'growingNotUsed'],
+      ['veg', null],
+      ['draft', 'noStatus'],
+    ]);
+    // Owner payload keeps the stored status the prompt is about.
+    expect(listed[0].harvestStatus).toBe('growing');
+  });
+
   it('records a public product-detail view for a guest and skips the seller', async () => {
     const live = productRow({
       isPublished: true,
