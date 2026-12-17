@@ -1003,7 +1003,9 @@
       "complete": "Segna trattativa completata"
     },
     "delete": "Elimina",
-    "deleteConfirm": "Eliminare davvero questa richiesta? L'azione non si può annullare."
+    "deleteConfirm": "Eliminare davvero questa richiesta? L'azione non si può annullare.",
+    "preorderRequestLabel": "Richiesta di preordine",
+    "preorderRequestsOnly": "Solo richieste di preordine"
   },
   "chat": {
     "listTitle": "Messaggi",
@@ -1666,7 +1668,17 @@
     "preorderSaveCategoryFirst": "Per attivare i preordini in questa categoria, salva prima la categoria, poi attiva «Preordine».",
     "growingGuidance": "Scegli «In coltivazione» solo se stai coltivando questo prodotto in questo momento.",
     "supplyPreorderRequestSubtitle": "Indica al venditore quale volume vuoi prenotare dalle forniture future.",
-    "supplyPreorderMessagePrefix": "L’acquirente richiede un preordine su una fornitura futura."
+    "supplyPreorderMessagePrefix": "L’acquirente richiede un preordine su una fornitura futura.",
+    "futureSupplyNote": "Questo prodotto al momento non è disponibile. La tua richiesta riguarda una fornitura futura; il venditore confermerà quantità e tempi.",
+    "quoteChoiceCurrent": "Disponibilità attuale",
+    "quoteChoiceFuture": "Fornitura futura (preordine)",
+    "restockExpectedLabel": "Prevedo nuove disponibilità",
+    "expectedDateHint": "Facoltativo. Puoi aggiungerla o modificarla in seguito.",
+    "expectedDate": {
+      "produced": "Data prevista del lotto",
+      "planting": "Data prevista di disponibilità",
+      "supplies": "Data di consegna prevista"
+    }
   },
   "quality": {
     "title": "Qualità della scheda prodotto",

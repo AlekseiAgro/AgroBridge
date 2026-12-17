@@ -4,18 +4,21 @@ import { PRODUCT_UNITS } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { FormEvent, useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
+import { buildRfqRequestPayload, type QuoteRequestMode } from '@/lib/quote-request-mode';
 
 type Props = {
   productId: string;
   defaultUnit?: string | null;
-  preorder?: boolean;
+  mode: Exclude<QuoteRequestMode, 'blocked'>;
+  preorderRequestsSupported: boolean;
   supply?: boolean;
 };
 
 export function RfqRequestForm({
   productId,
   defaultUnit,
-  preorder = false,
+  mode,
+  preorderRequestsSupported,
   supply = false,
 }: Props) {
   const t = useTranslations('rfq');
@@ -24,6 +27,8 @@ export function RfqRequestForm({
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [futureSupplyChosen, setFutureSupplyChosen] = useState(false);
+  const preorder = mode === 'future' || (mode === 'choice' && futureSupplyChosen);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -31,18 +36,16 @@ export function RfqRequestForm({
     setError(null);
 
     const form = new FormData(event.currentTarget);
-    const message = String(form.get('message') ?? '').trim();
-    const payload = {
+    const payload = buildRfqRequestPayload({
       productId,
       quantity: String(form.get('quantity') ?? ''),
       unit: String(form.get('unit') ?? '') || undefined,
-      message: preorder
-        ? [
-            `[Pre-order] ${th(supply ? 'supplyPreorderMessagePrefix' : 'preorderMessagePrefix')}`,
-            message,
-          ].filter(Boolean).join('\n')
-        : message,
-    };
+      message: String(form.get('message') ?? '').trim(),
+      mode,
+      futureSupplyChosen,
+      preorderRequestsSupported,
+      legacyPreorderPrefix: th(supply ? 'supplyPreorderMessagePrefix' : 'preorderMessagePrefix'),
+    });
 
     try {
       const response = await fetch('/api/rfqs', {
@@ -67,13 +70,42 @@ export function RfqRequestForm({
   return (
     <form className="auth-form" onSubmit={onSubmit}>
       <h2 className="section-title">
-        {preorder ? th('preorderRequestTitle') : t('requestTitle')}
+        {mode === 'future' ? th('preorderRequestTitle') : t('requestTitle')}
       </h2>
       <p className="page__subtitle">
-        {preorder
+        {mode === 'future'
           ? th(supply ? 'supplyPreorderRequestSubtitle' : 'preorderRequestSubtitle')
           : t('requestSubtitle')}
       </p>
+      {mode === 'choice' ? (
+        <div className="field" role="radiogroup" aria-label={th('preorderSection')}>
+          <label className="check-row">
+            <input
+              type="radio"
+              name="supplyTiming"
+              value="current"
+              checked={!futureSupplyChosen}
+              onChange={() => setFutureSupplyChosen(false)}
+            />
+            <span>{th('quoteChoiceCurrent')}</span>
+          </label>
+          <label className="check-row">
+            <input
+              type="radio"
+              name="supplyTiming"
+              value="future"
+              checked={futureSupplyChosen}
+              onChange={() => setFutureSupplyChosen(true)}
+            />
+            <span>{th('quoteChoiceFuture')}</span>
+          </label>
+        </div>
+      ) : null}
+      {mode === 'future' ? (
+        <p className="field-hint" data-testid="future-supply-note">
+          {th('futureSupplyNote')}
+        </p>
+      ) : null}
       <label className="field">
         <span>{t('quantity')}</span>
         <input name="quantity" required minLength={1} placeholder="500" />
@@ -94,7 +126,12 @@ export function RfqRequestForm({
         <textarea name="message" rows={4} placeholder={t('messagePlaceholder')} />
       </label>
       {error ? <p className="form-error">{error}</p> : null}
-      <button className="button button--primary" type="submit" disabled={pending}>
+      <button
+        className="button button--primary"
+        type="submit"
+        disabled={pending}
+        data-preorder={preorder ? 'true' : 'false'}
+      >
         {pending ? t('pleaseWait') : t('submitRequest')}
       </button>
     </form>

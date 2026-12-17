@@ -177,8 +177,13 @@ function publicOfferPrice(product: ProductJsonLdSource): { price: number; priceC
   return { price, priceCurrency };
 }
 
-/** Harvest status only. Stock quantity is not availability. */
+/** Harvest status and pre-order only. Stock quantity is not availability. */
 function offerAvailability(product: ProductJsonLdSource): string | null {
+  const orderableNow =
+    product.harvestStatus === 'available' || product.harvestStatus === 'limited';
+  if (product.preorderEnabled === true && !orderableNow) {
+    return 'https://schema.org/PreOrder';
+  }
   switch (product.harvestStatus) {
     case 'available':
       return 'https://schema.org/InStock';
@@ -186,8 +191,6 @@ function offerAvailability(product: ProductJsonLdSource): string | null {
       return 'https://schema.org/LimitedAvailability';
     case 'soldOut':
       return 'https://schema.org/SoldOut';
-    case 'growing':
-      return product.preorderEnabled === true ? 'https://schema.org/PreOrder' : null;
     default:
       return null;
   }

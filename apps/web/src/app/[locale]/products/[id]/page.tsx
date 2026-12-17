@@ -47,6 +47,7 @@ import { catalogDisplayDescription, catalogDisplayTitle } from '@/lib/catalog-di
 import { renderedProductTranslationDiffers } from '@/lib/product-translation';
 import { formatRegionLabel } from '@/lib/region';
 import { verifyEmailRedirectHref } from '@/lib/protected-next-path';
+import { apiSupportsPreorderRequests, quoteRequestMode } from '@/lib/quote-request-mode';
 import { buildBreadcrumbJsonLd, buildProductPageJsonLd } from '@/lib/seo-jsonld';
 import { productPageMetadata } from '@/lib/seo-public-metadata';
 import { getCurrentUser } from '@/lib/session';
@@ -127,11 +128,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const supply = !hasHarvestPlanning(product.category);
   const seasonality = categorySeasonality(product.category);
   const editPath = ownerProductEditPath(Boolean(product.isOwner), product.id);
-  const showPreorder =
-    product.preorderEnabled &&
-    (product.harvestStatus === 'growing' ||
-      product.harvestStatus === 'limited' ||
-      product.harvestStatus === null);
+  const requestMode = quoteRequestMode(product);
 
   return (
     <div className="page">
@@ -271,7 +268,7 @@ export default async function ProductDetailPage({ params }: Props) {
                     reviewsHref={`/users/${product.owner.id}/reviews`}
                   />
                 </div>
-                {soldOut ? (
+                {requestMode === 'blocked' ? (
                   needsEmailVerification ? (
                     <Link href={verifyWatchHref} className="button button--ghost">
                       {tVerify('confirm')}
@@ -745,12 +742,13 @@ export default async function ProductDetailPage({ params }: Props) {
           />
         </section>
 
-        {soldOut ? null : canRequest ? (
+        {requestMode === 'blocked' ? null : canRequest ? (
           <div id="request-quote" className="product-request-anchor" style={{ marginTop: '1.75rem' }}>
             <RfqRequestForm
               productId={product.id}
               defaultUnit={product.unit}
-              preorder={showPreorder}
+              mode={requestMode}
+              preorderRequestsSupported={apiSupportsPreorderRequests(product)}
               supply={supply}
             />
           </div>

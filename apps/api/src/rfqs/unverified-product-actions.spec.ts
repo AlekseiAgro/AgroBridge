@@ -82,7 +82,7 @@ describe('unverified buyers on a public product', () => {
     expect(watch).toContain("t('ownerWatchHint')");
     expect(page).toContain('{!product.isOwner ? (');
     expect(page).toContain('isOwner={Boolean(product.isOwner)}');
-    expect(page).toContain('{soldOut ? null : canRequest ? (');
+    expect(page).toContain("{requestMode === 'blocked' ? null : canRequest ? (");
     expect(page).toContain('<RfqRequestForm');
     expect(page).toContain('href="#request-quote"');
     expect(page).toContain('href="#harvest-alerts"');

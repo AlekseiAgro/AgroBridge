@@ -46,6 +46,11 @@ export default async function FarmerInboxDetailPage({ params }: Props) {
         <Link href="/dashboard/inbox">{t('inboxTitle')}</Link>
       </p>
       <h1>{formatProductTitle(rfq.product.title, locale)}</h1>
+      {rfq.isPreorder ? (
+        <p className="harvest-badges">
+          <span className="harvest-badge harvest-badge--preorder">{t('preorderRequestLabel')}</span>
+        </p>
+      ) : null}
       <p className="page__subtitle">
         {t(`statuses.${rfq.status}`)} ·{' '}
         <Link href={`/users/${rfq.buyer.id}`} className="profile-link">

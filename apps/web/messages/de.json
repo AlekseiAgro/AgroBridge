@@ -1003,7 +1003,9 @@
       "complete": "Deal als abgeschlossen markieren"
     },
     "delete": "Löschen",
-    "deleteConfirm": "Diese Anfrage wirklich löschen? Das kann nicht rückgängig gemacht werden."
+    "deleteConfirm": "Diese Anfrage wirklich löschen? Das kann nicht rückgängig gemacht werden.",
+    "preorderRequestLabel": "Vorbestellungsanfrage",
+    "preorderRequestsOnly": "Nur Vorbestellungsanfragen"
   },
   "chat": {
     "listTitle": "Nachrichten",
@@ -1666,7 +1668,17 @@
     "preorderSaveCategoryFirst": "Um Vorbestellungen für diese Kategorie zu aktivieren, speichern Sie zuerst die Kategorie und aktivieren Sie dann „Vorbestellung“.",
     "growingGuidance": "Wählen Sie „Im Anbau“ nur, wenn Sie diese Kultur derzeit anbauen.",
     "supplyPreorderRequestSubtitle": "Teilen Sie dem Verkäufer mit, welche Menge Sie aus künftigen Lieferungen reservieren möchten.",
-    "supplyPreorderMessagePrefix": "Der Käufer fragt eine Vorbestellung für eine künftige Lieferung an."
+    "supplyPreorderMessagePrefix": "Der Käufer fragt eine Vorbestellung für eine künftige Lieferung an.",
+    "futureSupplyNote": "Dieses Produkt ist derzeit nicht verfügbar. Ihre Anfrage bezieht sich auf eine künftige Lieferung; der Verkäufer bestätigt Menge und Termin.",
+    "quoteChoiceCurrent": "Aktueller Bestand",
+    "quoteChoiceFuture": "Künftige Lieferung (Vorbestellung)",
+    "restockExpectedLabel": "Ich erwarte neuen Bestand",
+    "expectedDateHint": "Optional. Sie können es später ergänzen oder ändern.",
+    "expectedDate": {
+      "produced": "Voraussichtliches Chargendatum",
+      "planting": "Voraussichtlich bereit ab",
+      "supplies": "Voraussichtliches Lieferdatum"
+    }
   },
   "quality": {
     "title": "Produktkarten-Qualität",

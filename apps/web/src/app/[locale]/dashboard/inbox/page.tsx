@@ -1,14 +1,14 @@
 import type { RfqSummary } from '@agrobridge/shared';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { RfqList } from '@/components/RfqList';
-import { redirect } from '@/i18n/navigation';
+import { Link, redirect } from '@/i18n/navigation';
 import { apiRequestAuthed } from '@/lib/server-api';
 import { getCurrentUser } from '@/lib/session';
 import { filterRfqsForCabinet } from '@/lib/rfq-cabinet-filters';
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ status?: string; needsRating?: string }>;
+  searchParams: Promise<{ status?: string; needsRating?: string; preorder?: string }>;
 };
 
 export default async function FarmerInboxPage({ params, searchParams }: Props) {
@@ -35,6 +35,15 @@ export default async function FarmerInboxPage({ params, searchParams }: Props) {
     <main className="cabinet-page">
         <h1>{t('inboxTitle')}</h1>
         <p className="page__subtitle">{t('inboxSubtitle')}</p>
+        <p>
+          <Link
+            href={query.preorder === '1' ? '/dashboard/inbox' : '/dashboard/inbox?preorder=1'}
+            className={`button ${query.preorder === '1' ? 'button--primary' : 'button--ghost'}`}
+            aria-current={query.preorder === '1' ? 'page' : undefined}
+          >
+            {t('preorderRequestsOnly')}
+          </Link>
+        </p>
         {loadError ? (
           <p className="form-error">{loadError}</p>
         ) : (
