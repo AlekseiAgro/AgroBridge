@@ -64,6 +64,19 @@ export function preorderLabelKey(category: string | null | undefined): PreorderL
   return profile === 'legacy' ? 'preorderLabel.generic' : `preorderLabel.${profile}`;
 }
 
+export type RestockLabelKey =
+  | 'restockLabel.crop'
+  | 'restockLabel.produced'
+  | 'restockLabel.planting'
+  | 'restockLabel.supplies';
+
+/** Message key (in the `harvest` namespace) for the "Seller expects…" line. */
+export function restockLabelKey(category: string | null | undefined): RestockLabelKey {
+  if (hasNoCategory(category)) return 'restockLabel.supplies';
+  const profile = availabilityProfileOf(category);
+  return profile === 'legacy' ? 'restockLabel.supplies' : `restockLabel.${profile}`;
+}
+
 export type HarvestPlanFields<TDate = string | Date | null> = {
   seasonMonths: readonly number[];
   harvestStartAt: TDate;
@@ -365,6 +378,9 @@ export type HarvestWatchItem = {
   notifiedAt: string | null;
   /** A terminal watch on a listing that is eligible again can be re-armed. */
   canRewatch: boolean;
+  restockExpected: boolean;
+  /** Only while it is in the future. */
+  expectedAvailableAt: string | null;
   imageUrl: string | null;
   owner: {
     id: string;

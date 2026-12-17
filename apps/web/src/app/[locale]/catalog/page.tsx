@@ -170,6 +170,8 @@ export default async function CatalogPage({ params, searchParams }: Props) {
                     status={product.harvestStatus}
                     preorderEnabled={product.preorderEnabled}
                     category={product.category}
+                    restockExpected={product.restockExpected}
+                    expectedAvailableAt={product.expectedAvailableAt}
                   />
                   <p
                     className={`product-list__price${listedPrice ? '' : ' product-list__price--request'}`}

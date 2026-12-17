@@ -70,6 +70,8 @@ export async function ProductModerationPreview({ product, locale }: Props) {
               status={product.harvestStatus}
               preorderEnabled={product.preorderEnabled}
               category={product.category}
+              restockExpected={product.restockExpected}
+              expectedAvailableAt={product.expectedAvailableAt}
             />
           </h2>
           <p className="page__subtitle">

@@ -1630,7 +1630,7 @@
     "status": {
       "growing": "Growing",
       "available": "Available",
-      "limited": "Limited",
+      "limited": "Limited stock",
       "soldOut": "Sold out"
     },
     "months": {
@@ -1696,7 +1696,14 @@
     "watchNotifiedOn": "Notified on {date}",
     "watchDeliveryFailed": "We couldn’t email you about this listing. Check your notifications.",
     "watchAgain": "Notify me again",
-    "watchNotNeeded": "This listing can already be ordered, so an alert is not needed."
+    "watchNotNeeded": "This listing can already be ordered, so an alert is not needed.",
+    "expectedFrom": "Expected from {date}",
+    "restockLabel": {
+      "crop": "Seller expects a new harvest",
+      "produced": "Seller expects a new batch",
+      "planting": "Seller expects new stock",
+      "supplies": "Seller expects to restock"
+    }
   },
   "quality": {
     "title": "Product card quality",

@@ -40,6 +40,8 @@ import {
   isSupplyCategory,
   nextSupplyPreorderConfirmation,
   PRODUCT_CATEGORIES,
+  expectedDateApplies,
+  publicExpectedAvailableAt,
   publicHarvestStatus,
   type HarvestPlanFields,
   type ListingFields,
@@ -375,6 +377,8 @@ export class ProductsService {
               category: true,
               harvestStatus: true,
               preorderEnabled: true,
+              restockExpected: true,
+              expectedAvailableAt: true,
               supplyPreorderConfirmedCategory: true,
               ownerUserId: true,
               owner: { select: productOwnerSelect },
@@ -407,6 +411,10 @@ export class ProductsService {
         category: watch.product.category,
         harvestStatus: publicHarvestStatus(watch.product.category, watch.product.harvestStatus),
         preorderEnabled: effectivePreorderEnabled(watch.product),
+        restockExpected: watch.product.restockExpected,
+        expectedAvailableAt: expectedDateApplies(watch.product.category)
+          ? publicExpectedAvailableAt(watch.product.expectedAvailableAt)
+          : null,
         createdAt: watch.createdAt.toISOString(),
         deliveryStatus: watch.deliveryStatus,
         notifiedAt:

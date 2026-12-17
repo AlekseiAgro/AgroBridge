@@ -12,6 +12,21 @@
   --surface: rgba(255, 255, 255, 0.86);
   --surface-strong: rgba(255, 255, 255, 0.94);
   --line: rgba(31, 74, 40, 0.16);
+  --status-available-fg: #1d5c2a;
+  --status-available-bg: #e2f0e3;
+  --status-available-border: #9ccaa3;
+  --status-limited-fg: #774700;
+  --status-limited-bg: #fcefd2;
+  --status-limited-border: #e3bd6f;
+  --status-growing-fg: #5a4f00;
+  --status-growing-bg: #f7efbf;
+  --status-growing-border: #d6c560;
+  --status-soldout-fg: #9a2a2a;
+  --status-soldout-bg: #fbe5e5;
+  --status-soldout-border: #e8b0b0;
+  --preorder-fg: #2f4a66;
+  --preorder-bg: #ffffff;
+  --preorder-border: #7b95af;
   --font-sans: var(--font-agro-sans), var(--font-agro-georgian);
   --font-display: var(--font-agro-display), var(--font-agro-georgian);
 }
@@ -6050,32 +6065,62 @@ body {
   white-space: nowrap;
 }
 
+.harvest-badge__icon {
+  flex: none;
+  margin-right: 0.3rem;
+}
+
+.harvest-restock .harvest-badge__icon {
+  margin-top: 0.2em;
+}
+
 .harvest-badge--growing {
-  border-color: rgba(111, 155, 76, 0.35);
-  background: rgba(111, 155, 76, 0.14);
+  border-color: var(--status-growing-border);
+  background: var(--status-growing-bg);
+  color: var(--status-growing-fg);
 }
 
 .harvest-badge--available {
-  border-color: rgba(47, 107, 58, 0.35);
-  background: rgba(47, 107, 58, 0.12);
+  border-color: var(--status-available-border);
+  background: var(--status-available-bg);
+  color: var(--status-available-fg);
 }
 
 .harvest-badge--limited {
-  border-color: rgba(196, 163, 90, 0.45);
-  background: rgba(196, 163, 90, 0.18);
+  border-color: var(--status-limited-border);
+  background: var(--status-limited-bg);
+  color: var(--status-limited-fg);
 }
 
 .harvest-badge--soldOut {
-  border-color: rgba(139, 107, 74, 0.35);
-  background: rgba(139, 107, 74, 0.12);
-  color: var(--muted);
+  border-color: var(--status-soldout-border);
+  background: var(--status-soldout-bg);
+  color: var(--status-soldout-fg);
 }
 
 .harvest-badge--preorder {
-  border-color: rgba(47, 107, 58, 0.28);
-  background: rgba(47, 107, 58, 0.08);
+  border-color: var(--preorder-border);
+  background: var(--preorder-bg);
+  color: var(--preorder-fg);
   white-space: normal;
   max-width: 100%;
+}
+
+.harvest-badges__line {
+  display: flex;
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.harvest-badge__text {
+  min-width: 0;
+}
+
+.harvest-restock {
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .harvest-plan,

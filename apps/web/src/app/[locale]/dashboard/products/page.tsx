@@ -155,6 +155,8 @@ export default async function DashboardProductsPage({ params, searchParams }: Pr
                             status={product.harvestStatus}
                             preorderEnabled={product.preorderEnabled}
                             category={product.category}
+                            restockExpected={product.restockExpected}
+                            expectedAvailableAt={product.expectedAvailableAt}
                           />
                           {stock ? <p className="product-list__stock">{stock}</p> : null}
                           {listedPrice ? (
