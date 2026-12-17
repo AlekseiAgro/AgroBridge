@@ -556,17 +556,46 @@ model ProductView {
 }
 
 /// Buyer opt-in alerts when a product becomes available or opens pre-orders.
+enum WatchDeliveryStatus {
+  armed
+  pending
+  sending
+  sent
+  failed
+  skipped
+}
+
+enum WatchEventType {
+  available
+  preorder
+}
+
 model HarvestWatch {
-  id        String   @id @default(cuid())
-  userId    String
-  productId String
-  createdAt DateTime @default(now())
+  id                String              @id @default(cuid())
+  userId            String
+  productId         String
+  createdAt         DateTime            @default(now())
+  deliveryStatus    WatchDeliveryStatus @default(armed)
+  armedAt           DateTime            @default(now())
+  eventType         WatchEventType?
+  eventAt           DateTime?
+  nextAttemptAt     DateTime?
+  attempts          Int                 @default(0)
+  manualRetryUsed   Boolean             @default(false)
+  lastAttemptAt     DateTime?
+  lastErrorClass    String?
+  providerMessageId String?
+  /// Rendered email, so every retry sends an identical request.
+  payload           Json?
+  sentAt            DateTime?
+  failedAt          DateTime?
 
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@unique([userId, productId])
   @@index([productId, createdAt])
+  @@index([deliveryStatus, nextAttemptAt])
   @@map("harvest_watches")
 }
 

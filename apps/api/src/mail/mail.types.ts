@@ -41,7 +41,10 @@ export type EmailTemplateKey =
   | 'accountDeletionCode'
   | 'emailChangeCode'
   | 'passwordReset'
-  | 'harvestAvailable'
-  | 'supplyAvailable'
   | 'harvestPreorderOpen'
+  | 'watchAvailable'
+  | 'watchPreorderCrop'
+  | 'watchPreorderProduced'
+  | 'watchReservationPlanting'
+  | 'watchPreorderSupplies'
   | 'chatMessage';

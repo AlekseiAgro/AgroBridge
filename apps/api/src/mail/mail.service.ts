@@ -18,6 +18,8 @@ import {
   isTransientResendError,
   sendResendHttp,
 } from './resend-http';
+import type { MailAttemptResult } from '../products/harvest-watch-delivery.policy';
+import { classifyResendAttemptError, classifySmtpAttemptError } from './mail-attempt';
 import type { MailMessage } from './mail.types';
 
 @Injectable()
@@ -61,6 +63,60 @@ export class MailService implements OnModuleInit {
     }
 
     await this.sendSmtp(message);
+  }
+
+  get driver(): MailSettings['driver'] {
+    return this.settings.driver;
+  }
+
+  /**
+   * Exactly one provider request, no inner retry, nothing about the recipient
+   * in the logs. The caller owns retry scheduling.
+   */
+  async sendSingleAttempt(
+    message: MailMessage,
+    opts: { idempotencyKey: string },
+  ): Promise<MailAttemptResult> {
+    if (this.settings.driver === 'console') {
+      this.logConsole(message, { hideRecipient: true });
+      return { kind: 'sent', providerMessageId: null, deduplicated: false };
+    }
+
+    if (this.settings.driver === 'resend') {
+      try {
+        const { id } = await sendResendHttp({
+          apiKey: this.settings.apiKey,
+          from: this.settings.from,
+          message,
+          fetchImpl: this.fetchImpl,
+          idempotencyKey: opts.idempotencyKey,
+        });
+        return { kind: 'sent', providerMessageId: id, deduplicated: false };
+      } catch (error) {
+        return classifyResendAttemptError(error);
+      }
+    }
+
+    const transporter = this.transporter;
+    if (!transporter) {
+      return { kind: 'temporary', errorClass: 'credentials', providerStatus: 'none' };
+    }
+    try {
+      const info = (await transporter.sendMail({
+        from: this.settings.from,
+        to: message.to,
+        subject: message.subject,
+        text: message.text,
+        textEncoding: 'quoted-printable',
+      })) as { messageId?: unknown };
+      return {
+        kind: 'sent',
+        providerMessageId: typeof info?.messageId === 'string' ? info.messageId : null,
+        deduplicated: false,
+      };
+    } catch (error) {
+      return classifySmtpAttemptError(error);
+    }
   }
 
   private async sendResend(message: MailMessage): Promise<void> {
@@ -135,8 +191,9 @@ export class MailService implements OnModuleInit {
     throw new Error('Email delivery failed');
   }
 
-  private logConsole(message: MailMessage): void {
-    const header = `[console-mail] to=${message.to} subject=${JSON.stringify(message.subject)}${
+  private logConsole(message: MailMessage, opts: { hideRecipient?: boolean } = {}): void {
+    const to = opts.hideRecipient ? '' : ` to=${message.to}`;
+    const header = `[console-mail]${to} subject=${JSON.stringify(message.subject)}${
       message.replyTo ? ` replyTo=${message.replyTo}` : ''
     }`;
     // Bodies carry verification codes. Printing them is a development convenience only;

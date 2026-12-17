@@ -71,7 +71,7 @@ describe('sold-out product blocks new RFQs', () => {
     );
     expect(watchProduct).toContain('You cannot watch your own product');
     expect(watchProduct).not.toContain('soldOut');
-    expect(products).toContain('notifyHarvestAvailable');
+    expect(products).toContain('recordListingChange');
   });
 });
 

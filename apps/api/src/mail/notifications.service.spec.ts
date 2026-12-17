@@ -1143,38 +1143,64 @@ describe('NotificationsService', () => {
     });
   });
 
-  describe('availability alerts for supplies and equipment', () => {
+  describe('Notify Me event copy', () => {
     const HARVEST_WORDS = /harvest|урожа|მოსავ|ernte|récolte|cosecha|raccolt/i;
     const LOCALES = ['en', 'ru', 'ka', 'de', 'fr', 'es', 'it'] as const;
+    const base = {
+      productId: 'p1',
+      farmName: 'Kakheti Farm',
+      harvestStatus: 'available',
+    };
 
-    it.each(LOCALES)('%s uses availability wording for a supply listing', async (locale) => {
-      await service.notifyHarvestAvailable({
-        user: { id: 'buyer1', email: 'buyer@example.com', locale, displayName: 'Buyer' },
-        productId: 'p1',
+    it.each(LOCALES)('%s uses availability wording for a supply listing', (locale) => {
+      const rendered = service.renderHarvestWatchEvent({
+        ...base,
+        user: { email: 'buyer@example.com', locale, displayName: 'Buyer' },
         productTitle: 'Tractor',
-        farmName: 'Kakheti Farm',
-        harvestStatus: 'available',
         category: 'agriculturalMachinery',
+        eventType: 'available',
       });
-
-      const email = mail.send.mock.calls[0][0] as { subject: string; text: string };
-      const notification = userNotification.create.mock.calls[0][0].data as { body: string };
-      expect(email.subject).toContain('Tractor');
-      expect(email.subject).not.toMatch(HARVEST_WORDS);
-      expect(email.text).not.toMatch(HARVEST_WORDS);
-      expect(notification.body).not.toMatch(HARVEST_WORDS);
+      expect(rendered.email.subject).toContain('Tractor');
+      expect(rendered.email.subject).not.toMatch(HARVEST_WORDS);
+      expect(rendered.email.text).not.toMatch(HARVEST_WORDS);
+      expect(rendered.inApp.body).not.toMatch(HARVEST_WORDS);
+      expect(rendered.inApp.type).toBe('harvestAvailable');
     });
 
-    it('keeps harvest wording for produce', async () => {
-      await service.notifyHarvestAvailable({
-        user: { id: 'buyer1', email: 'buyer@example.com', locale: 'en', displayName: 'Buyer' },
-        productId: 'p1',
+    it('keeps harvest wording in the in-app note for crops and never sends anything', () => {
+      const rendered = service.renderHarvestWatchEvent({
+        ...base,
+        user: { email: 'buyer@example.com', locale: 'en', displayName: 'Buyer' },
         productTitle: 'Tomatoes',
-        farmName: 'Kakheti Farm',
-        harvestStatus: 'available',
         category: 'vegetables',
+        eventType: 'available',
       });
-      expect(mail.send.mock.calls[0][0].subject).toBe('Harvest update: Tomatoes is available');
+      expect(rendered.email).toEqual(
+        expect.objectContaining({ to: 'buyer@example.com', subject: 'Tomatoes is available now' }),
+      );
+      expect(rendered.inApp.body).toBe('Kakheti Farm: harvest is now available.');
+      expect(mail.send).not.toHaveBeenCalled();
+      expect(userNotification.create).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['vegetables', 'Pre-orders open for the next harvest: Lot'],
+      ['honey', 'Pre-orders open for the next batch: Lot'],
+      ['seeds', 'Reservations open for the next planting season: Lot'],
+      ['fertilizers', 'Pre-orders open for the next delivery: Lot'],
+      ['wine', 'Pre-orders open: Lot'],
+      ['other', 'Pre-orders open: Lot'],
+      [null, 'Pre-orders open: Lot'],
+    ])('pre-order subject for %s', (category, subject) => {
+      const rendered = service.renderHarvestWatchEvent({
+        ...base,
+        user: { email: 'buyer@example.com', locale: 'en', displayName: 'Buyer' },
+        productTitle: 'Lot',
+        category,
+        eventType: 'preorder',
+      });
+      expect(rendered.email.subject).toBe(subject);
+      expect(rendered.inApp.type).toBe('harvestPreorderOpen');
     });
   });
 });
