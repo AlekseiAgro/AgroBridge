@@ -169,6 +169,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
                   <HarvestStatusBadge
                     status={product.harvestStatus}
                     preorderEnabled={product.preorderEnabled}
+                    category={product.category}
                   />
                   <p
                     className={`product-list__price${listedPrice ? '' : ' product-list__price--request'}`}

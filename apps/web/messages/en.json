@@ -1579,7 +1579,7 @@
   "harvest": {
     "title": "Harvest plan",
     "formTitle": "Harvest planning",
-    "formSubtitle": "Help buyers plan around seasonality, expected volume, and pre-orders.",
+    "formSubtitle": "Help buyers plan around seasonality and expected volume.",
     "plantingTitle": "Planting season",
     "plantingSeason": "Planting months",
     "plantingFormSubtitle": "Show buyers in which months this planting material is suitable for sowing or planting.",
@@ -1597,8 +1597,6 @@
     "allAvailability": "Any availability",
     "preorder": "Pre-order",
     "preorderYes": "Pre-orders accepted",
-    "preorderBadge": "Pre-order",
-    "preorderEnable": "Accept pre-orders before harvest",
     "filterInSeason": "In season now",
     "filterInPlantingSeason": "In planting season now",
     "filterPreorder": "Pre-order available",
@@ -1653,7 +1651,22 @@
     "availabilityLabel": "Availability",
     "statusRequiredHint": "Required to publish. Choose what you can offer right now.",
     "statusMissingPrompt": "This listing is published without a harvest status. It stays live — please add a status so buyers know what is available.",
-    "availabilityMissingPrompt": "This listing is published without availability. It stays live — please add availability so buyers know what you can supply."
+    "availabilityMissingPrompt": "This listing is published without availability. It stays live — please add availability so buyers know what you can supply.",
+    "preorderLabel": {
+      "generic": "Pre-order available",
+      "crop": "Pre-order for next harvest",
+      "produced": "Pre-order next production batch",
+      "wine": "Pre-order next release",
+      "planting": "Reserve for next planting season",
+      "supplies": "Pre-order next delivery"
+    },
+    "preorderSection": "Pre-order",
+    "preorderAccept": "Accept pre-orders",
+    "preorderHint": "Buyers can send requests for future supply, whatever the current availability.",
+    "preorderSaveCategoryFirst": "To enable pre-orders for this category, save the category first, then turn on Pre-order.",
+    "growingGuidance": "Choose Growing only if you are currently cultivating this crop.",
+    "supplyPreorderRequestSubtitle": "Tell the seller what volume you want to reserve from future supply.",
+    "supplyPreorderMessagePrefix": "Buyer is requesting a pre-order for future supply."
   },
   "quality": {
     "title": "Product card quality",

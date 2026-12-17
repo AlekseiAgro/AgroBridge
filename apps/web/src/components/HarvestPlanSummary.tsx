@@ -9,6 +9,7 @@ type Props = {
   forecastQuantity: number | null;
   harvestStatus: HarvestStatus | null;
   preorderEnabled: boolean;
+  category?: string | null;
   unitLabel?: string | null;
   seasonality: CategorySeasonality;
 };
@@ -31,6 +32,7 @@ export async function HarvestPlanSummary({
   forecastQuantity,
   harvestStatus,
   preorderEnabled,
+  category = null,
   unitLabel,
   seasonality,
   locale,
@@ -76,7 +78,11 @@ export async function HarvestPlanSummary({
     <section className="harvest-plan">
       <div className="harvest-plan__header">
         <h2 className="section-title">{t('title')}</h2>
-        <HarvestStatusBadge status={harvestStatus} preorderEnabled={preorderEnabled} />
+        <HarvestStatusBadge
+          status={harvestStatus}
+          preorderEnabled={preorderEnabled}
+          category={category}
+        />
       </div>
       <dl className="account-details">
         {seasonMonths.length > 0 ? (

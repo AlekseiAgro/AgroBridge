@@ -1579,7 +1579,7 @@
   "harvest": {
     "title": "Plan de récolte",
     "formTitle": "Planification de la récolte",
-    "formSubtitle": "Aidez les acheteurs avec la saisonnalité, le volume prévu et les précommandes.",
+    "formSubtitle": "Aidez les acheteurs avec la saisonnalité et le volume prévu.",
     "plantingTitle": "Période de plantation",
     "plantingSeason": "Mois de plantation",
     "plantingFormSubtitle": "Indiquez aux acheteurs les mois où ce matériel de plantation convient au semis ou à la plantation.",
@@ -1597,8 +1597,6 @@
     "allAvailability": "Toute disponibilité",
     "preorder": "Précommande",
     "preorderYes": "Précommandes acceptées",
-    "preorderBadge": "Précommande",
-    "preorderEnable": "Accepter les précommandes avant la récolte",
     "filterInSeason": "En saison maintenant",
     "filterInPlantingSeason": "En période de plantation",
     "filterPreorder": "Précommande disponible",
@@ -1653,7 +1651,22 @@
     "availabilityLabel": "Disponibilité",
     "statusRequiredHint": "Obligatoire pour publier. Indiquez ce que vous pouvez proposer maintenant.",
     "statusMissingPrompt": "Cette annonce est publiée sans statut de récolte. Elle reste en ligne — ajoutez un statut pour que les acheteurs sachent ce qui est disponible.",
-    "availabilityMissingPrompt": "Cette annonce est publiée sans indication de disponibilité. Elle reste en ligne — indiquez la disponibilité pour que les acheteurs sachent ce que vous pouvez fournir."
+    "availabilityMissingPrompt": "Cette annonce est publiée sans indication de disponibilité. Elle reste en ligne — indiquez la disponibilité pour que les acheteurs sachent ce que vous pouvez fournir.",
+    "preorderLabel": {
+      "generic": "Précommande possible",
+      "crop": "Précommande pour la prochaine récolte",
+      "produced": "Précommande pour le prochain lot",
+      "wine": "Précommande pour la prochaine cuvée",
+      "planting": "Réservation pour la prochaine saison de plantation",
+      "supplies": "Précommande pour la prochaine livraison"
+    },
+    "preorderSection": "Précommande",
+    "preorderAccept": "Accepter les précommandes",
+    "preorderHint": "Les acheteurs peuvent envoyer des demandes pour un approvisionnement futur, quelle que soit la disponibilité actuelle.",
+    "preorderSaveCategoryFirst": "Pour activer les précommandes dans cette catégorie, enregistrez d’abord la catégorie, puis activez « Précommande ».",
+    "growingGuidance": "Choisissez « En culture » uniquement si vous cultivez actuellement ce produit.",
+    "supplyPreorderRequestSubtitle": "Indiquez au vendeur le volume que vous souhaitez réserver sur un approvisionnement futur.",
+    "supplyPreorderMessagePrefix": "L’acheteur demande une précommande sur un approvisionnement futur."
   },
   "quality": {
     "title": "Qualité de la fiche produit",

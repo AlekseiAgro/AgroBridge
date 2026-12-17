@@ -4,7 +4,6 @@ import {
   GEORGIA_REGIONS,
   categorySeasonality,
   harvestStatusesForCategory,
-  isSupplyCategory,
 } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { CategoryOptions } from '@/components/CategoryOptions';
@@ -71,8 +70,8 @@ export function CatalogFilters({
     setInSeason(initialInSeason);
   }
 
-  const supply = isSupplyCategory(category);
   const seasonality = categorySeasonality(category);
+  const supply = seasonality !== 'harvest';
   const statusOptions = harvestStatusesForCategory(category);
   const statusValue = statusOptions.some((status) => status === harvestStatus) ? harvestStatus : '';
 
@@ -84,7 +83,7 @@ export function CatalogFilters({
     if (category.trim()) params.set('category', category.trim());
     if (region.trim()) params.set('region', region.trim());
     if (statusValue) params.set('harvestStatus', statusValue);
-    if (preorder && seasonality === 'harvest') params.set('preorder', 'true');
+    if (preorder) params.set('preorder', 'true');
     if (inSeason && seasonality !== 'none') params.set('inSeason', 'true');
     const query = params.toString();
     router.push(query ? `/catalog?${query}` : '/catalog');
@@ -160,16 +159,14 @@ export function CatalogFilters({
           </span>
         </label>
       ) : null}
-      {seasonality === 'harvest' ? (
-        <label className="check-row">
-          <input
-            type="checkbox"
-            checked={preorder}
-            onChange={(e) => setPreorder(e.target.checked)}
-          />
-          <span>{th('filterPreorder')}</span>
-        </label>
-      ) : null}
+      <label className="check-row">
+        <input
+          type="checkbox"
+          checked={preorder}
+          onChange={(e) => setPreorder(e.target.checked)}
+        />
+        <span>{th('filterPreorder')}</span>
+      </label>
       <button className="button button--primary" type="submit">
         {t('applyFilters')}
       </button>

@@ -44,7 +44,7 @@ describe('My Products card metrics', () => {
     expect(page).toContain("t('subscriberCount', { count: product.watchCount ?? 0 })");
     expect(page).toContain("'cardMetricsLabel'");
     expect(page).toContain("'cardMetricsLabelSupply'");
-    expect(page).toContain('isSupplyCategory(product.category)');
+    expect(page).toContain('!hasHarvestPlanning(product.category)');
     expect(page).toContain('product.viewCount');
     expect(page).toContain('product.watchCount');
     expect(page.indexOf('product-list__metrics')).toBeGreaterThan(

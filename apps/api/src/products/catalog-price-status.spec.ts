@@ -2,7 +2,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import {
   formatListedPrice,
-  harvestPreorderMessageKey,
+  preorderLabelKey,
 } from '@agrobridge/shared';
 
 const WEB = join(__dirname, '../../../web');
@@ -100,12 +100,14 @@ describe('catalog listed price', () => {
 });
 
 describe('Available / Pre-order presentation', () => {
-  it('keeps harvest status and pre-order as independent capabilities', () => {
-    expect(harvestPreorderMessageKey('available')).toBe('filterPreorder');
-    expect(harvestPreorderMessageKey('growing')).toBe('preorderBadge');
-    expect(harvestPreorderMessageKey('limited')).toBe('preorderBadge');
-    expect(harvestPreorderMessageKey('soldOut')).toBe('preorderBadge');
-    expect(harvestPreorderMessageKey(null)).toBe('preorderBadge');
+  it('labels pre-order by availability profile, independent of harvest status', () => {
+    expect(preorderLabelKey('fruits')).toBe('preorderLabel.crop');
+    expect(preorderLabelKey('honey')).toBe('preorderLabel.produced');
+    expect(preorderLabelKey('wine')).toBe('preorderLabel.wine');
+    expect(preorderLabelKey('seeds')).toBe('preorderLabel.planting');
+    expect(preorderLabelKey('packaging')).toBe('preorderLabel.supplies');
+    expect(preorderLabelKey('other')).toBe('preorderLabel.generic');
+    expect(preorderLabelKey(null)).toBe('preorderLabel.generic');
   });
 
   it('does not change harvest status copy', () => {
@@ -115,9 +117,9 @@ describe('Available / Pre-order presentation', () => {
     expect(read(messages('en'), 'harvest.status.soldOut')).toBe('Sold out');
   });
 
-  it('wires the badge to the additive pre-order label when stock is available', () => {
+  it('wires the badge to the profile pre-order label', () => {
     const badge = source('components/HarvestStatusBadge.tsx');
-    expect(badge).toContain('harvestPreorderMessageKey');
+    expect(badge).toContain('preorderLabelKey(category)');
     expect(badge).toContain('preorderEnabled');
   });
 });
@@ -131,7 +133,9 @@ describe('catalog price and harvest chrome locales', () => {
   it.each(LOCALES)('%s has catalog price-on-request and harvest pre-order keys', (locale) => {
     expect(read(messages(locale), 'catalog.priceOnRequest').trim().length).toBeGreaterThan(0);
     expect(read(messages(locale), 'harvest.filterPreorder').trim().length).toBeGreaterThan(0);
-    expect(read(messages(locale), 'harvest.preorderBadge').trim().length).toBeGreaterThan(0);
+    for (const profile of ['generic', 'crop', 'produced', 'wine', 'planting', 'supplies']) {
+      expect(read(messages(locale), `harvest.preorderLabel.${profile}`).trim().length).toBeGreaterThan(0);
+    }
     expect(read(messages(locale), 'harvest.status.available').trim().length).toBeGreaterThan(0);
   });
 

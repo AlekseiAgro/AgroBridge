@@ -1,17 +1,19 @@
 'use client';
 
-import { harvestPreorderMessageKey, type HarvestStatus } from '@agrobridge/shared';
+import { preorderLabelKey, type HarvestStatus } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 
 type Props = {
   status: HarvestStatus | null | undefined;
   preorderEnabled?: boolean;
+  category?: string | null;
   className?: string;
 };
 
 export function HarvestStatusBadge({
   status,
   preorderEnabled = false,
+  category = null,
   className = '',
 }: Props) {
   const t = useTranslations('harvest');
@@ -24,7 +26,7 @@ export function HarvestStatusBadge({
       ) : null}
       {preorderEnabled ? (
         <span className="harvest-badge harvest-badge--preorder">
-          {t(harvestPreorderMessageKey(status))}
+          {t(preorderLabelKey(category))}
         </span>
       ) : null}
     </span>

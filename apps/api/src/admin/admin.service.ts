@@ -21,6 +21,7 @@ import type {
 } from '@agrobridge/shared';
 import {
   PRODUCT_CATEGORIES,
+  effectivePreorderEnabled,
   isPrimaryVerificationDocumentKind,
   isPubliclyListedProduct,
   mergeCategoryConfigs,
@@ -258,7 +259,7 @@ export class AdminService {
       await this.products.dispatchHarvestWatchNotifications({
         productId: product.id,
         previousStatus: existing.harvestStatus,
-        previousPreorder: existing.preorderEnabled,
+        previousPreorder: effectivePreorderEnabled(existing),
         wasPublic,
       });
     }

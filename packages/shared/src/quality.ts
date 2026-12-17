@@ -434,8 +434,8 @@ export function computeProductQualityScore(input: QualityScoreInput): ProductQua
       suggestion: 'farmStory',
     },
   ];
-  // Supplies and equipment have no season, so the item is dropped and the
-  // remaining weights are scaled up to the same total.
+  // Only crops and planting material have a season. For every other profile
+  // the item is dropped and the remaining weights are scaled up to the same total.
   const items = hasSeasonMonths(input.category)
     ? allItems
     : allItems.filter((item) => item.id !== 'seasonality');

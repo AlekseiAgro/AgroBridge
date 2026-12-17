@@ -9,9 +9,15 @@ type Props = {
   productId: string;
   defaultUnit?: string | null;
   preorder?: boolean;
+  supply?: boolean;
 };
 
-export function RfqRequestForm({ productId, defaultUnit, preorder = false }: Props) {
+export function RfqRequestForm({
+  productId,
+  defaultUnit,
+  preorder = false,
+  supply = false,
+}: Props) {
   const t = useTranslations('rfq');
   const tp = useTranslations('product');
   const th = useTranslations('harvest');
@@ -31,7 +37,10 @@ export function RfqRequestForm({ productId, defaultUnit, preorder = false }: Pro
       quantity: String(form.get('quantity') ?? ''),
       unit: String(form.get('unit') ?? '') || undefined,
       message: preorder
-        ? [`[Pre-order] ${th('preorderMessagePrefix')}`, message].filter(Boolean).join('\n')
+        ? [
+            `[Pre-order] ${th(supply ? 'supplyPreorderMessagePrefix' : 'preorderMessagePrefix')}`,
+            message,
+          ].filter(Boolean).join('\n')
         : message,
     };
 
@@ -61,7 +70,9 @@ export function RfqRequestForm({ productId, defaultUnit, preorder = false }: Pro
         {preorder ? th('preorderRequestTitle') : t('requestTitle')}
       </h2>
       <p className="page__subtitle">
-        {preorder ? th('preorderRequestSubtitle') : t('requestSubtitle')}
+        {preorder
+          ? th(supply ? 'supplyPreorderRequestSubtitle' : 'preorderRequestSubtitle')
+          : t('requestSubtitle')}
       </p>
       <label className="field">
         <span>{t('quantity')}</span>

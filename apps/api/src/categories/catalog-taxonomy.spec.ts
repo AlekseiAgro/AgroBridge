@@ -182,10 +182,11 @@ describe('catalog taxonomy', () => {
     }
   });
 
-  it('hides "growing" for supplies only', () => {
+  it('offers "growing" only for crop categories and listings without a category', () => {
     expect(harvestStatusesForCategory('fruits')).toContain('growing');
-    expect(harvestStatusesForCategory('other')).toContain('growing');
     expect(harvestStatusesForCategory(null)).toContain('growing');
+    expect(harvestStatusesForCategory('other')).toEqual(['available', 'limited', 'soldOut']);
+    expect(harvestStatusesForCategory('honey')).toEqual(['available', 'limited', 'soldOut']);
     for (const id of SELECTABLE_PRODUCT_CATEGORIES.filter(isSupplyCategory)) {
       expect(harvestStatusesForCategory(id)).toEqual(['available', 'limited', 'soldOut']);
     }

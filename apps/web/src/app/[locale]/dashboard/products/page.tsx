@@ -1,4 +1,4 @@
-import { formatListedPrice, isSupplyCategory, type ProductSummary } from '@agrobridge/shared';
+import { formatListedPrice, hasHarvestPlanning, type ProductSummary } from '@agrobridge/shared';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CertificateBadges } from '@/components/CertificateBadges';
 import { HarvestStatusBadge } from '@/components/HarvestStatusBadge';
@@ -154,6 +154,7 @@ export default async function DashboardProductsPage({ params, searchParams }: Pr
                           <HarvestStatusBadge
                             status={product.harvestStatus}
                             preorderEnabled={product.preorderEnabled}
+                            category={product.category}
                           />
                           {stock ? <p className="product-list__stock">{stock}</p> : null}
                           {listedPrice ? (
@@ -165,7 +166,7 @@ export default async function DashboardProductsPage({ params, searchParams }: Pr
                         {t(`moderation.${product.moderationStatus}`)}
                       </p>
                       <p className="product-list__metrics" aria-label={t(
-                          isSupplyCategory(product.category)
+                          !hasHarvestPlanning(product.category)
                             ? 'cardMetricsLabelSupply'
                             : 'cardMetricsLabel',
                         )}>
@@ -193,7 +194,7 @@ export default async function DashboardProductsPage({ params, searchParams }: Pr
                 <MyProductCardActions
                   productId={product.id}
                   harvestStatus={product.harvestStatus}
-                  supply={isSupplyCategory(product.category)}
+                  supply={!hasHarvestPlanning(product.category)}
                 />
               </li>
             );

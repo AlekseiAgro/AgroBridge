@@ -43,9 +43,28 @@ export const CATEGORY_GROUPS = ['products', 'supplies'] as const;
 
 export type CategoryGroup = (typeof CATEGORY_GROUPS)[number];
 
+/**
+ * How availability, Growing, harvest or production planning and pre-order
+ * wording work for a category:
+ * - `crop`: cultivated produce; Growing, harvest window, forecast and season months apply.
+ * - `produced`: made in batches; no Growing and no harvest fields.
+ * - `planting`: seeds and planting material; planting-season months only.
+ * - `supplies`: inputs and equipment; no Growing, no season.
+ * - `legacy`: retired ids (`other`, `organic`); generic wording, no Growing.
+ */
+export const AVAILABILITY_PROFILES = ['crop', 'produced', 'planting', 'supplies', 'legacy'] as const;
+
+export type AvailabilityProfile = (typeof AVAILABILITY_PROFILES)[number];
+
 export type CatalogCategoryDefinition = {
   id: string;
   group: CategoryGroup;
+  availabilityProfile: Exclude<AvailabilityProfile, 'legacy'>;
+  /**
+   * Buyer-demand and export-market signals. Independent of availability,
+   * Growing and harvest or production planning.
+   */
+  marketOpportunity: boolean;
   /** Unit preselected when a seller or buyer picks this category. */
   defaultUnit: ProductUnit;
   /**
@@ -57,106 +76,307 @@ export type CatalogCategoryDefinition = {
 
 /** Selectable categories in display order. */
 export const CATALOG_CATEGORIES = [
-  { id: 'fruits', group: 'products', defaultUnit: 'kg', units: ['kg', 'ton', 'box'] },
-  { id: 'vegetables', group: 'products', defaultUnit: 'kg', units: ['kg', 'ton', 'box'] },
-  { id: 'berries', group: 'products', defaultUnit: 'kg', units: ['kg', 'box'] },
-  { id: 'nuts', group: 'products', defaultUnit: 'kg', units: ['kg', 'ton', 'box'] },
-  { id: 'grains', group: 'products', defaultUnit: 'ton', units: ['ton', 'kg', 'bag'] },
-  { id: 'legumes', group: 'products', defaultUnit: 'kg', units: ['kg', 'ton', 'bag'] },
-  { id: 'oilseeds', group: 'products', defaultUnit: 'ton', units: ['ton', 'kg', 'bag'] },
-  { id: 'mushrooms', group: 'products', defaultUnit: 'kg', units: ['kg', 'box'] },
-  { id: 'flowers', group: 'products', defaultUnit: 'piece', units: ['piece', 'box', 'pack'] },
-  { id: 'spices', group: 'products', defaultUnit: 'kg', units: ['kg', 'gram', 'bag', 'pack'] },
+  {
+    id: 'fruits',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'ton', 'box'],
+  },
+  {
+    id: 'vegetables',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'ton', 'box'],
+  },
+  {
+    id: 'berries',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'box'],
+  },
+  {
+    id: 'nuts',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'ton', 'box'],
+  },
+  {
+    id: 'grains',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'ton',
+    units: ['ton', 'kg', 'bag'],
+  },
+  {
+    id: 'legumes',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'ton', 'bag'],
+  },
+  {
+    id: 'oilseeds',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'ton',
+    units: ['ton', 'kg', 'bag'],
+  },
+  {
+    id: 'mushrooms',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'box'],
+  },
+  {
+    id: 'flowers',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'piece',
+    units: ['piece', 'box', 'pack'],
+  },
+  {
+    id: 'spices',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'gram', 'bag', 'pack'],
+  },
   {
     id: 'medicinalPlants',
     group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
     defaultUnit: 'kg',
     units: ['kg', 'gram', 'ton', 'pack'],
   },
   {
     id: 'essentialOils',
     group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
     defaultUnit: 'liter',
     units: ['liter', 'kg', 'milliliter', 'bottle'],
   },
-  { id: 'honey', group: 'products', defaultUnit: 'kg', units: ['kg', 'gram', 'liter', 'jar'] },
-  { id: 'dairy', group: 'products', defaultUnit: 'kg', units: ['kg', 'liter', 'piece', 'bottle'] },
-  { id: 'eggs', group: 'products', defaultUnit: 'piece', units: ['piece', 'dozen', 'tray'] },
-  { id: 'milledProducts', group: 'products', defaultUnit: 'kg', units: ['kg', 'ton', 'bag'] },
-  { id: 'driedFruit', group: 'products', defaultUnit: 'kg', units: ['kg', 'ton', 'box', 'pack'] },
-  { id: 'preserves', group: 'products', defaultUnit: 'jar', units: ['jar', 'kg', 'piece', 'box'] },
+  {
+    id: 'honey',
+    group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'gram', 'liter', 'jar'],
+  },
+  {
+    id: 'dairy',
+    group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'liter', 'piece', 'bottle'],
+  },
+  {
+    id: 'eggs',
+    group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
+    defaultUnit: 'piece',
+    units: ['piece', 'dozen', 'tray'],
+  },
+  {
+    id: 'milledProducts',
+    group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'ton', 'bag'],
+  },
+  {
+    id: 'driedFruit',
+    group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'ton', 'box', 'pack'],
+  },
+  {
+    id: 'preserves',
+    group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
+    defaultUnit: 'jar',
+    units: ['jar', 'kg', 'piece', 'box'],
+  },
   {
     id: 'traditionalSweets',
     group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
     defaultUnit: 'kg',
     units: ['kg', 'piece', 'box', 'pack'],
   },
   {
     id: 'vegetableOils',
     group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
     defaultUnit: 'liter',
     units: ['liter', 'milliliter', 'bottle'],
   },
   {
     id: 'juices',
     group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
     defaultUnit: 'liter',
     units: ['liter', 'milliliter', 'bottle', 'box'],
   },
-  { id: 'tea', group: 'products', defaultUnit: 'kg', units: ['kg', 'gram', 'pack'] },
-  { id: 'wine', group: 'products', defaultUnit: 'bottle', units: ['bottle', 'liter'] },
-  { id: 'spirits', group: 'products', defaultUnit: 'bottle', units: ['bottle', 'liter'] },
+  {
+    id: 'tea',
+    group: 'products',
+    availabilityProfile: 'crop',
+    marketOpportunity: true,
+    defaultUnit: 'kg',
+    units: ['kg', 'gram', 'pack'],
+  },
+  {
+    id: 'wine',
+    group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
+    defaultUnit: 'bottle',
+    units: ['bottle', 'liter'],
+  },
+  {
+    id: 'spirits',
+    group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
+    defaultUnit: 'bottle',
+    units: ['bottle', 'liter'],
+  },
   {
     id: 'mineralWater',
     group: 'products',
+    availabilityProfile: 'produced',
+    marketOpportunity: true,
     defaultUnit: 'liter',
     units: ['liter', 'bottle', 'box'],
   },
   {
     id: 'fertilizers',
     group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
     defaultUnit: 'kg',
     units: ['kg', 'ton', 'liter', 'bag', 'pack'],
   },
-  { id: 'seeds', group: 'supplies', defaultUnit: 'kg', units: ['kg', 'piece', 'gram', 'pack'] },
+  {
+    id: 'seeds',
+    group: 'supplies',
+    availabilityProfile: 'planting',
+    marketOpportunity: false,
+    defaultUnit: 'kg',
+    units: ['kg', 'piece', 'gram', 'pack'],
+  },
   {
     id: 'growingSubstrates',
     group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
     defaultUnit: 'liter',
     units: ['liter', 'cubicMeter', 'bag', 'kg'],
   },
-  { id: 'animalFeed', group: 'supplies', defaultUnit: 'kg', units: ['kg', 'ton', 'bag'] },
+  {
+    id: 'animalFeed',
+    group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
+    defaultUnit: 'kg',
+    units: ['kg', 'ton', 'bag'],
+  },
   {
     id: 'packaging',
     group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
     defaultUnit: 'piece',
     units: ['piece', 'box', 'pack', 'pallet'],
   },
   {
     id: 'agriculturalSupplies',
     group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
     defaultUnit: 'piece',
     units: ['piece', 'meter', 'squareMeter', 'roll', 'kg'],
   },
-  { id: 'irrigation', group: 'supplies', defaultUnit: 'piece', units: ['piece', 'meter', 'set'] },
+  {
+    id: 'irrigation',
+    group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
+    defaultUnit: 'piece',
+    units: ['piece', 'meter', 'set'],
+  },
   {
     id: 'greenhouses',
     group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
     defaultUnit: 'piece',
     units: ['piece', 'squareMeter', 'set'],
   },
-  { id: 'agriculturalMachinery', group: 'supplies', defaultUnit: 'piece', units: ['piece', 'set'] },
-  { id: 'gardenTools', group: 'supplies', defaultUnit: 'piece', units: ['piece', 'set'] },
-  { id: 'processingEquipment', group: 'supplies', defaultUnit: 'piece', units: ['piece', 'set'] },
+  {
+    id: 'agriculturalMachinery',
+    group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
+    defaultUnit: 'piece',
+    units: ['piece', 'set'],
+  },
+  {
+    id: 'gardenTools',
+    group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
+    defaultUnit: 'piece',
+    units: ['piece', 'set'],
+  },
+  {
+    id: 'processingEquipment',
+    group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
+    defaultUnit: 'piece',
+    units: ['piece', 'set'],
+  },
   {
     id: 'storageEquipment',
     group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
     defaultUnit: 'piece',
     units: ['piece', 'set', 'cubicMeter'],
   },
   {
     id: 'beekeepingEquipment',
     group: 'supplies',
+    availabilityProfile: 'supplies',
+    marketOpportunity: false,
     defaultUnit: 'piece',
     units: ['piece', 'set', 'kg'],
   },
@@ -237,6 +457,32 @@ export function categoryGroupOf(value: string | null | undefined): CategoryGroup
 
 export function isSupplyCategory(value: string | null | undefined): boolean {
   return categoryGroupOf(value) === 'supplies';
+}
+
+/** Traits of stored ids that have no selectable category of their own. */
+const LEGACY_CATEGORY_TRAITS: Readonly<
+  Record<string, { availabilityProfile: AvailabilityProfile; marketOpportunity: boolean }>
+> = {
+  other: { availabilityProfile: 'legacy', marketOpportunity: true },
+  organic: { availabilityProfile: 'legacy', marketOpportunity: true },
+};
+
+/** Availability profile of a stored category id. Unknown ids use the legacy profile. */
+export function availabilityProfileOf(value: string | null | undefined): AvailabilityProfile {
+  const definition = categoryDefinition(value);
+  if (definition) return definition.availabilityProfile;
+  return (value && LEGACY_CATEGORY_TRAITS[value]?.availabilityProfile) || 'legacy';
+}
+
+/**
+ * Whether market opportunity signals apply. Listings without a category and
+ * unknown ids keep the coverage they had before categories carried this flag.
+ */
+export function categoryHasMarketOpportunity(value: string | null | undefined): boolean {
+  const definition = categoryDefinition(value);
+  if (definition) return definition.marketOpportunity;
+  if (value && LEGACY_CATEGORY_TRAITS[value]) return LEGACY_CATEGORY_TRAITS[value].marketOpportunity;
+  return true;
 }
 
 export function selectableCategoriesInGroup(group: CategoryGroup): SelectableProductCategory[] {

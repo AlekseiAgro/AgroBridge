@@ -1,9 +1,9 @@
 import {
   categorySeasonality,
   formatListedPrice,
+  hasHarvestPlanning,
   hasMarketOpportunity,
   isPubliclyListedProduct,
-  isSupplyCategory,
   LOCALE_ENDONYM,
   type ProductDetail,
 } from '@agrobridge/shared';
@@ -124,7 +124,7 @@ export default async function ProductDetailPage({ params }: Props) {
     : null;
   const productPageJsonLd = buildProductPageJsonLd(product, locale, breadcrumbJsonLd);
   const soldOut = product.harvestStatus === 'soldOut';
-  const supply = isSupplyCategory(product.category);
+  const supply = !hasHarvestPlanning(product.category);
   const seasonality = categorySeasonality(product.category);
   const editPath = ownerProductEditPath(Boolean(product.isOwner), product.id);
   const showPreorder =
@@ -188,6 +188,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <HarvestStatusBadge
                 status={product.harvestStatus}
                 preorderEnabled={product.preorderEnabled}
+                category={product.category}
               />
             </h1>
             <TranslationMark
@@ -715,6 +716,7 @@ export default async function ProductDetailPage({ params }: Props) {
           forecastQuantity={product.forecastQuantity}
           harvestStatus={product.harvestStatus}
           preorderEnabled={product.preorderEnabled}
+          category={product.category}
           unitLabel={unitLabel}
           seasonality={seasonality}
         />
@@ -749,6 +751,7 @@ export default async function ProductDetailPage({ params }: Props) {
               productId={product.id}
               defaultUnit={product.unit}
               preorder={showPreorder}
+              supply={supply}
             />
           </div>
         ) : needsEmailVerification && !product.isOwner ? (

@@ -1,6 +1,6 @@
 import { INTERNAL_DRAFT_PRODUCT_TITLES } from '@agrobridge/shared';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
-import { ProductsService } from './products.service';
+import { effectivePreorderWhere, ProductsService } from './products.service';
 
 describe('ProductsService', () => {
   const prisma = {
@@ -680,7 +680,7 @@ describe('ProductsService', () => {
       expect.arrayContaining([
         { category: 'fruits' },
         { harvestStatus: 'available' },
-        { preorderEnabled: true },
+        effectivePreorderWhere(),
         { seasonMonths: { has: new Date().getUTCMonth() + 1 } },
         {
           farm: {
@@ -1567,26 +1567,65 @@ describe('ProductsService', () => {
     const photo = [{ id: 'img1', url: 'https://cdn.example.com/p1.jpg', kind: 'overview' }];
     const supplyListing = { ...completeListing, category: 'fertilizers', unit: 'kg' };
 
-    it('rejects new harvest dates, forecast, pre-orders and season months on a supply', async () => {
+    it('rejects new harvest dates, forecast and season months on a supply', async () => {
       prisma.farm.findUnique.mockResolvedValue(null);
       for (const extra of [
-        { preorderEnabled: true },
         { harvestStartAt: '2027-06-01' },
         { forecastQuantity: 500 },
         { seasonMonths: [5, 6] },
       ]) {
         await expect(
           service.create(farmer, { ...supplyListing, isPublished: false, ...extra } as never),
-        ).rejects.toThrow(/not available for supplies and equipment/);
+        ).rejects.toThrow(/only available for crops/);
       }
       expect(prisma.product.create).not.toHaveBeenCalled();
+    });
+
+    it.each(['fertilizers', 'seeds', 'honey', 'wine', 'other'])(
+      'accepts pre-orders on a %s listing',
+      async (category) => {
+        prisma.farm.findUnique.mockResolvedValue(null);
+        const draft = { ...completeListing, category, unit: 'kg', isPublished: false };
+        prisma.product.create.mockResolvedValue(productRow({ ...draft, preorderEnabled: true }));
+        await service.create(farmer, { ...draft, preorderEnabled: true } as never);
+        expect(prisma.product.create).toHaveBeenCalledWith(
+          expect.objectContaining({ data: expect.objectContaining({ preorderEnabled: true }) }),
+        );
+      },
+    );
+
+    it('rejects Growing newly set on a produced-goods listing and keeps a stored one editable', async () => {
+      prisma.farm.findUnique.mockResolvedValue(null);
+      await expect(
+        service.create(farmer, {
+          ...completeListing,
+          category: 'honey',
+          unit: 'kg',
+          harvestStatus: 'growing',
+          isPublished: false,
+        } as never),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      expect(prisma.product.create).not.toHaveBeenCalled();
+
+      const live = productRow({
+        ...completeListing,
+        category: 'honey',
+        unit: 'kg',
+        harvestStatus: 'growing',
+        isPublished: true,
+        moderationStatus: 'approved',
+      });
+      prisma.product.findUnique.mockResolvedValue(live);
+      prisma.product.update.mockResolvedValue(live);
+      await service.update(farmer, 'p1', { priceFrom: 5 } as never);
+      expect(prisma.product.update).toHaveBeenCalledTimes(1);
     });
 
     it('lets seeds keep planting-season months but not a harvest plan', async () => {
       prisma.farm.findUnique.mockResolvedValue(null);
       const seeds = { ...completeListing, category: 'seeds', unit: 'kg', isPublished: false };
       await expect(
-        service.create(farmer, { ...seeds, preorderEnabled: true } as never),
+        service.create(farmer, { ...seeds, harvestStartAt: '2027-06-01' } as never),
       ).rejects.toThrow(/not available for seeds and planting material/);
       expect(prisma.product.create).not.toHaveBeenCalled();
 
@@ -1625,33 +1664,47 @@ describe('ProductsService', () => {
       expect(prisma.product.update).not.toHaveBeenCalled();
     });
 
-    it('limits pre-order and in-season catalog filters to categories that offer them', async () => {
+    function allowedCategories(and: unknown[]): string[][] {
+      return (and as Array<{ OR?: Array<{ category?: { in?: string[] } }> }>)
+        .map((clause) => clause.OR?.find((branch) => branch.category?.in)?.category?.in)
+        .filter((ids): ids is string[] => Array.isArray(ids));
+    }
+
+    it('filters pre-orders across every category and season months by profile', async () => {
       prisma.product.findMany.mockResolvedValue([]);
       await service.catalog({ preorder: true, inSeason: true });
       const and = prisma.product.findMany.mock.calls.at(-1)?.[0]?.where.AND as unknown[];
-      const notIn = (and as Array<{ OR?: Array<{ category?: { notIn?: string[] } }> }>)
-        .map((clause) => clause.OR?.find((branch) => branch.category?.notIn)?.category?.notIn)
-        .filter((ids): ids is string[] => Array.isArray(ids));
-      expect(notIn).toHaveLength(2);
-      const [preorderExcluded, seasonExcluded] = notIn;
-      for (const id of ['agriculturalMachinery', 'fertilizers', 'packaging', 'growingSubstrates']) {
-        expect(preorderExcluded).toContain(id);
-        expect(seasonExcluded).toContain(id);
+      expect(and).toEqual(expect.arrayContaining([effectivePreorderWhere()]));
+      const allowed = allowedCategories(and);
+      expect(allowed).toHaveLength(1);
+      const [seasonAllowed] = allowed;
+      for (const id of ['agriculturalMachinery', 'fertilizers', 'packaging', 'honey', 'wine', 'other']) {
+        expect(seasonAllowed).not.toContain(id);
       }
-      expect(preorderExcluded).toContain('seeds');
-      expect(seasonExcluded).not.toContain('seeds');
-      for (const id of ['vegetables', 'fruits', 'spices', 'flowers', 'spirits']) {
-        expect(preorderExcluded).not.toContain(id);
-        expect(seasonExcluded).not.toContain(id);
+      for (const id of ['seeds', 'vegetables', 'fruits', 'spices', 'flowers', 'bayLeaf']) {
+        expect(seasonAllowed).toContain(id);
+      }
+    });
+
+    it('limits the Growing filter to crop categories', async () => {
+      prisma.product.findMany.mockResolvedValue([]);
+      await service.catalog({ harvestStatus: 'growing' });
+      const and = prisma.product.findMany.mock.calls.at(-1)?.[0]?.where.AND as unknown[];
+      const [growingAllowed] = allowedCategories(and);
+      for (const id of ['honey', 'wine', 'seeds', 'fertilizers', 'other', 'organic', 'unknownCategory']) {
+        expect(growingAllowed).not.toContain(id);
+      }
+      for (const id of ['fruits', 'vegetables', 'tea', 'bayLeaf']) {
+        expect(growingAllowed).toContain(id);
       }
       expect(and).toEqual(
         expect.arrayContaining([
-          { OR: [{ category: null }, { category: { notIn: preorderExcluded } }] },
+          { OR: [{ category: null }, { category: { in: growingAllowed } }] },
         ]),
       );
     });
 
-    it('sends availability wording and no pre-order alert when a supply comes back in stock', async () => {
+    it('sends availability wording and the pre-order alert when a supply comes back in stock with pre-orders', async () => {
       const notifications = {
         notifyHarvestAvailable: jest.fn().mockResolvedValue(undefined),
         notifyHarvestPreorderOpen: jest.fn().mockResolvedValue(undefined),
@@ -1682,6 +1735,7 @@ describe('ProductsService', () => {
         category: 'agriculturalMachinery',
         harvestStatus: 'available',
         preorderEnabled: true,
+        supplyPreorderConfirmedCategory: 'agriculturalMachinery',
         isPublished: true,
         moderationStatus: 'approved',
         owner: { id: 'farmer1', displayName: 'Nino', email: 'n@example.com' },
@@ -1701,10 +1755,12 @@ describe('ProductsService', () => {
       expect(notifications.notifyHarvestAvailable).toHaveBeenCalledWith(
         expect.objectContaining({ productId: 'p1', category: 'agriculturalMachinery' }),
       );
-      expect(notifications.notifyHarvestPreorderOpen).not.toHaveBeenCalled();
+      expect(notifications.notifyHarvestPreorderOpen).toHaveBeenCalledWith(
+        expect.objectContaining({ productId: 'p1' }),
+      );
     });
 
-    it('does not report pre-orders on a watched supply listing', async () => {
+    it('reports pre-orders on a watched supply listing', async () => {
       prisma.harvestWatch.findMany.mockResolvedValue([
         {
           productId: 'p1',
@@ -1717,6 +1773,7 @@ describe('ProductsService', () => {
             category: 'growingSubstrates',
             harvestStatus: 'available',
             preorderEnabled: true,
+            supplyPreorderConfirmedCategory: 'growingSubstrates',
             ownerUserId: 'farmer1',
             images: photo,
             owner: { id: 'farmer1', displayName: 'Nino' },
@@ -1731,7 +1788,8 @@ describe('ProductsService', () => {
         locale: 'en',
         displayName: null,
       });
-      expect(item?.preorderEnabled).toBe(false);
+      expect(item?.preorderEnabled).toBe(true);
+      expect(item?.category).toBe('growingSubstrates');
     });
   });
 

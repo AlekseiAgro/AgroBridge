@@ -152,6 +152,7 @@ export class FarmsService {
             forecastQuantity: true,
             harvestStatus: true,
             preorderEnabled: true,
+            supplyPreorderConfirmedCategory: true,
             attributes: true,
             packagingTypes: true,
             packagingWeights: true,
@@ -272,6 +273,7 @@ export class FarmsService {
             forecastQuantity: true,
             harvestStatus: true,
             preorderEnabled: true,
+            supplyPreorderConfirmedCategory: true,
             attributes: true,
             packagingTypes: true,
             packagingWeights: true,
@@ -346,7 +348,9 @@ export class FarmsService {
       companyRegistrationNumber: farm.companyRegistrationNumber,
       companyRegistryValid: farm.companyRegistryValid,
       documents: farm.documents.map((doc) => this.toDocument(doc)),
-      products: farm.products.map((product) => this.toProductSummary(product, farm, sellerRating)),
+      products: farm.products.map((product) =>
+        this.toProductSummary(product, farm, sellerRating, undefined, { ownerView: true }),
+      ),
     };
   }
 
@@ -851,6 +855,7 @@ export class FarmsService {
     farm: ProductFarmSlice & { owner: { id: string; displayName: string | null } },
     sellerRating?: RatingSummary | null,
     locale?: Locale,
+    options: { ownerView?: boolean } = {},
   ) {
     const summary = mapProductSummary(
       {
@@ -859,6 +864,7 @@ export class FarmsService {
         farm,
       },
       sellerRating,
+      options,
     );
     if (!locale) {
       return summary;

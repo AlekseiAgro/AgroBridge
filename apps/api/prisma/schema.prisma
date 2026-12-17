@@ -486,6 +486,8 @@ model Product {
   moderatedById        String?
   /// Language of title, description, variety, and originPlace. Those columns stay the original text.
   sourceLocale         LocaleCode       @default(en)
+  /// Supply category the seller turned Pre-order on for. A supply pre-order is public only while this equals `category`.
+  supplyPreorderConfirmedCategory String?
   createdAt            DateTime         @default(now())
   updatedAt            DateTime         @updatedAt
 

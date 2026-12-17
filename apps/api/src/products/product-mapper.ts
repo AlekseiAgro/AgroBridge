@@ -1,6 +1,7 @@
 import {
   computeProductQualityScore,
   effectiveHarvestPlan,
+  effectivePreorderEnabled,
   evaluateMarketOpportunity,
   hasMarketOpportunity,
   isCarrier,
@@ -11,6 +12,7 @@ import {
   isPriceCurrency,
   isProductImageKind,
   normalizeSeasonMonths,
+  publicHarvestStatus,
   type Carrier,
   type CertificateType,
   type HarvestStatus,
@@ -100,6 +102,7 @@ export type ProductRowSlice = {
   forecastQuantity: Prisma.Decimal | number | null;
   harvestStatus: string | null;
   preorderEnabled: boolean;
+  supplyPreorderConfirmedCategory?: string | null;
   attributes: Prisma.JsonValue;
   packagingTypes: string[];
   packagingWeights: string[];
@@ -206,7 +209,7 @@ function productHarvestPlan(product: ProductRowSlice) {
     harvestStartAt: product.harvestStartAt,
     harvestEndAt: product.harvestEndAt,
     forecastQuantity: toNumberOrNull(product.forecastQuantity),
-    preorderEnabled: product.preorderEnabled,
+    preorderEnabled: effectivePreorderEnabled(product),
   });
 }
 
@@ -255,9 +258,14 @@ export function buildQualityScore(product: ProductRowSlice): ProductQualityScore
   });
 }
 
+/**
+ * `ownerView` is for the listing owner and admins: they see the stored status
+ * so they can correct a value the category no longer offers.
+ */
 export function mapProductSummary(
   product: ProductRowSlice,
   sellerRating?: RatingSummary | null,
+  options: { ownerView?: boolean } = {},
 ): ProductSummary {
   const certificates = mapProductCertificates(product.id, product.certificates, {
     includePrivate: false,
@@ -281,7 +289,9 @@ export function mapProductSummary(
     harvestStartAt: plan.harvestStartAt?.toISOString() ?? null,
     harvestEndAt: plan.harvestEndAt?.toISOString() ?? null,
     forecastQuantity: plan.forecastQuantity,
-    harvestStatus: (product.harvestStatus as HarvestStatus | null) ?? null,
+    harvestStatus: options.ownerView
+      ? ((product.harvestStatus as HarvestStatus | null) ?? null)
+      : publicHarvestStatus(product.category, product.harvestStatus),
     preorderEnabled: plan.preorderEnabled,
     attributes: asAttributes(product.attributes),
     packagingTypes: filterKnown(product.packagingTypes, isPackagingType),
@@ -312,9 +322,9 @@ export function mapProductSummary(
       ? evaluateMarketOpportunity({
           id: product.id,
           category: product.category,
-          harvestStartAt: product.harvestStartAt,
-          harvestStatus: product.harvestStatus,
-          preorderEnabled: product.preorderEnabled,
+          harvestStartAt: plan.harvestStartAt,
+          harvestStatus: publicHarvestStatus(product.category, product.harvestStatus),
+          preorderEnabled: plan.preorderEnabled,
           currentStock: toNumberOrNull(product.currentStock),
           maxQuantity: toNumberOrNull(product.maxQuantity),
           exportMarkets: product.farm?.exportMarkets ?? [],
@@ -354,10 +364,10 @@ export function mapProductDetail(
   isOwner = false,
   includePrivateCertificates = false,
 ): ProductDetail {
-  const summary = mapProductSummary(product, sellerRating);
-  const qualityScore = isOwner
-    ? buildQualityScore(product)
-    : summary.qualityScore;
+  const summary = mapProductSummary(product, sellerRating, {
+    ownerView: includePrivateCertificates,
+  });
+  const qualityScore = isOwner ? buildQualityScore(product) : summary.qualityScore;
 
   return {
     ...summary,

@@ -1579,7 +1579,7 @@
   "harvest": {
     "title": "Plan de cosecha",
     "formTitle": "Planificación de la cosecha",
-    "formSubtitle": "Ayude a los compradores con la estacionalidad, el volumen previsto y los pedidos anticipados.",
+    "formSubtitle": "Ayude a los compradores con la estacionalidad y el volumen previsto.",
     "plantingTitle": "Temporada de siembra",
     "plantingSeason": "Meses de siembra",
     "plantingFormSubtitle": "Indique a los compradores en qué meses este material de siembra es adecuado para sembrar o plantar.",
@@ -1597,8 +1597,6 @@
     "allAvailability": "Cualquier disponibilidad",
     "preorder": "Pedido anticipado",
     "preorderYes": "Se aceptan pedidos anticipados",
-    "preorderBadge": "Pedido anticipado",
-    "preorderEnable": "Aceptar pedidos anticipados antes de la cosecha",
     "filterInSeason": "En temporada ahora",
     "filterInPlantingSeason": "En temporada de siembra",
     "filterPreorder": "Pedido anticipado disponible",
@@ -1653,7 +1651,22 @@
     "availabilityLabel": "Disponibilidad",
     "statusRequiredHint": "Obligatorio para publicar. Indica lo que puedes ofrecer ahora.",
     "statusMissingPrompt": "Este anuncio está publicado sin estado de la cosecha. Sigue publicado: añade un estado para que los compradores sepan qué está disponible.",
-    "availabilityMissingPrompt": "Este anuncio está publicado sin indicar la disponibilidad. Sigue publicado: añade la disponibilidad para que los compradores sepan qué puedes suministrar."
+    "availabilityMissingPrompt": "Este anuncio está publicado sin indicar la disponibilidad. Sigue publicado: añade la disponibilidad para que los compradores sepan qué puedes suministrar.",
+    "preorderLabel": {
+      "generic": "Pedido anticipado disponible",
+      "crop": "Pedido anticipado para la próxima cosecha",
+      "produced": "Pedido anticipado para el próximo lote",
+      "wine": "Pedido anticipado para la próxima añada",
+      "planting": "Reserva para la próxima temporada de plantación",
+      "supplies": "Pedido anticipado para la próxima entrega"
+    },
+    "preorderSection": "Pedido anticipado",
+    "preorderAccept": "Aceptar pedidos anticipados",
+    "preorderHint": "Los compradores pueden enviar solicitudes de suministro futuro, independientemente de la disponibilidad actual.",
+    "preorderSaveCategoryFirst": "Para activar los pedidos anticipados en esta categoría, guarda primero la categoría y después activa «Pedido anticipado».",
+    "growingGuidance": "Elija «En cultivo» solo si está cultivando este producto actualmente.",
+    "supplyPreorderRequestSubtitle": "Indique al vendedor qué volumen desea reservar del suministro futuro.",
+    "supplyPreorderMessagePrefix": "El comprador solicita un pedido anticipado de suministro futuro."
   },
   "quality": {
     "title": "Calidad de la ficha del producto",

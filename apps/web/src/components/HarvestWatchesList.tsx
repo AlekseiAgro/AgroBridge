@@ -111,6 +111,7 @@ export function HarvestWatchesList({ initial }: Props) {
                 <HarvestStatusBadge
                   status={item.harvestStatus}
                   preorderEnabled={item.preorderEnabled}
+                  category={item.category}
                 />
                 <div className="harvest-watches__actions">
                   <button
