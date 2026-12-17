@@ -212,6 +212,18 @@ describe('availability strings', () => {
   });
 });
 
+describe('status words in notifications', () => {
+  it('quote the approved ru and ka badge labels', () => {
+    const source = readFileSync(join(__dirname, '../mail/notifications.service.ts'), 'utf8');
+    for (const locale of ['ru', 'ka'] as const) {
+      const status = messages(locale).harvest.status as Record<string, string>;
+      for (const value of Object.values(status)) {
+        expect(source).toContain(`'${value.toLocaleLowerCase(locale)}'`);
+      }
+    }
+  });
+});
+
 describe('badge wiring', () => {
   it.each([
     'src/app/[locale]/catalog/page.tsx',

@@ -59,6 +59,10 @@ const WATCH_PREORDER_TEMPLATES: Record<PreorderLabelKey, EmailTemplateKey> = {
   'preorderLabel.supplies': 'watchPreorderSupplies',
 };
 
+/**
+ * Status words inside notification sentences. ru and ka quote the label, so they use
+ * the badge labels as is; the other locales use the adjective that fits "is now …".
+ */
 const HARVEST_STATUS_LABELS: Record<Locale, Record<string, string>> = {
   en: {
     growing: 'growing',
@@ -67,16 +71,16 @@ const HARVEST_STATUS_LABELS: Record<Locale, Record<string, string>> = {
     soldOut: 'sold out',
   },
   ru: {
-    growing: 'растёт',
-    available: 'доступно',
-    limited: 'ограничено',
+    growing: 'выращивается',
+    available: 'в наличии',
+    limited: 'ограниченный объём',
     soldOut: 'распродано',
   },
   ka: {
     growing: 'იზრდება',
     available: 'ხელმისაწვდომია',
-    limited: 'შეზღუდულია',
-    soldOut: 'გაყიდულია',
+    limited: 'შეზღუდული რაოდენობა',
+    soldOut: 'მარაგი ამოიწურა',
   },
   de: {
     growing: 'im Anbau',
