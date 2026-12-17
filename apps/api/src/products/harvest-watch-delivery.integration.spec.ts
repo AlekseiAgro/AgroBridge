@@ -496,7 +496,7 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
       );
     });
 
-    it('re-arms a sent watch with a new cycle and leaves an armed one alone', async () => {
+    it('reports a sent watch as inactive, re-arms it with a new cycle and leaves an armed one alone', async () => {
       const product = await createListing();
       const user = await buyer();
       await products().watchProduct(user, product.id);
@@ -507,8 +507,16 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
         where: { id: first.id },
         data: { deliveryStatus: 'sent', attempts: 1, manualRetryUsed: true, sentAt: new Date() },
       });
+      await expect(products().getWatchStatus(user, product.id)).resolves.toEqual({
+        watching: false,
+        productId: product.id,
+      });
       await new Promise((resolve) => setTimeout(resolve, 5));
       await products().watchProduct(user, product.id);
+      await expect(products().getWatchStatus(user, product.id)).resolves.toEqual({
+        watching: true,
+        productId: product.id,
+      });
       const rearmed = await row(first.id);
       expect(rearmed).toEqual(
         expect.objectContaining({

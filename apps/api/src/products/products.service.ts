@@ -354,16 +354,7 @@ export class ProductsService {
     }
 
     const sellerRating = await this.ratings.summaryForUser(product.ownerUserId);
-    const watching = viewer
-      ? Boolean(
-          await this.prisma.harvestWatch.findUnique({
-            where: {
-              userId_productId: { userId: viewer.id, productId: product.id },
-            },
-            select: { id: true },
-          }),
-        )
-      : false;
+    const watching = viewer ? await this.hasActiveWatch(viewer.id, product.id) : false;
     const isCardOwner = Boolean(viewer && product.ownerUserId === viewer.id);
     const locale = resolveCatalogLocale(requestedLocale, viewer?.locale);
     return this.toDetail(product, sellerRating, watching, isCardOwner, Boolean(isOwner), locale);
@@ -955,11 +946,16 @@ export class ProductsService {
     productId: string,
   ): Promise<{ watching: boolean; productId: string }> {
     await this.requirePublicOrOwnedProduct(productId, user);
+    return { watching: await this.hasActiveWatch(user.id, productId), productId };
+  }
+
+  /** A sent, failed or skipped watch no longer alerts the buyer, so it can be re-armed. */
+  private async hasActiveWatch(userId: string, productId: string): Promise<boolean> {
     const watch = await this.prisma.harvestWatch.findUnique({
-      where: { userId_productId: { userId: user.id, productId } },
-      select: { id: true },
+      where: { userId_productId: { userId, productId } },
+      select: { deliveryStatus: true },
     });
-    return { watching: Boolean(watch), productId };
+    return Boolean(watch && !TERMINAL_WATCH_STATUSES.includes(watch.deliveryStatus));
   }
 
   async watchProduct(
