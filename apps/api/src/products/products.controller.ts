@@ -72,8 +72,13 @@ export class ProductsController {
   }
 
   @Get(':id/market-insight')
-  getMarketInsight(@Param('id') id: string, @Query('locale') locale?: string) {
-    return this.marketInsight.forProduct(id, locale);
+  @UseGuards(OptionalJwtAuthGuard)
+  getMarketInsight(
+    @Param('id') id: string,
+    @Req() req: Request & { user?: AuthenticatedUser },
+    @Query('locale') locale?: string,
+  ) {
+    return this.marketInsight.forProduct(id, req.user ?? null, locale);
   }
 
   @Get(':id')

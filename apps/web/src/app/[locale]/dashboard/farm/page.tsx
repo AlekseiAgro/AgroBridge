@@ -16,7 +16,7 @@ import { ProducerVerificationSection } from '@/components/ProducerVerificationSe
 import { VerificationLoadError } from '@/components/VerificationLoadError';
 import { Link, redirect } from '@/i18n/navigation';
 import { apiRequest } from '@/lib/api';
-import { toPublicFarmProfile } from '@/lib/farm-profile';
+import { toPublicFarmProfile, withOwnerListingAssessment } from '@/lib/farm-profile';
 import { apiRequestAuthed } from '@/lib/server-api';
 import { getCurrentUser } from '@/lib/session';
 
@@ -92,10 +92,11 @@ export default async function DashboardFarmPage({ params }: Props) {
       <FarmOwnerView>
         <main className="cabinet-page">
           <FarmProfileView
-            farm={publicFarm}
+            farm={withOwnerListingAssessment(publicFarm, farm)}
             locale={locale}
             ownerRating={ownerRating}
             showOwnerLink={false}
+            showListingAssessment
             actions={<FarmEditButton>{t('editFarm')}</FarmEditButton>}
           />
           {verification ? <ProducerVerificationSection initial={verification} /> : null}

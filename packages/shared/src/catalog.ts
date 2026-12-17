@@ -182,9 +182,17 @@ export type ProductSummary = {
   images: ProductImage[];
   videoCount: number;
   certificateBadges: CertificateType[];
-  qualityScore: ProductQualityScore;
-  /** Null for supplies and equipment, where export-market opportunity does not apply. */
-  opportunity: MarketOpportunity | null;
+  /**
+   * Listing-completeness score. Present on the owner's own listings and on
+   * admin moderation reads. Omitted from catalog, public product detail, and
+   * public farm product lists.
+   */
+  qualityScore?: ProductQualityScore;
+  /**
+   * Export-market opportunity. Null for supplies and equipment. Present only
+   * on owner and admin reads; omitted from public responses.
+   */
+  opportunity?: MarketOpportunity | null;
   ownerUserId: string;
   /** ISO timestamp of the product row. Not an image or moderation timestamp. */
   updatedAt: string;

@@ -6,8 +6,6 @@ import { CertificateBadges } from '@/components/CertificateBadges';
 import { CatalogFilters } from '@/components/CatalogFilters';
 import { CatalogPurchaseCta } from '@/components/CatalogPurchaseCta';
 import { HarvestStatusBadge } from '@/components/HarvestStatusBadge';
-import { MarketOpportunityBadge } from '@/components/MarketOpportunityBadge';
-import { QualityScoreChip } from '@/components/QualityScoreChip';
 import { RatingStars } from '@/components/RatingStars';
 import { DemoListingNotice } from '@/components/DemoListingNotice';
 import { VerifiedBadge } from '@/components/VerifiedBadge';
@@ -184,15 +182,11 @@ export default async function CatalogPage({ params, searchParams }: Props) {
                   >
                     {listedPrice ?? t('priceOnRequest')}
                   </p>
-                  {product.opportunity ? (
-                    <div className="product-opportunity-row">
-                      <MarketOpportunityBadge opportunity={product.opportunity} />
+                  {product.certificateBadges.length > 0 ? (
+                    <div className="product-quality-summary">
+                      <CertificateBadges badges={product.certificateBadges} />
                     </div>
                   ) : null}
-                  <div className="product-quality-summary">
-                    <QualityScoreChip score={product.qualityScore} showTier />
-                    <CertificateBadges badges={product.certificateBadges} />
-                  </div>
                   <div className="product-list__rating">
                     <span className="product-list__rating-label">{t('sellerRating')}</span>
                     <RatingStars

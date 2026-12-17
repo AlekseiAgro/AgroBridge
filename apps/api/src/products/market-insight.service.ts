@@ -5,12 +5,12 @@ import {
   evaluateMarketOpportunity,
   hasMarketOpportunity,
   isLocale,
-  isPubliclyListedProduct,
   localizeProductTitle,
   publicHarvestStatus,
   type Locale,
   type ProductMarketInsight,
 } from '@agrobridge/shared';
+import type { AuthenticatedUser } from '../auth/auth.types';
 import { PrismaService } from '../prisma/prisma.service';
 
 type InsightProduct = {
@@ -186,13 +186,18 @@ const MARKET_LABELS: Record<Locale, Record<string, string>> = {
 export class MarketInsightService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async forProduct(productId: string, localeRaw?: string): Promise<ProductMarketInsight> {
+  async forProduct(
+    productId: string,
+    viewer: AuthenticatedUser | null,
+    localeRaw?: string,
+  ): Promise<ProductMarketInsight> {
     const locale: Locale = localeRaw && isLocale(localeRaw) ? localeRaw : 'en';
 
     const product = await this.prisma.product.findUnique({
       where: { id: productId },
       select: {
         id: true,
+        ownerUserId: true,
         title: true,
         category: true,
         variety: true,
@@ -217,7 +222,11 @@ export class MarketInsightService {
       },
     });
 
-    if (!product || !isPubliclyListedProduct(product)) {
+    // Same 404 for a missing id, a private listing, and a public listing the
+    // caller does not own. A 403 only for an existing listing would reveal it.
+    const allowed =
+      viewer != null && (viewer.role === 'admin' || product?.ownerUserId === viewer.id);
+    if (!product || !allowed) {
       throw new NotFoundException('Product not found');
     }
     if (!hasMarketOpportunity(product.category)) {

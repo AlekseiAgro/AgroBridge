@@ -189,6 +189,88 @@ describe('FarmsService', () => {
     });
 
     expect(farm?.products[0].harvestStatus).toBe('growing');
+    expect(farm?.products[0].qualityScore?.score).toEqual(expect.any(Number));
+    expect(farm?.products[0].opportunity).not.toBeNull();
+  });
+
+  it('omits listing assessment from a public farm product list', async () => {
+    const product = {
+      id: 'p1',
+      ownerUserId: 'u1',
+      title: 'Honey',
+      description: null,
+      category: 'honey',
+      variety: null,
+      country: 'Georgia',
+      originPlace: null,
+      unit: 'kg',
+      minQuantity: null,
+      maxQuantity: null,
+      currentStock: null,
+      monthlyProduction: null,
+      maxAnnualProduction: null,
+      seasonMonths: [],
+      harvestStartAt: null,
+      harvestEndAt: null,
+      forecastQuantity: null,
+      harvestStatus: 'available',
+      preorderEnabled: false,
+      attributes: {},
+      packagingTypes: [],
+      packagingWeights: [],
+      palletSize: null,
+      incoterms: [],
+      carriers: [],
+      customDelivery: null,
+      nearestPort: null,
+      deliveryAvailable: false,
+      leadTimeDays: null,
+      priceFrom: 10,
+      priceCurrency: 'GEL',
+      priceNegotiable: false,
+      priceDependsOnVolume: false,
+      isPublished: true,
+      moderationStatus: 'approved',
+      moderationNote: null,
+      images: [],
+      videos: [],
+      certificates: [],
+      createdAt: new Date('2026-01-01T00:00:00.000Z'),
+      updatedAt: new Date('2026-01-01T00:00:00.000Z'),
+    };
+    prisma.farm.findUnique.mockResolvedValue({
+      id: 'farm1',
+      ownerId: 'u1',
+      name: 'Test Farm',
+      region: null,
+      description: null,
+      foundedYear: null,
+      farmSizeHectares: null,
+      ownershipType: null,
+      producerType: null,
+      exportMarkets: [],
+      history: null,
+      sourceLocale: 'en',
+      translations: [],
+      verificationStatus: 'unverified',
+      verificationNote: 'private note',
+      verifiedAt: null,
+      companyRegistryName: null,
+      companyRegistrationNumber: null,
+      companyRegistryValid: null,
+      isDemo: false,
+      createdAt: new Date(),
+      updatedAt: new Date('2026-01-02T00:00:00.000Z'),
+      owner: { id: 'u1', displayName: 'Nino', locale: 'en' },
+      images: [],
+      products: [product],
+      _count: { products: 1 },
+    });
+
+    const farm = await service.getById('farm1', 'en');
+    expect(farm.products[0]).not.toHaveProperty('qualityScore');
+    expect(farm.products[0]).not.toHaveProperty('opportunity');
+    expect(farm.verificationNote).toBeNull();
   });
 
   it('stores a producer type and leaves legacy ownership text unchanged', async () => {

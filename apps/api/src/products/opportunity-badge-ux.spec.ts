@@ -98,8 +98,11 @@ describe('opportunity badge UX', () => {
   it('does not hide a missing-signal state because every listing already receives a tier', () => {
     expect(badge).not.toContain("kind === 'none'");
     expect(badge).not.toContain('opportunity.tier ?');
-    expect(source('app/[locale]/catalog/page.tsx')).toContain('MarketOpportunityBadge');
+    expect(source('app/[locale]/catalog/page.tsx')).not.toContain('MarketOpportunityBadge');
     expect(source('app/[locale]/products/[id]/page.tsx')).toContain('MarketOpportunityBadge');
+    expect(source('app/[locale]/products/[id]/page.tsx')).toContain(
+      'product.isOwner && product.opportunity',
+    );
   });
 
   it('does not change catalog ranking or invent live demand copy', () => {

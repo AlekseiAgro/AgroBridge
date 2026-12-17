@@ -124,16 +124,22 @@ describe('public product UI localization (S1)', () => {
     expect(detail).toContain("t('variety')");
     expect(detail).toContain("t('currentStock')");
     expect(detail).toContain('<VerifiedBadge');
-    expect(detail).toContain('showTier');
+    expect(detail).not.toContain('QualityScoreChip');
+    expect(detail).not.toContain('showTier');
     expect(detail).toContain('product.source?.variety ?? product.variety');
     expect(detail).not.toContain('OriginalText\n                      display={product.display?.variety');
     expect(detail).toContain('{product.currentStock}');
 
     const catalog = source('app/[locale]/catalog/page.tsx');
     expect(catalog).toContain('<VerifiedBadge');
-    expect(catalog).toContain('<QualityScoreChip');
-    expect(catalog).toContain('showTier');
+    expect(catalog).not.toContain('<QualityScoreChip');
     expect(catalog).toContain("t('availableQuantity')");
+
+    const mine = source('app/[locale]/dashboard/products/page.tsx');
+    expect(mine).toContain('<QualityScoreChip');
+    const moderation = source('components/ProductModerationPreview.tsx');
+    expect(moderation).toContain('showTier');
+    expect(moderation).toContain('<QualityScoreChip');
   });
 
   it('does not translate seller-entered product fields', () => {
