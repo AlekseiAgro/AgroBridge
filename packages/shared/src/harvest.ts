@@ -363,7 +363,9 @@ export function availabilityPrompt(
     Boolean(listing.harvestEndAt) ||
     listing.forecastQuantity != null;
   if (crop && growing && !hasPlanData) return 'confirmCultivation';
-  if (isPast(listing.expectedAvailableAt, now)) return 'pastExpectedDate';
+  if (expectedDateApplies(listing.category) && isPast(listing.expectedAvailableAt, now)) {
+    return 'pastExpectedDate';
+  }
   return null;
 }
 

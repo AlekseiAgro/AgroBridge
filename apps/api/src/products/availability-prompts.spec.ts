@@ -66,8 +66,8 @@ describe('availability prompt rules', () => {
     ).toBeNull();
   });
 
-  it('flags a past expected date for every status and profile, but not a future one', () => {
-    for (const category of ['vegetables', 'honey', 'seeds', 'fertilizers', 'other']) {
+  it('flags a past expected date for every status and non-crop profile, but not a future one', () => {
+    for (const category of ['honey', 'seeds', 'fertilizers', 'other']) {
       for (const harvestStatus of ['available', 'limited', 'soldOut']) {
         expect(prompt({ category, harvestStatus, expectedAvailableAt: PAST })).toBe(
           'pastExpectedDate',
@@ -81,6 +81,14 @@ describe('availability prompt rules', () => {
     expect(
       prompt({ category: 'honey', harvestStatus: 'available', expectedAvailableAt: 'x' }),
     ).toBeNull();
+  });
+
+  it('ignores an expected date on crop listings, which use harvest planning instead', () => {
+    for (const harvestStatus of ['available', 'limited', 'soldOut']) {
+      expect(
+        prompt({ category: 'vegetables', harvestStatus, expectedAvailableAt: PAST }),
+      ).toBeNull();
+    }
   });
 
   it('treats a date equal to now as passed, matching what buyers stop seeing', () => {
@@ -168,10 +176,15 @@ describe('My Products availability notice', () => {
     expect(notice).toContain('role="note"');
     expect(notice).toContain('th(`prompt.${prompt}`)');
     expect(notice).toContain("aria-label={tl('close')}");
+    expect(notice).toContain('aria-describedby={textId}');
+    expect(notice).toContain('<p id={textId}>');
     expect(notice).toContain('dismissAvailabilityPrompt(productId, prompt)');
     // Server render shows the notice; the browser hides it after hydration if dismissed.
     expect(notice).toContain('() => false');
     expect(css).toContain('.availability-prompt__dismiss');
+    expect(css).toContain('.availability-prompt__dismiss:focus-visible');
+    const dismissRule = css.slice(css.indexOf('.availability-prompt__dismiss {'));
+    expect(dismissRule.slice(0, dismissRule.indexOf('}'))).toContain('min-height: 24px');
   });
 
   it('remembers a dismissal per listing and per prompt only', () => {

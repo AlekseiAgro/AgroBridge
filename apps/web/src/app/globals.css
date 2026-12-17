@@ -6143,13 +6143,24 @@ body {
 
 .availability-prompt__dismiss {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
   border: 0;
+  border-radius: 0.4rem;
   background: transparent;
   color: inherit;
   font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
   padding: 0.1rem 0.25rem;
+}
+
+.availability-prompt__dismiss:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 .harvest-badge__text {
