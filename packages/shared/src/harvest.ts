@@ -247,11 +247,6 @@ export function isHarvestStatusAllowedForCategory(
 }
 
 /**
- * The status buyers see. A stored `growing` on a category that is not grown
- * (kept from before availability profiles) is shown as no status; the owner
- * still sees and can correct the stored value.
- */
-/**
  * Notify Me is offered only while the listing cannot be ordered and has no
  * pre-order; otherwise the buyer can already send a request. `preorderEnabled`
  * is the pre-order buyers see (`effectivePreorderEnabled` for a stored row).
@@ -266,6 +261,11 @@ export function isWatchEligible(product: {
   return status === 'soldOut' || status === 'growing';
 }
 
+/**
+ * The status buyers see. A stored `growing` on a category that is not grown
+ * (kept from before availability profiles) is shown as no status; the owner
+ * still sees and can correct the stored value.
+ */
 export function publicHarvestStatus(
   category: string | null | undefined,
   status: string | null | undefined,
@@ -319,6 +319,54 @@ export function publicExpectedAvailableAt(
   const date = typeof value === 'string' ? new Date(value) : value;
   if (Number.isNaN(date.getTime()) || date.getTime() <= now.getTime()) return null;
   return date.toISOString();
+}
+
+export const AVAILABILITY_PROMPTS = [
+  'noStatus',
+  'growingNotUsed',
+  'pastHarvestWindow',
+  'confirmCultivation',
+  'pastExpectedDate',
+] as const;
+export type AvailabilityPrompt = (typeof AVAILABILITY_PROMPTS)[number];
+
+function isPast(value: string | Date | null | undefined, now: Date): boolean {
+  if (!value) return false;
+  const time = (typeof value === 'string' ? new Date(value) : value).getTime();
+  return !Number.isNaN(time) && time <= now.getTime();
+}
+
+/**
+ * The one private notice a seller sees for a listing's availability, most
+ * important first. Computed from the stored values; buyers never see it.
+ */
+export function availabilityPrompt(
+  listing: {
+    category: string | null | undefined;
+    harvestStatus: string | null | undefined;
+    seasonMonths?: readonly number[] | null;
+    harvestStartAt?: string | Date | null;
+    harvestEndAt?: string | Date | null;
+    forecastQuantity?: number | null;
+    expectedAvailableAt?: string | Date | null;
+  },
+  now: Date = new Date(),
+): AvailabilityPrompt | null {
+  if (!listing.harvestStatus) return 'noStatus';
+  const growing = listing.harvestStatus === 'growing';
+  if (growing && !allowsGrowing(listing.category)) return 'growingNotUsed';
+  const crop = Boolean(listing.category) && hasHarvestPlanning(listing.category);
+  if (crop && growing && isPast(listing.harvestEndAt, now)) return 'pastHarvestWindow';
+  const hasPlanData =
+    (listing.seasonMonths?.length ?? 0) > 0 ||
+    Boolean(listing.harvestStartAt) ||
+    Boolean(listing.harvestEndAt) ||
+    listing.forecastQuantity != null;
+  if (crop && growing && !hasPlanData) return 'confirmCultivation';
+  if (expectedDateApplies(listing.category) && isPast(listing.expectedAvailableAt, now)) {
+    return 'pastExpectedDate';
+  }
+  return null;
 }
 
 /** Calendar months 1–12 used for seasonal availability. */

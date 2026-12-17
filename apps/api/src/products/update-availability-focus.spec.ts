@@ -122,7 +122,8 @@ describe('Update availability focus', () => {
     expect(form).toContain("router.push('/dashboard/products')");
     expect(form).toContain('router.refresh()');
     expect(form).toContain("harvestStatus: harvestStatus || null");
-    expect(actions).toContain("JSON.stringify({ harvestStatus: 'soldOut' })");
+    expect(actions).toContain('JSON.stringify({ harvestStatus })');
+    expect(actions).toContain("await setStatus('soldOut')");
     expect(actions).toContain("method: 'PATCH'");
     expect(actions).not.toContain("method: 'POST'");
     expect(focus).not.toContain('harvestStatus');

@@ -960,7 +960,8 @@
     "categoryLegacyNotice": "This listing uses an earlier category that is no longer offered. It stays visible as it is. Choose a current category when you next update it.",
     "unitsRecommended": "Recommended for this category",
     "unitsOther": "Other units",
-    "harvestStatusUnavailable": "“{status}” is not available for {category}. Choose another status."
+    "harvestStatusUnavailable": "“{status}” is not available for {category}. Choose another status.",
+    "markAvailable": "Mark available"
   },
   "rfq": {
     "requestTitle": "Request a quote",
@@ -1703,6 +1704,13 @@
       "produced": "Seller expects a new batch",
       "planting": "Seller expects new stock",
       "supplies": "Seller expects to restock"
+    },
+    "prompt": {
+      "noStatus": "Add availability so buyers know what they can order now.",
+      "growingNotUsed": "Growing is not used for this category. Choose Available, Limited stock or Sold out.",
+      "confirmCultivation": "Are you currently cultivating this crop? If not, choose Available, Limited stock or Sold out.",
+      "pastExpectedDate": "The expected date has passed. Update or remove it.",
+      "pastHarvestWindow": "The harvest window has passed. Please confirm the current status."
     }
   },
   "quality": {

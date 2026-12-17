@@ -40,6 +40,7 @@ import {
   isSupplyCategory,
   nextSupplyPreorderConfirmation,
   PRODUCT_CATEGORIES,
+  availabilityPrompt,
   expectedDateApplies,
   publicExpectedAvailableAt,
   publicHarvestStatus,
@@ -460,6 +461,16 @@ export class ProductsService {
       ...this.toSummary(product, sellerRating, resolveCatalogLocale(undefined, user.locale), true),
       viewCount: metrics.viewCountByProduct.get(product.id) ?? 0,
       watchCount: metrics.watchCountByProduct.get(product.id) ?? 0,
+      availabilityPrompt: availabilityPrompt({
+        category: product.category,
+        harvestStatus: product.harvestStatus,
+        seasonMonths: product.seasonMonths,
+        harvestStartAt: product.harvestStartAt,
+        harvestEndAt: product.harvestEndAt,
+        forecastQuantity:
+          product.forecastQuantity == null ? null : Number(product.forecastQuantity),
+        expectedAvailableAt: product.expectedAvailableAt,
+      }),
     }));
   }
 

@@ -960,7 +960,8 @@
     "categoryLegacyNotice": "Cette annonce utilise une ancienne catégorie qui n'est plus proposée. Elle reste visible telle quelle. Choisissez une catégorie actuelle lors de votre prochaine mise à jour.",
     "unitsRecommended": "Recommandées pour cette catégorie",
     "unitsOther": "Autres unités",
-    "harvestStatusUnavailable": "« {status} » n’est pas disponible pour {category}. Choisissez un autre statut."
+    "harvestStatusUnavailable": "« {status} » n’est pas disponible pour {category}. Choisissez un autre statut.",
+    "markAvailable": "Marquer comme disponible"
   },
   "rfq": {
     "requestTitle": "Demander un devis",
@@ -1703,6 +1704,13 @@
       "produced": "Le vendeur prévoit un nouveau lot",
       "planting": "Le vendeur prévoit un nouvel arrivage",
       "supplies": "Le vendeur prévoit un réapprovisionnement"
+    },
+    "prompt": {
+      "noStatus": "Indiquez la disponibilité pour que les acheteurs sachent ce qu’ils peuvent commander dès maintenant.",
+      "growingNotUsed": "« En culture » n’est pas utilisé dans cette catégorie. Choisissez « Disponible », « Quantité limitée » ou « Épuisé ».",
+      "confirmCultivation": "Cultivez-vous actuellement ce produit ? Sinon, choisissez « Disponible », « Quantité limitée » ou « Épuisé ».",
+      "pastExpectedDate": "La date prévue est passée. Mettez-la à jour ou supprimez-la.",
+      "pastHarvestWindow": "La période de récolte est passée. Veuillez confirmer le statut actuel."
     }
   },
   "quality": {

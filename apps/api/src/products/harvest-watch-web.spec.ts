@@ -148,7 +148,7 @@ describe('Notify Me strings', () => {
 
   it('uses the approved Georgian wording', () => {
     const ka = JSON.parse(readWeb('messages/ka.json'));
-    expect(ka.harvest.watchAgain).toBe('კვლავ შემატყობინე');
-    expect(ka.admin.notifications.retryOnce).toBe('ერთხელ ხელახლა ცდა');
+    expect(ka.harvest.watchAgain).toBe('კვლავ მიიღეთ შეტყობინება');
+    expect(ka.admin.notifications.retryOnce).toBe('ხელახლა გაგზავნა');
   });
 });

@@ -1433,7 +1433,7 @@ export class NotificationsService {
       case 'ru':
         return `${farmName}: урожай теперь «${statusLabel}».`;
       case 'ka':
-        return `${farmName}: მოსავალი ახლა «${statusLabel}».`;
+        return `${farmName}: მოსავლის სტატუსი შეიცვალა — ${statusLabel}.`;
       case 'de':
         return `${farmName}: Ernte ist jetzt ${statusLabel}.`;
       case 'fr':
@@ -1452,7 +1452,7 @@ export class NotificationsService {
       case 'ru':
         return `${farmName}: наличие теперь «${statusLabel}».`;
       case 'ka':
-        return `${farmName}: ხელმისაწვდომობა ახლა «${statusLabel}».`;
+        return `${farmName}: პროდუქტის ხელმისაწვდომობის სტატუსი შეიცვალა — ${statusLabel}.`;
       case 'de':
         return `${farmName}: Verfügbarkeit ist jetzt ${statusLabel}.`;
       case 'fr':
@@ -1471,7 +1471,7 @@ export class NotificationsService {
       case 'ru':
         return `${farmName}: открыт предзаказ.`;
       case 'ka':
-        return `${farmName}: გაიხსნა წინასწარი შეკვეთა.`;
+        return `${farmName}: წინასწარი შეკვეთების მიღება დაიწყო.`;
       case 'de':
         return `${farmName}: Vorbestellungen sind geöffnet.`;
       case 'fr':

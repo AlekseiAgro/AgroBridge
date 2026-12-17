@@ -123,7 +123,7 @@ export function rfqPreorderCreatedCopy(
     case 'ka':
       return {
         title: 'ახალი წინასწარი შეკვეთის მოთხოვნა თქვენს პროდუქტზე',
-        body: `${buyerName} გამოგიგზავნათ წინასწარი შეკვეთის მოთხოვნა პროდუქტზე «${productTitle}».`,
+        body: `მიღებულია წინასწარი შეკვეთის მოთხოვნა. მყიდველი: ${buyerName}. პროდუქტი: ${productTitle}.`,
       };
     case 'de':
       return {
