@@ -13,6 +13,7 @@ import {
   type WatchEventType as PrismaWatchEventType,
 } from '@prisma/client';
 import {
+  effectivePreorderEnabled,
   isPubliclyListedProduct,
   WATCH_DELIVERY_STATUSES,
   type HarvestWatchDeliveryOverview,
@@ -309,6 +310,7 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
             category: true,
             harvestStatus: true,
             preorderEnabled: true,
+            supplyPreorderConfirmedCategory: true,
             isPublished: true,
             moderationStatus: true,
             ownerUserId: true,
@@ -342,7 +344,7 @@ export class HarvestWatchDeliveryService implements OnModuleInit, OnModuleDestro
     const event = currentWatchEvent({
       isPublic: isPubliclyListedProduct(watch.product),
       harvestStatus: watch.product.harvestStatus,
-      preorderEnabled: watch.product.preorderEnabled,
+      preorderEnabled: effectivePreorderEnabled(watch.product),
     });
     if (!event) {
       await this.prisma.harvestWatch.updateMany({

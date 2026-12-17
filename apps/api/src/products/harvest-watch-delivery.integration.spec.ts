@@ -340,6 +340,43 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
     expect(mail.sendSingleAttempt).toHaveBeenCalledTimes(1);
   });
 
+  it('sends a supply pre-order alert only while the pre-order is confirmed for the current category', async () => {
+    const { service, mail } = buildDelivery();
+    const product = await createListing({
+      title: 'Organic fertilizer',
+      category: 'fertilizers',
+      preorderEnabled: true,
+      supplyPreorderConfirmedCategory: 'fertilizers',
+    });
+    const w = await watch(product.id);
+    const preorderOpened = () =>
+      service.recordListingChange({
+        productId: product.id,
+        previousStatus: 'soldOut',
+        previousPreorder: false,
+        nextStatus: 'soldOut',
+        nextPreorder: true,
+        wasPublic: true,
+        isPublic: true,
+      });
+
+    await preorderOpened();
+    await prisma.$executeRaw`UPDATE "Product" SET "category" = 'packaging' WHERE "id" = ${product.id}`;
+    advance(WATCH_DEBOUNCE_MS);
+    await service.sweep();
+    expect(await row(w.id)).toEqual(
+      expect.objectContaining({ deliveryStatus: 'armed', attempts: 0, payload: null }),
+    );
+    expect(mail.sendSingleAttempt).not.toHaveBeenCalled();
+
+    await prisma.$executeRaw`UPDATE "Product" SET "category" = 'fertilizers' WHERE "id" = ${product.id}`;
+    await preorderOpened();
+    advance(WATCH_DEBOUNCE_MS);
+    await service.sweep();
+    expect(mail.sendSingleAttempt).toHaveBeenCalledTimes(1);
+    expect((await row(w.id)).deliveryStatus).toBe('sent');
+  });
+
   it('two sweepers on separate connections claim disjoint rows and send each watch once', async () => {
     const second = createTestPrismaClient();
     try {
@@ -695,6 +732,16 @@ describeWithDatabase()('Notify Me delivery (database)', () => {
       [{ harvestStatus: 'limited' }, false],
       [{ harvestStatus: null }, false],
       [{ harvestStatus: 'soldOut', preorderEnabled: true }, false],
+      [{ harvestStatus: 'soldOut', category: 'fertilizers', preorderEnabled: true }, true],
+      [
+        {
+          harvestStatus: 'soldOut',
+          category: 'fertilizers',
+          preorderEnabled: true,
+          supplyPreorderConfirmedCategory: 'fertilizers',
+        },
+        false,
+      ],
     ])('%j eligible=%s', async (overrides, eligible) => {
       const product = await createListing(overrides);
       const call = products().watchProduct(await buyer(), product.id);

@@ -412,7 +412,11 @@ export class ProductsService {
         notifiedAt:
           watch.deliveryStatus === 'sent' ? (watch.sentAt?.toISOString() ?? null) : null,
         canRewatch:
-          TERMINAL_WATCH_STATUSES.includes(watch.deliveryStatus) && isWatchEligible(watch.product),
+          TERMINAL_WATCH_STATUSES.includes(watch.deliveryStatus) &&
+          isWatchEligible({
+            ...watch.product,
+            preorderEnabled: effectivePreorderEnabled(watch.product),
+          }),
         imageUrl: watch.product.images[0]?.url ?? null,
         owner: {
           id: watch.product.owner.id,
@@ -973,6 +977,7 @@ export class ProductsService {
         category: true,
         harvestStatus: true,
         preorderEnabled: true,
+        supplyPreorderConfirmedCategory: true,
       },
     });
     if (!product || !isPubliclyListedProduct(product)) {
@@ -981,7 +986,7 @@ export class ProductsService {
     if (product.ownerUserId === user.id) {
       throw new ConflictException('You cannot watch your own product');
     }
-    if (!isWatchEligible(product)) {
+    if (!isWatchEligible({ ...product, preorderEnabled: effectivePreorderEnabled(product) })) {
       throw new ConflictException(
         'This listing can already be ordered, so an alert is not needed.',
       );

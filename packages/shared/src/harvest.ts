@@ -240,7 +240,8 @@ export function isHarvestStatusAllowedForCategory(
  */
 /**
  * Notify Me is offered only while the listing cannot be ordered and has no
- * pre-order; otherwise the buyer can already send a request.
+ * pre-order; otherwise the buyer can already send a request. `preorderEnabled`
+ * is the pre-order buyers see (`effectivePreorderEnabled` for a stored row).
  */
 export function isWatchEligible(product: {
   category: string | null | undefined;
