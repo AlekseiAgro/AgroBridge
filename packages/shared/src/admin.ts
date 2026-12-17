@@ -196,6 +196,7 @@ export const ADMIN_SECTIONS = [
   'requests',
   'deals',
   'categories',
+  'notifications',
 ] as const;
 
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];

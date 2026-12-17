@@ -1068,7 +1068,8 @@
       "users": "Users",
       "requests": "Requests",
       "deals": "Deals",
-      "categories": "Categories"
+      "categories": "Categories",
+      "notifications": "Notification delivery"
     },
     "stats": {
       "pending": "Pending",
@@ -1197,6 +1198,16 @@
         "customDelivery": "Delivery details",
         "message": "Message",
         "packaging": "Packaging"
+      }
+    },
+    "notifications": {
+      "retryOnce": "Retry once",
+      "states": {
+        "pending": "Waiting",
+        "sending": "Sending",
+        "sent": "Sent",
+        "failed": "Failed",
+        "skipped": "Skipped"
       }
     }
   },
@@ -1679,7 +1690,12 @@
       "produced": "Expected batch date",
       "planting": "Expected ready date",
       "supplies": "Expected delivery date"
-    }
+    },
+    "watchActive": "Watching",
+    "watchNotifiedOn": "Notified on {date}",
+    "watchDeliveryFailed": "We couldn’t email you about this listing. Check your notifications.",
+    "watchAgain": "Notify me again",
+    "watchNotNeeded": "This listing can already be ordered, so an alert is not needed."
   },
   "quality": {
     "title": "Product card quality",

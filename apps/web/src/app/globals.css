@@ -3230,6 +3230,19 @@ body {
 
 .harvest-watches__actions {
   margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.harvest-watches__delivery {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.harvest-watches__delivery--failed {
+  color: #8a2f2f;
 }
 
 @media (max-width: 520px) {
@@ -3824,6 +3837,10 @@ body {
   color: inherit;
   text-decoration: none;
   transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-stats .admin-stats__static {
+  padding: 0.85rem 1rem;
 }
 
 .admin-stats__link:hover {

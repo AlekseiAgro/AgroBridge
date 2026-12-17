@@ -6,17 +6,20 @@ import type {
   AdminStats,
   AdminUser,
   CategoryConfigItem,
+  HarvestWatchDeliveryOverview,
   ModeratedProduct,
 } from '@agrobridge/shared';
 import { isAdminSection } from '@agrobridge/shared';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AdminActionButtons } from '@/components/AdminActionButtons';
 import { AdminPhoneFlag } from '@/components/AdminPhoneFlag';
+import { AdminWatchRetryButton } from '@/components/AdminWatchRetryButton';
 import { CategoryAdminActions } from '@/components/CategoryAdminActions';
 import { ModerationActions } from '@/components/ModerationActions';
 import { RequestModerateActions } from '@/components/RequestModerateActions';
 import { UserBlockActions } from '@/components/UserBlockActions';
 import { Link, redirect } from '@/i18n/navigation';
+import { formatCabinetDate } from '@/lib/quote-card-presentation';
 import { formatRegionLabel } from '@/lib/region';
 import { formatProductDescription, formatProductTitle } from '@/lib/product-title';
 import { apiRequestAuthed } from '@/lib/server-api';
@@ -41,6 +44,7 @@ const SECTIONS: AdminSection[] = [
   'requests',
   'deals',
   'categories',
+  'notifications',
 ];
 
 export default async function AdminDashboardPage({ params, searchParams }: Props) {
@@ -111,6 +115,8 @@ export default async function AdminDashboardPage({ params, searchParams }: Props
       {section === 'deals' ? <DealsSection status={status} t={t} /> : null}
 
       {section === 'categories' ? <CategoriesSection t={t} /> : null}
+
+      {section === 'notifications' ? <NotificationsSection locale={locale} t={t} /> : null}
     </main>
   );
 }
@@ -639,6 +645,62 @@ async function CategoriesSection({
     <>
       <p className="page__subtitle">{t('categories.hint')}</p>
       <CategoryAdminActions categories={categories} />
+    </>
+  );
+}
+
+const DELIVERY_STATES = ['pending', 'sending', 'sent', 'failed', 'skipped'] as const;
+
+async function NotificationsSection({
+  locale,
+  t,
+}: {
+  locale: string;
+  t: Awaited<ReturnType<typeof getTranslations<'admin'>>>;
+}) {
+  let overview: HarvestWatchDeliveryOverview;
+  try {
+    overview = await apiRequestAuthed<HarvestWatchDeliveryOverview>(
+      '/admin/harvest-watch-delivery',
+    );
+  } catch {
+    return <p className="form-error">{t('genericError')}</p>;
+  }
+
+  return (
+    <>
+      <dl className="admin-stats" data-testid="watch-delivery-counts">
+        {DELIVERY_STATES.map((state) => (
+          <div key={state} className="admin-stats__static">
+            <dt>{t(`notifications.states.${state}`)}</dt>
+            <dd>{overview.counts[state] ?? 0}</dd>
+          </div>
+        ))}
+      </dl>
+      {overview.failed.length > 0 ? (
+        <ul className="product-list">
+          {overview.failed.map((row) => (
+            <li key={row.id} className="product-list__item">
+              <p className="product-list__title">
+                <Link href={`/products/${row.productId}`}>
+                  {formatProductTitle(row.productTitle, locale)}
+                </Link>
+              </p>
+              <p className="product-list__meta">
+                {[
+                  row.buyerDisplayName,
+                  row.lastErrorClass,
+                  `×${row.attempts}`,
+                  row.failedAt ? formatCabinetDate(row.failedAt, locale) : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+              {row.retryAllowed ? <AdminWatchRetryButton watchId={row.id} /> : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </>
   );
 }

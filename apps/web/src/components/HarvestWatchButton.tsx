@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Link, useRouter } from '@/i18n/navigation';
+import { isWatchNotNeededResponse } from '@/lib/harvest-watch-presentation';
 import { loginRedirectHref } from '@/lib/protected-next-path';
 
 type Props = {
@@ -50,9 +51,7 @@ export function HarvestWatchButton({
   if (isOwner) {
     return (
       <div className="harvest-watch">
-        <p className="page__subtitle">
-          {supply ? t('supplyOwnerWatchHint') : t('ownerWatchHint')}
-        </p>
+        <p className="page__subtitle">{supply ? t('supplyOwnerWatchHint') : t('ownerWatchHint')}</p>
       </div>
     );
   }
@@ -76,6 +75,10 @@ export function HarvestWatchButton({
         method: watching ? 'DELETE' : 'POST',
       });
       const data = (await response.json()) as { watching?: boolean; message?: string };
+      if (!watching && isWatchNotNeededResponse(response.status)) {
+        setError(t('watchNotNeeded'));
+        return;
+      }
       if (!response.ok) {
         setError(data.message ?? t('watchError'));
         return;
@@ -93,7 +96,11 @@ export function HarvestWatchButton({
     <div className="harvest-watch">
       <button
         type="button"
-        className={watching ? 'button button--ghost harvest-watch__button' : 'button button--primary harvest-watch__button'}
+        className={
+          watching
+            ? 'button button--ghost harvest-watch__button'
+            : 'button button--primary harvest-watch__button'
+        }
         disabled={pending}
         onClick={() => {
           void toggle();
