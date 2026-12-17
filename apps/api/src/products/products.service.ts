@@ -18,7 +18,6 @@ import {
   PRODUCT_VIDEO_MIME_TYPES,
   canTrade,
   categoryMatchIds,
-  catalogTextMatches,
   completedTranslationSearchParts,
   detectCatalogSourceLocale,
   isPubliclyListedProduct,
@@ -71,6 +70,7 @@ import {
   WatchDeliveryStatus as PrismaWatchDeliveryStatus,
 } from '@prisma/client';
 import type { AuthenticatedUser } from '../auth/auth.types';
+import { listingMatchesCatalogQuery } from '../catalog/catalog-category-labels';
 import { isDemoSeedAccount } from '../demo-data/demo-marketplace-identities';
 import { recordIsDemo, rejectDemoListing } from '../demo-data/demo-listing.guard';
 import { IndexNowService } from '../indexnow/indexnow.service';
@@ -317,17 +317,25 @@ export class ProductsService {
       products.map((product) => product.ownerUserId),
     );
 
+    // Demo rows stay in this list. Counts of genuine offers use isGenuineCatalogSupply.
     const matched = q
       ? products.filter((product) =>
-          catalogTextMatches(q, [
-            product.title,
-            product.description,
-            product.variety,
-            product.originPlace,
-            product.farm?.name,
-            product.owner.displayName,
-            ...completedTranslationSearchParts(product.translations),
-          ]),
+          listingMatchesCatalogQuery(
+            q,
+            {
+              category: product.category,
+              text: [
+                product.title,
+                product.description,
+                product.variety,
+                product.originPlace,
+                product.farm?.name,
+                product.owner.displayName,
+                ...completedTranslationSearchParts(product.translations),
+              ],
+            },
+            locale,
+          ),
         )
       : products;
 
