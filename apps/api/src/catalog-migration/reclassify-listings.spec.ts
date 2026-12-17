@@ -563,8 +563,28 @@ describe('catalog reclassification migration', () => {
       return rows;
     }
 
-    it('reads the pre-order rule of the build it ships with', () => {
-      expect(preorderShownInCategory('fruits')).toBe(true);
+    it('keeps a moved pre-order shown only outside supply categories', () => {
+      for (const category of ['fruits', 'honey', 'other', 'nuts']) {
+        expect(preorderShownInCategory(category)).toBe(true);
+      }
+      for (const category of ['packaging', 'growingSubstrates', 'seeds', 'fertilizers']) {
+        expect(preorderShownInCategory(category)).toBe(false);
+      }
+    });
+
+    it('fails pre-flight by default when a moved listing has a pre-order, since supplies need a new confirmation', async () => {
+      const db = fakeDatabase(rowsWithPreorder(), existingConfigs);
+      const lines: string[] = [];
+      await runCatalogReclassification({
+        prisma: db.prisma,
+        mode: 'dry-run',
+        log: (l) => lines.push(l),
+      });
+      const output = lines.join('\n');
+      expect(output).toContain('PRE-FLIGHT FAILED');
+      expect(output).toContain(`listing ${AGROPERLITE} has pre-order enabled`);
+      expect(output).toContain(`listing ${NETS} has pre-order enabled`);
+      expect(db.writes).toEqual([]);
     });
 
     it('uses the build rule by default and fails pre-flight exactly when it hides a moved pre-order', async () => {

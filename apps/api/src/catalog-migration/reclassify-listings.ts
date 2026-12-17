@@ -17,16 +17,16 @@
  *   only restores rows still in the migrated state.
  * - Every mode prints the database the server reports. `--apply` and
  *   `--rollback` also need `--confirm-database <name>` matching it.
- * - Pre-flight: `--apply` refuses to run while the code it ships with would
- *   hide the pre-order of a listing it moves (pre-order must be supported in
- *   the target category first).
+ * - Pre-flight: `--apply` refuses to run while it would hide the pre-order of
+ *   a listing it moves. A pre-order moved into a supply category stays hidden
+ *   until the seller turns it on again for that category.
  */
 
 import {
   PRODUCT_CATEGORIES,
-  effectiveHarvestPlan,
   isHarvestStatusAllowedForCategory,
   isProductCategory,
+  isSupplyCategory,
 } from '@agrobridge/shared';
 
 export type ApprovedReclassification = {
@@ -523,15 +523,15 @@ function describeSnapshot(snapshot: ListingSnapshot): string {
   ].join(', ');
 }
 
-/** Whether the running code shows a stored pre-order for a listing in `category`. */
+/**
+ * Whether a stored pre-order stays shown after this script moves a listing
+ * into `category`. A supply pre-order is shown only once the seller has turned
+ * it on for that exact category, and a category change never carries that
+ * confirmation over, so a moved pre-order stays shown only outside supplies.
+ * The same holds before supply pre-orders exist, when supplies hide them all.
+ */
 export function preorderShownInCategory(category: string): boolean {
-  return effectiveHarvestPlan(category, {
-    seasonMonths: [],
-    harvestStartAt: null,
-    harvestEndAt: null,
-    forecastQuantity: null,
-    preorderEnabled: true,
-  }).preorderEnabled;
+  return !isSupplyCategory(category);
 }
 
 /** Moved listings whose pre-order the target category would hide. */
