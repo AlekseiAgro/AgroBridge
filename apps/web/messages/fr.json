@@ -1202,6 +1202,7 @@
     },
     "notifications": {
       "retryOnce": "Réessayer une fois",
+      "deliveryDisabled": "Les e-mails « Me prévenir » sont suspendus sur ce serveur. Les alertes restent en file d’attente et partiront dès que l’envoi sera réactivé.",
       "states": {
         "pending": "En attente",
         "sending": "Envoi en cours",

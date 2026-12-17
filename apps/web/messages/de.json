@@ -1202,6 +1202,7 @@
     },
     "notifications": {
       "retryOnce": "Einmal erneut versuchen",
+      "deliveryDisabled": "„Benachrichtigen“-E-Mails sind auf diesem Server pausiert. Benachrichtigungen bleiben in der Warteschlange und werden versendet, sobald der Versand wieder aktiv ist.",
       "states": {
         "pending": "Wartend",
         "sending": "Wird gesendet",

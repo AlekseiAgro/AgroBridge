@@ -1202,6 +1202,7 @@
     },
     "notifications": {
       "retryOnce": "Retry once",
+      "deliveryDisabled": "Notify Me emails are paused on this server. Alerts stay queued and go out once delivery is switched back on.",
       "states": {
         "pending": "Waiting",
         "sending": "Sending",

@@ -669,6 +669,11 @@ async function NotificationsSection({
 
   return (
     <>
+      {overview.deliveryDisabled ? (
+        <p className="field-hint" role="status">
+          {t('notifications.deliveryDisabled')}
+        </p>
+      ) : null}
       <dl className="admin-stats" data-testid="watch-delivery-counts">
         {DELIVERY_STATES.map((state) => (
           <div key={state} className="admin-stats__static">

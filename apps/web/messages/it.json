@@ -1202,6 +1202,7 @@
     },
     "notifications": {
       "retryOnce": "Riprova una volta",
+      "deliveryDisabled": "Le email «Avvisami» sono sospese su questo server. Gli avvisi restano in coda e partiranno quando l’invio sarà riattivato.",
       "states": {
         "pending": "In attesa",
         "sending": "Invio in corso",

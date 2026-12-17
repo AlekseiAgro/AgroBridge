@@ -62,18 +62,17 @@ export function HarvestWatchesList({ initial }: Props) {
     setError(null);
     try {
       const response = await fetch(`/api/products/${productId}/watch`, { method: 'POST' });
-      const data = (await response.json()) as { message?: string };
       if (isWatchNotNeededResponse(response.status)) {
         setError(th('watchNotNeeded'));
         return;
       }
       if (!response.ok) {
-        setError(data.message ?? t('harvestWatchError'));
+        setError(th('watchError'));
         return;
       }
       router.refresh();
     } catch {
-      setError(t('harvestWatchError'));
+      setError(th('watchError'));
     } finally {
       setPendingId(null);
     }
@@ -141,7 +140,8 @@ export function HarvestWatchesList({ initial }: Props) {
                 {delivery.kind === 'active' ? (
                   <p className="harvest-watches__delivery">{th('watchActive')}</p>
                 ) : delivery.kind === 'notified' ? (
-                  <p className="harvest-watches__delivery">
+                  // The server renders the date in UTC; the browser shows the buyer's own day.
+                  <p className="harvest-watches__delivery" suppressHydrationWarning>
                     {th('watchNotifiedOn', { date: formatCabinetDate(delivery.at, locale) })}
                   </p>
                 ) : delivery.kind === 'failed' ? (

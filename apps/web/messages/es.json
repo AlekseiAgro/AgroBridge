@@ -1202,6 +1202,7 @@
     },
     "notifications": {
       "retryOnce": "Reintentar una vez",
+      "deliveryDisabled": "Los correos de «Avisarme» están en pausa en este servidor. Los avisos quedan en cola y se enviarán cuando se reactive el envío.",
       "states": {
         "pending": "En espera",
         "sending": "Enviando",

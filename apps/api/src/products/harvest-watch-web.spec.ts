@@ -39,16 +39,14 @@ describe('Notify Me block on the product page', () => {
 
   it('renders the block only through the eligibility check', () => {
     const page = readWeb('src/app/[locale]/products/[id]/page.tsx');
-    expect(page).toMatch(
-      /\{showWatchSection\(product\) \? \(\s*<section id="harvest-alerts"/,
-    );
+    expect(page).toMatch(/\{showWatchSection\(product\) \? \(\s*<section id="harvest-alerts"/);
   });
 
   it('shows the localized "not needed" note for a 409 instead of the API text', () => {
     expect(isWatchNotNeededResponse(409)).toBe(true);
     expect(isWatchNotNeededResponse(400)).toBe(false);
     const button = readWeb('src/components/HarvestWatchButton.tsx');
-    expect(button).toContain("if (!watching && isWatchNotNeededResponse(response.status))");
+    expect(button).toContain('if (!watching && isWatchNotNeededResponse(response.status))');
     expect(button).toContain("setError(t('watchNotNeeded'))");
   });
 });
@@ -78,7 +76,20 @@ describe('watch list delivery states', () => {
     const list = readWeb('src/components/HarvestWatchesList.tsx');
     expect(list).toContain('{item.canRewatch ? (');
     expect(list).toContain("th('watchAgain')");
-    expect(list).toContain("th('watchNotifiedOn', { date: formatCabinetDate(delivery.at, locale) })");
+    expect(list).toContain(
+      "th('watchNotifiedOn', { date: formatCabinetDate(delivery.at, locale) })",
+    );
+    expect(list).toContain('<p className="harvest-watches__delivery" suppressHydrationWarning>');
+  });
+
+  it('shows a localized error when re-watching fails, never the raw API message', () => {
+    const list = readWeb('src/components/HarvestWatchesList.tsx');
+    const rewatch = list.slice(
+      list.indexOf('async function rewatch'),
+      list.indexOf('if (items.length === 0)'),
+    );
+    expect(rewatch).not.toContain('data.message');
+    expect(rewatch.match(/setError\(th\('watchError'\)\)/g)).toHaveLength(2);
   });
 });
 
@@ -90,17 +101,31 @@ describe('admin notification delivery section', () => {
 
   it('offers Retry once only where the API allows it and proxies to the admin endpoint', () => {
     const page = readWeb('src/app/[locale]/dashboard/admin/page.tsx');
-    expect(page).toContain('{row.retryAllowed ? <AdminWatchRetryButton watchId={row.id} /> : null}');
+    expect(page).toContain(
+      '{row.retryAllowed ? <AdminWatchRetryButton watchId={row.id} /> : null}',
+    );
     const route = readWeb('src/app/api/admin/harvest-watch-delivery/[id]/retry/route.ts');
     expect(route).toContain('/admin/harvest-watch-delivery/${encodeURIComponent(id)}/retry');
     const button = readWeb('src/components/AdminWatchRetryButton.tsx');
     expect(button).toContain('disabled={pending || used}');
   });
+
+  it('tells the admin when delivery is switched off on the server', () => {
+    const page = readWeb('src/app/[locale]/dashboard/admin/page.tsx');
+    expect(page).toContain('{overview.deliveryDisabled ? (');
+    expect(page).toContain("{t('notifications.deliveryDisabled')}");
+  });
 });
 
 describe('Notify Me strings', () => {
   const keys = {
-    harvest: ['watchActive', 'watchNotifiedOn', 'watchDeliveryFailed', 'watchAgain', 'watchNotNeeded'],
+    harvest: [
+      'watchActive',
+      'watchNotifiedOn',
+      'watchDeliveryFailed',
+      'watchAgain',
+      'watchNotNeeded',
+    ],
   };
 
   it.each(LOCALES)('%s has every new key', (locale) => {
@@ -111,9 +136,14 @@ describe('Notify Me strings', () => {
     expect(messages.harvest.watchNotifiedOn).toContain('{date}');
     expect(typeof messages.admin.sections.notifications).toBe('string');
     expect(typeof messages.admin.notifications.retryOnce).toBe('string');
-    expect(Object.keys(messages.admin.notifications.states).sort()).toEqual(
-      ['failed', 'pending', 'sending', 'sent', 'skipped'],
-    );
+    expect(typeof messages.admin.notifications.deliveryDisabled).toBe('string');
+    expect(Object.keys(messages.admin.notifications.states).sort()).toEqual([
+      'failed',
+      'pending',
+      'sending',
+      'sent',
+      'skipped',
+    ]);
   });
 
   it('uses the approved Georgian wording', () => {
