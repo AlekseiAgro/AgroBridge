@@ -250,6 +250,35 @@ describe('public listing assessment UI', () => {
     expect(farm).toContain('<DemoListingNotice');
   });
 
+  it('keeps summary opportunity and insight on the admin preview, not on public pages', () => {
+    const adminPage = source('app/[locale]/dashboard/admin/products/[id]/page.tsx');
+    expect(adminPage).toContain("user!.role !== 'admin'");
+    expect(adminPage).toContain('<ProductModerationPreview');
+    expect(adminPage).not.toContain('<MarketInsightButton');
+    expect(adminPage).not.toContain('<MarketOpportunityBadge');
+
+    expect(moderation).toContain('<MarketOpportunityBadge opportunity={product.opportunity} />');
+    expect(moderation).toContain('hasMarketOpportunity(product.category)');
+    expect(moderation).toContain('<MarketInsightButton productId={product.id} />');
+    expect(moderation).toContain('<QualityScoreChip score={product.qualityScore} showTier />');
+    expect(moderation).not.toContain('ProductQualityWidget');
+    expect(moderation).not.toContain('showGuidance');
+    expect(moderation).not.toContain('.suggestions');
+    expect(moderation).not.toContain('.checklist');
+
+    expect(detail).toContain('product.isOwner && product.opportunity');
+    expect(detail).toContain('product.isOwner && hasMarketOpportunity(product.category)');
+    expect(detail).toContain('product.isOwner && product.qualityScore');
+    expect(detail).toContain('<ProductQualityWidget');
+    expect(detail).not.toContain("role === 'admin'");
+    expect(catalog).not.toContain('MarketOpportunityBadge');
+    expect(catalog).not.toContain('MarketInsightButton');
+    expect(publicFarm).not.toContain('MarketOpportunityBadge');
+    expect(publicFarm).not.toContain('MarketInsightButton');
+    expect(farm).not.toContain('MarketOpportunityBadge');
+    expect(farm).not.toContain('MarketInsightButton');
+  });
+
   it('keeps the tools on the owner dashboard and the admin moderation preview', () => {
     expect(mine).toContain('<QualityScoreChip');
     expect(myFarm).toContain('showListingAssessment');

@@ -1,8 +1,15 @@
-import { categorySeasonality, formatListedPrice, type ProductDetail } from '@agrobridge/shared';
+import {
+  categorySeasonality,
+  formatListedPrice,
+  hasMarketOpportunity,
+  type ProductDetail,
+} from '@agrobridge/shared';
 import { getTranslations } from 'next-intl/server';
 import { CertificateBadges } from '@/components/CertificateBadges';
 import { HarvestPlanSummary } from '@/components/HarvestPlanSummary';
 import { HarvestStatusBadge } from '@/components/HarvestStatusBadge';
+import { MarketInsightButton } from '@/components/MarketInsightButton';
+import { MarketOpportunityBadge } from '@/components/MarketOpportunityBadge';
 import { ProductPhotoPlaceholder } from '@/components/ProductPhotoPlaceholder';
 import { QualityScoreChip } from '@/components/QualityScoreChip';
 import { VerifiedBadge } from '@/components/VerifiedBadge';
@@ -87,11 +94,21 @@ export async function ProductModerationPreview({ product, locale }: Props) {
               product.owner.displayName?.trim() || t('sellerFallback')
             )}
           </p>
-          {product.certificateBadges.length > 0 || product.qualityScore ? (
+          {product.opportunity ? (
+            <div className="product-opportunity-row">
+              <MarketOpportunityBadge opportunity={product.opportunity} />
+            </div>
+          ) : null}
+          {product.certificateBadges.length > 0 ||
+          product.qualityScore ||
+          hasMarketOpportunity(product.category) ? (
             <div className="product-insight-row">
               <CertificateBadges badges={product.certificateBadges} />
               {product.qualityScore ? (
                 <QualityScoreChip score={product.qualityScore} showTier />
+              ) : null}
+              {hasMarketOpportunity(product.category) ? (
+                <MarketInsightButton productId={product.id} />
               ) : null}
             </div>
           ) : null}
