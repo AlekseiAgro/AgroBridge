@@ -1,5 +1,6 @@
 import { formatListedPrice, hasHarvestPlanning, type ProductSummary } from '@agrobridge/shared';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { AvailabilityPromptNotice } from '@/components/AvailabilityPromptNotice';
 import { CertificateBadges } from '@/components/CertificateBadges';
 import { HarvestStatusBadge } from '@/components/HarvestStatusBadge';
 import { MyProductCardActions } from '@/components/MyProductCardActions';
@@ -191,6 +192,12 @@ export default async function DashboardProductsPage({ params, searchParams }: Pr
                       <CertificateBadges badges={product.certificateBadges} />
                     </div>
                     {meta ? <p className="product-list__meta">{meta}</p> : null}
+                    {product.availabilityPrompt ? (
+                      <AvailabilityPromptNotice
+                        productId={product.id}
+                        prompt={product.availabilityPrompt}
+                      />
+                    ) : null}
                   </div>
                 </div>
                 <MyProductCardActions

@@ -42,6 +42,7 @@ export function MyProductCardActions({ productId, harvestStatus, supply = false 
   const editHref = `/dashboard/products/${productId}/edit`;
   const availabilityHref = `${editHref}${HARVEST_STATUS_FOCUS_HASH}`;
   const showMarkSoldOut = harvestStatus !== 'soldOut';
+  const showMarkAvailable = harvestStatus !== 'available';
 
   useEffect(() => {
     const onViewportChange = () => placeMenu(menuRef.current, panelRef.current);
@@ -78,17 +79,14 @@ export function MyProductCardActions({ productId, harvestStatus, supply = false 
     setMenuOpen(false);
   }
 
-  async function onMarkSoldOut() {
-    if (!window.confirm(t(supply ? 'markSoldOutConfirmSupply' : 'markSoldOutConfirm'))) {
-      return;
-    }
+  async function setStatus(harvestStatus: 'soldOut' | 'available') {
     closeMenu();
     setPending(true);
     try {
       const response = await fetch(`/api/products/${productId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ harvestStatus: 'soldOut' }),
+        body: JSON.stringify({ harvestStatus }),
       });
       if (!response.ok) {
         window.alert(t('genericError'));
@@ -98,6 +96,13 @@ export function MyProductCardActions({ productId, harvestStatus, supply = false 
     } finally {
       setPending(false);
     }
+  }
+
+  async function onMarkSoldOut() {
+    if (!window.confirm(t(supply ? 'markSoldOutConfirmSupply' : 'markSoldOutConfirm'))) {
+      return;
+    }
+    await setStatus('soldOut');
   }
 
   return (
@@ -135,6 +140,19 @@ export function MyProductCardActions({ productId, harvestStatus, supply = false 
               disabled={pending}
             >
               {pending ? t('pleaseWait') : t('markSoldOut')}
+            </button>
+          ) : null}
+          {showMarkAvailable ? (
+            <button
+              className="mine-card-menu__item"
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                void setStatus('available');
+              }}
+              disabled={pending}
+            >
+              {pending ? t('pleaseWait') : t('markAvailable')}
             </button>
           ) : null}
           <DeleteProductButton

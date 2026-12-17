@@ -960,7 +960,8 @@
     "categoryLegacyNotice": "Este anuncio usa una categoría anterior que ya no está disponible. Sigue visible tal como está. Elige una categoría actual en tu próxima actualización.",
     "unitsRecommended": "Recomendadas para esta categoría",
     "unitsOther": "Otras unidades",
-    "harvestStatusUnavailable": "«{status}» no está disponible para {category}. Elija otro estado."
+    "harvestStatusUnavailable": "«{status}» no está disponible para {category}. Elija otro estado.",
+    "markAvailable": "Marcar como disponible"
   },
   "rfq": {
     "requestTitle": "Solicitar cotización",
@@ -1703,6 +1704,13 @@
       "produced": "El vendedor prevé un nuevo lote",
       "planting": "El vendedor prevé nuevas existencias",
       "supplies": "El vendedor prevé reponer existencias"
+    },
+    "prompt": {
+      "noStatus": "Indique la disponibilidad para que los compradores sepan qué pueden pedir ahora.",
+      "growingNotUsed": "«En cultivo» no se usa en esta categoría. Elija «Disponible», «Cantidad limitada» o «Agotado».",
+      "confirmCultivation": "¿Está cultivando este producto actualmente? Si no es así, elija «Disponible», «Cantidad limitada» o «Agotado».",
+      "pastExpectedDate": "La fecha prevista ya pasó. Actualícela o elimínela.",
+      "pastHarvestWindow": "El periodo de cosecha ha terminado. Confirme el estado actual."
     }
   },
   "quality": {

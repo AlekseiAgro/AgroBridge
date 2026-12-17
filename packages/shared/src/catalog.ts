@@ -22,7 +22,7 @@ export function isGeorgiaRegion(value: string): value is GeorgiaRegion {
 }
 
 import type { FarmDocument, VerificationStatus } from './verification';
-import type { HarvestStatus, SeasonMonth } from './harvest';
+import type { AvailabilityPrompt, HarvestStatus, SeasonMonth } from './harvest';
 
 export const FARM_PHOTO_MAX_COUNT = 3;
 export const FARM_PHOTO_MAX_BYTES = 5 * 1024 * 1024;
@@ -156,6 +156,8 @@ export type ProductSummary = {
    * while it is in the future; owners always see the stored value.
    */
   expectedAvailableAt: string | null;
+  /** Owner listings only: the private availability notice for the seller. */
+  availabilityPrompt?: AvailabilityPrompt | null;
   attributes: Record<string, unknown>;
   packagingTypes: PackagingType[];
   packagingWeights: string[];

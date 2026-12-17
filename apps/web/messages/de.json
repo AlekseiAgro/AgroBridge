@@ -960,7 +960,8 @@
     "categoryLegacyNotice": "Dieses Angebot verwendet eine frühere Kategorie, die nicht mehr angeboten wird. Es bleibt unverändert sichtbar. Wählen Sie bei der nächsten Aktualisierung eine aktuelle Kategorie.",
     "unitsRecommended": "Empfohlen für diese Kategorie",
     "unitsOther": "Weitere Einheiten",
-    "harvestStatusUnavailable": "„{status}“ ist für {category} nicht verfügbar. Bitte wählen Sie einen anderen Status."
+    "harvestStatusUnavailable": "„{status}“ ist für {category} nicht verfügbar. Bitte wählen Sie einen anderen Status.",
+    "markAvailable": "Als verfügbar markieren"
   },
   "rfq": {
     "requestTitle": "Angebot anfragen",
@@ -1703,6 +1704,13 @@
       "produced": "Der Verkäufer erwartet eine neue Charge",
       "planting": "Der Verkäufer erwartet neuen Bestand",
       "supplies": "Der Verkäufer erwartet Nachschub"
+    },
+    "prompt": {
+      "noStatus": "Geben Sie die Verfügbarkeit an, damit Käufer wissen, was sie jetzt bestellen können.",
+      "growingNotUsed": "„Im Anbau“ wird in dieser Kategorie nicht verwendet. Wählen Sie „Verfügbar“, „Begrenzte Menge“ oder „Ausverkauft“.",
+      "confirmCultivation": "Bauen Sie diese Kultur derzeit selbst an? Falls nicht, wählen Sie „Verfügbar“, „Begrenzte Menge“ oder „Ausverkauft“.",
+      "pastExpectedDate": "Das erwartete Datum ist verstrichen. Aktualisieren oder entfernen Sie es.",
+      "pastHarvestWindow": "Das Erntefenster ist vorbei. Bitte bestätigen Sie den aktuellen Status."
     }
   },
   "quality": {

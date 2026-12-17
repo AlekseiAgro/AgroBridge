@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  availabilityPrompt,
   CARRIERS,
   INCOTERMS,
   PACKAGING_TYPES,
@@ -255,6 +256,18 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
       : allowed;
   }, [category, harvestStatus]);
   const publishedWithoutHarvestStatus = Boolean(initial?.isPublished && !initial.harvestStatus);
+  // The create form has nothing stored yet to remind the seller about.
+  const formPrompt = initial
+    ? availabilityPrompt({
+        category,
+        harvestStatus,
+        seasonMonths,
+        harvestStartAt,
+        harvestEndAt,
+        forecastQuantity: initial.forecastQuantity,
+        expectedAvailableAt,
+      })
+    : null;
   const harvestStatusUnavailable = harvestStatusUnavailableForCategory({ category, harvestStatus });
   const harvestStatusUnavailableText = harvestStatusUnavailable
     ? t('harvestStatusUnavailable', {
@@ -728,6 +741,11 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
               : th('availabilityMissingPrompt')
             : th('statusRequiredHint')}
         </p>
+        {formPrompt === 'confirmCultivation' || formPrompt === 'pastHarvestWindow' ? (
+          <p className="field-hint field-hint--notice" data-prompt={formPrompt}>
+            {th(`prompt.${formPrompt}`)}
+          </p>
+        ) : null}
         {category && seasonality === 'harvest' ? (
           <p className="field-hint">{th('growingGuidance')}</p>
         ) : null}
@@ -1158,6 +1176,11 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
               onChange={(event) => setExpectedAvailableAt(event.target.value)}
             />
             <span className="field-hint">{th('expectedDateHint')}</span>
+            {formPrompt === 'pastExpectedDate' ? (
+              <span className="field-hint field-hint--notice" data-prompt={formPrompt}>
+                {th('prompt.pastExpectedDate')}
+              </span>
+            ) : null}
           </label>
         ) : null}
         <label className="role-option">
