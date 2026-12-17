@@ -6070,6 +6070,10 @@ body {
   margin-right: 0.3rem;
 }
 
+.harvest-restock .harvest-badge__icon {
+  margin-top: 0.2em;
+}
+
 .harvest-badge--growing {
   border-color: var(--status-growing-border);
   background: var(--status-growing-bg);
@@ -6108,8 +6112,12 @@ body {
   min-width: 0;
 }
 
+.harvest-badge__text {
+  min-width: 0;
+}
+
 .harvest-restock {
-  align-items: center;
+  align-items: flex-start;
   color: var(--muted);
   font-size: 0.8rem;
   font-weight: 600;

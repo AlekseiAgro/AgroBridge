@@ -1,5 +1,3 @@
-'use client';
-
 import type { HarvestStatus } from '@agrobridge/shared';
 import { useLocale, useTranslations } from 'next-intl';
 import { availabilityBadgeParts, hasAvailabilityBadges } from '@/lib/availability-badges';
@@ -65,10 +63,17 @@ export function HarvestStatusBadge({
   });
   if (!hasAvailabilityBadges(parts)) return null;
 
-  const withDate = (label: string, expectedAt: string | null) =>
-    expectedAt
-      ? `${label} · ${t('expectedFrom', { date: formatCabinetDate(expectedAt, locale) })}`
-      : label;
+  const withDate = (label: string, expectedAt: string | null) => (
+    <span className="harvest-badge__text">
+      {label}
+      {expectedAt ? (
+        // Server and browser ICU data can differ for some locales (ka).
+        <span suppressHydrationWarning>
+          {` · ${t('expectedFrom', { date: formatCabinetDate(expectedAt, locale) })}`}
+        </span>
+      ) : null}
+    </span>
+  );
 
   return (
     <span className={`harvest-badges ${className}`.trim()}>
