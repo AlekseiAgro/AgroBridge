@@ -7,6 +7,7 @@ import {
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { preorderAwaitsCategorySave } from '../../../web/src/lib/supply-preorder-form';
+import { listingWatchEvent } from './harvest-watch-delivery.policy';
 import { mapProductSummary, type ProductRowSlice } from './product-mapper';
 import { effectivePreorderWhere, ProductsService } from './products.service';
 
@@ -227,6 +228,12 @@ describe('ProductsService supply pre-order confirmation', () => {
     productImage: { count: jest.fn() },
     harvestWatch: { findMany: jest.fn() },
   };
+  const preorderOpened = jest.fn();
+  const watchDelivery = {
+    recordListingChange: jest.fn(async (args: Parameters<typeof listingWatchEvent>[0]) => {
+      if (listingWatchEvent(args) === 'preorder') preorderOpened(args);
+    }),
+  };
   const notifications = {
     notifyHarvestAvailable: jest.fn().mockResolvedValue(undefined),
     notifyHarvestPreorderOpen: jest.fn().mockResolvedValue(undefined),
@@ -344,6 +351,9 @@ describe('ProductsService supply pre-order confirmation', () => {
       ratings as never,
       { enabledIds: jest.fn().mockResolvedValue(null) } as never,
       notifications as never,
+      undefined,
+      undefined,
+      watchDelivery as never,
     );
   });
 
@@ -356,7 +366,7 @@ describe('ProductsService supply pre-order confirmation', () => {
     expect(lastData().supplyPreorderConfirmedCategory).toBeNull();
     expect(stored.preorderEnabled).toBe(true);
     expect(buyerSees()).toBe(false);
-    expect(notifications.notifyHarvestPreorderOpen).not.toHaveBeenCalled();
+    expect(preorderOpened).not.toHaveBeenCalled();
   });
 
   it('clears a hidden supply pre-order when the seller saves the form with Pre-order off', async () => {
@@ -372,14 +382,14 @@ describe('ProductsService supply pre-order confirmation', () => {
     await save({ preorderEnabled: true });
     expect(stored.supplyPreorderConfirmedCategory).toBe('fertilizers');
     expect(buyerSees()).toBe(true);
-    expect(notifications.notifyHarvestPreorderOpen).toHaveBeenCalledTimes(1);
+    expect(preorderOpened).toHaveBeenCalledTimes(1);
 
-    notifications.notifyHarvestPreorderOpen.mockClear();
+    preorderOpened.mockClear();
     await save({ priceFrom: 6 });
     await save({ preorderEnabled: true });
     expect(stored.supplyPreorderConfirmedCategory).toBe('fertilizers');
     expect(buyerSees()).toBe(true);
-    expect(notifications.notifyHarvestPreorderOpen).not.toHaveBeenCalled();
+    expect(preorderOpened).not.toHaveBeenCalled();
   });
 
   it('records the confirmation when a supply listing is created with Pre-order on', async () => {
@@ -454,7 +464,7 @@ describe('ProductsService supply pre-order confirmation', () => {
     expect(lastData().preorderEnabled).toBe(false);
     expect(stored.preorderEnabled).toBe(false);
     expect(buyerSees()).toBe(false);
-    expect(notifications.notifyHarvestPreorderOpen).not.toHaveBeenCalled();
+    expect(preorderOpened).not.toHaveBeenCalled();
   });
 
   it('keeps a crop pre-order stored but hidden when a partial update moves it into supplies', async () => {
@@ -481,7 +491,7 @@ describe('ProductsService supply pre-order confirmation', () => {
     await save({ preorderEnabled: true });
     expect(stored.supplyPreorderConfirmedCategory).toBe('fertilizers');
     expect(buyerSees()).toBe(true);
-    expect(notifications.notifyHarvestPreorderOpen).toHaveBeenCalledTimes(1);
+    expect(preorderOpened).toHaveBeenCalledTimes(1);
   });
 
   it('drops a confirmation left behind by a raw SQL category change on the next save', async () => {
@@ -494,7 +504,7 @@ describe('ProductsService supply pre-order confirmation', () => {
     await save({ priceFrom: 5 });
     expect(stored.supplyPreorderConfirmedCategory).toBeNull();
     expect(buyerSees()).toBe(false);
-    expect(notifications.notifyHarvestPreorderOpen).not.toHaveBeenCalled();
+    expect(preorderOpened).not.toHaveBeenCalled();
   });
 
   it('does not announce an unconfirmed supply pre-order when the listing becomes public', async () => {
@@ -505,7 +515,7 @@ describe('ProductsService supply pre-order confirmation', () => {
       previousPreorder: false,
       wasPublic: false,
     });
-    expect(notifications.notifyHarvestPreorderOpen).not.toHaveBeenCalled();
+    expect(preorderOpened).not.toHaveBeenCalled();
 
     stored = listing({
       harvestStatus: 'soldOut',
@@ -518,7 +528,7 @@ describe('ProductsService supply pre-order confirmation', () => {
       previousPreorder: false,
       wasPublic: false,
     });
-    expect(notifications.notifyHarvestPreorderOpen).toHaveBeenCalledTimes(1);
+    expect(preorderOpened).toHaveBeenCalledTimes(1);
   });
 
   it('filters the catalog and the watch list on the effective pre-order', async () => {
@@ -545,6 +555,33 @@ describe('ProductsService supply pre-order confirmation', () => {
     prisma.harvestWatch.findMany.mockResolvedValue([watchedProduct('fertilizers')]);
     const [shown] = await service.listMyWatches({ ...farmer, id: 'buyer1', role: 'buyer' });
     expect(shown?.preorderEnabled).toBe(true);
+  });
+  it('offers Notify Me again only while the supply pre-order is hidden', async () => {
+    const sentWatch = (supplyPreorderConfirmedCategory: string | null) => ({
+      id: 'w1',
+      createdAt: new Date('2026-01-01T00:00:00.000Z'),
+      deliveryStatus: 'sent',
+      sentAt: new Date('2026-01-02T00:00:00.000Z'),
+      product: {
+        ...listing({
+          harvestStatus: 'soldOut',
+          preorderEnabled: true,
+          supplyPreorderConfirmedCategory,
+        }),
+        owner: { id: 'u1', displayName: 'Nino' },
+      },
+    });
+    const buyer = { ...farmer, id: 'buyer1', role: 'buyer' as const };
+
+    prisma.harvestWatch.findMany.mockResolvedValue([sentWatch(null)]);
+    const [hidden] = await service.listMyWatches(buyer);
+    expect(hidden?.preorderEnabled).toBe(false);
+    expect(hidden?.canRewatch).toBe(true);
+
+    prisma.harvestWatch.findMany.mockResolvedValue([sentWatch('fertilizers')]);
+    const [open] = await service.listMyWatches(buyer);
+    expect(open?.preorderEnabled).toBe(true);
+    expect(open?.canRewatch).toBe(false);
   });
 });
 

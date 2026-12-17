@@ -7,9 +7,11 @@ import {
   EMPTY_NOTIFICATION_UNREAD_SUMMARY,
   isHarvestStatus,
   isLocale,
-  isSupplyCategory,
+  hasHarvestPlanning,
   isUserNotificationType,
   localizeProductTitle,
+  preorderLabelKey,
+  type PreorderLabelKey,
   summarizeUnreadByType,
   type NotificationUnreadSummary,
   type UserNotificationItem,
@@ -41,7 +43,21 @@ import {
 } from './in-app-notification-copy';
 import { sanitizeMailError } from './mail.config';
 import { MailService } from './mail.service';
-import type { MailRecipient } from './mail.types';
+import type { EmailTemplateKey, MailRecipient } from './mail.types';
+
+export type HarvestWatchRenderedEvent = {
+  email: { to: string; subject: string; text: string };
+  inApp: { type: PrismaUserNotificationType; title: string; body: string; href: string };
+};
+
+const WATCH_PREORDER_TEMPLATES: Record<PreorderLabelKey, EmailTemplateKey> = {
+  'preorderLabel.generic': 'harvestPreorderOpen',
+  'preorderLabel.wine': 'harvestPreorderOpen',
+  'preorderLabel.crop': 'watchPreorderCrop',
+  'preorderLabel.produced': 'watchPreorderProduced',
+  'preorderLabel.planting': 'watchReservationPlanting',
+  'preorderLabel.supplies': 'watchPreorderSupplies',
+};
 
 const HARVEST_STATUS_LABELS: Record<Locale, Record<string, string>> = {
   en: {
@@ -63,25 +79,25 @@ const HARVEST_STATUS_LABELS: Record<Locale, Record<string, string>> = {
     soldOut: 'გაყიდულია',
   },
   de: {
-    growing: 'wächst',
+    growing: 'im Anbau',
     available: 'verfügbar',
     limited: 'begrenzt',
     soldOut: 'ausverkauft',
   },
   fr: {
-    growing: 'en croissance',
+    growing: 'en culture',
     available: 'disponible',
     limited: 'limité',
     soldOut: 'épuisé',
   },
   it: {
-    growing: 'in crescita',
+    growing: 'in coltivazione',
     available: 'disponibile',
     limited: 'limitato',
     soldOut: 'esaurito',
   },
   es: {
-    growing: 'en crecimiento',
+    growing: 'en cultivo',
     available: 'disponible',
     limited: 'limitado',
     soldOut: 'agotado',
@@ -860,65 +876,59 @@ export class NotificationsService {
     );
   }
 
-  async notifyHarvestAvailable(params: {
-    user: MailRecipient & { id: string };
+  /**
+   * Email and in-app copy for one Notify Me event. Rendered once per event and
+   * stored, so retries send an identical message.
+   */
+  renderHarvestWatchEvent(params: {
+    user: MailRecipient;
     productId: string;
     productTitle: string;
     farmName: string;
-    harvestStatus: string;
-    category?: string | null;
-  }): Promise<void> {
-    const locale = this.localeOf(params.user.locale);
-    const localizedTitle = localizeProductTitle(params.productTitle, locale);
-    const statusLabel = this.harvestStatusLabel(params.harvestStatus, locale);
-    const href = `/products/${params.productId}`;
-    const supply = isSupplyCategory(params.category);
-
-    await this.createUserNotification({
-      userId: params.user.id,
-      type: PrismaUserNotificationType.harvestAvailable,
-      productId: params.productId,
-      title: localizedTitle,
-      body: supply
-        ? this.supplyAvailableBody(locale, params.farmName, statusLabel)
-        : this.harvestAvailableBody(locale, params.farmName, statusLabel),
-      href,
-    });
-
-    await this.sendTemplate(params.user, supply ? 'supplyAvailable' : 'harvestAvailable', {
-      name: this.displayName(params.user),
-      productTitle: params.productTitle,
-      farmName: params.farmName,
-      statusLabel,
-      link: this.appLink(locale, href),
-    });
-  }
-
-  async notifyHarvestPreorderOpen(params: {
-    user: MailRecipient & { id: string };
-    productId: string;
-    productTitle: string;
-    farmName: string;
-  }): Promise<void> {
+    category: string | null;
+    harvestStatus: string | null;
+    eventType: 'available' | 'preorder';
+  }): HarvestWatchRenderedEvent {
     const locale = this.localeOf(params.user.locale);
     const localizedTitle = localizeProductTitle(params.productTitle, locale);
     const href = `/products/${params.productId}`;
-
-    await this.createUserNotification({
-      userId: params.user.id,
-      type: PrismaUserNotificationType.harvestPreorderOpen,
-      productId: params.productId,
-      title: localizedTitle,
-      body: this.harvestPreorderBody(locale, params.farmName),
-      href,
-    });
-
-    await this.sendTemplate(params.user, 'harvestPreorderOpen', {
+    const vars = {
       name: this.displayName(params.user),
-      productTitle: params.productTitle,
+      productTitle: localizedTitle,
       farmName: params.farmName,
       link: this.appLink(locale, href),
-    });
+    };
+
+    if (params.eventType === 'available') {
+      const statusLabel = this.harvestStatusLabel(params.harvestStatus ?? 'available', locale);
+      const rendered = renderEmailTemplate(locale, 'watchAvailable', { ...vars, statusLabel });
+      return {
+        email: { to: params.user.email, subject: rendered.subject, text: rendered.text },
+        inApp: {
+          type: PrismaUserNotificationType.harvestAvailable,
+          title: localizedTitle,
+          body: hasHarvestPlanning(params.category)
+            ? this.harvestAvailableBody(locale, params.farmName, statusLabel)
+            : this.supplyAvailableBody(locale, params.farmName, statusLabel),
+          href,
+        },
+      };
+    }
+
+    const rendered = renderEmailTemplate(
+      locale,
+      WATCH_PREORDER_TEMPLATES[preorderLabelKey(params.category)],
+      vars,
+    );
+    return {
+      email: { to: params.user.email, subject: rendered.subject, text: rendered.text },
+      inApp: {
+        type: PrismaUserNotificationType.harvestPreorderOpen,
+        title: localizedTitle,
+        body: this.harvestPreorderBody(locale, params.farmName),
+        href,
+      },
+    };
   }
 
   async listMine(userId: string, limit = 30): Promise<UserNotificationItem[]> {
@@ -1459,13 +1469,13 @@ export class NotificationsService {
       case 'ka':
         return `${farmName}: გაიხსნა წინასწარი შეკვეთა.`;
       case 'de':
-        return `${farmName}: Vorverkauf ist geöffnet.`;
+        return `${farmName}: Vorbestellungen sind geöffnet.`;
       case 'fr':
         return `${farmName} : précommandes ouvertes.`;
       case 'it':
         return `${farmName}: preordini aperti.`;
       case 'es':
-        return `${farmName}: preventa abierta.`;
+        return `${farmName}: pedidos anticipados abiertos.`;
       default:
         return `${farmName}: pre-orders are now open.`;
     }

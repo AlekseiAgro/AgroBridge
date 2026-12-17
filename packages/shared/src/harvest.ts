@@ -238,6 +238,21 @@ export function isHarvestStatusAllowedForCategory(
  * (kept from before availability profiles) is shown as no status; the owner
  * still sees and can correct the stored value.
  */
+/**
+ * Notify Me is offered only while the listing cannot be ordered and has no
+ * pre-order; otherwise the buyer can already send a request. `preorderEnabled`
+ * is the pre-order buyers see (`effectivePreorderEnabled` for a stored row).
+ */
+export function isWatchEligible(product: {
+  category: string | null | undefined;
+  harvestStatus: string | null | undefined;
+  preorderEnabled: boolean | null | undefined;
+}): boolean {
+  if (product.preorderEnabled === true) return false;
+  const status = publicHarvestStatus(product.category, product.harvestStatus);
+  return status === 'soldOut' || status === 'growing';
+}
+
 export function publicHarvestStatus(
   category: string | null | undefined,
   status: string | null | undefined,
@@ -325,7 +340,18 @@ export type HarvestWatchStatus = {
   productId: string;
 };
 
-/** Active harvest-alert watch owned by the current user. */
+export const WATCH_DELIVERY_STATUSES = [
+  'armed',
+  'pending',
+  'sending',
+  'sent',
+  'failed',
+  'skipped',
+] as const;
+export type WatchDeliveryStatus = (typeof WATCH_DELIVERY_STATUSES)[number];
+export type WatchEventType = 'available' | 'preorder';
+
+/** Harvest-alert watch owned by the current user, in any delivery state. */
 export type HarvestWatchItem = {
   id: string;
   productId: string;
@@ -334,6 +360,11 @@ export type HarvestWatchItem = {
   harvestStatus: HarvestStatus | null;
   preorderEnabled: boolean;
   createdAt: string;
+  deliveryStatus: WatchDeliveryStatus;
+  /** When the alert email for the current cycle was sent. */
+  notifiedAt: string | null;
+  /** A terminal watch on a listing that is eligible again can be re-armed. */
+  canRewatch: boolean;
   imageUrl: string | null;
   owner: {
     id: string;
@@ -346,4 +377,26 @@ export type HarvestWatchItem = {
     region: string | null;
     verified: boolean;
   } | null;
+};
+
+export type HarvestWatchDeliveryCounts = Record<WatchDeliveryStatus, number>;
+
+export type HarvestWatchFailedDelivery = {
+  id: string;
+  productId: string;
+  productTitle: string;
+  buyerDisplayName: string | null;
+  eventType: WatchEventType | null;
+  lastErrorClass: string | null;
+  attempts: number;
+  manualRetryUsed: boolean;
+  lastAttemptAt: string | null;
+  failedAt: string | null;
+  retryAllowed: boolean;
+};
+
+export type HarvestWatchDeliveryOverview = {
+  counts: HarvestWatchDeliveryCounts;
+  failed: HarvestWatchFailedDelivery[];
+  deliveryDisabled: boolean;
 };

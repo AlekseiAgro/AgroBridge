@@ -1,7 +1,9 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
   Optional,
   UnauthorizedException,
@@ -20,6 +22,7 @@ import {
   completedTranslationSearchParts,
   detectCatalogSourceLocale,
   isPubliclyListedProduct,
+  isWatchEligible,
   presentCatalogText,
   presentFarmText,
   resolveCatalogLocale,
@@ -62,6 +65,7 @@ import {
   HarvestStatus as PrismaHarvestStatus,
   ModerationStatus as PrismaModerationStatus,
   Prisma,
+  WatchDeliveryStatus as PrismaWatchDeliveryStatus,
 } from '@prisma/client';
 import type { AuthenticatedUser } from '../auth/auth.types';
 import { IndexNowService } from '../indexnow/indexnow.service';
@@ -90,6 +94,13 @@ import {
   productViewVisitorKey,
 } from './product-view';
 import { publicProductWhereAnd } from './public-product.where';
+import { HarvestWatchDeliveryService, rearmedWatchData } from './harvest-watch-delivery.service';
+
+const TERMINAL_WATCH_STATUSES: PrismaWatchDeliveryStatus[] = [
+  PrismaWatchDeliveryStatus.sent,
+  PrismaWatchDeliveryStatus.failed,
+  PrismaWatchDeliveryStatus.skipped,
+];
 
 const imageOrderBy: Prisma.ProductImageOrderByWithRelationInput[] = [
   { isPrimary: 'desc' },
@@ -202,6 +213,8 @@ export function effectivePreorderWhere(): Prisma.ProductWhereInput {
 
 @Injectable()
 export class ProductsService {
+  private readonly logger = new Logger(ProductsService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly storage: StorageService,
@@ -210,6 +223,7 @@ export class ProductsService {
     private readonly notifications: NotificationsService,
     @Optional() private readonly catalogTranslations?: CatalogTranslationService,
     @Optional() private readonly indexNow?: IndexNowService,
+    @Optional() private readonly watchDelivery?: HarvestWatchDeliveryService,
   ) {}
 
   async catalog(
@@ -340,16 +354,7 @@ export class ProductsService {
     }
 
     const sellerRating = await this.ratings.summaryForUser(product.ownerUserId);
-    const watching = viewer
-      ? Boolean(
-          await this.prisma.harvestWatch.findUnique({
-            where: {
-              userId_productId: { userId: viewer.id, productId: product.id },
-            },
-            select: { id: true },
-          }),
-        )
-      : false;
+    const watching = viewer ? await this.hasActiveWatch(viewer.id, product.id) : false;
     const isCardOwner = Boolean(viewer && product.ownerUserId === viewer.id);
     const locale = resolveCatalogLocale(requestedLocale, viewer?.locale);
     return this.toDetail(product, sellerRating, watching, isCardOwner, Boolean(isOwner), locale);
@@ -403,6 +408,15 @@ export class ProductsService {
         harvestStatus: publicHarvestStatus(watch.product.category, watch.product.harvestStatus),
         preorderEnabled: effectivePreorderEnabled(watch.product),
         createdAt: watch.createdAt.toISOString(),
+        deliveryStatus: watch.deliveryStatus,
+        notifiedAt:
+          watch.deliveryStatus === 'sent' ? (watch.sentAt?.toISOString() ?? null) : null,
+        canRewatch:
+          TERMINAL_WATCH_STATUSES.includes(watch.deliveryStatus) &&
+          isWatchEligible({
+            ...watch.product,
+            preorderEnabled: effectivePreorderEnabled(watch.product),
+          }),
         imageUrl: watch.product.images[0]?.url ?? null,
         owner: {
           id: watch.product.owner.id,
@@ -889,8 +903,8 @@ export class ProductsService {
       include: productDetailInclude,
     });
 
-    await this.notifyHarvestWatchersIfNeeded({
-      product: updated,
+    await this.recordWatchEvent({
+      productId: updated.id,
       previousStatus,
       previousPreorder,
       nextStatus: updated.harvestStatus,
@@ -936,33 +950,60 @@ export class ProductsService {
     productId: string,
   ): Promise<{ watching: boolean; productId: string }> {
     await this.requirePublicOrOwnedProduct(productId, user);
+    return { watching: await this.hasActiveWatch(user.id, productId), productId };
+  }
+
+  /** A sent, failed or skipped watch no longer alerts the buyer, so it can be re-armed. */
+  private async hasActiveWatch(userId: string, productId: string): Promise<boolean> {
     const watch = await this.prisma.harvestWatch.findUnique({
-      where: { userId_productId: { userId: user.id, productId } },
-      select: { id: true },
+      where: { userId_productId: { userId, productId } },
+      select: { deliveryStatus: true },
     });
-    return { watching: Boolean(watch), productId };
+    return Boolean(watch && !TERMINAL_WATCH_STATUSES.includes(watch.deliveryStatus));
   }
 
   async watchProduct(
     user: AuthenticatedUser,
     productId: string,
   ): Promise<{ watching: true; productId: string }> {
-    if (canTrade(user.role)) {
-      const owned = await this.prisma.product.findFirst({
-        where: { id: productId, ownerUserId: user.id },
-        select: { id: true },
-      });
-      if (owned) {
-        throw new BadRequestException('You cannot watch your own product');
-      }
+    const product = await this.prisma.product.findUnique({
+      where: { id: productId },
+      select: {
+        id: true,
+        title: true,
+        isPublished: true,
+        moderationStatus: true,
+        ownerUserId: true,
+        category: true,
+        harvestStatus: true,
+        preorderEnabled: true,
+        supplyPreorderConfirmedCategory: true,
+      },
+    });
+    if (!product || !isPubliclyListedProduct(product)) {
+      throw new NotFoundException('Product not found');
+    }
+    if (product.ownerUserId === user.id) {
+      throw new ConflictException('You cannot watch your own product');
+    }
+    if (!isWatchEligible({ ...product, preorderEnabled: effectivePreorderEnabled(product) })) {
+      throw new ConflictException(
+        'This listing can already be ordered, so an alert is not needed.',
+      );
     }
 
-    await this.requirePublicProduct(productId);
-    await this.prisma.harvestWatch.upsert({
+    const existing = await this.prisma.harvestWatch.upsert({
       where: { userId_productId: { userId: user.id, productId } },
       create: { userId: user.id, productId },
       update: {},
+      select: { id: true, deliveryStatus: true },
     });
+    if (TERMINAL_WATCH_STATUSES.includes(existing.deliveryStatus)) {
+      await this.prisma.harvestWatch.updateMany({
+        where: { id: existing.id, deliveryStatus: { in: TERMINAL_WATCH_STATUSES } },
+        data: rearmedWatchData(new Date()),
+      });
+    }
     return { watching: true, productId };
   }
 
@@ -1707,7 +1748,10 @@ export class ProductsService {
       }),
       this.prisma.harvestWatch.groupBy({
         by: ['productId'],
-        where: { productId: { in: productIds } },
+        where: {
+          productId: { in: productIds },
+          deliveryStatus: { notIn: [...TERMINAL_WATCH_STATUSES] },
+        },
         _count: { _all: true },
       }),
     ]);
@@ -1823,22 +1867,6 @@ export class ProductsService {
     };
   }
 
-  private async requirePublicProduct(productId: string) {
-    const product = await this.prisma.product.findUnique({
-      where: { id: productId },
-      select: {
-        id: true,
-        title: true,
-        isPublished: true,
-        moderationStatus: true,
-      },
-    });
-    if (!product || !isPubliclyListedProduct(product)) {
-      throw new NotFoundException('Product not found');
-    }
-    return product;
-  }
-
   private async requirePublicOrOwnedProduct(productId: string, user: AuthenticatedUser) {
     const product = await this.prisma.product.findUnique({
       where: { id: productId },
@@ -1862,8 +1890,8 @@ export class ProductsService {
   }
 
   /**
-   * Notify harvest watchers after a listing becomes public (e.g. admin approve)
-   * or after harvest fields change on an already-public card.
+   * Arms Notify Me delivery after a listing becomes public (e.g. admin
+   * approval). Emails are sent later by HarvestWatchDeliveryService.
    */
   async dispatchHarvestWatchNotifications(params: {
     productId: string;
@@ -1877,8 +1905,8 @@ export class ProductsService {
     });
     if (!product) return;
 
-    await this.notifyHarvestWatchersIfNeeded({
-      product,
+    await this.recordWatchEvent({
+      productId: product.id,
       previousStatus: params.previousStatus,
       previousPreorder: params.previousPreorder,
       nextStatus: product.harvestStatus,
@@ -1888,74 +1916,16 @@ export class ProductsService {
     });
   }
 
-  private async notifyHarvestWatchersIfNeeded(params: {
-    product: ProductWithOwnerAndImages;
-    previousStatus: PrismaHarvestStatus | null;
-    previousPreorder: boolean;
-    nextStatus: PrismaHarvestStatus | null;
-    nextPreorder: boolean;
-    wasPublic: boolean;
-    isPublic: boolean;
-  }) {
-    if (!params.isPublic) return;
-
-    const becamePublic = !params.wasPublic && params.isPublic;
-    const statusIsSellable =
-      params.nextStatus === PrismaHarvestStatus.available ||
-      params.nextStatus === PrismaHarvestStatus.limited;
-
-    // Also fire when a card with sellable status / preorder first becomes public
-    // (e.g. save-as-draft then publish, or admin approval), not only on field diffs.
-    const becameAvailable =
-      statusIsSellable && (params.nextStatus !== params.previousStatus || becamePublic);
-
-    const preorderOpened =
-      params.nextPreorder === true && (!params.previousPreorder || becamePublic);
-
-    if (!becameAvailable && !preorderOpened) return;
-
-    const watches = await this.prisma.harvestWatch.findMany({
-      where: { productId: params.product.id },
-      include: {
-        user: {
-          select: {
-            id: true,
-            email: true,
-            locale: true,
-            displayName: true,
-            blockedAt: true,
-          },
-        },
-      },
-    });
-
-    const sellerLabel =
-      params.product.farm?.name || params.product.owner.displayName?.trim() || 'Seller';
-
-    await Promise.all(
-      watches
-        .filter((watch) => !watch.user.blockedAt)
-        .filter((watch) => watch.user.id !== params.product.ownerUserId)
-        .map(async (watch) => {
-          if (becameAvailable) {
-            await this.notifications.notifyHarvestAvailable({
-              user: watch.user,
-              productId: params.product.id,
-              productTitle: params.product.title,
-              farmName: sellerLabel,
-              harvestStatus: params.nextStatus ?? 'available',
-              category: params.product.category,
-            });
-          }
-          if (preorderOpened) {
-            await this.notifications.notifyHarvestPreorderOpen({
-              user: watch.user,
-              productId: params.product.id,
-              productTitle: params.product.title,
-              farmName: sellerLabel,
-            });
-          }
-        }),
-    );
+  private async recordWatchEvent(
+    params: Parameters<HarvestWatchDeliveryService['recordListingChange']>[0],
+  ) {
+    try {
+      await this.watchDelivery?.recordListingChange(params);
+    } catch (error) {
+      // The listing is already saved; a missed alert must not fail the save.
+      this.logger.error(
+        `harvest-watch trigger failed product=${params.productId} detail=${error instanceof Error ? error.message : 'unknown'}`,
+      );
+    }
   }
 }

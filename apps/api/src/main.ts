@@ -57,6 +57,9 @@ async function bootstrap() {
   logger.log(`Trusted proxies: ${describeTrustProxy(trustProxy)}`);
   logger.log(`Rate limits: ${app.get(RateLimitConfig).describe()}`);
 
+  // SIGTERM on deploy runs module shutdown hooks, so an in-flight watch email can finish.
+  app.enableShutdownHooks();
+
   const port = Number(process.env.PORT ?? 3001);
   await app.listen(port);
 }

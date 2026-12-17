@@ -1,4 +1,5 @@
 import { INTERNAL_DRAFT_PRODUCT_TITLES } from '@agrobridge/shared';
+import { listingWatchEvent } from './harvest-watch-delivery.policy';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { effectivePreorderWhere, ProductsService } from './products.service';
 
@@ -916,6 +917,8 @@ describe('ProductsService', () => {
       {
         id: 'w1',
         createdAt,
+        deliveryStatus: 'armed',
+        sentAt: null,
         product: {
           id: 'p1',
           title: 'Hazelnuts',
@@ -961,6 +964,9 @@ describe('ProductsService', () => {
         harvestStatus: 'growing',
         preorderEnabled: true,
         createdAt: createdAt.toISOString(),
+        deliveryStatus: 'armed',
+        notifiedAt: null,
+        canRewatch: false,
         imageUrl: 'https://cdn.example/p1.jpg',
         owner: { id: 'seller1', displayName: 'Nino' },
         sellerRating: { average: 4.5, count: 3 },
@@ -974,18 +980,17 @@ describe('ProductsService', () => {
     ]);
   });
 
-  it('notifies watchers when a listing becomes public with available harvest', async () => {
-    const notifications = {
-      notifyHarvestAvailable: jest.fn().mockResolvedValue(undefined),
-      notifyHarvestPreorderOpen: jest.fn().mockResolvedValue(undefined),
-      notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined),
-    };
+  it('arms watchers when a listing becomes public with available harvest, without sending inline', async () => {
+    const delivery = { recordListingChange: jest.fn().mockResolvedValue(1) };
     const localService = new ProductsService(
       prisma as never,
       storage as never,
       ratings as never,
       { enabledIds: jest.fn().mockResolvedValue(null) } as never,
-      notifications as never,
+      { notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined) } as never,
+      undefined,
+      undefined,
+      delivery as never,
     );
 
     prisma.product.findUnique.mockResolvedValue({
@@ -998,21 +1003,10 @@ describe('ProductsService', () => {
       moderationStatus: 'approved',
       owner: { id: 'farmer1', displayName: 'Nino', email: 'n@example.com' },
       farm: { name: 'Kakheti Farm' },
-      images: [],
+      images: [{ id: 'img1', url: '/p1.jpg' }],
       videos: [],
       certificates: [],
     });
-    prisma.harvestWatch.findMany.mockResolvedValue([
-      {
-        user: {
-          id: 'buyer1',
-          email: 'buyer@example.com',
-          locale: 'ru',
-          displayName: 'Buyer',
-          blockedAt: null,
-        },
-      },
-    ]);
 
     await localService.dispatchHarvestWatchNotifications({
       productId: 'p1',
@@ -1021,33 +1015,31 @@ describe('ProductsService', () => {
       wasPublic: false,
     });
 
-    expect(notifications.notifyHarvestAvailable).toHaveBeenCalledWith(
-      expect.objectContaining({
-        productId: 'p1',
-        harvestStatus: 'available',
-        user: expect.objectContaining({ id: 'buyer1' }),
-      }),
-    );
-    expect(notifications.notifyHarvestPreorderOpen).toHaveBeenCalledWith(
-      expect.objectContaining({
-        productId: 'p1',
-        user: expect.objectContaining({ id: 'buyer1' }),
-      }),
-    );
+    const args = delivery.recordListingChange.mock.calls[0][0];
+    expect(args).toEqual({
+      productId: 'p1',
+      previousStatus: 'available',
+      previousPreorder: true,
+      nextStatus: 'available',
+      nextPreorder: true,
+      wasPublic: false,
+      isPublic: true,
+    });
+    expect(listingWatchEvent(args)).toBe('available');
+    expect(prisma.harvestWatch.findMany).not.toHaveBeenCalled();
   });
 
-  it('does not notify harvest watchers when the listing still uses a draft title', async () => {
-    const notifications = {
-      notifyHarvestAvailable: jest.fn().mockResolvedValue(undefined),
-      notifyHarvestPreorderOpen: jest.fn().mockResolvedValue(undefined),
-      notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined),
-    };
+  it('does not arm harvest watchers when the listing still uses a draft title', async () => {
+    const delivery = { recordListingChange: jest.fn().mockResolvedValue(1) };
     const localService = new ProductsService(
       prisma as never,
       storage as never,
       ratings as never,
       { enabledIds: jest.fn().mockResolvedValue(null) } as never,
-      notifications as never,
+      { notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined) } as never,
+      undefined,
+      undefined,
+      delivery as never,
     );
 
     prisma.product.findUnique.mockResolvedValue({
@@ -1060,7 +1052,7 @@ describe('ProductsService', () => {
       moderationStatus: 'approved',
       owner: { id: 'farmer1', displayName: 'Nino', email: 'n@example.com' },
       farm: { name: 'Kakheti Farm' },
-      images: [],
+      images: [{ id: 'img1', url: '/p1.jpg' }],
       videos: [],
       certificates: [],
     });
@@ -1072,8 +1064,9 @@ describe('ProductsService', () => {
       wasPublic: false,
     });
 
-    expect(notifications.notifyHarvestAvailable).not.toHaveBeenCalled();
-    expect(notifications.notifyHarvestPreorderOpen).not.toHaveBeenCalled();
+    const args = delivery.recordListingChange.mock.calls[0][0];
+    expect(args.isPublic).toBe(false);
+    expect(listingWatchEvent(args)).toBeNull();
     expect(prisma.harvestWatch.findMany).not.toHaveBeenCalled();
   });
 
@@ -1704,30 +1697,18 @@ describe('ProductsService', () => {
       );
     });
 
-    it('sends availability wording and the pre-order alert when a supply comes back in stock with pre-orders', async () => {
-      const notifications = {
-        notifyHarvestAvailable: jest.fn().mockResolvedValue(undefined),
-        notifyHarvestPreorderOpen: jest.fn().mockResolvedValue(undefined),
-        notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined),
-      };
+    it('records one availability event when a supply comes back in stock with pre-orders', async () => {
+      const delivery = { recordListingChange: jest.fn().mockResolvedValue(1) };
       const localService = new ProductsService(
         prisma as never,
         storage as never,
         ratings as never,
         { enabledIds: jest.fn().mockResolvedValue(null) } as never,
-        notifications as never,
+        { notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined) } as never,
+        undefined,
+        undefined,
+        delivery as never,
       );
-      prisma.harvestWatch.findMany.mockResolvedValue([
-        {
-          user: {
-            id: 'buyer1',
-            email: 'buyer@example.com',
-            locale: 'en',
-            displayName: 'Buyer',
-            blockedAt: null,
-          },
-        },
-      ]);
       prisma.product.findUnique.mockResolvedValue({
         id: 'p1',
         ownerUserId: 'farmer1',
@@ -1752,12 +1733,9 @@ describe('ProductsService', () => {
         wasPublic: true,
       });
 
-      expect(notifications.notifyHarvestAvailable).toHaveBeenCalledWith(
-        expect.objectContaining({ productId: 'p1', category: 'agriculturalMachinery' }),
-      );
-      expect(notifications.notifyHarvestPreorderOpen).toHaveBeenCalledWith(
-        expect.objectContaining({ productId: 'p1' }),
-      );
+      const args = delivery.recordListingChange.mock.calls[0][0];
+      expect(args).toEqual(expect.objectContaining({ productId: 'p1', isPublic: true }));
+      expect(listingWatchEvent(args)).toBe('available');
     });
 
     it('reports pre-orders on a watched supply listing', async () => {
@@ -1965,62 +1943,53 @@ describe('ProductsService', () => {
     expect(prisma.product.delete).not.toHaveBeenCalled();
   });
 
-  it('does not notify harvest watchers when a listing is marked soldOut', async () => {
-    const notifications = {
-      notifyHarvestAvailable: jest.fn().mockResolvedValue(undefined),
-      notifyHarvestPreorderOpen: jest.fn().mockResolvedValue(undefined),
-      notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined),
-    };
+  it('does not create a watch event when a listing is marked soldOut', async () => {
+    const delivery = { recordListingChange: jest.fn().mockResolvedValue(1) };
     const localService = new ProductsService(
       prisma as never,
       storage as never,
       ratings as never,
       { enabledIds: jest.fn().mockResolvedValue(null) } as never,
-      notifications as never,
+      { notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined) } as never,
+      undefined,
+      undefined,
+      delivery as never,
     );
     const live = productRow({
       ...completeListing,
       harvestStatus: 'available',
       isPublished: true,
       moderationStatus: 'approved',
+      images: [{ id: 'img1', url: '/p1.jpg' }],
     });
     prisma.product.findUnique.mockResolvedValue(live);
     prisma.product.update.mockResolvedValue({ ...live, harvestStatus: 'soldOut' });
 
     await localService.update(farmer, 'p1', { harvestStatus: 'soldOut' } as never);
 
-    expect(notifications.notifyHarvestAvailable).not.toHaveBeenCalled();
-    expect(notifications.notifyHarvestPreorderOpen).not.toHaveBeenCalled();
+    const args = delivery.recordListingChange.mock.calls[0][0];
+    expect(args).toEqual(
+      expect.objectContaining({ previousStatus: 'available', nextStatus: 'soldOut' }),
+    );
+    expect(listingWatchEvent(args)).toBeNull();
     expect(prisma.harvestWatch.findMany).not.toHaveBeenCalled();
   });
 
-  it('notifies existing HarvestWatch subscribers when a sold-out listing becomes available or limited', async () => {
-    const notifications = {
-      notifyHarvestAvailable: jest.fn().mockResolvedValue(undefined),
-      notifyHarvestPreorderOpen: jest.fn().mockResolvedValue(undefined),
-      notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined),
-    };
+  it('arms existing watches when a sold-out listing becomes available or limited', async () => {
+    const delivery = { recordListingChange: jest.fn().mockResolvedValue(1) };
     const localService = new ProductsService(
       prisma as never,
       storage as never,
       ratings as never,
       { enabledIds: jest.fn().mockResolvedValue(null) } as never,
-      notifications as never,
+      { notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined) } as never,
+      undefined,
+      undefined,
+      delivery as never,
     );
-    prisma.harvestWatch.findMany.mockResolvedValue([
-      {
-        user: {
-          id: 'buyer1',
-          email: 'buyer@example.com',
-          locale: 'en',
-          displayName: 'Buyer',
-          blockedAt: null,
-        },
-      },
-    ]);
 
     for (const harvestStatus of ['available', 'limited'] as const) {
-      notifications.notifyHarvestAvailable.mockClear();
+      delivery.recordListingChange.mockClear();
       prisma.product.findUnique.mockResolvedValue({
         id: 'p1',
         ownerUserId: 'farmer1',
@@ -2031,7 +2000,7 @@ describe('ProductsService', () => {
         moderationStatus: 'approved',
         owner: { id: 'farmer1', displayName: 'Nino', email: 'n@example.com' },
         farm: { name: 'Kakheti Farm' },
-        images: [],
+        images: [{ id: 'img1', url: '/p1.jpg' }],
         videos: [],
         certificates: [],
       });
@@ -2043,13 +2012,11 @@ describe('ProductsService', () => {
         wasPublic: true,
       });
 
-      expect(notifications.notifyHarvestAvailable).toHaveBeenCalledWith(
-        expect.objectContaining({
-          productId: 'p1',
-          harvestStatus,
-          user: expect.objectContaining({ id: 'buyer1' }),
-        }),
+      const args = delivery.recordListingChange.mock.calls[0][0];
+      expect(args).toEqual(
+        expect.objectContaining({ productId: 'p1', nextStatus: harvestStatus, isPublic: true }),
       );
+      expect(listingWatchEvent(args)).toBe('available');
     }
   });
 
@@ -2073,6 +2040,14 @@ describe('ProductsService', () => {
     expect(listed).toHaveLength(1);
     expect(listed[0].viewCount).toBe(124);
     expect(listed[0].watchCount).toBe(8);
+    expect(prisma.harvestWatch.groupBy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          productId: { in: ['p1'] },
+          deliveryStatus: { notIn: ['sent', 'failed', 'skipped'] },
+        },
+      }),
+    );
     expect(JSON.stringify(listed)).not.toContain('visitorKey');
     expect(JSON.stringify(listed)).not.toContain('viewerUserId');
     expect(listed[0]).not.toHaveProperty('harvestWatches');

@@ -91,7 +91,9 @@ export async function sendResendHttp(opts: {
   message: MailMessage;
   fetchImpl: typeof fetch;
   timeoutMs?: number;
-}): Promise<void> {
+  /** Resend keeps keys for 24 hours and answers a repeat without sending again. */
+  idempotencyKey?: string;
+}): Promise<{ id: string | null }> {
   const timeoutMs = opts.timeoutMs ?? RESEND_REQUEST_TIMEOUT_MS;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -102,6 +104,7 @@ export async function sendResendHttp(opts: {
       headers: {
         Authorization: `Bearer ${opts.apiKey}`,
         'Content-Type': 'application/json',
+        ...(opts.idempotencyKey ? { 'Idempotency-Key': opts.idempotencyKey } : {}),
       },
       body: JSON.stringify(buildResendPayload(opts.from, opts.message)),
       signal: controller.signal,
@@ -113,8 +116,19 @@ export async function sendResendHttp(opts: {
       throw new ResendHttpError(response.status, isRetryableResendStatus(response.status));
     }
 
-    await response.arrayBuffer().catch(() => undefined);
+    const raw = await response.arrayBuffer().catch(() => undefined);
+    return { id: parseResendEmailId(raw) };
   } finally {
     clearTimeout(timer);
+  }
+}
+
+function parseResendEmailId(raw: ArrayBuffer | undefined): string | null {
+  if (!raw) return null;
+  try {
+    const body = JSON.parse(new TextDecoder().decode(raw)) as { id?: unknown };
+    return typeof body?.id === 'string' ? body.id : null;
+  } catch {
+    return null;
   }
 }
