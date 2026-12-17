@@ -67,6 +67,7 @@ describe('marketplace pages do not use buyer/seller role chrome', () => {
     const buyers = source('app/[locale]/buyers/page.tsx');
     const sellers = source('app/[locale]/sellers/page.tsx');
     const home = source('app/[locale]/page.tsx');
+    const audience = source('components/HomeAudience.tsx');
     const header = source('components/SiteHeader.tsx');
     const footer = source('components/SiteFooter.tsx');
 
@@ -74,10 +75,11 @@ describe('marketplace pages do not use buyer/seller role chrome', () => {
     expect(buyers).toContain("t('title')");
     expect(sellers).toContain("getTranslations('roleHubs.sellers')");
     expect(sellers).toContain("t('title')");
-    expect(home).toContain("href=\"/buyers\"");
-    expect(home).toContain("href=\"/sellers\"");
-    expect(home).toContain("{t('ctaBuyer')}");
-    expect(home).toContain("{t('ctaSeller')}");
+    expect(home).toContain('<HomeAudience />');
+    expect(home).toContain('href="/sellers"');
+    expect(home).toContain("{t('ctaSell')}");
+    expect(audience).toContain("href: '/buyers'");
+    expect(audience).toContain("href: '/sellers'");
     expect(header).not.toContain("t('forBuyers')");
     expect(header).not.toContain("t('forSellers')");
     expect(header).toContain("href=\"/catalog\">{t('catalog')}");
@@ -102,8 +104,9 @@ describe('marketplace pages do not use buyer/seller role chrome', () => {
       const keys = [
         'nav.forBuyers',
         'nav.forSellers',
-        'home.ctaBuyer',
-        'home.ctaSeller',
+        'home.ctaSell',
+        'home.audience.buyers.title',
+        'home.audience.sellers.title',
         'catalog.title',
         'purchaseRequests.boardTitle',
         'purchaseRequests.createTitle',

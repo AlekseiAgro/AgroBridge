@@ -351,9 +351,9 @@ describe('public header mobile navigation', () => {
     expect(menu).toContain('site-header__drawer-backdrop');
     expect(menu).toContain("event.key === 'Escape'");
     expect(menu).toContain('createPortal');
-    expect(home).toContain('<SiteHeader tone="light" />');
-    expect(home).toContain("{t('ctaBuyer')}");
-    expect(home).toContain("{t('ctaSeller')}");
+    expect(home).toContain('<SiteHeader />');
+    expect(home).toContain("{t('ctaPrimary')}");
+    expect(home).toContain("{t('ctaSell')}");
     expect(home).toContain('home-hero__image');
     expect(css).toContain('.site-header__menu-button');
     expect(css).not.toMatch(/\.site-header[^{]*\{[^}]*overflow-x:\s*hidden/);

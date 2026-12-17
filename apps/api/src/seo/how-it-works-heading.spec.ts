@@ -27,8 +27,8 @@ describe('How It Works heading hierarchy', () => {
 
   it('leaves the homepage with its own single h1 and the section as h2', () => {
     expect(home.match(/<h1[\s>]/g)).toHaveLength(1);
-    expect(home).toContain('<h1 className="home__headline">');
-    expect(home).toContain('<HowItWorksSection />');
+    expect(home).toContain('<h1 id="home-headline" className="home__headline">');
+    expect(home).toContain('<HowItWorksSection showActions={false} />');
     expect(home).not.toContain('headingLevel');
   });
 

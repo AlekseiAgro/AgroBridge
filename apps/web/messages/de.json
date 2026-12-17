@@ -84,10 +84,44 @@
     "register": "Registrieren",
     "account": "Mein Konto",
     "ctaFarm": "Betrieb verwalten",
-    "categoriesTitle": "Produktgruppen",
-    "categoriesLead": "Obst, Gemüse, Beeren, Nüsse, Wein, Milchprodukte, Honig, Mineralwasser, Gewürze, Tee, Lorbeerblatt, ätherische Öle und Bioprodukte von georgischen Erzeugern.",
-    "ctaBuyer": "Ich bin Käufer",
-    "ctaSeller": "Ich bin Verkäufer"
+    "categoriesTitle": "Georgisches Angebot entdecken",
+    "categoriesLead": "Durchsuchen Sie Angebote nach Produktgruppe oder wechseln Sie direkt zu Agrarbedarf und Ausrüstung.",
+    "searchLabel": "Agrarprodukte suchen",
+    "searchPlaceholder": "Haselnüsse, Honig, Wein, Milchprodukte…",
+    "searchHint": "Suchen Sie nach Produkt, Sorte oder Erzeuger.",
+    "ctaSell": "Auf AgroBridge verkaufen",
+    "capabilitiesLabel": "Was die Plattform bietet",
+    "capabilities": {
+      "moderation": "Moderierte Angebote",
+      "verification": "Erzeugerverifizierung",
+      "requests": "Kaufanfragen und Angebote",
+      "harvest": "Planung nach Erntesaison",
+      "languages": "Sieben Sprachen"
+    },
+    "catalogLink": "Zum vollständigen Katalog",
+    "audience": {
+      "buyers": {
+        "title": "Für Einkäufer",
+        "points": {
+          "browse": "Moderierte Angebote georgischer Erzeuger und Lieferanten durchsuchen.",
+          "request": "Kaufanfragen veröffentlichen und Angebote von Lieferanten erhalten.",
+          "quote": "Preisangebote anfragen und Konditionen direkt mit dem Verkäufer abstimmen."
+        },
+        "link": "So funktioniert der Einkauf"
+      },
+      "sellers": {
+        "title": "Für Erzeuger und Lieferanten",
+        "points": {
+          "publish": "Angebote veröffentlichen, die vor der Freischaltung geprüft werden.",
+          "respond": "Auf Kaufanfragen von Einkäufern mit eigenen Angeboten antworten.",
+          "harvest": "Erntezeitraum und Vorbestellmöglichkeit angeben."
+        },
+        "link": "So funktioniert der Verkauf"
+      }
+    },
+    "closingTitle": "Jetzt auf AgroBridge handeln",
+    "closingText": "Erstellen Sie ein Konto, um Kaufanfragen zu veröffentlichen, Ihre Produkte anzubieten und direkt mit Handelspartnern zu sprechen.",
+    "closingTextSignedIn": "Weiter in Ihrem Konto: Angebote, Kaufanfragen und Nachrichten an einem Ort."
   },
   "auth": {
     "loginTitle": "Willkommen zurück",

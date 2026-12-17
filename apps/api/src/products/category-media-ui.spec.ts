@@ -235,15 +235,17 @@ describe('category localization and catalog surfaces', () => {
 
   it('keeps the category section in the existing visual language without overflow-x hidden', () => {
     const css = readWeb('app/globals.css');
-    const blockStart = css.indexOf('.category-showcase {');
-    const blockEnd = css.indexOf('.how-it-works {', blockStart);
+    const blockStart = css.indexOf('.category-showcase__intro {');
+    const blockEnd = css.indexOf('.home-audience {', blockStart);
     const showcaseCss = css.slice(blockStart, blockEnd);
 
+    expect(blockStart).toBeGreaterThan(-1);
+    expect(blockEnd).toBeGreaterThan(blockStart);
     expect(showcaseCss).toContain('aspect-ratio: 4 / 3');
     expect(showcaseCss).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
-    expect(showcaseCss).toContain('clamp(1.7rem, 3.4vw, 2.25rem)');
+    expect(css).toMatch(/\.category-showcase__title \{[^}]*clamp\(1\.6rem, 3vw, 2\.15rem\)/);
     expect(showcaseCss).not.toMatch(/overflow-x:\s*hidden/);
-    expect(css).toContain('grid-template-columns: repeat(5, minmax(0, 1fr))');
+    expect(css).toContain('grid-template-columns: repeat(6, minmax(0, 1fr))');
     expect(css).toContain('@container marketplace (max-width: 40rem)');
   });
 });

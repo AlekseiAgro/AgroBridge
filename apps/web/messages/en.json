@@ -84,10 +84,44 @@
     "register": "Sign up",
     "account": "My account",
     "ctaFarm": "Manage my farm",
-    "categoriesTitle": "Product groups",
-    "categoriesLead": "Fruits, vegetables, berries, nuts, wine, dairy, honey, mineral water, spices, tea, bay leaf, essential oils, and organic products from Georgian producers.",
-    "ctaBuyer": "I'm a buyer",
-    "ctaSeller": "I'm a seller"
+    "categoriesTitle": "Explore Georgian supply",
+    "categoriesLead": "Browse offers by product group, or go straight to agricultural supplies and equipment.",
+    "searchLabel": "Search agricultural products",
+    "searchPlaceholder": "Hazelnuts, honey, wine, dairy…",
+    "searchHint": "Search by product, variety or producer.",
+    "ctaSell": "Sell on AgroBridge",
+    "capabilitiesLabel": "What the platform provides",
+    "capabilities": {
+      "moderation": "Moderated listings",
+      "verification": "Producer verification",
+      "requests": "Purchase requests and quotes",
+      "harvest": "Harvest-season planning",
+      "languages": "Seven languages"
+    },
+    "catalogLink": "View the full catalog",
+    "audience": {
+      "buyers": {
+        "title": "For buyers",
+        "points": {
+          "browse": "Browse moderated offers from Georgian producers and suppliers.",
+          "request": "Publish a purchase request and receive offers from suppliers.",
+          "quote": "Ask for quotes and agree on terms directly with the seller."
+        },
+        "link": "How buying works"
+      },
+      "sellers": {
+        "title": "For producers and suppliers",
+        "points": {
+          "publish": "Publish offers that are reviewed before they go live.",
+          "respond": "Answer buyer purchase requests with your own offer.",
+          "harvest": "Show harvest timing and pre-order availability."
+        },
+        "link": "How selling works"
+      }
+    },
+    "closingTitle": "Start trading on AgroBridge",
+    "closingText": "Create an account to publish purchase requests, list your products and talk to trade partners directly.",
+    "closingTextSignedIn": "Continue in your account: listings, purchase requests and conversations in one place."
   },
   "auth": {
     "loginTitle": "Welcome back",

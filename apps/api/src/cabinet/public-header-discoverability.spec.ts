@@ -108,12 +108,16 @@ describe('public header marketplace discoverability', () => {
 
   it('keeps homepage Hero buyer/seller CTAs outside the public header', () => {
     const home = readWeb('app/[locale]/page.tsx');
-    expect(home).toContain('<SiteHeader tone="light" />');
+    const header = readWeb('components/SiteHeader.tsx');
+    expect(home).toContain('<SiteHeader />');
     expect(home).toContain('home__actions');
-    expect(home).toContain("href=\"/buyers\"");
-    expect(home).toContain("href=\"/sellers\"");
-    expect(home).toContain("{t('ctaBuyer')}");
-    expect(home).toContain("{t('ctaSeller')}");
+    expect(home).toContain('<HomeSearch />');
+    expect(home).toContain('href="/catalog"');
+    expect(home).toContain('href="/sellers"');
+    expect(home).toContain("{t('ctaPrimary')}");
+    expect(home).toContain("{t('ctaSell')}");
+    expect(header).not.toContain('ctaSell');
+    expect(header).not.toContain('HomeSearch');
   });
 
   it('does not copy public marketplace links into a second header or cabinet chrome', () => {
