@@ -11,6 +11,7 @@ let cached: CatalogSearchIndex | null = null;
 /**
  * Category and group names compiled into this package.
  * The production image does not contain the web translation files.
+ * The index is initialized lazily and reused for the lifetime of the process.
  */
 export function catalogSearchIndex(): CatalogSearchIndex {
   if (cached) return cached;
