@@ -415,6 +415,22 @@ describe('product JSON-LD', () => {
       { harvestStatus: 'growing', preorderEnabled: false },
       { harvestStatus: 'growing' },
       { harvestStatus: null },
+      {
+        harvestStatus: 'soldOut',
+        preorderEnabled: true,
+        availability: 'https://schema.org/PreOrder',
+      },
+      { harvestStatus: null, preorderEnabled: true, availability: 'https://schema.org/PreOrder' },
+      {
+        harvestStatus: 'available',
+        preorderEnabled: true,
+        availability: 'https://schema.org/InStock',
+      },
+      {
+        harvestStatus: 'limited',
+        preorderEnabled: true,
+        availability: 'https://schema.org/LimitedAvailability',
+      },
     ];
 
     for (const item of cases) {

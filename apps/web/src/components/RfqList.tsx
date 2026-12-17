@@ -52,6 +52,13 @@ export async function RfqList({
               <Link href={`${detailBasePath}/${item.id}`} className="product-list__title">
                 {formatProductTitle(item.product.title, locale)}
               </Link>
+              {isInbox && item.isPreorder ? (
+                <span className="harvest-badges">
+                  <span className="harvest-badge harvest-badge--preorder">
+                    {t('preorderRequestLabel')}
+                  </span>
+                </span>
+              ) : null}
               <p className="product-list__meta">
                 {t(`statuses.${item.status}`)}
                 {' · '}

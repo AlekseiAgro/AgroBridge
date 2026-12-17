@@ -1003,7 +1003,10 @@
       "complete": "Marquer le deal comme terminé"
     },
     "delete": "Supprimer",
-    "deleteConfirm": "Supprimer vraiment cette demande ? Cette action est irréversible."
+    "deleteConfirm": "Supprimer vraiment cette demande ? Cette action est irréversible.",
+    "preorderRequestLabel": "Demande de précommande",
+    "preorderRequestsOnly": "Demandes de précommande uniquement",
+    "preorderClosed": "Le vendeur n’accepte plus de précommandes pour ce produit. Rechargez la page pour voir les options actuelles."
   },
   "chat": {
     "listTitle": "Messages",
@@ -1666,7 +1669,17 @@
     "preorderSaveCategoryFirst": "Pour activer les précommandes dans cette catégorie, enregistrez d’abord la catégorie, puis activez « Précommande ».",
     "growingGuidance": "Choisissez « En culture » uniquement si vous cultivez actuellement ce produit.",
     "supplyPreorderRequestSubtitle": "Indiquez au vendeur le volume que vous souhaitez réserver sur un approvisionnement futur.",
-    "supplyPreorderMessagePrefix": "L’acheteur demande une précommande sur un approvisionnement futur."
+    "supplyPreorderMessagePrefix": "L’acheteur demande une précommande sur un approvisionnement futur.",
+    "futureSupplyNote": "Ce produit n’est pas disponible actuellement. Votre demande porte sur un approvisionnement futur ; le vendeur confirmera les quantités et les délais.",
+    "quoteChoiceCurrent": "Stock actuel",
+    "quoteChoiceFuture": "Approvisionnement futur (précommande)",
+    "restockExpectedLabel": "J’attends un réapprovisionnement",
+    "expectedDateHint": "Facultatif. Vous pourrez l’ajouter ou le modifier plus tard.",
+    "expectedDate": {
+      "produced": "Date prévue du lot",
+      "planting": "Date prévue de disponibilité",
+      "supplies": "Date de livraison prévue"
+    }
   },
   "quality": {
     "title": "Qualité de la fiche produit",

@@ -1003,7 +1003,10 @@
       "complete": "Mark deal completed"
     },
     "delete": "Delete",
-    "deleteConfirm": "Are you sure you want to delete this request? This cannot be undone."
+    "deleteConfirm": "Are you sure you want to delete this request? This cannot be undone.",
+    "preorderRequestLabel": "Pre-order request",
+    "preorderRequestsOnly": "Pre-order requests only",
+    "preorderClosed": "The seller no longer accepts pre-orders for this product. Reload the page to see the current options."
   },
   "chat": {
     "listTitle": "Messages",
@@ -1666,7 +1669,17 @@
     "preorderSaveCategoryFirst": "To enable pre-orders for this category, save the category first, then turn on Pre-order.",
     "growingGuidance": "Choose Growing only if you are currently cultivating this crop.",
     "supplyPreorderRequestSubtitle": "Tell the seller what volume you want to reserve from future supply.",
-    "supplyPreorderMessagePrefix": "Buyer is requesting a pre-order for future supply."
+    "supplyPreorderMessagePrefix": "Buyer is requesting a pre-order for future supply.",
+    "futureSupplyNote": "This product isn’t available right now. Your request is for future supply; the seller will confirm quantities and timing.",
+    "quoteChoiceCurrent": "Current stock",
+    "quoteChoiceFuture": "Future supply (pre-order)",
+    "restockExpectedLabel": "I expect more stock",
+    "expectedDateHint": "Optional. You can add or change it later.",
+    "expectedDate": {
+      "produced": "Expected batch date",
+      "planting": "Expected ready date",
+      "supplies": "Expected delivery date"
+    }
   },
   "quality": {
     "title": "Product card quality",

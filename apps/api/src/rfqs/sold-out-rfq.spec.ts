@@ -32,11 +32,11 @@ describe('sold-out product blocks new RFQs', () => {
   const serviceSpec = readFileSync(join(__dirname, 'rfqs.service.spec.ts'), 'utf8');
   const products = readFileSync(join(__dirname, '../products/products.service.ts'), 'utf8');
 
-  it('does not render the quote form when the harvest is sold out', () => {
-    expect(page).toContain("const soldOut = product.harvestStatus === 'soldOut'");
-    expect(page).toContain('{soldOut ? null : canRequest ? (');
+  it('does not render the quote form when sold out without pre-order', () => {
+    expect(page).toContain('const requestMode = quoteRequestMode(product);');
+    expect(page).toContain("{requestMode === 'blocked' ? null : canRequest ? (");
     expect(page).toContain('<RfqRequestForm');
-    expect(page.indexOf('{soldOut ? null : canRequest ? (')).toBeLessThan(
+    expect(page.indexOf("{requestMode === 'blocked' ? null : canRequest ? (")).toBeLessThan(
       page.indexOf('<RfqRequestForm'),
     );
     expect(page).toContain('href="#request-quote"');

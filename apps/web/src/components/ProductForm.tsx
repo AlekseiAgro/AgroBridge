@@ -41,6 +41,7 @@ import {
   HARVEST_STATUS_ID,
   PREORDER_SECTION_ID,
 } from '@/lib/harvest-availability-focus';
+import { expectedAvailabilityPayload, expectedDateLabelKey } from '@/lib/expected-availability';
 import { submitNewProduct } from '@/lib/submit-new-product';
 import { type StagedPhoto, type StagedVideo } from '@/lib/staged-product-media';
 import { preorderAwaitsCategorySave } from '@/lib/supply-preorder-form';
@@ -167,6 +168,10 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
     initial?.harvestStatus ?? '',
   );
   const [preorderEnabled, setPreorderEnabled] = useState(initial?.preorderEnabled ?? false);
+  const [restockExpected, setRestockExpected] = useState(initial?.restockExpected ?? false);
+  const [expectedAvailableAt, setExpectedAvailableAt] = useState(
+    toDateInput(initial?.expectedAvailableAt),
+  );
   const awaitsCategorySave = preorderAwaitsCategorySave({
     mode,
     savedCategory: initial?.category,
@@ -514,6 +519,12 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
           }
         : {}),
       preorderEnabled: preorderChecked,
+      ...expectedAvailabilityPayload({
+        apiSupportsFields: Boolean(initial && 'expectedAvailableAt' in initial),
+        showExpectedDate: seasonality !== 'harvest',
+        restockExpected,
+        expectedAvailableAt,
+      }),
       harvestStatus: harvestStatus || null,
       isPublished:
         mode === 'create'
@@ -1137,6 +1148,27 @@ export function ProductForm({ mode, initial, media, certificates }: Props) {
         <p className="field-hint">
           {awaitsCategorySave ? th('preorderSaveCategoryFirst') : th('preorderHint')}
         </p>
+        {seasonality !== 'harvest' ? (
+          <label className="field">
+            <span>{th(expectedDateLabelKey(category))}</span>
+            <input
+              name="expectedAvailableAt"
+              type="date"
+              value={expectedAvailableAt}
+              onChange={(event) => setExpectedAvailableAt(event.target.value)}
+            />
+            <span className="field-hint">{th('expectedDateHint')}</span>
+          </label>
+        ) : null}
+        <label className="role-option">
+          <input
+            type="checkbox"
+            name="restockExpected"
+            checked={restockExpected}
+            onChange={(event) => setRestockExpected(event.target.checked)}
+          />
+          <span>{th('restockExpectedLabel')}</span>
+        </label>
       </fieldset>
 
       {certificates ? (

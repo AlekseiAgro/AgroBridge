@@ -1003,7 +1003,10 @@
       "complete": "Marcar operación completada"
     },
     "delete": "Eliminar",
-    "deleteConfirm": "¿Seguro que quieres eliminar esta solicitud? No se puede deshacer."
+    "deleteConfirm": "¿Seguro que quieres eliminar esta solicitud? No se puede deshacer.",
+    "preorderRequestLabel": "Solicitud de pedido anticipado",
+    "preorderRequestsOnly": "Solo solicitudes de pedido anticipado",
+    "preorderClosed": "El vendedor ya no acepta pedidos anticipados para este producto. Vuelva a cargar la página para ver las opciones actuales."
   },
   "chat": {
     "listTitle": "Mensajes",
@@ -1666,7 +1669,17 @@
     "preorderSaveCategoryFirst": "Para activar los pedidos anticipados en esta categoría, guarda primero la categoría y después activa «Pedido anticipado».",
     "growingGuidance": "Elija «En cultivo» solo si está cultivando este producto actualmente.",
     "supplyPreorderRequestSubtitle": "Indique al vendedor qué volumen desea reservar del suministro futuro.",
-    "supplyPreorderMessagePrefix": "El comprador solicita un pedido anticipado de suministro futuro."
+    "supplyPreorderMessagePrefix": "El comprador solicita un pedido anticipado de suministro futuro.",
+    "futureSupplyNote": "Este producto no está disponible en este momento. Su solicitud se refiere a un suministro futuro; el vendedor confirmará las cantidades y los plazos.",
+    "quoteChoiceCurrent": "Existencias actuales",
+    "quoteChoiceFuture": "Suministro futuro (pedido anticipado)",
+    "restockExpectedLabel": "Espero reponer existencias",
+    "expectedDateHint": "Opcional. Puede añadirla o cambiarla más adelante.",
+    "expectedDate": {
+      "produced": "Fecha prevista del lote",
+      "planting": "Fecha prevista de disponibilidad",
+      "supplies": "Fecha de entrega prevista"
+    }
   },
   "quality": {
     "title": "Calidad de la ficha del producto",
