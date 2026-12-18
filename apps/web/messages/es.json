@@ -2132,5 +2132,57 @@
     "listOffer": "Publicar una oferta de bayas",
     "requestTitle": "¿Busca una baya o una cantidad concreta?",
     "requestBody": "Describa las bayas que necesita, incluido el tipo, la forma, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
+  },
+  "grainsCategory": {
+    "title": "Cereales de Georgia",
+    "intro": "Esta categoría cubre cereal en grano tras la cosecha o la limpieza, incluidos trigo, maíz, cebada, avena, centeno y arroz. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "boundary": "Las harinas y sémolas corresponden a «Harinas y sémolas». Las mezclas para pienso corresponden a «Piensos y aditivos para piensos». El cereal vendido como semilla de siembra corresponde a «Semillas y material de plantación».",
+    "browseOffers": "Ver ofertas de cereales",
+    "postRequest": "Publicar una solicitud de compra",
+    "offersTitle": "Ofertas de cereales",
+    "loadError": "No se han podido cargar las ofertas de cereales.",
+    "emptyTitle": "Aún no hay ofertas de cereales publicadas",
+    "emptyBody": "Ahora mismo no hay ofertas de cereales que coincidan. Si busca un cereal o una cantidad concreta, puede publicar una solicitud de compra en AgroBridge.",
+    "resetFilters": "Borrar filtros",
+    "assortmentTitle": "Cereales de esta categoría",
+    "assortmentIntro": "La categoría Cereales incluye:",
+    "assortment": {
+      "1": "Trigo",
+      "2": "Maíz",
+      "3": "Cebada",
+      "4": "Avena",
+      "5": "Centeno",
+      "6": "Arroz",
+      "7": "Otros cereales"
+    },
+    "assortmentNote": "El surtido es una guía de la categoría y no indica la disponibilidad actual en el mercado.",
+    "buyersTitle": "Qué puede comprobar el comprador",
+    "buyersIntro": "Al revisar ofertas de cereales, el comprador puede comprobar:",
+    "buyers": {
+      "1": "Tipo y variedad del cereal.",
+      "2": "Si el grano está limpio o sin limpiar.",
+      "3": "Humedad, si se indica.",
+      "4": "Año de cosecha, si se indica.",
+      "5": "Calidad o especificaciones, si se indican.",
+      "6": "Cantidad y pedido mínimo, si se indican.",
+      "7": "Envase en sacos o a granel, origen y condiciones de entrega."
+    },
+    "producersTitle": "Cómo presentar una oferta de cereales",
+    "producersIntro": "Una oferta clara ayuda al comprador a entender el producto y a valorar si responde a sus requisitos.",
+    "producersLead": "El vendedor debe describir el producto real e indicar:",
+    "producers": {
+      "1": "Tipo y variedad del cereal.",
+      "2": "Si el grano está limpio o sin limpiar.",
+      "3": "Humedad, si se conoce.",
+      "4": "Año de cosecha, si se conoce.",
+      "5": "Calidad o estado.",
+      "6": "Cantidad.",
+      "7": "Precio y unidad de venta.",
+      "8": "Fotos del producto real.",
+      "9": "Envase en sacos o a granel, origen y detalles de entrega."
+    },
+    "listOffer": "Publicar una oferta de cereales",
+    "requestTitle": "¿Busca un cereal o una cantidad concreta?",
+    "requestBody": "Describa el cereal que necesita, incluido el tipo, si está limpio o sin limpiar, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   }
 }
