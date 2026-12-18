@@ -8073,7 +8073,10 @@ body {
 .legume-category__hero,
 .dairy-category__hero,
 .honey-category__hero,
-.egg-category__hero {
+.egg-category__hero,
+.dried-fruit-category__hero,
+.spice-category__hero,
+.tea-category__hero {
   display: grid;
   grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
   gap: 1.25rem 1.5rem;
@@ -8090,7 +8093,10 @@ body {
 .legume-category__image,
 .dairy-category__image,
 .honey-category__image,
-.egg-category__image {
+.egg-category__image,
+.dried-fruit-category__image,
+.spice-category__image,
+.tea-category__image {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -8108,7 +8114,10 @@ body {
 .legume-category h1,
 .dairy-category h1,
 .honey-category h1,
-.egg-category h1 {
+.egg-category h1,
+.dried-fruit-category h1,
+.spice-category h1,
+.tea-category h1 {
   margin: 0.2rem 0 0.45rem;
 }
 
@@ -8121,7 +8130,10 @@ body {
 .legume-category__hero .page__subtitle,
 .dairy-category__hero .page__subtitle,
 .honey-category__hero .page__subtitle,
-.egg-category__hero .page__subtitle {
+.egg-category__hero .page__subtitle,
+.dried-fruit-category__hero .page__subtitle,
+.spice-category__hero .page__subtitle,
+.tea-category__hero .page__subtitle {
   margin-bottom: 0;
 }
 
@@ -8132,7 +8144,10 @@ body {
 .legume-category__boundary,
 .dairy-category__boundary,
 .honey-category__boundary,
-.egg-category__boundary {
+.egg-category__boundary,
+.dried-fruit-category__boundary,
+.spice-category__boundary,
+.tea-category__boundary {
   margin: 0.75rem 0 0;
   max-width: 42rem;
   line-height: 1.55;
@@ -8150,6 +8165,9 @@ body {
 .dairy-category__actions,
 .honey-category__actions,
 .egg-category__actions,
+.dried-fruit-category__actions,
+.spice-category__actions,
+.tea-category__actions,
 .nut-category__request p:last-child,
 .vegetable-category__request p:last-child,
 .mushroom-category__request p:last-child,
@@ -8159,6 +8177,9 @@ body {
 .dairy-category__request p:last-child,
 .honey-category__request p:last-child,
 .egg-category__request p:last-child,
+.dried-fruit-category__request p:last-child,
+.spice-category__request p:last-child,
+.tea-category__request p:last-child,
 .nut-category__notes p:last-child,
 .vegetable-category__notes p:last-child,
 .mushroom-category__notes p:last-child,
@@ -8167,7 +8188,10 @@ body {
 .legume-category__notes p:last-child,
 .dairy-category__notes p:last-child,
 .honey-category__notes p:last-child,
-.egg-category__notes p:last-child {
+.egg-category__notes p:last-child,
+.dried-fruit-category__notes p:last-child,
+.spice-category__notes p:last-child,
+.tea-category__notes p:last-child {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -8183,7 +8207,10 @@ body {
 .legume-category__offers,
 .dairy-category__offers,
 .honey-category__offers,
-.egg-category__offers {
+.egg-category__offers,
+.dried-fruit-category__offers,
+.spice-category__offers,
+.tea-category__offers {
   scroll-margin-top: 1rem;
 }
 
@@ -8199,6 +8226,9 @@ body {
 .dairy-category__offers h2,
 .honey-category__offers h2,
 .egg-category__offers h2,
+.dried-fruit-category__offers h2,
+.spice-category__offers h2,
+.tea-category__offers h2,
 .nut-category__notes h2,
 .vegetable-category__notes h2,
 .mushroom-category__notes h2,
@@ -8208,6 +8238,9 @@ body {
 .dairy-category__notes h2,
 .honey-category__notes h2,
 .egg-category__notes h2,
+.dried-fruit-category__notes h2,
+.spice-category__notes h2,
+.tea-category__notes h2,
 .nut-category__request h2,
 .vegetable-category__request h2,
 .mushroom-category__request h2,
@@ -8216,7 +8249,10 @@ body {
 .legume-category__request h2,
 .dairy-category__request h2,
 .honey-category__request h2,
-.egg-category__request h2 {
+.egg-category__request h2,
+.dried-fruit-category__request h2,
+.spice-category__request h2,
+.tea-category__request h2 {
   margin: 0 0 0.55rem;
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.45rem;
@@ -8235,6 +8271,9 @@ body {
 .dairy-category__notes,
 .honey-category__notes,
 .egg-category__notes,
+.dried-fruit-category__notes,
+.spice-category__notes,
+.tea-category__notes,
 .nut-category__request,
 .vegetable-category__request,
 .mushroom-category__request,
@@ -8243,7 +8282,10 @@ body {
 .legume-category__request,
 .dairy-category__request,
 .honey-category__request,
-.egg-category__request {
+.egg-category__request,
+.dried-fruit-category__request,
+.spice-category__request,
+.tea-category__request {
   margin-top: 2.25rem;
   max-width: 46rem;
 }
@@ -8259,6 +8301,9 @@ body {
 .dairy-category__notes p,
 .honey-category__notes p,
 .egg-category__notes p,
+.dried-fruit-category__notes p,
+.spice-category__notes p,
+.tea-category__notes p,
 .nut-category__request p,
 .vegetable-category__request p,
 .mushroom-category__request p,
@@ -8267,7 +8312,10 @@ body {
 .legume-category__request p,
 .dairy-category__request p,
 .honey-category__request p,
-.egg-category__request p {
+.egg-category__request p,
+.dried-fruit-category__request p,
+.spice-category__request p,
+.tea-category__request p {
   margin: 0.4rem 0 0;
   line-height: 1.55;
 }
@@ -8281,7 +8329,10 @@ body {
 .legume-category__notes ul,
 .dairy-category__notes ul,
 .honey-category__notes ul,
-.egg-category__notes ul {
+.egg-category__notes ul,
+.dried-fruit-category__notes ul,
+.spice-category__notes ul,
+.tea-category__notes ul {
   margin: 0.7rem 0 0;
   padding-left: 1.15rem;
 }
@@ -8295,7 +8346,10 @@ body {
 .legume-category__notes li + li,
 .dairy-category__notes li + li,
 .honey-category__notes li + li,
-.egg-category__notes li + li {
+.egg-category__notes li + li,
+.dried-fruit-category__notes li + li,
+.spice-category__notes li + li,
+.tea-category__notes li + li {
   margin-top: 0.3rem;
 }
 
@@ -8308,7 +8362,10 @@ body {
 .legume-category .product-list,
 .dairy-category .product-list,
 .honey-category .product-list,
-.egg-category .product-list {
+.egg-category .product-list,
+.dried-fruit-category .product-list,
+.spice-category .product-list,
+.tea-category .product-list {
   margin-top: 0.25rem;
 }
 
@@ -8336,7 +8393,10 @@ body {
   .legume-category__hero,
   .dairy-category__hero,
   .honey-category__hero,
-  .egg-category__hero {
+  .egg-category__hero,
+  .dried-fruit-category__hero,
+  .spice-category__hero,
+  .tea-category__hero {
     grid-template-columns: 1fr;
   }
 
@@ -8349,7 +8409,10 @@ body {
   .legume-category__image,
   .dairy-category__image,
   .honey-category__image,
-  .egg-category__image {
+  .egg-category__image,
+  .dried-fruit-category__image,
+  .spice-category__image,
+  .tea-category__image {
     max-height: 10rem;
   }
 }

@@ -12,13 +12,16 @@ import { EmptyState } from '@/components/EmptyState';
 import { BerriesCategoryPage } from '@/components/BerriesCategoryPage';
 import { GrainsCategoryPage } from '@/components/GrainsCategoryPage';
 import { DairyCategoryPage } from '@/components/DairyCategoryPage';
+import { DriedFruitCategoryPage } from '@/components/DriedFruitCategoryPage';
 import { EggsCategoryPage } from '@/components/EggsCategoryPage';
 import { HoneyCategoryPage } from '@/components/HoneyCategoryPage';
 import { LegumesCategoryPage } from '@/components/LegumesCategoryPage';
 import { FruitsCategoryPage } from '@/components/FruitsCategoryPage';
 import { MushroomsCategoryPage } from '@/components/MushroomsCategoryPage';
 import { NutsCategoryPage } from '@/components/NutsCategoryPage';
+import { TeaCategoryPage } from '@/components/TeaCategoryPage';
 import { VegetablesCategoryPage } from '@/components/VegetablesCategoryPage';
+import { SpicesCategoryPage } from '@/components/SpicesCategoryPage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link, redirect } from '@/i18n/navigation';
@@ -99,6 +102,15 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
   }
   if (category === 'eggs') {
     return <EggsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'driedFruit') {
+    return <DriedFruitCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'spices') {
+    return <SpicesCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'tea') {
+    return <TeaCategoryPage locale={locale} filters={await searchParams} />;
   }
 
   const t = await getTranslations('categoryPage');
