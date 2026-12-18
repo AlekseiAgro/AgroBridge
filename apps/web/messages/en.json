@@ -2184,5 +2184,55 @@
     "listOffer": "Publish a grain offer",
     "requestTitle": "Looking for a specific grain or quantity?",
     "requestBody": "Describe the grain you need, including type, cleaned or uncleaned state, quantity and delivery destination. Producers can review published purchase requests and respond."
+  },
+  "legumesCategory": {
+    "title": "Dry pulses from Georgia",
+    "intro": "This category covers dry edible pulses, including dry beans, lentils, chickpeas, dried peas, and mung beans. The assortment describes the category, not what is currently available on the marketplace.",
+    "boundary": "Fresh beans and other legumes sold as fresh vegetables belong in Vegetables. Seeds intended for planting belong in Seeds & Planting Material. Flour and other milled products belong in Flour & Groats. Finished or prepared foods belong in their relevant processed-food categories. Animal feed mixtures do not belong in this category.",
+    "browseOffers": "Browse legume offers",
+    "postRequest": "Post a purchase request",
+    "offersTitle": "Legume offers",
+    "loadError": "Legume offers could not be loaded.",
+    "emptyTitle": "No legume offers published yet",
+    "emptyBody": "No matching legume offers are currently published. If you are looking for a specific pulse or quantity, you can publish a purchase request on AgroBridge.",
+    "resetFilters": "Clear filters",
+    "assortmentTitle": "Legumes in this category",
+    "assortmentIntro": "The Legumes category includes:",
+    "assortment": {
+      "1": "Dry beans",
+      "2": "Lentils",
+      "3": "Chickpeas",
+      "4": "Dried peas",
+      "5": "Mung beans",
+      "6": "Other comparable dry edible pulses"
+    },
+    "assortmentNote": "The assortment is a category guide and does not indicate current marketplace availability.",
+    "buyersTitle": "What buyers should look for",
+    "buyersIntro": "When reviewing legume offers, buyers may want to check:",
+    "buyers": {
+      "1": "Pulse type and variety.",
+      "2": "Whole, split, or otherwise processed form, where relevant.",
+      "3": "Food-grade or other stated quality specification, where stated.",
+      "4": "Moisture and condition, where available.",
+      "5": "Crop year and harvest information, where available.",
+      "6": "Quantity and minimum order, where stated.",
+      "7": "Packaging, origin and delivery arrangements."
+    },
+    "producersTitle": "How to present your legume offer",
+    "producersIntro": "A clear legume listing helps buyers understand the product and assess whether it meets their requirements.",
+    "producersLead": "Sellers should describe the actual product and include:",
+    "producers": {
+      "1": "Pulse type and variety.",
+      "2": "Product form and condition.",
+      "3": "Quality or grade, if known.",
+      "4": "Crop year and harvest information, if known.",
+      "5": "Available quantity.",
+      "6": "Price and selling unit.",
+      "7": "Photos of the actual product.",
+      "8": "Packaging, origin and delivery details."
+    },
+    "listOffer": "Publish a legume offer",
+    "requestTitle": "Looking for a specific pulse or quantity?",
+    "requestBody": "Describe the pulses you need, including type, form, quantity and delivery destination. Producers can review published purchase requests and respond."
   }
 }

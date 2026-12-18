@@ -2184,5 +2184,55 @@
     "listOffer": "Publicar una oferta de cereales",
     "requestTitle": "¿Busca un cereal o una cantidad concreta?",
     "requestBody": "Describa el cereal que necesita, incluido el tipo, si está limpio o sin limpiar, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
+  },
+  "legumesCategory": {
+    "title": "Legumbres secas de Georgia",
+    "intro": "Esta categoría cubre legumbres secas para alimentación, incluidas judías secas, lentejas, garbanzos, guisantes secos y frijol mungo. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "boundary": "Las judías frescas y otras legumbres vendidas como verdura fresca corresponden a «Verduras». Las semillas destinadas a la siembra corresponden a «Semillas y material de plantación». Las harinas y otros productos molidos corresponden a «Harinas y sémolas». Los alimentos terminados o preparados corresponden a sus categorías de alimentos procesados. Las mezclas para pienso no pertenecen a esta categoría.",
+    "browseOffers": "Ver ofertas de legumbres",
+    "postRequest": "Publicar una solicitud de compra",
+    "offersTitle": "Ofertas de legumbres",
+    "loadError": "No se han podido cargar las ofertas de legumbres.",
+    "emptyTitle": "Aún no hay ofertas de legumbres publicadas",
+    "emptyBody": "Ahora mismo no hay ofertas de legumbres que coincidan. Si busca una legumbre o una cantidad concreta, puede publicar una solicitud de compra en AgroBridge.",
+    "resetFilters": "Borrar filtros",
+    "assortmentTitle": "Legumbres de esta categoría",
+    "assortmentIntro": "La categoría Legumbres incluye:",
+    "assortment": {
+      "1": "Judías secas",
+      "2": "Lentejas",
+      "3": "Garbanzos",
+      "4": "Guisantes secos",
+      "5": "Frijol mungo",
+      "6": "Otras legumbres secas comparables"
+    },
+    "assortmentNote": "El surtido es una guía de la categoría y no indica la disponibilidad actual en el mercado.",
+    "buyersTitle": "Qué deben revisar los compradores",
+    "buyersIntro": "Al revisar ofertas de legumbres, los compradores pueden comprobar:",
+    "buyers": {
+      "1": "Tipo y variedad de la legumbre.",
+      "2": "Forma entera, partida u otra forma procesada, cuando proceda.",
+      "3": "Calidad alimentaria u otra especificación indicada, cuando conste.",
+      "4": "Humedad y estado, cuando estén disponibles.",
+      "5": "Año de cosecha e información de recolección, cuando estén disponibles.",
+      "6": "Cantidad y pedido mínimo, cuando consten.",
+      "7": "Envase, origen y condiciones de entrega."
+    },
+    "producersTitle": "Cómo presentar su oferta de legumbres",
+    "producersIntro": "Una oferta clara ayuda a los compradores a entender el producto y a valorar si cumple sus requisitos.",
+    "producersLead": "Los vendedores deben describir el producto real e indicar:",
+    "producers": {
+      "1": "Tipo y variedad de la legumbre.",
+      "2": "Forma y estado del producto.",
+      "3": "Calidad o grado, si se conocen.",
+      "4": "Año de cosecha e información de recolección, si se conocen.",
+      "5": "Cantidad disponible.",
+      "6": "Precio y unidad de venta.",
+      "7": "Fotos del producto real.",
+      "8": "Envase, origen y detalles de entrega."
+    },
+    "listOffer": "Publicar una oferta de legumbres",
+    "requestTitle": "¿Busca una legumbre o una cantidad concreta?",
+    "requestBody": "Describa las legumbres que necesita, incluido el tipo, la forma, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   }
 }

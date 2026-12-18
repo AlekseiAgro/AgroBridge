@@ -2184,5 +2184,55 @@
     "listOffer": "Publier une offre de céréales",
     "requestTitle": "Vous cherchez une céréale ou une quantité précise ?",
     "requestBody": "Décrivez la céréale recherchée, y compris le type, l’état nettoyé ou non, la quantité et le lieu de livraison. Les producteurs peuvent consulter les demandes d’achat publiées et y répondre."
+  },
+  "legumesCategory": {
+    "title": "Légumes secs de Géorgie",
+    "intro": "Cette catégorie couvre les légumes secs destinés à l’alimentation, notamment les haricots secs, les lentilles, les pois chiches, les pois secs et les haricots mungo. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
+    "boundary": "Les haricots frais et les autres légumineuses vendus comme légumes frais relèvent de « Légumes ». Les semences destinées à la plantation relèvent de « Semences & plants ». Les farines et autres produits de mouture relèvent de « Farines & gruaux ». Les aliments finis ou préparés relèvent de leurs catégories d’aliments transformés. Les mélanges fourragers n’appartiennent pas à cette catégorie.",
+    "browseOffers": "Voir les offres de légumineuses",
+    "postRequest": "Publier une demande d’achat",
+    "offersTitle": "Offres de légumineuses",
+    "loadError": "Les offres de légumineuses n’ont pas pu être chargées.",
+    "emptyTitle": "Aucune offre de légumineuses publiée pour le moment",
+    "emptyBody": "Aucune offre de légumineuses correspondante n’est publiée pour le moment. Si vous cherchez une légumineuse ou une quantité précise, vous pouvez publier une demande d’achat sur AgroBridge.",
+    "resetFilters": "Effacer les filtres",
+    "assortmentTitle": "Légumineuses de cette catégorie",
+    "assortmentIntro": "La catégorie Légumineuses comprend :",
+    "assortment": {
+      "1": "Haricots secs",
+      "2": "Lentilles",
+      "3": "Pois chiches",
+      "4": "Pois secs",
+      "5": "Haricots mungo",
+      "6": "Autres légumes secs comparables"
+    },
+    "assortmentNote": "L’assortiment est un guide de la catégorie et n’indique pas la disponibilité actuelle sur la place de marché.",
+    "buyersTitle": "Ce que les acheteurs doivent vérifier",
+    "buyersIntro": "Lors de l’examen d’offres de légumineuses, les acheteurs peuvent vérifier :",
+    "buyers": {
+      "1": "Le type et la variété de légumineuse.",
+      "2": "La forme entière, cassée ou autrement transformée, le cas échéant.",
+      "3": "La qualité alimentaire ou une autre spécification indiquée, lorsqu’elle est précisée.",
+      "4": "L’humidité et l’état, lorsqu’ils sont disponibles.",
+      "5": "L’année de récolte et les informations de récolte, lorsqu’elles sont disponibles.",
+      "6": "La quantité et la commande minimale, lorsqu’elles sont indiquées.",
+      "7": "Le conditionnement, l’origine et les conditions de livraison."
+    },
+    "producersTitle": "Comment présenter votre offre de légumineuses",
+    "producersIntro": "Une offre claire aide les acheteurs à comprendre le produit et à juger s’il répond à leurs besoins.",
+    "producersLead": "Les vendeurs doivent décrire le produit réel et indiquer :",
+    "producers": {
+      "1": "Le type et la variété de légumineuse.",
+      "2": "La forme et l’état du produit.",
+      "3": "La qualité ou le grade, s’ils sont connus.",
+      "4": "L’année de récolte et les informations de récolte, si elles sont connues.",
+      "5": "La quantité disponible.",
+      "6": "Le prix et l’unité de vente.",
+      "7": "Des photos du produit réel.",
+      "8": "Le conditionnement, l’origine et les détails de livraison."
+    },
+    "listOffer": "Publier une offre de légumineuses",
+    "requestTitle": "Vous cherchez une légumineuse ou une quantité précise ?",
+    "requestBody": "Décrivez les légumineuses recherchées, y compris le type, la forme, la quantité et le lieu de livraison. Les producteurs peuvent consulter les demandes d’achat publiées et y répondre."
   }
 }
