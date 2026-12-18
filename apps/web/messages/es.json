@@ -2026,5 +2026,59 @@
     "listOffer": "Publicar una oferta de verduras",
     "requestTitle": "¿Busca una verdura o una cantidad concreta?",
     "requestBody": "AgroBridge pone en contacto a productores agrícolas georgianos con compradores de producto fresco. Consulte las ofertas de verduras publicadas, compare los datos y contacte con los productores. El comprador también puede publicar una solicitud de compra para describir las verduras, las cantidades y las condiciones de entrega que necesita."
+  },
+  "mushroomsCategory": {
+    "title": "Setas frescas y secas de Georgia",
+    "intro": "Esta categoría cubre setas comestibles frescas y secas, incluidas variedades cultivadas como champiñones y setas de ostra, y setas silvestres como rebozuelos y boletos. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "boundary": "Esta categoría está pensada para setas comestibles frescas y secas. Las setas encurtidas, en conserva u otras setas procesadas pertenecen a las categorías correspondientes de alimentos procesados.",
+    "browseOffers": "Ver ofertas de setas",
+    "postRequest": "Publicar una solicitud de compra",
+    "offersTitle": "Ofertas de setas",
+    "loadError": "No se han podido cargar las ofertas de setas.",
+    "emptyTitle": "Aún no hay ofertas de setas publicadas",
+    "emptyBody": "Ahora mismo no hay ofertas de setas que coincidan. Si busca una seta o una cantidad concreta, puede publicar una solicitud de compra en AgroBridge.",
+    "resetFilters": "Borrar filtros",
+    "assortmentTitle": "Setas de esta categoría",
+    "assortmentIntro": "La categoría Setas incluye:",
+    "assortment": {
+      "1": "Champiñones",
+      "2": "Setas de ostra",
+      "3": "Shiitake y otras setas cultivadas",
+      "4": "Rebozuelos",
+      "5": "Boletos",
+      "6": "Colmenillas",
+      "7": "Otras setas silvestres comestibles",
+      "8": "Otras setas comestibles"
+    },
+    "assortmentNote": "El surtido es una guía de la categoría y no indica la disponibilidad actual en el mercado.",
+    "buyersTitle": "Qué puede comprobar el comprador",
+    "buyersIntro": "Al revisar ofertas de setas, el comprador puede comprobar:",
+    "buyers": {
+      "1": "Especie y variedad de la seta.",
+      "2": "Si las setas son cultivadas o silvestres.",
+      "3": "Forma del producto: fresco o seco.",
+      "4": "Fecha de recolección o periodo de producción, si se indica.",
+      "5": "Estado, calibre y tamaño del producto.",
+      "6": "Cantidad disponible y pedido mínimo.",
+      "7": "Envase, origen y condiciones de entrega."
+    },
+    "producersTitle": "Cómo presentar una oferta de setas",
+    "producersIntro": "Una oferta clara ayuda al comprador a entender el producto y a valorar si responde a sus requisitos.",
+    "producersLead": "El vendedor debe describir el producto real e indicar:",
+    "producers": {
+      "1": "Especie y variedad de la seta.",
+      "2": "Si las setas son cultivadas o silvestres.",
+      "3": "Forma del producto: fresco o seco.",
+      "4": "Fecha de recolección o periodo de producción.",
+      "5": "Calidad, tamaño y estado.",
+      "6": "Método de secado y humedad, si procede y se conoce.",
+      "7": "Cantidad disponible.",
+      "8": "Precio y unidad de venta.",
+      "9": "Fotos del producto real.",
+      "10": "Envase, origen y detalles de entrega."
+    },
+    "listOffer": "Publicar una oferta de setas",
+    "requestTitle": "¿Busca una seta o una cantidad concreta?",
+    "requestBody": "Describa las setas que necesita, incluida la especie, la forma, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   }
 }
