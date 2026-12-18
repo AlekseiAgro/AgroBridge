@@ -2723,7 +2723,7 @@
   },
   "traditionalSweetsCategory": {
     "title": "Churchkhela, tklapi, gozinaki y dulces tradicionales",
-    "intro": "Esta categoría incluye dulces tradicionales ofrecidos a la venta, entre ellos churchkhela, tklapi, gozinaki y pelamushi. Los frutos secos en miel y dulces terminados similares entran aquí cuando ese es el producto ofrecido. El surtido describe la categoría, no lo que está disponible ahora.",
+    "intro": "Esta categoría incluye dulces tradicionales ofrecidos a la venta, entre ellos churchkhela, tklapi, gozinaki y pelamushi. Los frutos secos con miel y dulces terminados similares entran aquí cuando ese es el producto ofrecido. El surtido describe la categoría, no lo que está disponible ahora.",
     "boundary": "La fruta simplemente deshidratada pertenece a Frutas deshidratadas. La mermelada y las conservas de fruta pertenecen a Mermeladas, encurtidos y conservas. Los frutos secos vendidos como producto en bruto pertenecen a Frutos secos. Tartas, galletas y chocolate quedan fuera de esta categoría.",
     "browseOffers": "Ver ofertas de dulces tradicionales",
     "postRequest": "Publicar una solicitud de compra",
@@ -2739,7 +2739,7 @@
       "2": "Tklapi",
       "3": "Gozinaki",
       "4": "Pelamushi",
-      "5": "Frutos secos en miel, cuando se ofrecen como dulce terminado",
+      "5": "Frutos secos con miel, cuando se ofrecen como dulce terminado",
       "6": "Otros dulces tradicionales de fruta, frutos secos o miel"
     },
     "assortmentNote": "La lista orienta sobre la categoría y no significa que estos dulces estén disponibles ahora.",
@@ -2748,7 +2748,7 @@
     "buyers": {
       "1": "El dulce exacto y los ingredientes principales, si se indican.",
       "2": "Si el producto es churchkhela, tklapi, gozinaki, pelamushi u otro dulce terminado.",
-      "3": "Forma por pieza, en envase o a granel, si se indica.",
+      "3": "Venta por unidad, envasada o a granel, si se indica.",
       "4": "Peso neto, si se indica.",
       "5": "Cantidad y pedido mínimo, si se indican.",
       "6": "Envase y condiciones de entrega, si se indican."
@@ -2759,7 +2759,7 @@
     "producers": {
       "1": "El dulce exacto.",
       "2": "Los ingredientes principales, si se conocen.",
-      "3": "Forma por pieza, en envase o a granel.",
+      "3": "Venta por unidad, envasada o a granel.",
       "4": "Peso neto.",
       "5": "Cantidad disponible.",
       "6": "Precio y unidad de venta.",
@@ -2772,7 +2772,7 @@
   },
   "juicesCategory": {
     "title": "Zumos de frutas y verduras, néctares y bebidas sin alcohol",
-    "intro": "Esta categoría incluye zumo de fruta, zumo de frutos rojos, zumo de verduras, mezclas de zumo, néctares, bebidas sin alcohol, siropes y concentrados de zumo ofrecidos a la venta. La oferta debe nombrar la bebida y la fruta u hortaliza. El surtido describe la categoría, no lo que está disponible ahora. Esta página no afirma ausencia de aditivos, prensado, tratamiento térmico ni condición ecológica.",
+    "intro": "Esta categoría incluye zumo de fruta, zumo de frutos rojos, zumo de verduras, mezclas de zumo, néctares, bebidas sin alcohol, siropes y concentrados de zumo ofrecidos a la venta. La oferta debe nombrar la bebida y la fruta u hortaliza. El surtido describe la categoría, no lo que está disponible ahora. Esta página no ofrece información sobre aditivos, métodos de extracción o prensado, tratamiento térmico ni una posible certificación ecológica.",
     "boundary": "El vino pertenece a Vino. Las bebidas espirituosas y destilados pertenecen a Bebidas espirituosas y destilados. El agua mineral pertenece a Agua mineral. La fruta y las hortalizas frescas permanecen en Frutas y Verduras. Las compotas y la fruta en conserva pertenecen a Mermeladas, encurtidos y conservas. Los aceites esenciales y los aceites vegetales tienen categorías propias.",
     "browseOffers": "Ver ofertas de zumos y bebidas",
     "postRequest": "Publicar una solicitud de compra",
