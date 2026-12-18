@@ -1921,7 +1921,7 @@
     "requestTitle": "Cerchi un frutto o una quantità specifica?",
     "requestBody": "Descrivi il frutto, la quantità necessaria e la destinazione di consegna. I produttori possono consultare le richieste pubblicate e rispondere."
   },
-  "nutsCategory":   {
+  "nutsCategory": {
     "title": "Frutta a guscio dalla Georgia",
     "intro": "Consulta le offerte di frutta a guscio dei produttori georgiani. Confronta frutta in guscio, sgusciata, essiccata e tostata e trova fornitori per la tua attività.",
     "browseOffers": "Vedi le offerte di frutta a guscio",
@@ -1932,35 +1932,37 @@
     "emptyBody": "In questa categoria non ci sono offerte pubblicate. Se cerchi un frutto a guscio o una quantità specifica, puoi pubblicare una richiesta di acquisto su AgroBridge.",
     "resetFilters": "Azzera i filtri",
     "assortmentTitle": "Quali frutti a guscio rientrano in questa categoria",
-    "assortmentIntro": "Questi sono i tipi di frutta a guscio e le preparazioni che rientrano in questa categoria. L’elenco descrive l’assortimento e non significa che uno di essi sia in offerta adesso.",
+    "assortmentIntro": "Questa categoria comprende frutta a guscio commestibile in guscio, sgusciata, essiccata o tostata. L’elenco definisce la categoria e non indica quali prodotti siano attualmente disponibili.",
     "assortment": {
       "1": "Nocciole",
       "2": "Noci",
       "3": "Mandorle",
       "4": "Castagne",
       "5": "Pistacchi",
-      "6": "Altra frutta a guscio commestibile",
-      "7": "In guscio, sgusciata, essiccata e tostata"
+      "6": "Altra frutta a guscio commestibile"
     },
-    "assortmentNote": "Paste, oli, farine e altri prodotti trasformati a base di frutta a guscio appartengono alle categorie di prodotti trasformati corrispondenti. La churchkhela e gli altri dolci pronti a base di frutta a guscio appartengono ai dolci tradizionali.",
+    "assortmentNote": "Paste, oli, farine e altri prodotti trasformati a base di frutta a guscio appartengono alle rispettive categorie di prodotti trasformati. La churchkhela e gli altri dolci pronti con frutta a guscio appartengono ai dolci tradizionali.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyers": {
-      "1": "Tipo di frutto a guscio e se è in guscio, sgusciato, essiccato o tostato",
-      "2": "La qualità indicata e se l’offerta segnala un prodotto biologico",
-      "3": "Percentuale di umidità, quando il venditore la pubblica",
-      "4": "Anno di raccolta, quando il venditore lo indica",
-      "5": "Quantità, imballaggio, origine e condizioni di consegna"
+      "1": "Tipo e varietà della frutta a guscio, se pertinente",
+      "2": "Se il prodotto è in guscio o sgusciato",
+      "3": "Categoria qualitativa e altre specifiche indicate dal venditore",
+      "4": "Umidità, se indicata",
+      "5": "Anno di raccolta e disponibilità attuale",
+      "6": "Quantità e ordine minimo, se previsto",
+      "7": "Imballaggio, origine e condizioni di consegna"
     },
     "producersTitle": "Come presentare un’offerta di frutta a guscio",
-    "producersIntro": "Un’offerta utile indica il frutto a guscio e i dati di cui l’acquirente ha bisogno per confrontarla.",
+    "producersIntro": "Un’offerta chiara fornisce agli acquirenti le informazioni necessarie per valutare e confrontare il prodotto.",
     "producers": {
-      "1": "Tipo e forma: in guscio, sgusciato, essiccato o tostato",
-      "2": "Qualità indicata, indicazione biologica e percentuale di umidità, quando le conosci",
-      "3": "Anno di raccolta, quando lo conosci",
-      "4": "Regione e origine",
-      "5": "Disponibilità attuale o raccolto previsto",
-      "6": "Una quantità realistica, prezzo e unità",
-      "7": "Fotografie del prodotto reale, oltre a imballaggio e condizioni di consegna"
+      "1": "Tipo e varietà della frutta a guscio",
+      "2": "Forma: in guscio o sgusciata; essiccata o tostata, se pertinente",
+      "3": "Categoria qualitativa e caratteristiche rilevanti",
+      "4": "Umidità, se misurata",
+      "5": "Anno di raccolta e quantità disponibile",
+      "6": "Prezzo e unità di misura",
+      "7": "Foto del prodotto reale",
+      "8": "Dettagli su imballaggio e consegna"
     },
     "listOffer": "Pubblica un’offerta di frutta a guscio",
     "requestTitle": "Cerchi un frutto a guscio o una quantità specifica?",
