@@ -114,6 +114,28 @@ describe('nuts category page', () => {
     assert.match(english.assortmentNote, /Churchkhela/);
     assert.match(english.assortmentNote, /processed/);
     assert.match(english.buyers['4'], /Crop year/);
-    assert.match(english.assortmentIntro, /not what is currently available/);\n    assert.deepEqual(Object.values(english.buyers), [\n      'Nut type and variety, where relevant',\n      'Whether the nuts are offered in-shell or shelled',\n      'Grade and other specifications stated by the seller',\n      'Moisture content, if provided',\n      'Crop year and current availability',\n      'Quantity and minimum order, if applicable',\n      'Packaging, origin and delivery arrangements',\n    ]);\n    assert.deepEqual(Object.values(english.producers), [\n      'Nut type and variety',\n      'Form: in-shell or shelled; dried or roasted, where applicable',\n      'Grade and relevant quality specifications',\n      'Moisture content, if measured',\n      'Crop year and available quantity',\n      'Price and unit',\n      'Photos of the actual product',\n      'Packaging and delivery details',\n    ]);\n    assert.match(english.assortmentNote, /processed-product categories/);\n    assert.match(english.assortmentNote, /Traditional Sweets/);\n    assert.doesNotMatch(JSON.stringify(english.buyers) + JSON.stringify(english.producers), /organic/i);
+    assert.match(english.assortmentIntro, /not what is currently available/);
+    assert.deepEqual(Object.values(english.buyers), [
+      'Nut type and variety, where relevant',
+      'Whether the nuts are offered in-shell or shelled',
+      'Grade and other specifications stated by the seller',
+      'Moisture content, if provided',
+      'Crop year and current availability',
+      'Quantity and minimum order, if applicable',
+      'Packaging, origin and delivery arrangements',
+    ]);
+    assert.deepEqual(Object.values(english.producers), [
+      'Nut type and variety',
+      'Form: in-shell or shelled; dried or roasted, where applicable',
+      'Grade and relevant quality specifications',
+      'Moisture content, if measured',
+      'Crop year and available quantity',
+      'Price and unit',
+      'Photos of the actual product',
+      'Packaging and delivery details',
+    ]);
+    assert.match(english.assortmentNote, /processed-product categories/);
+    assert.match(english.assortmentNote, /Traditional Sweets/);
+    assert.doesNotMatch(JSON.stringify(english.buyers) + JSON.stringify(english.producers), /organic/i);
   });
 });
