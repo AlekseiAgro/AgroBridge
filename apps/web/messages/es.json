@@ -2771,7 +2771,7 @@
     "requestBody": "Describa el dulce que necesita, incluidos el producto, el envase, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   },
   "juicesCategory": {
-    "title": "Zumos de fruta y hortaliza, néctares y bebidas sin alcohol",
+    "title": "Zumos de frutas y verduras, néctares y bebidas sin alcohol",
     "intro": "Esta categoría incluye zumo de fruta, zumo de frutos rojos, zumo de verduras, mezclas de zumo, néctares, bebidas sin alcohol, siropes y concentrados de zumo ofrecidos a la venta. La oferta debe nombrar la bebida y la fruta u hortaliza. El surtido describe la categoría, no lo que está disponible ahora. Esta página no afirma ausencia de aditivos, prensado, tratamiento térmico ni condición ecológica.",
     "boundary": "El vino pertenece a Vino. Las bebidas espirituosas y destilados pertenecen a Bebidas espirituosas y destilados. El agua mineral pertenece a Agua mineral. La fruta y las hortalizas frescas permanecen en Frutas y Verduras. Las compotas y la fruta en conserva pertenecen a Mermeladas, encurtidos y conservas. Los aceites esenciales y los aceites vegetales tienen categorías propias.",
     "browseOffers": "Ver ofertas de zumos y bebidas",
