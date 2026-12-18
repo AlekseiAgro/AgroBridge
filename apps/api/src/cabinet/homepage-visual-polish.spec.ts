@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'fs';
+import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { LOCALES } from '@agrobridge/shared';
 
@@ -18,10 +18,14 @@ describe('homepage visual polish', () => {
   const page = readWeb('src/app/[locale]/page.tsx');
   const css = readWeb('src/app/globals.css');
 
-  it('uses the broad agricultural trade hero image', () => {
-    expect(page).toContain('src="/images/hero/agricultural-trade-hub.jpg"');
-    expect(existsSync(join(WEB, 'public/images/hero/agricultural-trade-hub.jpg'))).toBe(true);
-    expect(existsSync(join(WEB, 'public/images/hero/hazelnut-sample-handover.jpg'))).toBe(false);
+  it('uses the minimal Georgian produce still life as the hero image', () => {
+    expect(page).toContain('src="/images/hero/georgian-produce-still-life.jpg"');
+    expect(readdirSync(join(WEB, 'public/images/hero'))).toEqual(['georgian-produce-still-life.jpg']);
+    const jpeg = readFileSync(join(WEB, 'public/images/hero/georgian-produce-still-life.jpg'));
+    const sof = jpeg.indexOf(Buffer.from([0xff, 0xc2]));
+    expect(sof).toBeGreaterThan(-1);
+    expect([jpeg.readUInt16BE(sof + 5), jpeg.readUInt16BE(sof + 7)]).toEqual([2048, 2048]);
+    expect(rule(css, '.home-hero__image')).toContain('object-position: 50% 65%;');
   });
 
   it('shows four value propositions without the languages item', () => {

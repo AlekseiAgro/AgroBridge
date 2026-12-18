@@ -116,9 +116,9 @@ describe('category media mapping', () => {
 
   it('keeps other on its own still, independent from the restored home hero', () => {
     const otherHash = sha256(publicFileFor(CATEGORY_MEDIA.other));
-    const heroHash = sha256(join(WEB_PUBLIC, 'images/hero/agricultural-trade-hub.jpg'));
+    const heroHash = sha256(join(WEB_PUBLIC, 'images/hero/georgian-produce-still-life.jpg'));
     expect(CATEGORY_MEDIA.other).toBe('/images/categories/other.jpg');
-    expect(existsSync(join(WEB_PUBLIC, 'images/hero/agricultural-trade-hub.jpg'))).toBe(true);
+    expect(existsSync(join(WEB_PUBLIC, 'images/hero/georgian-produce-still-life.jpg'))).toBe(true);
     expect(otherHash).not.toBe(heroHash);
 
     for (const category of SHOWCASE_CATEGORIES) {
