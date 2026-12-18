@@ -110,9 +110,13 @@ body {
   margin-bottom: 0;
 }
 
-@media (min-width: 641px) {
+@media (width > 640px) {
   .home-hero .site-header .auth-brand .brand-logo {
     height: 3.6rem;
+    /* Match the mobile mark without resizing the header. The PNG artwork
+       starts at 21.25% of the canvas and is centred at 53.1% vertically. */
+    transform-origin: left center;
+    transform: scale(1.25) translate(-21.25%, -3.1%);
   }
 }
 

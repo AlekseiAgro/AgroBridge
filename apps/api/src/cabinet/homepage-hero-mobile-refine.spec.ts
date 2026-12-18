@@ -35,6 +35,9 @@ type Measure = {
   exampleVisible: boolean;
   exampleOverflow: boolean;
   visibleLogos: number;
+  artworkLeftOffset: number;
+  artworkCenterOffset: number;
+  artworkHeight: number;
   drawerHasWordmark: boolean;
 };
 
@@ -60,6 +63,8 @@ function findChrome(): string | null {
 }
 
 function fixture(css: string): string {
+  const logoPath = join(WEB_SRC, '../public/brand/agrobridge-logo.png');
+  const logo = readFileSync(logoPath).toString('base64');
   return `<!doctype html>
 <html>
   <head>
@@ -77,7 +82,7 @@ function fixture(css: string): string {
               <span class="sr-only">Menu</span>
             </button>
             <a class="auth-brand" href="/">
-              <img class="brand-logo" alt="AgroBridge" width="80" height="40" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+              <img class="brand-logo" alt="AgroBridge" src="data:image/png;base64,${logo}" />
               <span class="auth-brand__wordmark">AgroBridge</span>
             </a>
             <div class="site-header__end">
@@ -94,7 +99,7 @@ function fixture(css: string): string {
           <div class="home-hero__layout">
             <div class="home-hero__content">
               <p class="home__brand">
-                <img class="brand-logo" alt="AgroBridge" width="200" height="100" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+                <img class="brand-logo" alt="AgroBridge" src="data:image/png;base64,${logo}" />
               </p>
               <p class="home__platform">Глобальная B2B-платформа сельхозторговли</p>
               <h1 class="home__headline">Грузинские хозяйства. Покупатели по всему миру.</h1>
@@ -142,6 +147,11 @@ const MEASURE_JS = `(() => {
   const wordmark = document.querySelector('.auth-brand__wordmark');
   const headerLogo = document.querySelector('.site-header .auth-brand .brand-logo');
   const heroLogo = document.querySelector('.home__brand');
+  const logo = (headerLogo.offsetWidth ? headerLogo : heroLogo.querySelector('img')).getBoundingClientRect();
+  const row = header.getBoundingClientRect();
+  // Visible PNG bounds at 50% alpha: x=377..1427, y=157..785 on a 1773×887 canvas.
+  const artworkLeft = logo.left + logo.width * 377 / 1773;
+  const artworkCenter = logo.top + logo.height * 471 / 887;
   const content = document.querySelector('.home-hero__content');
   const headline = document.querySelector('.home__headline');
   const bar = document.querySelector('.home-search__bar').getBoundingClientRect();
@@ -187,6 +197,9 @@ const MEASURE_JS = `(() => {
     dividerTop: Math.round(document.querySelector('.home-capabilities').getBoundingClientRect().top),
     exampleVisible: example.clientWidth > 0,
     exampleOverflow: example.scrollWidth > example.clientWidth + 1,
+    artworkLeftOffset: Math.abs(artworkLeft - row.left),
+    artworkCenterOffset: Math.abs(artworkCenter - (row.top + row.height / 2)),
+    artworkHeight: logo.height * 628 / 887,
     visibleLogos: [...document.querySelectorAll('.brand-logo')].filter(
       (logo) => getComputedStyle(logo).display !== 'none' && logo.getBoundingClientRect().width > 0,
     ).length,
@@ -376,6 +389,8 @@ describe('homepage hero mobile refine', () => {
           expect(result.exampleVisible).toBe(mobile);
           expect(result.exampleOverflow).toBe(false);
           expect(result.visibleLogos).toBe(1);
+          expect(result.artworkLeftOffset).toBeLessThan(1);
+          expect(Math.round(result.artworkHeight)).toBe(51);
 
           if (mobile) {
             expect(result.headerLogoDisplay).toBe('none');
@@ -387,6 +402,7 @@ describe('homepage hero mobile refine', () => {
             expect(result.headlineTop).toBeGreaterThan(result.contentTop);
             expect(result.contentTop).toBeLessThan(viewport.height * 0.28);
           } else {
+            expect(result.artworkCenterOffset).toBeLessThan(1);
             expect(result.headerLogoDisplay).not.toBe('none');
             expect(result.heroLogoDisplay).toBe('none');
             expect(result.wordmarkDisplay).toBe('none');
