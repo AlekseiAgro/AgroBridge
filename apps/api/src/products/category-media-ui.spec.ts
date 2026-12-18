@@ -199,7 +199,8 @@ describe('category localization and catalog surfaces', () => {
 
   it('wires meaningful alts into category tiles and catalog cards', () => {
     const showcase = readWeb('components/CategoryShowcase.tsx');
-    const catalog = readWeb('app/[locale]/catalog/page.tsx');
+    const catalog = readWeb('components/CatalogProductCard.tsx');
+    expect(readWeb('app/[locale]/catalog/page.tsx')).toContain('<CatalogProductCard');
     const farm = readWeb('components/FarmProfileView.tsx');
     const dashboard = readWeb('app/[locale]/dashboard/products/page.tsx');
     const detail = readWeb('app/[locale]/products/[id]/page.tsx');

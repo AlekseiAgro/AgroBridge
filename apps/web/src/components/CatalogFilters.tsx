@@ -17,6 +17,12 @@ type Props = {
   initialHarvestStatus?: string;
   initialPreorder?: boolean;
   initialInSeason?: boolean;
+  /**
+   * When set, the category control is hidden and results stay on `resultsPath`.
+   * The generic catalog omits both props and still navigates to `/catalog`.
+   */
+  lockedCategory?: string;
+  resultsPath?: string;
 };
 
 export function CatalogFilters({
@@ -26,6 +32,8 @@ export function CatalogFilters({
   initialHarvestStatus = '',
   initialPreorder = false,
   initialInSeason = false,
+  lockedCategory,
+  resultsPath = '/catalog',
 }: Props) {
   const t = useTranslations('catalog');
   const th = useTranslations('harvest');
@@ -70,9 +78,10 @@ export function CatalogFilters({
     setInSeason(initialInSeason);
   }
 
-  const seasonality = categorySeasonality(category);
+  const activeCategory = lockedCategory ?? category;
+  const seasonality = categorySeasonality(activeCategory);
   const supply = seasonality !== 'harvest';
-  const statusOptions = harvestStatusesForCategory(category);
+  const statusOptions = harvestStatusesForCategory(activeCategory);
   const statusValue = statusOptions.some((status) => status === harvestStatus) ? harvestStatus : '';
 
   function onSubmit(event: FormEvent) {
@@ -80,13 +89,14 @@ export function CatalogFilters({
     const params = new URLSearchParams();
     const search = q.trim();
     if (search) params.set('q', search);
-    if (category.trim()) params.set('category', category.trim());
+    if (!lockedCategory && category.trim()) params.set('category', category.trim());
     if (region.trim()) params.set('region', region.trim());
     if (statusValue) params.set('harvestStatus', statusValue);
     if (preorder) params.set('preorder', 'true');
     if (inSeason && seasonality !== 'none') params.set('inSeason', 'true');
     const query = params.toString();
-    router.push(query ? `/catalog?${query}` : '/catalog');
+    const path = lockedCategory ? resultsPath : '/catalog';
+    router.push(query ? `${path}?${query}` : path);
   }
 
   return (
@@ -102,20 +112,22 @@ export function CatalogFilters({
           autoComplete="off"
         />
       </label>
-      <label className="field">
-        <span>
-          {t('category')} <span className="field__optional">{t('optional')}</span>
-        </span>
-        <select value={category} onChange={(e) => setCategory(e.target.value)} name="category">
-          <option value="">{t('allCategories')}</option>
-          <CategoryOptions
-            current={category}
-            categoryLabel={(id) => t(`categories.${id}`)}
-            groupLabel={(group) => t(`categoryGroups.${group}`)}
-            legacyGroupLabel={t('legacyCategoryGroup')}
-          />
-        </select>
-      </label>
+      {lockedCategory ? null : (
+        <label className="field">
+          <span>
+            {t('category')} <span className="field__optional">{t('optional')}</span>
+          </span>
+          <select value={category} onChange={(e) => setCategory(e.target.value)} name="category">
+            <option value="">{t('allCategories')}</option>
+            <CategoryOptions
+              current={category}
+              categoryLabel={(id) => t(`categories.${id}`)}
+              groupLabel={(group) => t(`categoryGroups.${group}`)}
+              legacyGroupLabel={t('legacyCategoryGroup')}
+            />
+          </select>
+        </label>
+      )}
       <label className="field">
         <span>
           {t('region')} <span className="field__optional">{t('optional')}</span>

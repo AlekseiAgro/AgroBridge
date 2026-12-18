@@ -222,7 +222,7 @@ describe('public listing assessment access', () => {
 });
 
 describe('public listing assessment UI', () => {
-  const catalog = source('app/[locale]/catalog/page.tsx');
+  const catalog = source('components/CatalogProductCard.tsx');
   const detail = source('app/[locale]/products/[id]/page.tsx');
   const farm = source('components/FarmProfileView.tsx');
   const publicFarm = source('app/[locale]/farms/[id]/page.tsx');
@@ -243,6 +243,7 @@ describe('public listing assessment UI', () => {
     expect(detail).toContain('product.isOwner && product.qualityScore');
     expect(farm).toContain('showListingAssessment && product.qualityScore');
     expect(publicFarm).not.toContain('showListingAssessment');
+    expect(source('app/[locale]/catalog/page.tsx')).toContain('<CatalogProductCard');
     expect(catalog).toContain('<VerifiedBadge');
     expect(catalog).toContain('sellerRating');
     expect(detail).toContain('<VerifiedBadge');

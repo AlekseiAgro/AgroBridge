@@ -1875,5 +1875,50 @@
     "catalogLink": "See catalog results",
     "requestsLink": "View purchase requests",
     "demo": "DEMO"
+  },
+  "fruitsCategory": {
+    "title": "Fresh Fruits from Georgia",
+    "intro": "Explore fresh fruit offers from Georgian producers. Compare available products, discover varieties and find suppliers for your business.",
+    "browseOffers": "Browse fruit offers",
+    "postRequest": "Post a purchase request",
+    "offersTitle": "Fruit offers",
+    "loadError": "Fruit offers could not be loaded.",
+    "emptyTitle": "No fruit offers published yet",
+    "emptyBody": "There are currently no published offers in this category. If you are looking for a specific fruit or quantity, you can publish a purchase request on AgroBridge.",
+    "resetFilters": "Clear filters",
+    "assortmentTitle": "Fruit in this category",
+    "assortmentIntro": "These are the kinds of fresh fruit that belong here. The list describes the assortment. It does not mean any of them is on offer right now.",
+    "assortment": {
+      "1": "Apples and pears",
+      "2": "Peaches, nectarines and apricots",
+      "3": "Plums and other stone fruit",
+      "4": "Persimmons and pomegranates",
+      "5": "Citrus fruit",
+      "6": "Grapes",
+      "7": "Kiwi"
+    },
+    "assortmentNote": "Dried fruit, juices and preserves each have their own category.",
+    "buyersTitle": "What buyers should check",
+    "buyers": {
+      "1": "Variety and the specification written on the listing",
+      "2": "Harvest status and whether the fruit is available now",
+      "3": "Quantity and any order requirement the seller states",
+      "4": "Packaging",
+      "5": "Origin and how delivery is arranged"
+    },
+    "producersTitle": "How to present a fruit offer",
+    "producersIntro": "A useful offer names the fruit and the facts a buyer needs in order to compare it.",
+    "producers": {
+      "1": "Fruit type and variety",
+      "2": "Region and origin",
+      "3": "Current availability or the expected harvest",
+      "4": "A realistic quantity",
+      "5": "Price and unit",
+      "6": "Photographs of the actual product",
+      "7": "Packaging and delivery details"
+    },
+    "listOffer": "Publish a fruit offer",
+    "requestTitle": "Looking for a specific fruit or quantity?",
+    "requestBody": "Describe the fruit you need, the required quantity and delivery destination. Producers can review published purchase requests and respond."
   }
 }

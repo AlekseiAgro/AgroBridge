@@ -60,8 +60,8 @@ describe('catalog listed price', () => {
     expect(helper).not.toContain('evaluateMarketOpportunity');
     expect(helper).not.toContain("?? 'EUR'");
     expect(source('app/[locale]/catalog/page.tsx')).not.toContain('opportunity.price');
-    expect(source('app/[locale]/catalog/page.tsx')).toContain('formatListedPrice(product)');
-    expect(source('app/[locale]/catalog/page.tsx')).toContain("t('priceOnRequest')");
+    expect(source('components/CatalogProductCard.tsx')).toContain('formatListedPrice(product)');
+    expect(source('components/CatalogProductCard.tsx')).toContain("t('priceOnRequest')");
   });
 
   it('keeps product detail on the same listed-price formatter', () => {

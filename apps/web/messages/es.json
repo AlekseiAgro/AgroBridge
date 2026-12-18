@@ -1875,5 +1875,50 @@
     "catalogLink": "Ver resultados del catálogo",
     "requestsLink": "Ver solicitudes de compra",
     "demo": "DEMO"
+  },
+  "fruitsCategory": {
+    "title": "Fruta fresca de Georgia",
+    "intro": "Consulte las ofertas de fruta fresca de productores georgianos. Compare los productos disponibles, conozca las variedades y encuentre proveedores para su negocio.",
+    "browseOffers": "Ver ofertas de fruta",
+    "postRequest": "Publicar una solicitud de compra",
+    "offersTitle": "Ofertas de fruta",
+    "loadError": "No se pudieron cargar las ofertas de fruta.",
+    "emptyTitle": "Aún no hay ofertas de fruta publicadas",
+    "emptyBody": "Ahora mismo no hay ofertas publicadas en esta categoría. Si busca una fruta o una cantidad concreta, puede publicar una solicitud de compra en AgroBridge.",
+    "resetFilters": "Quitar filtros",
+    "assortmentTitle": "Qué frutas se incluyen en esta categoría",
+    "assortmentIntro": "Estos son los tipos de fruta fresca que se incluyen en esta categoría. La lista describe el surtido y no significa que alguno esté a la venta ahora.",
+    "assortment": {
+      "1": "Manzanas y peras",
+      "2": "Melocotones, nectarinas y albaricoques",
+      "3": "Ciruelas y otras frutas de hueso",
+      "4": "Caquis y granadas",
+      "5": "Cítricos",
+      "6": "Uvas",
+      "7": "Kiwi"
+    },
+    "assortmentNote": "La fruta deshidratada, los zumos y las conservas tienen cada uno su categoría.",
+    "buyersTitle": "Qué debe comprobar el comprador",
+    "buyers": {
+      "1": "La variedad y las especificaciones de la oferta",
+      "2": "El estado de la cosecha y si la fruta está disponible ahora",
+      "3": "La cantidad y los requisitos de pedido que indica el vendedor",
+      "4": "El embalaje",
+      "5": "El origen y las condiciones de entrega"
+    },
+    "producersTitle": "Cómo presentar una oferta de fruta",
+    "producersIntro": "Una oferta útil indica la fruta y los datos que el comprador necesita para compararla.",
+    "producers": {
+      "1": "Tipo de fruta y variedad",
+      "2": "Región y origen",
+      "3": "Disponibilidad actual o cosecha prevista",
+      "4": "Una cantidad realista",
+      "5": "Precio y unidad",
+      "6": "Fotografías del producto real",
+      "7": "Embalaje y condiciones de entrega"
+    },
+    "listOffer": "Publicar una oferta de fruta",
+    "requestTitle": "¿Busca una fruta o una cantidad concreta?",
+    "requestBody": "Describa la fruta, la cantidad necesaria y el destino de entrega. Los productores pueden revisar las solicitudes publicadas y responder."
   }
 }
