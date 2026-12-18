@@ -584,6 +584,10 @@ body {
   text-align: left;
 }
 
+.home-how .how-it-works__title {
+  text-align: center;
+}
+
 .home-how .how-it-works__lead {
   margin-left: 0;
 }
