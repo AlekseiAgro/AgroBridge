@@ -3263,7 +3263,7 @@
   "animalFeedCategory": {
     "title": "Aliments composés, foin et additifs",
     "intro": "Cette page concerne les aliments pour animaux d’élevage et volailles, y compris les aliments composés, les céréales et mélanges fourragers, le foin, le son, les prémélanges et les additifs protéiques ou minéraux. Une annonce n’indique ni une valeur nutritive, ni un usage vétérinaire, ni une autorisation, sauf si le vendeur l’écrit.",
-    "boundary": "Les animaux vivants ne sont pas proposés ici. Les céréales vendues pour l’alimentation humaine appartiennent à Céréales. Les denrées alimentaires finies restent dans leurs catégories. Les machines de plein champ appartiennent à Machines & équipements agricoles.",
+    "boundary": "Les animaux vivants ne sont pas proposés ici. Les céréales vendues pour l’alimentation humaine appartiennent à Céréales. Les denrées alimentaires finies restent dans leurs catégories. Les machines agricoles appartiennent à Machines & équipements agricoles.",
     "browseOffers": "Voir les offres d’aliments",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres d’aliments publiées",
@@ -3459,7 +3459,7 @@
   "greenhousesCategory": {
     "title": "Structures de serre et équipements climatiques",
     "intro": "Cette page concerne les structures de serre et les équipements qui les font fonctionner, y compris les tunnels et les structures en polycarbonate, les armatures, la ventilation, le chauffage, le refroidissement, les lampes de culture et les régulateurs climatiques. Une annonce ne signifie pas que le vendeur installe la structure, la construit clé en main ou indique des performances climatiques, sauf si le vendeur l’écrit.",
-    "boundary": "Le film de serre vendu séparément appartient à Matériaux & consommables agricoles. Le matériel d’irrigation appartient à Systèmes d'irrigation. Les semences et les plants appartiennent à Semences & plants. Les machines de plein champ appartiennent à Machines & équipements agricoles.",
+    "boundary": "Le film de serre vendu séparément appartient à Matériaux & consommables agricoles. Le matériel d’irrigation appartient à Systèmes d'irrigation. Les semences et les plants appartiennent à Semences & plants. Les machines agricoles appartiennent à Machines & équipements agricoles.",
     "browseOffers": "Voir les offres de serres",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres de serres publiées",
@@ -3606,7 +3606,7 @@
   "processingEquipmentCategory": {
     "title": "Presses, séchoirs et machines d’emballage",
     "intro": "Cette page concerne les machines qui préparent les produits après la récolte, y compris les lignes de tri et de calibrage, le lavage et le nettoyage, le broyage et la mouture, les presses, les séchoirs, le remplissage et l’embouteillage, les machines d’emballage et le matériel pour le vin, le fromage, les noix, les fruits ou les légumes. Une annonce n’indique ni le débit, ni la qualité du produit obtenu, ni un niveau d’automatisation, sauf si le vendeur l’écrit.",
-    "boundary": "Les denrées finies restent dans leur catégorie de produit. Les machines de plein champ appartiennent à Machines & équipements agricoles. Les chambres froides et les silos appartiennent à Équipements de stockage agricole. Les matériaux d’emballage appartiennent à Emballages & contenants.",
+    "boundary": "Les denrées finies restent dans leur catégorie de produit. Les machines agricoles appartiennent à Machines & équipements agricoles. Les chambres froides et les silos appartiennent à Équipements de stockage agricole. Les matériaux d’emballage appartiennent à Emballages & contenants.",
     "browseOffers": "Voir les offres de transformation",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres d’équipements de transformation publiées",
@@ -3704,7 +3704,7 @@
   "beekeepingEquipmentCategory": {
     "title": "Ruches, extracteurs et outils de rucher",
     "intro": "Cette page concerne le matériel et les outils apicoles, y compris les ruches, les cadres, les feuilles de cire gaufrée, les extracteurs, les enfumoirs, les outils de rucher, les vêtements de protection et le matériel pour transformer ou emballer les produits de la ruche. Une annonce n’indique ni une capacité de ruche, ni un débit d’extracteur, ni un matériau, sauf si le vendeur l’écrit.",
-    "boundary": "Le miel, la cire, le pollen et les autres produits de la ruche vendus comme marchandises appartiennent à Miel & produits de la ruche. Les machines de plein champ appartiennent à Machines & équipements agricoles.",
+    "boundary": "Le miel, la cire, le pollen et les autres produits de la ruche vendus comme marchandises appartiennent à Miel & produits de la ruche. Les machines agricoles appartiennent à Machines & équipements agricoles.",
     "browseOffers": "Voir les offres apicoles",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres de matériel apicole publiées",
