@@ -1921,7 +1921,7 @@
     "requestTitle": "Vous cherchez un fruit ou une quantité précise ?",
     "requestBody": "Décrivez le fruit, la quantité nécessaire et le lieu de livraison. Les producteurs peuvent consulter les demandes publiées et y répondre."
   },
-  "nutsCategory":   {
+  "nutsCategory": {
     "title": "Fruits à coque de Géorgie",
     "intro": "Consultez les offres de fruits à coque des producteurs géorgiens. Comparez les fruits en coque, décortiqués, séchés et torréfiés et trouvez des fournisseurs pour votre activité.",
     "browseOffers": "Voir les offres de fruits à coque",
@@ -1932,35 +1932,37 @@
     "emptyBody": "Il n’y a actuellement aucune offre publiée dans cette catégorie. Si vous cherchez un fruit à coque ou une quantité précise, vous pouvez publier une demande d’achat sur AgroBridge.",
     "resetFilters": "Effacer les filtres",
     "assortmentTitle": "Les fruits à coque de cette catégorie",
-    "assortmentIntro": "Voici les fruits à coque et les préparations qui appartiennent à cette catégorie. La liste décrit l’assortiment. Elle ne signifie pas qu’un de ces produits est proposé en ce moment.",
+    "assortmentIntro": "Cette catégorie comprend les fruits à coque comestibles en coque, décortiqués, séchés ou torréfiés. Cette liste définit la catégorie et ne décrit pas les offres actuellement disponibles.",
     "assortment": {
       "1": "Noisettes",
       "2": "Noix",
       "3": "Amandes",
       "4": "Châtaignes",
       "5": "Pistaches",
-      "6": "Autres fruits à coque comestibles",
-      "7": "En coque, décortiqués, séchés et torréfiés"
+      "6": "Autres fruits à coque comestibles"
     },
     "assortmentNote": "Les pâtes, huiles, farines et autres produits transformés à base de fruits à coque relèvent des catégories de produits transformés correspondantes. Le churchkhela et les autres douceurs prêtes à base de fruits à coque relèvent des douceurs traditionnelles.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
     "buyers": {
-      "1": "Le type de fruit à coque et s’il est en coque, décortiqué, séché ou torréfié",
-      "2": "La qualité indiquée et si l’offre mentionne un produit biologique",
-      "3": "Le taux d’humidité, lorsque le vendeur le publie",
-      "4": "L’année de récolte, lorsque le vendeur l’indique",
-      "5": "La quantité, l’emballage, l’origine et les modalités de livraison"
+      "1": "Type et variété du fruit à coque, le cas échéant",
+      "2": "Produit en coque ou décortiqué",
+      "3": "Calibre et autres spécifications indiqués par le vendeur",
+      "4": "Taux d’humidité, s’il est indiqué",
+      "5": "Année de récolte et disponibilité actuelle",
+      "6": "Quantité et commande minimale, le cas échéant",
+      "7": "Emballage, origine et modalités de livraison"
     },
     "producersTitle": "Comment présenter une offre de fruits à coque",
-    "producersIntro": "Une offre utile indique le fruit à coque et les informations dont l’acheteur a besoin pour la comparer.",
+    "producersIntro": "Une offre claire fournit aux acheteurs les informations nécessaires pour évaluer et comparer le produit.",
     "producers": {
-      "1": "Type et forme : en coque, décortiqué, séché ou torréfié",
-      "2": "Qualité indiquée, mention biologique et taux d’humidité lorsque vous les connaissez",
-      "3": "Année de récolte, lorsque vous la connaissez",
-      "4": "Région et origine",
-      "5": "Disponibilité actuelle ou récolte prévue",
-      "6": "Une quantité réaliste, le prix et l’unité",
-      "7": "Photographies du produit réel, ainsi que l’emballage et les modalités de livraison"
+      "1": "Type et variété du fruit à coque",
+      "2": "Forme : en coque ou décortiqué ; séché ou torréfié, le cas échéant",
+      "3": "Calibre et caractéristiques de qualité pertinentes",
+      "4": "Taux d’humidité, s’il a été mesuré",
+      "5": "Année de récolte et quantité disponible",
+      "6": "Prix et unité",
+      "7": "Photos du produit réel",
+      "8": "Détails sur l’emballage et la livraison"
     },
     "listOffer": "Publier une offre de fruits à coque",
     "requestTitle": "Vous cherchez un fruit à coque ou une quantité précise ?",
