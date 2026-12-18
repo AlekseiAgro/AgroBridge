@@ -1920,5 +1920,50 @@
     "listOffer": "Publicar una oferta de fruta",
     "requestTitle": "¿Busca una fruta o una cantidad concreta?",
     "requestBody": "Describa la fruta, la cantidad necesaria y el destino de entrega. Los productores pueden revisar las solicitudes publicadas y responder."
+  },
+  "nutsCategory":   {
+    "title": "Frutos de cáscara de Georgia",
+    "intro": "Consulte las ofertas de frutos de cáscara de productores georgianos. Compare frutos con cáscara, pelados, secos y tostados y encuentre proveedores para su negocio.",
+    "browseOffers": "Ver ofertas de frutos de cáscara",
+    "postRequest": "Publicar una solicitud de compra",
+    "offersTitle": "Ofertas de frutos de cáscara",
+    "loadError": "No se pudieron cargar las ofertas de frutos de cáscara.",
+    "emptyTitle": "Aún no hay ofertas de frutos de cáscara publicadas",
+    "emptyBody": "Ahora mismo no hay ofertas publicadas en esta categoría. Si busca un fruto de cáscara o una cantidad concreta, puede publicar una solicitud de compra en AgroBridge.",
+    "resetFilters": "Quitar filtros",
+    "assortmentTitle": "Qué frutos de cáscara se incluyen en esta categoría",
+    "assortmentIntro": "Estos son los tipos de frutos de cáscara y las preparaciones que se incluyen en esta categoría. La lista describe el surtido y no significa que alguno esté a la venta ahora.",
+    "assortment": {
+      "1": "Avellanas",
+      "2": "Nueces",
+      "3": "Almendras",
+      "4": "Castañas",
+      "5": "Pistachos",
+      "6": "Otros frutos de cáscara comestibles",
+      "7": "Con cáscara, pelados, secos y tostados"
+    },
+    "assortmentNote": "Las pastas, los aceites, las harinas y otros productos elaborados a base de frutos de cáscara pertenecen a las categorías de productos elaborados correspondientes. La churchkhela y otros dulces elaborados con frutos de cáscara pertenecen a los dulces tradicionales.",
+    "buyersTitle": "Qué debe comprobar el comprador",
+    "buyers": {
+      "1": "El tipo de fruto de cáscara y si está con cáscara, pelado, seco o tostado",
+      "2": "El grado y si la oferta indica que el producto es ecológico",
+      "3": "El porcentaje de humedad, cuando el vendedor lo publica",
+      "4": "El año de cosecha, cuando el vendedor lo indica",
+      "5": "La cantidad, el embalaje, el origen y las condiciones de entrega"
+    },
+    "producersTitle": "Cómo presentar una oferta de frutos de cáscara",
+    "producersIntro": "Una oferta útil indica el fruto de cáscara y los datos que el comprador necesita para compararla.",
+    "producers": {
+      "1": "Tipo y forma: con cáscara, pelado, seco o tostado",
+      "2": "Grado, indicación ecológica y porcentaje de humedad, cuando los conozca",
+      "3": "Año de cosecha, cuando lo conozca",
+      "4": "Región y origen",
+      "5": "Disponibilidad actual o cosecha prevista",
+      "6": "Una cantidad realista, precio y unidad",
+      "7": "Fotografías del producto real, además del embalaje y las condiciones de entrega"
+    },
+    "listOffer": "Publicar una oferta de frutos de cáscara",
+    "requestTitle": "¿Busca un fruto de cáscara o una cantidad concreta?",
+    "requestBody": "Describa el fruto de cáscara, la cantidad necesaria y el destino de entrega. Los productores pueden revisar las solicitudes publicadas y responder."
   }
 }

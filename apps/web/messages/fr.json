@@ -1920,5 +1920,50 @@
     "listOffer": "Publier une offre de fruits",
     "requestTitle": "Vous cherchez un fruit ou une quantité précise ?",
     "requestBody": "Décrivez le fruit, la quantité nécessaire et le lieu de livraison. Les producteurs peuvent consulter les demandes publiées et y répondre."
+  },
+  "nutsCategory":   {
+    "title": "Fruits à coque de Géorgie",
+    "intro": "Consultez les offres de fruits à coque des producteurs géorgiens. Comparez les fruits en coque, décortiqués, séchés et torréfiés et trouvez des fournisseurs pour votre activité.",
+    "browseOffers": "Voir les offres de fruits à coque",
+    "postRequest": "Publier une demande d’achat",
+    "offersTitle": "Offres de fruits à coque",
+    "loadError": "Les offres de fruits à coque n’ont pas pu être chargées.",
+    "emptyTitle": "Aucune offre de fruits à coque publiée pour le moment",
+    "emptyBody": "Il n’y a actuellement aucune offre publiée dans cette catégorie. Si vous cherchez un fruit à coque ou une quantité précise, vous pouvez publier une demande d’achat sur AgroBridge.",
+    "resetFilters": "Effacer les filtres",
+    "assortmentTitle": "Les fruits à coque de cette catégorie",
+    "assortmentIntro": "Voici les fruits à coque et les préparations qui appartiennent à cette catégorie. La liste décrit l’assortiment. Elle ne signifie pas qu’un de ces produits est proposé en ce moment.",
+    "assortment": {
+      "1": "Noisettes",
+      "2": "Noix",
+      "3": "Amandes",
+      "4": "Châtaignes",
+      "5": "Pistaches",
+      "6": "Autres fruits à coque comestibles",
+      "7": "En coque, décortiqués, séchés et torréfiés"
+    },
+    "assortmentNote": "Les pâtes, huiles, farines et autres produits transformés à base de fruits à coque relèvent des catégories de produits transformés correspondantes. Le churchkhela et les autres douceurs prêtes à base de fruits à coque relèvent des douceurs traditionnelles.",
+    "buyersTitle": "Ce que l’acheteur doit vérifier",
+    "buyers": {
+      "1": "Le type de fruit à coque et s’il est en coque, décortiqué, séché ou torréfié",
+      "2": "La qualité indiquée et si l’offre mentionne un produit biologique",
+      "3": "Le taux d’humidité, lorsque le vendeur le publie",
+      "4": "L’année de récolte, lorsque le vendeur l’indique",
+      "5": "La quantité, l’emballage, l’origine et les modalités de livraison"
+    },
+    "producersTitle": "Comment présenter une offre de fruits à coque",
+    "producersIntro": "Une offre utile indique le fruit à coque et les informations dont l’acheteur a besoin pour la comparer.",
+    "producers": {
+      "1": "Type et forme : en coque, décortiqué, séché ou torréfié",
+      "2": "Qualité indiquée, mention biologique et taux d’humidité lorsque vous les connaissez",
+      "3": "Année de récolte, lorsque vous la connaissez",
+      "4": "Région et origine",
+      "5": "Disponibilité actuelle ou récolte prévue",
+      "6": "Une quantité réaliste, le prix et l’unité",
+      "7": "Photographies du produit réel, ainsi que l’emballage et les modalités de livraison"
+    },
+    "listOffer": "Publier une offre de fruits à coque",
+    "requestTitle": "Vous cherchez un fruit à coque ou une quantité précise ?",
+    "requestBody": "Décrivez le fruit à coque, la quantité nécessaire et le lieu de livraison. Les producteurs peuvent consulter les demandes publiées et y répondre."
   }
 }

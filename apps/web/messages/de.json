@@ -1920,5 +1920,50 @@
     "listOffer": "Obstangebot veröffentlichen",
     "requestTitle": "Suchen Sie eine bestimmte Frucht oder Menge?",
     "requestBody": "Beschreiben Sie das benötigte Obst, die Menge und den Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und antworten."
+  },
+  "nutsCategory":   {
+    "title": "Nüsse aus Georgien",
+    "intro": "Sehen Sie Nussangebote georgischer Erzeuger. Vergleichen Sie Nüsse in der Schale, geschält, getrocknet und geröstet und finden Sie Lieferanten für Ihr Unternehmen.",
+    "browseOffers": "Nussangebote ansehen",
+    "postRequest": "Kaufanfrage veröffentlichen",
+    "offersTitle": "Nussangebote",
+    "loadError": "Die Nussangebote konnten nicht geladen werden.",
+    "emptyTitle": "Noch keine Nussangebote veröffentlicht",
+    "emptyBody": "In dieser Kategorie gibt es derzeit keine veröffentlichten Angebote. Wenn Sie eine bestimmte Nuss oder Menge suchen, können Sie auf AgroBridge eine Kaufanfrage veröffentlichen.",
+    "resetFilters": "Filter zurücksetzen",
+    "assortmentTitle": "Welche Nüsse in diese Kategorie gehören",
+    "assortmentIntro": "Diese Nussarten und Zubereitungen gehören in diese Kategorie. Die Liste beschreibt das Sortiment und sagt nicht, dass etwas davon gerade angeboten wird.",
+    "assortment": {
+      "1": "Haselnüsse",
+      "2": "Walnüsse",
+      "3": "Mandeln",
+      "4": "Kastanien",
+      "5": "Pistazien",
+      "6": "Andere essbare Nüsse",
+      "7": "In der Schale, geschält, getrocknet und geröstet"
+    },
+    "assortmentNote": "Nusspasten, Öle, Mehle und andere verarbeitete Nussprodukte gehören in die jeweiligen Kategorien für verarbeitete Produkte. Churchkhela und andere fertige Süßwaren aus Nüssen gehören zu den traditionellen Süßwaren.",
+    "buyersTitle": "Worauf Käufer achten sollten",
+    "buyers": {
+      "1": "Nussart und ob sie in der Schale, geschält, getrocknet oder geröstet ist",
+      "2": "Güteklasse und ob das Angebot Bio angibt",
+      "3": "Feuchtegehalt, wenn der Verkäufer ihn angibt",
+      "4": "Erntejahr, wenn der Verkäufer es nennt",
+      "5": "Menge, Verpackung, Herkunft und Lieferbedingungen"
+    },
+    "producersTitle": "So erstellen Sie ein Nussangebot",
+    "producersIntro": "Ein gutes Angebot nennt die Nuss und die Angaben, die ein Käufer für den Vergleich braucht.",
+    "producers": {
+      "1": "Nussart und Form: in der Schale, geschält, getrocknet oder geröstet",
+      "2": "Güteklasse, Bio-Angabe und Feuchtegehalt, wenn Sie sie kennen",
+      "3": "Erntejahr, wenn Sie es kennen",
+      "4": "Region und Herkunft",
+      "5": "Aktuelle Verfügbarkeit oder erwartete Ernte",
+      "6": "Eine realistische Menge, Preis und Einheit",
+      "7": "Fotos der angebotenen Ware sowie Verpackung und Lieferangaben"
+    },
+    "listOffer": "Nussangebot veröffentlichen",
+    "requestTitle": "Suchen Sie eine bestimmte Nuss oder Menge?",
+    "requestBody": "Beschreiben Sie die benötigte Nuss, die Menge und den Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und antworten."
   }
 }
