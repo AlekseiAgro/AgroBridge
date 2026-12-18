@@ -44,9 +44,24 @@ describe('homepage visual polish', () => {
     expect(rule(css, '.home-audience__grid')).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
   });
 
-  it('centres only the homepage how-it-works heading', () => {
-    expect(rule(css, '.home-how .how-it-works__title')).toContain('text-align: center;');
+  it('keeps the value propositions short', () => {
+    for (const locale of LOCALES) {
+      const messages = JSON.parse(readWeb(`messages/${locale}.json`)) as {
+        home: { capabilities: Record<string, string> };
+      };
+      for (const value of Object.values(messages.home.capabilities)) {
+        expect({ locale, value, words: value.split(/\s+/).length <= 6 }).toEqual({ locale, value, words: true });
+      }
+    }
+  });
+
+  it('centres the homepage how-it-works introduction while steps stay left-aligned', () => {
+    expect(css).toContain(
+      '\n.home-how .how-it-works__eyebrow,\n.home-how .how-it-works__title,\n.home-how .how-it-works__lead {\n  text-align: center;\n}',
+    );
+    expect(css).not.toContain('.home-how .how-it-works__lead {\n  margin-left');
+    expect(rule(css, '.home-how .how-it-works')).toContain('text-align: left;');
     expect(rule(css, '.how-it-works__title')).not.toContain('text-align');
-    expect(rule(css, '.home-how .how-it-works__lead')).toContain('margin-left: 0;');
+    expect(rule(css, '.how-it-works__lead')).toContain('margin: 0 auto 2rem;');
   });
 });

@@ -92,10 +92,10 @@
     "ctaSell": "Auf AgroBridge verkaufen",
     "capabilitiesLabel": "Was die Plattform bietet",
     "capabilities": {
-      "discover": "Georgische Produkte und Anbieter an einem Ort",
-      "transparency": "Mehr Transparenz durch moderierte Angebote und Erzeugerprüfung",
-      "connect": "Kaufanfragen und Angebote, die Käufer und Anbieter zusammenbringen",
-      "plan": "Einkauf und Lieferung abgestimmt auf Erntesaison und Vorbestellungen"
+      "discover": "Georgische Produkte in einem Katalog",
+      "transparency": "Moderierte Angebote und geprüfte Erzeuger",
+      "connect": "Käuferanfragen und Lieferantenangebote",
+      "plan": "Saisonale Lieferung und Vorbestellungen"
     },
     "catalogLink": "Zum vollständigen Katalog",
     "audience": {
