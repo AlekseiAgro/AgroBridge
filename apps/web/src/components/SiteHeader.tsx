@@ -34,6 +34,7 @@ export async function SiteHeader({ tone = 'default' }: Props) {
           toolbar={<LanguageSwitcher />}
         >
           <Link href="/catalog">{t('catalog')}</Link>
+          <Link href="/products">{t('products')}</Link>
           <Link href="/requests">{t('purchaseRequests')}</Link>
           <Link href="/how-it-works">{t('howItWorks')}</Link>
           {user ? <ChatNavLink initialCount={unreadCount} /> : null}

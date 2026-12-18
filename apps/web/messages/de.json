@@ -63,6 +63,10 @@
       "quantity": "Menge: {quantity}.",
       "variety": "Sorte: {variety}.",
       "packaging": "Verpackung: {packaging}."
+    },
+    "products": {
+      "title": "Kategorien georgischer Agrarprodukte | AgroBridge",
+      "description": "Kategorien georgischer Agrarprodukte mit Links zu Katalog und Kaufanfragen."
     }
   },
   "notFound": {
@@ -224,7 +228,8 @@
     "notificationsUnread": "Benachrichtigungen, {count} ungelesen",
     "purchaseRequestsUnread": "Meine Kaufanfragen, {count} ungelesen",
     "myQuotesUnread": "Meine Angebote, {count} ungelesen",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "products": "Produkte"
   },
   "footer": {
     "tagline": "Wir verbinden georgische Betriebe mit Käufern weltweit.",
@@ -1850,5 +1855,12 @@
     "close": "Schließen",
     "privacyLink": "Datenschutzrichtlinie lesen",
     "settingsButton": "Cookie-Einstellungen"
+  },
+  "productsPage": {
+    "eyebrow": "Produktkategorien",
+    "title": "Georgische Agrarprodukte",
+    "lead": "Die Kategorien entsprechen dem AgroBridge-Katalog. Öffnen Sie eine Kategorie für Hinweise an Käufer und Erzeuger und prüfen Sie danach aktuelle Angebote oder Kaufanfragen. Eine Kategorieseite bedeutet nicht, dass Ware verfügbar ist.",
+    "catalogLink": "Katalog öffnen",
+    "requestsLink": "Kaufanfragen ansehen"
   }
 }

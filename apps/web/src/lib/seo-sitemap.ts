@@ -13,6 +13,7 @@ import { PRODUCTION_WEB_ORIGIN } from './seo-robots';
 export const STATIC_PUBLIC_PATHS = [
   '',
   '/catalog',
+  '/products',
   '/requests',
   '/buyers',
   '/sellers',

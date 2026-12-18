@@ -89,11 +89,13 @@ describe('public header marketplace discoverability', () => {
   it('adds Catalog and Purchase Requests to the shared public SiteHeader', () => {
     const header = readWeb('components/SiteHeader.tsx');
     const catalogIndex = header.indexOf("href=\"/catalog\">{t('catalog')}");
+    const productsIndex = header.indexOf("href=\"/products\">{t('products')}");
     const requestsIndex = header.indexOf("href=\"/requests\">{t('purchaseRequests')}");
     const howItWorksIndex = header.indexOf("href=\"/how-it-works\"");
 
     expect(catalogIndex).toBeGreaterThan(-1);
-    expect(requestsIndex).toBeGreaterThan(catalogIndex);
+    expect(productsIndex).toBeGreaterThan(catalogIndex);
+    expect(requestsIndex).toBeGreaterThan(productsIndex);
     expect(howItWorksIndex).toBeGreaterThan(requestsIndex);
     expect(header).toContain("from '@/i18n/navigation'");
     expect(header).not.toContain('href="/buyers"');

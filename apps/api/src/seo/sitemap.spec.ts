@@ -91,6 +91,7 @@ describe('localized public sitemap URLs', () => {
     expect(STATIC_PUBLIC_PATHS).toEqual([
       '',
       '/catalog',
+      '/products',
       '/requests',
       '/buyers',
       '/sellers',
@@ -110,7 +111,7 @@ describe('localized public sitemap URLs', () => {
       expect(urls).toContain(`${PRODUCTION_WEB_ORIGIN}/${locale}/legal`);
     }
 
-    expect(STATIC_ENTRY_COUNT).toBe(55);
+    expect(STATIC_ENTRY_COUNT).toBe(62);
     expect(urls).toHaveLength(STATIC_ENTRY_COUNT);
 
     const blob = urls.join('\n');
@@ -417,8 +418,8 @@ describe('legal documents in the sitemap', () => {
     const entries = buildPublicSitemapEntries(records);
 
     expect(ENGLISH_FALLBACK_LOCALES.length * LEGAL_PUBLIC_PATHS.length).toBe(15);
-    expect(LOCALES.length * (STATIC_PUBLIC_PATHS.length + recordCount)).toBe(665);
-    expect(entries).toHaveLength(650);
+    expect(LOCALES.length * (STATIC_PUBLIC_PATHS.length + recordCount)).toBe(672);
+    expect(entries).toHaveLength(657);
     expect(entries.filter((entry) => /\/(products|farms|requests)\//.test(entry.url))).toHaveLength(
       LOCALES.length * recordCount,
     );

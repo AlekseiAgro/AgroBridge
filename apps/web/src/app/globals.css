@@ -7941,3 +7941,95 @@ body {
     flex: 1 1 100%;
   }
 }
+
+.products-landing__intro {
+  max-width: 42rem;
+  margin-bottom: 2rem;
+}
+
+.products-landing__eyebrow {
+  margin: 0 0 0.55rem;
+  color: var(--brand);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.products-landing__group {
+  margin-top: 2rem;
+}
+
+.products-landing__group h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.products-landing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.products-landing__card {
+  display: grid;
+  grid-template-rows: 9rem auto;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--surface-strong);
+  color: inherit;
+  text-decoration: none;
+}
+
+.products-landing__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.products-landing__card-body {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem 1.05rem 1.15rem;
+}
+
+.products-landing__card-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.products-landing__card-text {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.products-landing__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.products-landing__links a {
+  color: var(--brand-deep);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .products-landing__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .products-landing__grid {
+    grid-template-columns: 1fr;
+  }
+}
