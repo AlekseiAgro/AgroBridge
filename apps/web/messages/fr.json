@@ -2675,7 +2675,7 @@
   "wineCategory": {
     "title": "Vin, vin en qvevri et vin effervescent",
     "intro": "Cette catégorie couvre le vin proposé à la vente, notamment le vin rouge, blanc et rosé, ainsi que les styles sec, demi-sec, demi-doux et doux. Le vin effervescent et le vin en qvevri y figurent lorsqu’un vendeur les publie. Le cépage, le millésime et la région n’apparaissent sur l’offre que si le vendeur les indique. L’assortiment décrit la catégorie, et non ce qui est disponible en ce moment. Une offre ne signifie pas que le vin est un vin en qvevri, qu’il a une appellation protégée ou qu’il vient d’une seule région.",
-    "boundary": "La tchatcha, le brandy et les autres distillats relèvent de Spiritueux & eaux-de-vie. Le raisin frais relève de Fruits. Le jus de raisin et les autres boissons sans alcool relèvent de Jus & boissons.",
+    "boundary": "La chacha, le brandy et les autres distillats relèvent de Spiritueux & eaux-de-vie. Le raisin frais relève de Fruits. Le jus de raisin et les autres boissons sans alcool relèvent de Jus & boissons.",
     "browseOffers": "Voir les offres de vin",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres de vin",
@@ -2724,7 +2724,7 @@
   "traditionalSweetsCategory": {
     "title": "Churchkhela, tklapi, gozinaki et douceurs traditionnelles",
     "intro": "Cette catégorie couvre les douceurs traditionnelles proposées à la vente, notamment churchkhela, tklapi, gozinaki et pelamushi. Les fruits à coque au miel et les douceurs finies proches y figurent lorsque c’est le produit proposé. L’assortiment décrit la catégorie, et non ce qui est disponible en ce moment.",
-    "boundary": "Le fruit simplement séché relève de Fruits séchés. La confiture et les conserves de fruits relèvent de Confitures, pickles & conserves. Les fruits à coque vendus comme produit brut relèvent de Fruits à coque. Les gâteaux, biscuits et chocolats sont hors de cette catégorie.",
+    "boundary": "Le fruit simplement séché relève de Fruits séchés. Les confitures, les légumes marinés et les fruits en conserve relèvent de la catégorie des conserves. Les fruits à coque vendus comme produit brut relèvent de Fruits à coque. Les gâteaux, biscuits et chocolats sont hors de cette catégorie.",
     "browseOffers": "Voir les offres de douceurs traditionnelles",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres de douceurs traditionnelles",
@@ -2773,7 +2773,7 @@
   "juicesCategory": {
     "title": "Jus de fruits et de légumes, nectars et boissons sans alcool",
     "intro": "Cette catégorie couvre le jus de fruits, le jus de baies, le jus de légumes, les mélanges de jus, les nectars, les boissons sans alcool, les sirops et les concentrés de jus proposés à la vente. L’offre doit nommer la boisson et le fruit ou le légume. L’assortiment décrit la catégorie, et non ce qui est disponible en ce moment. Cette page n’indique ni l’absence d’additifs, ni le pressage, ni le traitement thermique, ni un statut biologique.",
-    "boundary": "Le vin relève de Vin. Les spiritueux et distillats relèvent de Spiritueux & eaux-de-vie. L’eau minérale relève de Eau minérale. Les fruits et légumes frais restent dans Fruits et Légumes. Les compotes et les fruits en conserve relèvent de Confitures, pickles & conserves. Les huiles essentielles et les huiles végétales ont leurs propres catégories.",
+    "boundary": "Le vin relève de Vin. Les spiritueux et distillats relèvent de Spiritueux & eaux-de-vie. L’eau minérale relève de Eau minérale. Les fruits et légumes frais restent dans Fruits et Légumes. Les compotes et les fruits en conserve relèvent de la catégorie des conserves. Les huiles essentielles et les huiles végétales ont leurs propres catégories.",
     "browseOffers": "Voir les offres de jus et de boissons",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres de jus et de boissons",
