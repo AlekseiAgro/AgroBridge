@@ -56,8 +56,8 @@ function recordIndexLocales(value: unknown): Locale[] {
 }
 
 /**
- * Product and farm pages: index only a complete ka/en/ru version.
- * Untranslated and non-priority locales stay reachable, noindex, and point at an indexable URL.
+ * Product and farm pages: index a locale only when that version is complete and current.
+ * Other locale URLs stay reachable, noindex, and point at an indexable URL.
  */
 function withRecordIndexing(
   metadata: Metadata,

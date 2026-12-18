@@ -1,3 +1,5 @@
+import type { Locale } from './locales';
+
 export * from './catalog-taxonomy';
 
 /** Canonical keys for Georgia's main administrative regions (+ Tbilisi). */
@@ -75,10 +77,10 @@ export type FarmSummary = {
   source?: FarmSourceText;
   display?: FarmDisplayText;
   /**
-   * Locales whose farm page may be indexed. Georgian, English, and Russian
-   * only, and only when that locale is the source or has a complete translation.
+   * Locales whose farm page may be indexed. Any application locale, and only
+   * when that locale is the source or has a current complete translation.
    */
-  indexableLocales?: Array<'ka' | 'en' | 'ru'>;
+  indexableLocales?: Locale[];
 };
 
 export type FarmDetail = FarmSummary & {
@@ -218,10 +220,10 @@ export type ProductSummary = {
    */
   display?: CatalogDisplayText;
   /**
-   * Locales whose product page may be indexed. Georgian, English, and Russian
-   * only, and only when that locale is the source or has a complete translation.
+   * Locales whose product page may be indexed. Any application locale, and only
+   * when that locale is the source or has a current complete translation.
    */
-  indexableLocales?: Array<'ka' | 'en' | 'ru'>;
+  indexableLocales?: Locale[];
   /** Optional farm profile enrichment; null when the seller has not created one. */
   farm: {
     id: string;

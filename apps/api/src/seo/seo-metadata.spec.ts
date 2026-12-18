@@ -906,6 +906,61 @@ describe('Open Graph site name and locale', () => {
     expect(german.alternates?.languages).toBeUndefined();
   });
 
+  it('indexes a product in all seven locales and keeps a non-indexable locale on noindex', async () => {
+    const listed = product({
+      images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')],
+      source: {
+        locale: 'ka',
+        title: 'ატამი',
+        description: 'სეზონური ატამი.',
+        variety: null,
+        originPlace: null,
+      },
+      indexableLocales: [...LOCALES],
+    });
+    const languages = {
+      ...Object.fromEntries(
+        LOCALES.map((locale) => [locale, `https://agrobridge.ge/${locale}/products/prod12345`]),
+      ),
+      'x-default': 'https://agrobridge.ge/en/products/prod12345',
+    };
+
+    for (const locale of LOCALES) {
+      const metadata = await productPageMetadata(listed, locale);
+      expect(metadata.robots).toBeUndefined();
+      expect(metadata.alternates?.canonical).toBe(
+        `https://agrobridge.ge/${locale}/products/prod12345`,
+      );
+      expect(metadata.alternates?.languages).toEqual(languages);
+    }
+
+    const partial = product({
+      images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')],
+      source: {
+        locale: 'de',
+        title: 'Pfirsich',
+        description: 'Saisonpfirsich.',
+        variety: null,
+        originPlace: null,
+      },
+      indexableLocales: ['en', 'de', 'fr'],
+    });
+    const italian = await productPageMetadata(partial, 'it');
+    expect(italian.robots).toEqual({ index: false, follow: true });
+    expect(italian.alternates?.canonical).toBe('https://agrobridge.ge/de/products/prod12345');
+    expect(italian.alternates?.languages).toBeUndefined();
+
+    const french = await productPageMetadata(partial, 'fr');
+    expect(french.robots).toBeUndefined();
+    expect(french.alternates?.canonical).toBe('https://agrobridge.ge/fr/products/prod12345');
+    expect(french.alternates?.languages).toEqual({
+      en: 'https://agrobridge.ge/en/products/prod12345',
+      de: 'https://agrobridge.ge/de/products/prod12345',
+      fr: 'https://agrobridge.ge/fr/products/prod12345',
+      'x-default': 'https://agrobridge.ge/en/products/prod12345',
+    });
+  });
+
   it('does not index a farm locale whose translation is missing', async () => {
     const metadata = await farmPageMetadata(
       farm({
@@ -923,5 +978,43 @@ describe('Open Graph site name and locale', () => {
     expect(metadata.robots).toEqual({ index: false, follow: true });
     expect(metadata.alternates?.canonical).toBe('https://agrobridge.ge/ka/farms/farm12345');
     expect(metadata.alternates?.languages).toBeUndefined();
+  });
+
+  it('indexes a farm in all seven locales when each locale is complete', async () => {
+    const listed = farm({
+      source: {
+        locale: 'en',
+        description: 'A farm in Kakheti.',
+        history: null,
+        ownershipType: null,
+        exportMarkets: [],
+      },
+      indexableLocales: [...LOCALES],
+    });
+    const spanish = await farmPageMetadata(listed, 'es');
+    expect(spanish.robots).toBeUndefined();
+    expect(spanish.alternates?.canonical).toBe('https://agrobridge.ge/es/farms/farm12345');
+    expect(spanish.alternates?.languages).toEqual({
+      ...Object.fromEntries(
+        LOCALES.map((locale) => [locale, `https://agrobridge.ge/${locale}/farms/farm12345`]),
+      ),
+      'x-default': 'https://agrobridge.ge/en/farms/farm12345',
+    });
+
+    const italian = await farmPageMetadata(
+      farm({
+        source: {
+          locale: 'it',
+          description: 'Un’azienda in Cachezia.',
+          history: null,
+          ownershipType: null,
+          exportMarkets: [],
+        },
+        indexableLocales: ['it', 'es'],
+      }),
+      'de',
+    );
+    expect(italian.robots).toEqual({ index: false, follow: true });
+    expect(italian.alternates?.canonical).toBe('https://agrobridge.ge/it/farms/farm12345');
   });
 });

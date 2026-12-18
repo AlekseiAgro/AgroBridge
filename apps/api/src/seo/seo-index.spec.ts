@@ -1,103 +1,187 @@
 import {
+  LOCALES,
+  SEO_INDEX_LOCALES,
   farmIndexableLocales,
+  isSeoIndexLocale,
   productIndexableLocales,
+  readSeoIndexLocales,
   seoRecordCanonicalLocale,
   seoRecordXDefaultLocale,
 } from '@agrobridge/shared';
 
+const HASH = 'current-source';
+
+function productTranslation(
+  locale: string,
+  title: string,
+  extra: { status?: string; description?: string | null; sourceHash?: string | null } = {},
+) {
+  return {
+    locale,
+    status: extra.status ?? 'completed',
+    title,
+    description: extra.description === undefined ? `${title} description` : extra.description,
+    sourceHash: extra.sourceHash === undefined ? HASH : extra.sourceHash,
+  };
+}
+
 describe('translation-aware SEO index locales', () => {
-  it('indexes a Georgian source product only in completed priority translations', () => {
+  it('uses the application locale list for every index helper', () => {
+    expect(SEO_INDEX_LOCALES).toBe(LOCALES);
+    expect([...SEO_INDEX_LOCALES]).toEqual(['ka', 'en', 'ru', 'de', 'fr', 'it', 'es']);
+    for (const locale of LOCALES) {
+      expect(isSeoIndexLocale(locale)).toBe(true);
+    }
+    expect(readSeoIndexLocales(['es', 'de', 'xx', 'ka'])).toEqual(['ka', 'de', 'es']);
+  });
+
+  it('indexes a Georgian source product with completed English, German, and French translations', () => {
     expect(
       productIndexableLocales({
         sourceLocale: 'ka',
         title: 'ატამი',
         description: 'სეზონური ატამი.',
+        currentSourceHash: HASH,
         translations: [
-          {
-            locale: 'en',
-            status: 'completed',
-            title: 'Peach',
-            description: 'Seasonal peach.',
-          },
-          { locale: 'ru', status: 'pending', title: 'Персик', description: 'Сезонный персик.' },
-          {
-            locale: 'de',
-            status: 'completed',
-            title: 'Pfirsich',
-            description: 'Saisonpfirsich.',
-          },
+          productTranslation('en', 'Peach'),
+          productTranslation('de', 'Pfirsich'),
+          productTranslation('fr', 'Pêche'),
+          productTranslation('ru', 'Персик', { status: 'pending' }),
         ],
       }),
-    ).toEqual(['ka', 'en']);
+    ).toEqual(['ka', 'en', 'de', 'fr']);
   });
 
-  it('rejects a completed product translation that drops the source description', () => {
-    expect(
-      productIndexableLocales({
-        sourceLocale: 'ka',
-        title: 'ატამი',
-        description: 'სეზონური ატამი.',
-        translations: [{ locale: 'en', status: 'completed', title: 'Peach', description: '' }],
-      }),
-    ).toEqual(['ka']);
-  });
-
-  it('rejects a stale product translation hash', () => {
+  it('indexes an English source product with completed Russian, Italian, and Spanish translations', () => {
     expect(
       productIndexableLocales({
         sourceLocale: 'en',
         title: 'Peach',
         description: 'Seasonal peach.',
-        currentSourceHash: 'current',
+        currentSourceHash: HASH,
         translations: [
-          {
-            locale: 'ru',
-            status: 'completed',
-            title: 'Персик',
-            description: 'Сезонный персик.',
-            sourceHash: 'old',
-          },
+          productTranslation('ru', 'Персик'),
+          productTranslation('it', 'Pesca'),
+          productTranslation('es', 'Melocotón'),
         ],
       }),
-    ).toEqual(['en']);
+    ).toEqual(['en', 'ru', 'it', 'es']);
   });
 
-  it('does not index a non-priority source language until a priority translation is complete', () => {
+  it('indexes a German source product and its completed English translation', () => {
     expect(
       productIndexableLocales({
         sourceLocale: 'de',
         title: 'Pfirsich',
         description: 'Saisonpfirsich.',
+        currentSourceHash: HASH,
+        translations: [productTranslation('en', 'Peach')],
+      }),
+    ).toEqual(['en', 'de']);
+  });
+
+  it('indexes a completed product title when the description falls back to the source', () => {
+    expect(
+      productIndexableLocales({
+        sourceLocale: 'ka',
+        title: 'ატამი',
+        description: 'სეზონური ატამი.',
+        currentSourceHash: HASH,
+        translations: [productTranslation('en', 'Peach', { description: '' })],
+      }),
+    ).toEqual(['ka', 'en']);
+  });
+
+  it('does not index incomplete or failed product translations', () => {
+    expect(
+      productIndexableLocales({
+        sourceLocale: 'en',
+        title: 'Peach',
+        description: 'Seasonal peach.',
+        currentSourceHash: HASH,
+        translations: [
+          productTranslation('de', 'Pfirsich', { status: 'pending' }),
+          productTranslation('fr', 'Pêche', { status: 'failed' }),
+          productTranslation('it', '   '),
+        ],
+      }),
+    ).toEqual(['en']);
+  });
+
+  it('rejects a stale product translation hash and a legacy row without a source hash', () => {
+    expect(
+      productIndexableLocales({
+        sourceLocale: 'en',
+        title: 'Peach',
+        description: 'Seasonal peach.',
+        currentSourceHash: HASH,
+        translations: [
+          productTranslation('ru', 'Персик', { sourceHash: 'old' }),
+          productTranslation('de', 'Pfirsich', { sourceHash: null }),
+          productTranslation('fr', 'Pêche'),
+        ],
+      }),
+    ).toEqual(['en', 'fr']);
+  });
+
+  it('indexes a farm translation completed through history or export markets', () => {
+    expect(
+      farmIndexableLocales({
+        sourceLocale: 'ka',
+        description: 'კახეთის ფერმა.',
+        currentSourceHash: HASH,
         translations: [
           {
             locale: 'en',
             status: 'completed',
-            title: 'Peach',
-            description: 'Seasonal peach.',
+            description: 'A farm in Kakheti.',
+            sourceHash: HASH,
+          },
+          { locale: 'ru', status: 'completed', history: 'С 1998 года.', sourceHash: HASH },
+          {
+            locale: 'de',
+            status: 'completed',
+            exportMarkets: ['Deutschland'],
+            sourceHash: HASH,
+          },
+          { locale: 'fr', status: 'completed', description: '', history: '', sourceHash: HASH },
+          { locale: 'it', status: 'failed', history: 'Dal 1998.', sourceHash: HASH },
+        ],
+      }),
+    ).toEqual(['ka', 'en', 'ru', 'de']);
+  });
+
+  it('rejects a stale farm translation hash and a legacy farm row without a source hash', () => {
+    expect(
+      farmIndexableLocales({
+        sourceLocale: 'en',
+        description: 'A farm in Kakheti.',
+        currentSourceHash: HASH,
+        translations: [
+          {
+            locale: 'es',
+            status: 'completed',
+            history: 'Desde 1998.',
+            sourceHash: 'old',
+          },
+          {
+            locale: 'it',
+            status: 'completed',
+            exportMarkets: ['Italia'],
+            sourceHash: null,
           },
         ],
       }),
     ).toEqual(['en']);
   });
 
-  it('indexes a farm translation only when public farm copy is complete', () => {
-    expect(
-      farmIndexableLocales({
-        sourceLocale: 'ka',
-        description: 'კახეთის ფერმა.',
-        translations: [
-          { locale: 'en', status: 'completed', description: 'A farm in Kakheti.' },
-          { locale: 'ru', status: 'completed', history: 'С 1998 года.' },
-        ],
-      }),
-    ).toEqual(['ka', 'en']);
-  });
-
-  it('points an untranslated locale at the source language and prefers English for x-default', () => {
+  it('points a non-indexable locale at an indexable locale and prefers English for x-default', () => {
     expect(seoRecordCanonicalLocale('ru', ['ka', 'en'], 'ka')).toBe('ka');
-    expect(seoRecordCanonicalLocale('de', ['ka'], 'ka')).toBe('ka');
+    expect(seoRecordCanonicalLocale('it', ['de', 'fr'], 'de')).toBe('de');
+    expect(seoRecordCanonicalLocale('es', ['de', 'fr'], 'ka')).toBe('de');
     expect(seoRecordCanonicalLocale('en', ['ka', 'en'], 'ka')).toBe('en');
-    expect(seoRecordXDefaultLocale(['ka', 'en'])).toBe('en');
+    expect(seoRecordXDefaultLocale(['ka', 'en', 'de'])).toBe('en');
     expect(seoRecordXDefaultLocale(['ka'])).toBe('ka');
+    expect(seoRecordXDefaultLocale(['de', 'es'])).toBe('de');
   });
 });

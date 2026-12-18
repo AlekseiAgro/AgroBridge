@@ -228,13 +228,8 @@ describe('sitemap lastmod and farm eligibility', () => {
       new Set([PRODUCT_UPDATED_AT]),
     );
     expect(productEntries[0]?.lastModified?.toISOString()).not.toBe(new Date(before).toISOString());
-    for (const locale of SEO_INDEX_LOCALES) {
+    for (const locale of LOCALES) {
       expect(productEntries.map((entry) => entry.url)).toContain(
-        `${PRODUCTION_WEB_ORIGIN}/${locale}/products/soldOutProd1`,
-      );
-    }
-    for (const locale of LOCALES.filter((item) => !(SEO_INDEX_LOCALES as readonly string[]).includes(item))) {
-      expect(productEntries.map((entry) => entry.url)).not.toContain(
         `${PRODUCTION_WEB_ORIGIN}/${locale}/products/soldOutProd1`,
       );
     }
@@ -488,6 +483,55 @@ describe('legal documents in the sitemap', () => {
     });
     expect(entries.some((entry) => entry.url.includes('/de/products/kaOnlyProd1'))).toBe(false);
     expect(entries.some((entry) => entry.url.includes('/ru/farms/kaEnFarm01'))).toBe(false);
+  });
+
+  it('indexes a product and a farm in all seven locales when every locale is complete', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [{ id: 'allLocaleProd', indexableLocales: [...LOCALES] }],
+      farms: [
+        {
+          id: 'allLocaleFarm',
+          description: 'Orchard',
+          productCount: 1,
+          indexableLocales: [...LOCALES],
+        },
+      ],
+      requests: [],
+    });
+    const expectedLanguages = (path: string) => ({
+      ...Object.fromEntries(
+        LOCALES.map((locale) => [locale, `${PRODUCTION_WEB_ORIGIN}/${locale}${path}`]),
+      ),
+      'x-default': `${PRODUCTION_WEB_ORIGIN}/en${path}`,
+    });
+
+    for (const path of ['/products/allLocaleProd', '/farms/allLocaleFarm']) {
+      const recordEntries = urlsFor(entries, path);
+      expect(recordEntries).toHaveLength(LOCALES.length);
+      for (const locale of LOCALES) {
+        expect(recordEntries.map((entry) => entry.url)).toContain(
+          `${PRODUCTION_WEB_ORIGIN}/${locale}${path}`,
+        );
+      }
+      expect(recordEntries[0]?.alternates.languages).toEqual(expectedLanguages(path));
+    }
+  });
+
+  it('keeps incomplete locales out of the sitemap when only some of the seven are indexable', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [{ id: 'deFrProd001', indexableLocales: ['de', 'fr'] }],
+      farms: [],
+      requests: [],
+    });
+    expect(urlsFor(entries, '/products/deFrProd001').map((entry) => entry.url).sort()).toEqual([
+      `${PRODUCTION_WEB_ORIGIN}/de/products/deFrProd001`,
+      `${PRODUCTION_WEB_ORIGIN}/fr/products/deFrProd001`,
+    ]);
+    expect(urlsFor(entries, '/products/deFrProd001')[0]?.alternates.languages).toEqual({
+      de: `${PRODUCTION_WEB_ORIGIN}/de/products/deFrProd001`,
+      fr: `${PRODUCTION_WEB_ORIGIN}/fr/products/deFrProd001`,
+      'x-default': `${PRODUCTION_WEB_ORIGIN}/de/products/deFrProd001`,
+    });
   });
 
   it('keeps a product out of the sitemap when the API declares no indexable locale', () => {
