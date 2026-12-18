@@ -2746,7 +2746,7 @@
     "buyersTitle": "Ce que l’acheteur doit vérifier",
     "buyersIntro": "En consultant les offres de douceurs traditionnelles, l’acheteur devrait vérifier :",
     "buyers": {
-      "1": "La douceur exacte et les ingrédients principaux, s’ils sont indiqués.",
+      "1": "La spécialité sucrée exacte et les ingrédients principaux, s’ils sont indiqués.",
       "2": "S’il s’agit de churchkhela, tklapi, gozinaki, pelamushi ou d’une autre douceur finie.",
       "3": "La forme à la pièce, en paquet ou en vrac, si elle est indiquée.",
       "4": "Le poids net, s’il est indiqué.",
@@ -2757,7 +2757,7 @@
     "producersIntro": "Une offre claire aide l’acheteur à comprendre la douceur finie et à voir si elle correspond à un achat.",
     "producersLead": "Le vendeur doit décrire le produit réel et indiquer :",
     "producers": {
-      "1": "La douceur exacte.",
+      "1": "La spécialité sucrée exacte.",
       "2": "Les ingrédients principaux, s’ils sont connus.",
       "3": "La forme à la pièce, en paquet ou en vrac.",
       "4": "Le poids net.",
