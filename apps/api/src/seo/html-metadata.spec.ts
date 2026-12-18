@@ -166,12 +166,18 @@ describe('legal document canonical and hreflang', () => {
 
   it('leaves non-legal pages on their own locale with every UI locale as an alternate', () => {
     for (const locale of FALLBACK_LOCALES) {
-      for (const suffix of ['', '/catalog', '/how-it-works', '/products/abc12345']) {
+      for (const suffix of ['', '/catalog', '/how-it-works', '/requests/req123456']) {
         const metadata = publicPageHtmlMetadata(locale, `/${locale}${suffix}`);
         expect(metadata?.alternates?.canonical).toBe(localizedPublicUrl(locale, suffix));
         expect(metadata?.alternates?.languages).toEqual(languageAlternates(suffix));
         expect(Object.keys(metadata?.alternates?.languages ?? {})).toHaveLength(LOCALES.length + 1);
       }
     }
+  });
+
+  it('leaves product and farm canonical tags to the page metadata', () => {
+    expect(publicPageHtmlMetadata('en', '/en/products/abc12345')).toBeNull();
+    expect(publicPageHtmlMetadata('ka', '/ka/farms/farm12345')).toBeNull();
+    expect(publicPageHtmlMetadata('de', '/de/products/abc12345')).toBeNull();
   });
 });

@@ -74,6 +74,11 @@ export type FarmSummary = {
   /** Original public description. The farm name is not translated. */
   source?: FarmSourceText;
   display?: FarmDisplayText;
+  /**
+   * Locales whose farm page may be indexed. Georgian, English, and Russian
+   * only, and only when that locale is the source or has a complete translation.
+   */
+  indexableLocales?: Array<'ka' | 'en' | 'ru'>;
 };
 
 export type FarmDetail = FarmSummary & {
@@ -212,6 +217,11 @@ export type ProductSummary = {
    * completed translation exists.
    */
   display?: CatalogDisplayText;
+  /**
+   * Locales whose product page may be indexed. Georgian, English, and Russian
+   * only, and only when that locale is the source or has a complete translation.
+   */
+  indexableLocales?: Array<'ka' | 'en' | 'ru'>;
   /** Optional farm profile enrichment; null when the seller has not created one. */
   farm: {
     id: string;
