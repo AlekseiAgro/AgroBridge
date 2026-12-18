@@ -3136,7 +3136,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Dünger braucht in der Regel das Produkt, die Form und die Menge.",
+    "buyersIntro": "Zum Vergleich von Düngerangeboten benötigen Käufer Produktname, Form und Menge.",
     "buyers": {
       "1": "Den Namen des Düngers",
       "2": "Ob er organisch, mineralisch oder ein Mehrnährstoffprodukt ist",
@@ -3146,7 +3146,7 @@
       "6": "Die Nährstoffzusammensetzung nur, wenn das Angebot sie nennt"
     },
     "producersTitle": "Was Düngerverkäufer angeben sollten",
-    "producersIntro": "Ein klares Angebot nennt das Produkt und die Verpackung, ohne eine agronomische Empfehlung, die durch das Angebot nicht belegt ist.",
+    "producersIntro": "Ein gutes Angebot nennt Dünger und Verpackung. Kulturspezifische Anwendungsempfehlungen nur aufführen, wenn sie durch Produktinformationen belegt sind.",
     "producersLead": "Ein brauchbares Düngerangebot nennt in der Regel:",
     "producers": {
       "1": "Den Produktnamen",
@@ -3185,7 +3185,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Pflanzgut braucht die Kultur, die Form und die Menge.",
+    "buyersIntro": "Bei Saat- und Pflanzgut sollten Käufer die Kultur, die Art des Pflanzguts und die Menge prüfen.",
     "buyers": {
       "1": "Den Kultur- oder Sortennamen, wenn angegeben",
       "2": "Ob das Angebot Saatgut, eine Jungpflanze, ein Setzling oder eine Zwiebel ist",
@@ -3195,7 +3195,7 @@
       "6": "Keimfähigkeit oder Behandlung nur, wenn das Angebot das angibt"
     },
     "producersTitle": "Was Verkäufer von Pflanzgut angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt die Kultur und die Form, die der Käufer pflanzen würde, und hält Nahrungsernte aus dieser Kategorie heraus.",
+    "producersIntro": "Ein gutes Angebot nennt die Kultur und die Art des angebotenen Saat- oder Pflanzguts. Geerntete Produkte für Lebensmittel oder Verarbeitung gehören in ihre jeweiligen Produktkategorien.",
     "producersLead": "Ein aussagekräftiges Angebot für Saat- oder Pflanzgut nennt in der Regel:",
     "producers": {
       "1": "Den Kulturnamen",
@@ -3234,7 +3234,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Substrat braucht das Material, die Verpackung und die Menge.",
+    "buyersIntro": "Bei Kultursubstraten sollten Käufer Materialtyp, Verpackungsvolumen und verfügbare Menge prüfen.",
     "buyers": {
       "1": "Den Namen des Materials oder der Mischung",
       "2": "Ob es ein einzelnes Material oder eine Fertigmischung ist",
@@ -3244,7 +3244,7 @@
       "6": "pH oder Zusammensetzung nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Substratverkäufer angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt das Material und die Verpackung, die der Käufer erhalten würde.",
+    "producersIntro": "Ein gutes Angebot nennt das Substratmaterial oder die Mischung sowie das Verpackungsvolumen.",
     "producersLead": "Ein brauchbares Substratangebot nennt in der Regel:",
     "producers": {
       "1": "Den Namen des Materials oder der Mischung",
@@ -3283,7 +3283,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Futter braucht das Produkt, das Tier, wenn es genannt ist, und die Menge.",
+    "buyersIntro": "Bei Futtermitteln sollten Käufer Futterart, Tierart (sofern angegeben) und verfügbare Menge prüfen.",
     "buyers": {
       "1": "Den Futternamen",
       "2": "Das Tier oder Geflügel, für das es angeboten wird, wenn angegeben",
@@ -3293,7 +3293,7 @@
       "6": "Nährwerte nur, wenn das Angebot sie nennt"
     },
     "producersTitle": "Was Futterverkäufer angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt das Futter und die Verpackung, ohne Nährwertangaben zu machen, die im Angebot nicht belegt sind.",
+    "producersIntro": "Ein gutes Angebot nennt das Futtermittel und seine Verpackung. Angaben zum Nährwert nur aufführen, wenn sie belegt sind.",
     "producersLead": "Ein brauchbares Futterangebot nennt in der Regel:",
     "producers": {
       "1": "Den Futternamen",
@@ -3332,7 +3332,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Verpackung braucht den Artikel, das Material und die Menge.",
+    "buyersIntro": "Bei Verpackungen sollten Käufer Verpackungsart, Material und Menge prüfen.",
     "buyers": {
       "1": "Den Verpackungsartikel",
       "2": "Das Material",
@@ -3342,7 +3342,7 @@
       "6": "Eignung für den Lebensmittelkontakt nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Verpackungsverkäufer angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt die unbefüllte Verpackung, nicht das Produkt, das hineinkommen könnte.",
+    "producersIntro": "Geben Sie die leere Verpackung selbst an, nicht das Produkt, das darin verpackt wird.",
     "producersLead": "Ein brauchbares Verpackungsangebot nennt in der Regel:",
     "producers": {
       "1": "Den Artikelnamen",
@@ -3381,7 +3381,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Verbrauchsmaterial im Pflanzenbau braucht das Material und die Menge.",
+    "buyersIntro": "Bei Verbrauchsmaterialien für den Pflanzenbau sollten Käufer Material, Abmessungen oder Rollenlänge und Menge prüfen.",
     "buyers": {
       "1": "Den Materialnamen",
       "2": "Die Breite oder Größe, wenn angegeben",
@@ -3391,7 +3391,7 @@
       "6": "Dicke oder Lebensdauer nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Verkäufer von Verbrauchsmaterial im Pflanzenbau angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt das Verbrauchsmaterial und lässt Bauten und Bewässerung in ihren Kategorien.",
+    "producersIntro": "Nennen Sie das Verbrauchsmaterial; Gewächshausbauten und Bewässerungstechnik gehören in ihre jeweiligen Kategorien.",
     "producersLead": "Ein aussagekräftiges Angebot für Verbrauchsmaterial im Pflanzenbau nennt in der Regel:",
     "producers": {
       "1": "Den Materialnamen",
@@ -3430,7 +3430,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Bewässerungsgeräten braucht das Bauteil und die Menge.",
+    "buyersIntro": "Bei Bewässerungsgeräten sollten Käufer die Komponente sowie Größe und Menge prüfen.",
     "buyers": {
       "1": "Den Namen des Bauteils",
       "2": "Die Größe oder den Durchmesser, wenn angegeben",
@@ -3440,7 +3440,7 @@
       "6": "Durchfluss oder Druck nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Verkäufer von Bewässerungsgeräten angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt das Bauteil, das der Käufer einbauen würde, ohne eine Leistung, die das Angebot nicht nennt.",
+    "producersIntro": "Nennen Sie die Bewässerungskomponente und technische Daten nur, wenn sie im Angebot angegeben sind.",
     "producersLead": "Ein brauchbares Bewässerungsangebot nennt in der Regel:",
     "producers": {
       "1": "Den Namen des Bauteils",
@@ -3479,7 +3479,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer eines Gewächshauses oder Klimageräts braucht das Produkt und die Größe, wenn sie genannt ist.",
+    "buyersIntro": "Bei Gewächshausbauten und -technik sollten Käufer Bauart oder Gerät, Abmessungen und Lieferumfang prüfen.",
     "buyers": {
       "1": "Ob das Angebot ein Bau, ein Gerüst oder ein Klimagerät ist",
       "2": "Die Größe, wenn angegeben",
@@ -3489,7 +3489,7 @@
       "6": "Montage nur, wenn das Angebot sie anbietet"
     },
     "producersTitle": "Was Gewächshausverkäufer angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt den Bau oder das Gerät und das, was der Käufer erhalten würde.",
+    "producersIntro": "Beschreiben Sie den Gewächshausbau oder die Ausstattung und geben Sie genau an, was im Angebot enthalten ist.",
     "producersLead": "Ein brauchbares Gewächshausangebot nennt in der Regel:",
     "producers": {
       "1": "Den Namen des Baus oder Geräts",
@@ -3528,7 +3528,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Maschinen braucht den Maschinentyp und das, was das Angebot tatsächlich umfasst.",
+    "buyersIntro": "Bei Landmaschinen sollten Käufer Maschinentyp und Lieferumfang prüfen.",
     "buyers": {
       "1": "Den Namen der Maschine oder des Geräts",
       "2": "Ob es ein Traktor, ein Anbaugerät oder eine Erntemaschine ist",
@@ -3538,7 +3538,7 @@
       "6": "Leistung, Breite oder Ersatzteile nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Maschinenverkäufer angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt die Maschine und überlässt Zustand und technische Zahlen dem Text des Verkäufers.",
+    "producersIntro": "Nennen Sie die Maschine; Zustand und technische Daten nur angeben, wenn sie bekannt sind und im Angebot stehen.",
     "producersLead": "Ein brauchbares Maschinenangebot nennt in der Regel:",
     "producers": {
       "1": "Den Maschinennamen",
@@ -3577,7 +3577,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Gartengeräten braucht das Werkzeug und ob es einzeln oder als Satz verkauft wird.",
+    "buyersIntro": "Bei Gartengeräten sollten Käufer den Gerätetyp und prüfen, ob es einzeln oder im Set verkauft wird.",
     "buyers": {
       "1": "Den Werkzeugnamen",
       "2": "Ob es einzeln oder als Satz verkauft wird",
@@ -3587,7 +3587,7 @@
       "6": "Leistung oder Material nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Verkäufer von Gartengeräten angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt das Werkzeug, das der Käufer von Hand oder als kleines Gartengerät nutzen würde.",
+    "producersIntro": "Nennen Sie das Werkzeug und seinen Verwendungszweck für Garten- oder Pflanzenpflege.",
     "producersLead": "Ein aussagekräftiges Angebot für Gartengeräte nennt in der Regel:",
     "producers": {
       "1": "Den Werkzeugnamen",
@@ -3626,7 +3626,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Verarbeitungsanlagen braucht den Vorgang und die Maschine.",
+    "buyersIntro": "Bei Verarbeitungsanlagen sollten Käufer den Verarbeitungsschritt und die dafür angebotene Maschine bestimmen.",
     "buyers": {
       "1": "Den Maschinennamen",
       "2": "Den Vorgang, den sie ausführt",
@@ -3636,7 +3636,7 @@
       "6": "Durchsatz oder Automatisierung nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Verkäufer von Verarbeitungsanlagen angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt die Maschine und den Vorgang, ohne einen Durchsatz, den das Angebot nicht nennt.",
+    "producersIntro": "Nennen Sie die Maschine und den Verarbeitungsschritt, den sie ausführt. Durchsatz und Automatisierungsgrad nur angeben, wenn diese Daten im Angebot stehen.",
     "producersLead": "Ein brauchbares Verarbeitungsangebot nennt in der Regel:",
     "producers": {
       "1": "Den Maschinennamen",
@@ -3675,7 +3675,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Lagertechnik braucht die Art des Lagers und das, was das Angebot umfasst.",
+    "buyersIntro": "Bei Lagertechnik sollten Käufer den Typ des Lagersystems und den Lieferumfang prüfen.",
     "buyers": {
       "1": "Den Namen des Geräts",
       "2": "Ob es ein Raum, ein Silo oder ein Steuergerät ist",
@@ -3685,7 +3685,7 @@
       "6": "Temperaturbereich oder Kapazität nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Verkäufer von Lagertechnik angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt die Lagertechnik und überlässt die Kapazität dem Text des Verkäufers.",
+    "producersIntro": "Nennen Sie die Lagertechnik; Kapazität und Temperaturbereich nur angeben, wenn diese Daten im Angebot stehen.",
     "producersLead": "Ein brauchbares Lagerangebot nennt in der Regel:",
     "producers": {
       "1": "Den Gerätenamen",
@@ -3724,7 +3724,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Imkereibedarf braucht den Artikel und ob er einzeln oder als Satz verkauft wird.",
+    "buyersIntro": "Bei Imkereibedarf sollten Käufer den Artikel und prüfen, ob er einzeln oder als Set verkauft wird.",
     "buyers": {
       "1": "Den Artikelnamen",
       "2": "Ob es eine Beute, ein Werkzeug oder Packgerät ist",
@@ -3734,7 +3734,7 @@
       "6": "Volumen oder Material nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Verkäufer von Imkereibedarf angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt das Gerät und lässt Honig und andere Bienenprodukte in Honig & Bienenprodukte.",
+    "producersIntro": "Nennen Sie das Imkereigerät; Honig und andere Bienenprodukte gehören in ihre jeweilige Produktkategorie.",
     "producersLead": "Ein brauchbares Imkerangebot nennt in der Regel:",
     "producers": {
       "1": "Den Artikelnamen",
