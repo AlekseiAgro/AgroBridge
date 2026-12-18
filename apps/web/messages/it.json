@@ -3122,7 +3122,7 @@
     "offersTitle": "Offerte di fertilizzanti pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di fertilizzanti. Riprova.",
     "emptyTitle": "Nessuna offerta di fertilizzanti corrisponde a questi filtri",
-    "emptyBody": "Prova un’altra ricerca, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni fertilizzante che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di fertilizzanti",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3134,7 +3134,7 @@
       "5": "Micronutrienti",
       "6": "Biostimolanti e umati"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che un prodotto o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di fertilizzanti di solito ha bisogno del prodotto, della forma e della quantità.",
     "buyers": {
@@ -3171,7 +3171,7 @@
     "offersTitle": "Offerte di sementi e materiale di propagazione pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di materiale di propagazione. Riprova.",
     "emptyTitle": "Nessuna offerta di materiale di propagazione corrisponde a questi filtri",
-    "emptyBody": "Prova un’altra coltura, regione o stagione di piantagione, oppure reimposta i filtri. Un risultato vuoto non descrive ogni seme o pianta che un vivaio potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di sementi e materiale di propagazione",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3183,7 +3183,7 @@
       "5": "Piante di fragola",
       "6": "Bulbi e tuberi destinati alla piantagione"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che una varietà o un vivaio sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di materiale di propagazione ha bisogno della coltura, della forma e della quantità.",
     "buyers": {
@@ -3220,7 +3220,7 @@
     "offersTitle": "Offerte di substrati pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di substrati. Riprova.",
     "emptyTitle": "Nessuna offerta di substrato corrisponde a questi filtri",
-    "emptyBody": "Prova un altro materiale, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni substrato che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di substrati",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3232,7 +3232,7 @@
       "5": "Lana minerale",
       "6": "Terricci e substrati pronti"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che una miscela o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di substrato ha bisogno del materiale, della confezione e della quantità.",
     "buyers": {
@@ -3269,7 +3269,7 @@
     "offersTitle": "Offerte di mangimi pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di mangimi. Riprova.",
     "emptyTitle": "Nessuna offerta di mangime corrisponde a questi filtri",
-    "emptyBody": "Prova un altro mangime, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni mangime che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di mangimi",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3281,7 +3281,7 @@
       "5": "Premiscele",
       "6": "Additivi proteici e minerali"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che un mangime o un mulino sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di mangime ha bisogno del prodotto, dell’animale se indicato, e della quantità.",
     "buyers": {
@@ -3318,7 +3318,7 @@
     "offersTitle": "Offerte di imballaggio pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di imballaggio. Riprova.",
     "emptyTitle": "Nessuna offerta di imballaggio corrisponde a questi filtri",
-    "emptyBody": "Prova un altro articolo, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni imballaggio che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di imballaggi",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3330,7 +3330,7 @@
       "5": "Contenitori alimentari e film da imballaggio",
       "6": "Pallet"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che una misura o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di imballaggio ha bisogno dell’articolo, del materiale e della quantità.",
     "buyers": {
@@ -3367,7 +3367,7 @@
     "offersTitle": "Offerte di consumabili pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di consumabili. Riprova.",
     "emptyTitle": "Nessuna offerta di consumabile corrisponde a questi filtri",
-    "emptyBody": "Prova un altro materiale, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni consumabile che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di consumabili di coltivazione",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3379,7 +3379,7 @@
       "5": "Spago",
       "6": "Clip, pali e sostegni per piante"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che una larghezza o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di consumabili ha bisogno del materiale e della quantità.",
     "buyers": {
@@ -3416,7 +3416,7 @@
     "offersTitle": "Offerte di irrigazione pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di irrigazione. Riprova.",
     "emptyTitle": "Nessuna offerta di irrigazione corrisponde a questi filtri",
-    "emptyBody": "Prova un altro articolo, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni componente che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di irrigazione",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3428,7 +3428,7 @@
       "5": "Tubi e manichette",
       "6": "Centraline, timer e componenti collegati"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che un diametro o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di attrezzature di irrigazione ha bisogno del componente e della quantità.",
     "buyers": {
@@ -3465,7 +3465,7 @@
     "offersTitle": "Offerte di serre pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di serre. Riprova.",
     "emptyTitle": "Nessuna offerta di serra corrisponde a questi filtri",
-    "emptyBody": "Prova un’altra struttura o attrezzatura, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni serra che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di serre",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3477,7 +3477,7 @@
       "5": "Ventilazione, riscaldamento e raffreddamento",
       "6": "Luci di coltivazione e controlli climatici"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che una misura o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di serra o di attrezzatura climatica ha bisogno del prodotto e della misura, se indicata.",
     "buyers": {
@@ -3514,7 +3514,7 @@
     "offersTitle": "Offerte di macchine pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di macchine. Riprova.",
     "emptyTitle": "Nessuna offerta di macchina corrisponde a questi filtri",
-    "emptyBody": "Prova un’altra macchina, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni macchina che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di macchine agricole",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3526,7 +3526,7 @@
       "5": "Mietitrebbie",
       "6": "Attrezzi portati e macchine da frutteto o vigneto"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che un modello o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di macchine ha bisogno del tipo di macchina e di ciò che l’annuncio include davvero.",
     "buyers": {
@@ -3538,7 +3538,7 @@
       "6": "Potenza, larghezza o ricambi solo se l’annuncio lo indica"
     },
     "producersTitle": "Cosa devono indicare i venditori di macchine",
-    "producersIntro": "Un’offerta utile nomina la macchina e lascia stato e numeri tecnici al testo del venditore.",
+    "producersIntro": "Un’offerta utile nomina la macchina e lascia condizioni e dati tecnici al testo del venditore.",
     "producersLead": "Un annuncio di macchina utile di solito indica:",
     "producers": {
       "1": "Il nome della macchina",
@@ -3563,7 +3563,7 @@
     "offersTitle": "Offerte di attrezzi da giardino pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di attrezzi da giardino. Riprova.",
     "emptyTitle": "Nessuna offerta di attrezzo da giardino corrisponde a questi filtri",
-    "emptyBody": "Prova un altro attrezzo, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni attrezzo che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di attrezzi da giardino",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3575,7 +3575,7 @@
       "5": "Biotrituratori da giardino",
       "6": "Irroratori a mano e altri attrezzi di cura"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che un attrezzo o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di attrezzi da giardino ha bisogno dell’attrezzo e di sapere se è venduto da solo o in set.",
     "buyers": {
@@ -3612,7 +3612,7 @@
     "offersTitle": "Offerte di attrezzature per la trasformazione pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di trasformazione. Riprova.",
     "emptyTitle": "Nessuna offerta di trasformazione corrisponde a questi filtri",
-    "emptyBody": "Prova un’altra macchina, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni macchina che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di attrezzature per la trasformazione",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3624,7 +3624,7 @@
       "5": "Macchine di riempimento e confezionamento",
       "6": "Attrezzature per vino, formaggio e trasformazione dei raccolti"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che una capacità o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di attrezzature per la trasformazione ha bisogno del processo e della macchina.",
     "buyers": {
@@ -3636,7 +3636,7 @@
       "6": "Capacità o automazione solo se l’annuncio lo indica"
     },
     "producersTitle": "Cosa devono indicare i venditori di attrezzature per la trasformazione",
-    "producersIntro": "Un’offerta utile nomina la macchina e il processo, senza una capacità che l’annuncio non indica.",
+    "producersIntro": "Un’offerta utile nomina la macchina e il processo, senza attribuire una capacità non indicata nell’annuncio.",
     "producersLead": "Un annuncio di trasformazione utile di solito indica:",
     "producers": {
       "1": "Il nome della macchina",
@@ -3654,14 +3654,14 @@
   },
   "storageEquipmentCategory": {
     "title": "Celle frigorifere, silos e ventilazione dei locali di stoccaggio",
-    "intro": "Questa pagina riguarda le attrezzature per conservare raccolti e prodotti, comprese celle frigorifere e di congelamento, gruppi frigoriferi, magazzini per cereali, silos, ventilazione dei locali di stoccaggio, controllo dell’umidità e sistemi di stoccaggio specializzati. Un annuncio non indica una capacità, un intervallo di temperatura o una prestazione energetica, salvo che il venditore lo scriva.",
+    "intro": "Questa pagina riguarda le attrezzature per la conservazione dei raccolti e dei prodotti, comprese celle frigorifere e di congelamento, gruppi frigoriferi, magazzini per cereali, silos, ventilazione dei locali di stoccaggio, controllo dell’umidità e sistemi di stoccaggio specializzati. Un annuncio non indica una capacità, un intervallo di temperatura o una prestazione energetica, salvo che il venditore lo scriva.",
     "boundary": "Le macchine di trasformazione appartengono alle attrezzature per la trasformazione agricola. I materiali di imballaggio appartengono a Imballaggi & contenitori. Gli edifici che non sono attrezzature di stoccaggio non fanno parte di questa categoria.",
     "browseOffers": "Vedi le offerte di stoccaggio",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di attrezzature per lo stoccaggio pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di stoccaggio. Riprova.",
     "emptyTitle": "Nessuna offerta di stoccaggio corrisponde a questi filtri",
-    "emptyBody": "Prova un altro articolo, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni deposito che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di attrezzature per lo stoccaggio",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3673,7 +3673,7 @@
       "5": "Ventilazione di stoccaggio",
       "6": "Controllo dell’umidità e depositi specializzati"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che una capacità o un fornitore sia attualmente pubblicato.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di attrezzature di stoccaggio ha bisogno del tipo di deposito e di ciò che l’offerta include.",
     "buyers": {
@@ -3710,7 +3710,7 @@
     "offersTitle": "Offerte di attrezzature per apicoltura pubblicate",
     "loadError": "Non è stato possibile caricare le offerte di apicoltura. Riprova.",
     "emptyTitle": "Nessuna offerta di apicoltura corrisponde a questi filtri",
-    "emptyBody": "Prova un altro articolo, regione o disponibilità, oppure reimposta i filtri. Un risultato vuoto non descrive ogni attrezzo che un fornitore potrebbe offrire.",
+    "emptyBody": "Nessuna offerta corrisponde ai filtri selezionati. Modifica la ricerca, la regione o la disponibilità, oppure reimposta i filtri. Questo non significa che non ci siano fornitori per questa categoria.",
     "resetFilters": "Reimposta i filtri",
     "assortmentTitle": "Assortimento di attrezzature per apicoltura",
     "assortmentIntro": "Questa categoria comprende:",
@@ -3722,7 +3722,7 @@
       "5": "Attrezzatura protettiva",
       "6": "Attrezzature per lavorare e confezionare i prodotti dell’alveare"
     },
-    "assortmentNote": "Questi esempi descrivono la categoria. Non significano che un’arnia o un fornitore sia attualmente pubblicato, e questa pagina non elenca il miele.",
+    "assortmentNote": "Questi esempi illustrano i prodotti appartenenti alla categoria. Non indicano che tali prodotti o fornitori siano attualmente presenti sulla piattaforma.",
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Un acquirente di attrezzature per apicoltura ha bisogno dell’articolo e di sapere se è venduto da solo o in set.",
     "buyers": {
