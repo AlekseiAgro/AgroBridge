@@ -3115,7 +3115,7 @@
   },
   "fertilizersCategory": {
     "title": "Kompost, Mineraldünger und Pflanzenernährung",
-    "intro": "Hier finden Sie Angebote für Dünger und Pflanzenernährung von Lieferanten, einschließlich Kompost, Mist, mineralischen und Mehrnährstoffdüngern, NPK-Produkten, Harnstoff, Mikronährstoffen, Biostimulanzien und Humaten. Die Beispiele beschreiben die Kategorie, nicht die derzeit veröffentlichten Produkte. Ein Angebot macht keine Angaben zur Düngewirkung noch Nährstoffzusammensetzung oder Eignung für eine Kultur, sofern der Verkäufer das nicht angibt.",
+    "intro": "Hier finden Sie Angebote für Dünger und Pflanzenernährung von Lieferanten, einschließlich Kompost, Mist, mineralischen und Mehrnährstoffdüngern, NPK-Düngern, Harnstoff, Mikronährstoffen, Biostimulanzien und Humaten. Die Beispiele beschreiben die Kategorie, nicht die derzeit veröffentlichten Produkte. Ein Angebot enthält keine Angaben zur Düngewirkung, Nährstoffzusammensetzung oder Eignung für eine bestimmte Kultur, sofern der Verkäufer diese Informationen nicht ausdrücklich nennt.",
     "boundary": "Pflanzenschutzmittel gehören nicht zu dieser Kategorie. Saatgut und Pflanzgut gehören zu Saatgut & Pflanzgut. Substrate gehören zu Substrate & Kultursubstrat-Komponenten.",
     "browseOffers": "Düngerangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3130,7 +3130,7 @@
       "1": "Organische Dünger und Kompost",
       "2": "Mist und Bodenverbesserer",
       "3": "Mineralische und Mehrnährstoffdünger",
-      "4": "NPK-Produkte und Harnstoff",
+      "4": "NPK-Dünger und Harnstoff",
       "5": "Mikronährstoffe",
       "6": "Biostimulanzien und Humate"
     },
@@ -3141,20 +3141,20 @@
       "1": "Den Namen des Düngers",
       "2": "Ob er organisch, mineralisch oder ein Mehrnährstoffprodukt ist",
       "3": "Die Form, etwa Granulat, Flüssigkeit oder Kompost",
-      "4": "Die Packung und die Menge",
+      "4": "Die Verpackung und die Menge",
       "5": "Den Preis und die Verkaufseinheit",
       "6": "Die Nährstoffzusammensetzung nur, wenn das Angebot sie nennt"
     },
     "producersTitle": "Was Düngerverkäufer angeben sollten",
-    "producersIntro": "Ein klares Angebot nennt das Produkt und die Packung, ohne eine agronomische Empfehlung, die durch das Angebot nicht belegt ist.",
+    "producersIntro": "Ein klares Angebot nennt das Produkt und die Verpackung, ohne eine agronomische Empfehlung, die durch das Angebot nicht belegt ist.",
     "producersLead": "Ein brauchbares Düngerangebot nennt in der Regel:",
     "producers": {
       "1": "Den Produktnamen",
       "2": "Die Form",
-      "3": "Die Packung",
+      "3": "Die Verpackung",
       "4": "Die Menge und die Verkaufseinheit",
       "5": "Den Preis und die Einheit, auf die er sich bezieht",
-      "6": "Fotos der Packung",
+      "6": "Fotos der Verpackung",
       "7": "Die Region des Verkäufers",
       "8": "Nährstoffzusammensetzung oder Kulturenverwendung nur, wenn das Angebot das angibt"
     },
@@ -3234,25 +3234,25 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Substrat braucht das Material, die Packung und die Menge.",
+    "buyersIntro": "Ein Käufer von Substrat braucht das Material, die Verpackung und die Menge.",
     "buyers": {
       "1": "Den Namen des Materials oder der Mischung",
       "2": "Ob es ein einzelnes Material oder eine Fertigmischung ist",
-      "3": "Die Packung und das Volumen",
+      "3": "Die Verpackung und das Volumen",
       "4": "Die angebotene Menge",
       "5": "Den Preis und die Verkaufseinheit",
       "6": "pH oder Zusammensetzung nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Substratverkäufer angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt das Material und die Packung, die der Käufer erhalten würde.",
+    "producersIntro": "Ein aussagekräftiges Angebot nennt das Material und die Verpackung, die der Käufer erhalten würde.",
     "producersLead": "Ein brauchbares Substratangebot nennt in der Regel:",
     "producers": {
       "1": "Den Namen des Materials oder der Mischung",
       "2": "Ob es ein einzelnes Material oder eine Mischung ist",
-      "3": "Die Packung und das Volumen",
+      "3": "Die Verpackung und das Volumen",
       "4": "Die verfügbare Menge",
       "5": "Den Preis und die Einheit, auf die er sich bezieht",
-      "6": "Fotos der Packung",
+      "6": "Fotos der Verpackung",
       "7": "Die Region des Verkäufers",
       "8": "pH, Zusammensetzung oder Sterilität nur, wenn das Angebot das angibt"
     },
@@ -3287,21 +3287,21 @@
     "buyers": {
       "1": "Den Futternamen",
       "2": "Das Tier oder Geflügel, für das es angeboten wird, wenn angegeben",
-      "3": "Die Packung, den Sack oder die lose Form",
+      "3": "Die Verpackung, den Sack oder die lose Form",
       "4": "Die Menge und die Verkaufseinheit",
       "5": "Den Preis",
       "6": "Nährwerte nur, wenn das Angebot sie nennt"
     },
     "producersTitle": "Was Futterverkäufer angeben sollten",
-    "producersIntro": "Ein aussagekräftiges Angebot nennt das Futter und die Packung, ohne Nährwertangaben zu machen, die nicht im Angebot belegt sind.",
+    "producersIntro": "Ein aussagekräftiges Angebot nennt das Futter und die Verpackung, ohne Nährwertangaben zu machen, die im Angebot nicht belegt sind.",
     "producersLead": "Ein brauchbares Futterangebot nennt in der Regel:",
     "producers": {
       "1": "Den Futternamen",
       "2": "Das Tier, wenn angegeben",
-      "3": "Die Packung oder lose Form",
+      "3": "Die Verpackung oder lose Form",
       "4": "Die Menge und die Verkaufseinheit",
       "5": "Den Preis und die Einheit, auf die er sich bezieht",
-      "6": "Fotos der Packung",
+      "6": "Fotos der Verpackung",
       "7": "Die Region des Verkäufers",
       "8": "Nährwerte nur, wenn das Angebot sie nennt"
     },
@@ -3359,17 +3359,17 @@
     "requestBody": "Veröffentlichen Sie eine Kaufanfrage mit dem Artikel, der Menge und dem Lieferort. Lieferanten können mit einem passenden Angebot antworten."
   },
   "agriculturalSuppliesCategory": {
-    "title": "Mulchfolie, Netze und Verbrauchsmaterial für den Pflanzenbau",
-    "intro": "Hier finden Sie Angebote für Materialien, die während des Wachstums eingesetzt werden, einschließlich Mulchfolie, einzeln verkaufter Gewächshausfolie, Agrotextilien, Hagel- und Schattiernetzen, Schnur, Klammern, Stäben und anderem Verbrauchsmaterial für den Pflanzenbau. Ein Angebot nennt weder UV-Beständigkeit noch Dicke oder Lebensdauer, sofern der Verkäufer das nicht angibt.",
+    "title": "Mulchfolie, Netze und Verbrauchsmaterial im Pflanzenbau",
+    "intro": "Hier finden Sie Angebote für Materialien, die während des Wachstums eingesetzt werden, einschließlich Mulchfolie, einzeln verkaufter Gewächshausfolie, Agrotextilien, Hagel- und Schattiernetzen, Schnur, Klammern, Stäben und anderem Verbrauchsmaterial im Pflanzenbau. Ein Angebot nennt weder UV-Beständigkeit noch Dicke oder Lebensdauer, sofern der Verkäufer das nicht angibt.",
     "boundary": "Fertige Gewächshausbauten und Klimasysteme gehören zu Gewächshäuser & Gewächshaustechnik. Bewässerungssysteme gehören zur Kategorie Bewässerungssysteme. Dünger gehört zu Dünger & Pflanzenernährung. Saatgut gehört zu Saatgut & Pflanzgut.",
-    "browseOffers": "Angebote für Verbrauchsmaterial für den Pflanzenbau ansehen",
+    "browseOffers": "Angebote für Verbrauchsmaterial im Pflanzenbau ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
-    "offersTitle": "Veröffentlichte Angebote für Verbrauchsmaterial für den Pflanzenbau",
-    "loadError": "Angebote für Verbrauchsmaterial für den Pflanzenbau konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
-    "emptyTitle": "Keine Angebote für Verbrauchsmaterial für den Pflanzenbau passen zu diesen Filtern",
+    "offersTitle": "Veröffentlichte Angebote für Verbrauchsmaterial im Pflanzenbau",
+    "loadError": "Angebote für Verbrauchsmaterial im Pflanzenbau konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "emptyTitle": "Keine Angebote für Verbrauchsmaterial im Pflanzenbau passen zu diesen Filtern",
     "emptyBody": "Für die gewählten Filter wurden keine Angebote gefunden. Ändern Sie die Suche, die Region oder die Verfügbarkeit, oder setzen Sie die Filter zurück. Das bedeutet nicht, dass es in dieser Kategorie keine Anbieter gibt.",
     "resetFilters": "Filter zurücksetzen",
-    "assortmentTitle": "Sortiment an Verbrauchsmaterial für den Pflanzenbau",
+    "assortmentTitle": "Sortiment an Verbrauchsmaterial im Pflanzenbau",
     "assortmentIntro": "Zu dieser Kategorie gehören:",
     "assortment": {
       "1": "Mulchfolie",
@@ -3381,7 +3381,7 @@
     },
     "assortmentNote": "Die Beispiele zeigen, welche Produkte zu dieser Kategorie gehören. Sie bedeuten nicht, dass diese Produkte oder Anbieter derzeit auf der Plattform gelistet sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Verbrauchsmaterial für den Pflanzenbau braucht das Material und die Menge.",
+    "buyersIntro": "Ein Käufer von Verbrauchsmaterial im Pflanzenbau braucht das Material und die Menge.",
     "buyers": {
       "1": "Den Materialnamen",
       "2": "Die Breite oder Größe, wenn angegeben",
@@ -3390,26 +3390,26 @@
       "5": "Den Preis",
       "6": "Dicke oder Lebensdauer nur, wenn das Angebot das nennt"
     },
-    "producersTitle": "Was Verkäufer von Verbrauchsmaterial für den Pflanzenbau angeben sollten",
+    "producersTitle": "Was Verkäufer von Verbrauchsmaterial im Pflanzenbau angeben sollten",
     "producersIntro": "Ein aussagekräftiges Angebot nennt das Verbrauchsmaterial und lässt Bauten und Bewässerung in ihren Kategorien.",
-    "producersLead": "Ein aussagekräftiges Angebot für Verbrauchsmaterial für den Pflanzenbau nennt in der Regel:",
+    "producersLead": "Ein aussagekräftiges Angebot für Verbrauchsmaterial im Pflanzenbau nennt in der Regel:",
     "producers": {
       "1": "Den Materialnamen",
       "2": "Die Breite oder Größe, wenn bekannt",
-      "3": "Die Rolle oder Packung",
+      "3": "Die Rolle oder Verpackung",
       "4": "Die Menge und die Verkaufseinheit",
       "5": "Den Preis und die Einheit, auf die er sich bezieht",
       "6": "Fotos des Materials",
       "7": "Die Region des Verkäufers",
       "8": "Dicke oder Haltbarkeit nur, wenn das Angebot das angibt"
     },
-    "listOffer": "Verbrauchsmaterial für den Pflanzenbau einstellen",
+    "listOffer": "Verbrauchsmaterial im Pflanzenbau einstellen",
     "requestTitle": "Suchen Sie ein Verbrauchsmaterial, das nicht veröffentlicht ist?",
     "requestBody": "Veröffentlichen Sie eine Kaufanfrage mit dem Material, der Menge und dem Lieferort. Lieferanten können mit einem passenden Angebot antworten."
   },
   "irrigationCategory": {
     "title": "Tropfbewässerung, Regner und Pumpen",
-    "intro": "Hier finden Sie Angebote für Bewässerungsgeräte, einschließlich Tropfbändern und Tropfsystemen, Regnern, Pumpen für die Bewässerung, Filtern, Rohren, Schläuchen und Steuerungen oder Zeitschaltuhren. Ein Angebot nennt weder Durchfluss noch Druck, Abdeckung oder Eignung, sofern der Verkäufer das nicht angibt.",
+    "intro": "Hier finden Sie Angebote für Bewässerungsgeräte, einschließlich Tropfbändern und Tropfsystemen, Regnern, Pumpen für die Bewässerung, Filtern, Rohren, Schläuchen und Steuerungen oder Zeitschaltuhren. Ein Angebot nennt weder Durchfluss noch Druck, bewässerte Fläche oder Eignung, sofern der Verkäufer das nicht angibt.",
     "boundary": "Gewächshausbauten gehören zu Gewächshäuser & Gewächshaustechnik. Folien und Netze gehören zu Agrarmaterialien & Verbrauchsmaterial. Maschinen, die keine Bewässerungsgeräte sind, gehören zu Landmaschinen & landwirtschaftliche Geräte.",
     "browseOffers": "Bewässerungsangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3450,7 +3450,7 @@
       "5": "Fotos des Geräts",
       "6": "Die Region des Verkäufers",
       "7": "Ob Ersatzteile enthalten sind, wenn angegeben",
-      "8": "Durchfluss, Druck oder Abdeckung nur, wenn das Angebot das nennt"
+      "8": "Durchfluss, Druck oder bewässerte Fläche nur, wenn das Angebot das nennt"
     },
     "listOffer": "Bewässerungsgeräte einstellen",
     "requestTitle": "Suchen Sie ein Bewässerungsgerät, das nicht veröffentlicht ist?",
@@ -3458,7 +3458,7 @@
   },
   "greenhousesCategory": {
     "title": "Gewächshausbauten und Klimatechnik",
-    "intro": "Hier finden Sie Angebote für Gewächshausbauten und die Technik, die sie betreibt, einschließlich Tunnel- und Polycarbonatbauten, Gerüsten, Lüftung, Heizung, Kühlung, Pflanzenlampen und Klimasteuerungen. Ein Angebot bedeutet nicht, dass der Verkäufer den Bau montiert, schlüsselfertig errichtet oder eine Klimaleistung nennt, sofern der Verkäufer das nicht schreibt.",
+    "intro": "Hier finden Sie Angebote für Gewächshausbauten und die Technik, die sie betreibt, einschließlich Tunnel- und Polycarbonatbauten, Gerüsten, Lüftung, Heizung, Kühlung, Pflanzenlampen und Klimasteuerungen. Ein Angebot bedeutet nicht, dass der Verkäufer den Bau montiert, schlüsselfertig errichtet oder eine Leistungsdaten der Klimasteuerung nennt, sofern der Verkäufer dies nicht ausdrücklich angibt.",
     "boundary": "Einzeln verkaufte Gewächshausfolie gehört zu Agrarmaterialien & Verbrauchsmaterial. Bewässerungsgeräte gehören zu Bewässerungssysteme. Saatgut und Jungpflanzen gehören zu Saatgut & Pflanzgut. Landmaschinen gehören zu Landmaschinen & landwirtschaftliche Geräte.",
     "browseOffers": "Gewächshausangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3499,7 +3499,7 @@
       "5": "Den Preis",
       "6": "Fotos",
       "7": "Die Region des Verkäufers",
-      "8": "Montage oder Klimaleistung nur, wenn das Angebot das angibt"
+      "8": "Montage oder Leistungsdaten der Klimasteuerung nur, wenn das Angebot das angibt"
     },
     "listOffer": "Gewächshäuser einstellen",
     "requestTitle": "Suchen Sie ein Gewächshaus oder Klimagerät, das nicht veröffentlicht ist?",
@@ -3507,7 +3507,7 @@
   },
   "agriculturalMachineryCategory": {
     "title": "Traktoren, Geräte und Erntemaschinen",
-    "intro": "Hier finden Sie Angebote für Landmaschinen und Anbaugeräte, einschließlich Traktoren, Einachsschleppern, Pflügen, Grubbern, Eggen, Sämaschinen, Spritzen, Erntemaschinen und Maschinen für Obstbau oder Weinbau. Ein Angebot bedeutet nicht, dass die Maschine neu, gebraucht, gewartet oder mit Ersatzteilen verkauft wird, sofern der Verkäufer das nicht schreibt. Es nennt weder Leistung noch Arbeitsbreite, sofern der Verkäufer das nicht tut.",
+    "intro": "Hier finden Sie Angebote für Landmaschinen und Anbaugeräte, einschließlich Traktoren, Einachsschleppern, Pflügen, Grubbern, Eggen, Sämaschinen, Spritzen, Erntemaschinen und Maschinen für Obstbau oder Weinbau. Ein Angebot bedeutet nicht, dass die Maschine neu, gebraucht, gewartet oder mit Ersatzteilen verkauft wird, sofern der Verkäufer dies nicht ausdrücklich angibt. Es nennt weder Leistung noch Arbeitsbreite, sofern der Verkäufer das nicht tut.",
     "boundary": "Handgeräte für den Garten gehören zu Gartenwerkzeuge & -geräte. Bewässerungsgeräte gehören zu Bewässerungssysteme. Verarbeitungsmaschinen gehören zu Anlagen zur Verarbeitung von Agrarprodukten. Lagertechnik gehört zu Lagertechnik für landwirtschaftliche Erzeugnisse.",
     "browseOffers": "Maschinenangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
