@@ -3164,7 +3164,7 @@
   },
   "seedsCategory": {
     "title": "Semillas, plantones y material de plantación",
-    "intro": "Esta página trata de semillas y material de plantación para el cultivo, incluidas semillas de hortalizas, fruta y cereales, patata de siembra, plantones de vivero, plantones de árboles frutales, plantas de vid, plantas de fresa y bulbos o tubérculos destinados a la plantación. Un anuncio no indica germinación, pureza varietal ni un tratamiento de semilla, salvo que el vendedor lo escriba.",
+    "intro": "Esta página trata de semillas y material de plantación para el cultivo, incluidas semillas de hortalizas, fruta y cereales, patata de siembra, plantones de vivero, plantones de árboles frutales, plantas de vid, plantas de fresa y bulbos o tubérculos destinados a la plantación. Un anuncio no indica la tasa de germinación, la pureza varietal ni el tratamiento de las semillas, salvo que el vendedor lo escriba.",
     "boundary": "Las cosechas vendidas para consumo o transformación permanecen en su categoría de producto, incluidas Frutas, Verduras y Cereales. Las oleaginosas ofrecidas como lotes en bruto pertenecen a Oleaginosas. Las plantas ornamentales y las flores cortadas pertenecen a Flores y plantas ornamentales. Los fertilizantes pertenecen a Fertilizantes y nutrición vegetal.",
     "browseOffers": "Ver material de plantación",
     "postRequest": "Publicar una solicitud de compra",
@@ -3262,8 +3262,8 @@
   },
   "animalFeedCategory": {
     "title": "Piensos compuestos, heno y aditivos",
-    "intro": "Esta página trata de piensos para animales de granja y aves, incluidos piensos compuestos, grano y mezclas forrajeras, heno, salvado, premezclas y aditivos proteicos o minerales. Un anuncio no indica un valor nutritivo, un uso veterinario ni una autorización, salvo que el vendedor lo escriba.",
-    "boundary": "Los animales vivos no se ofrecen aquí. El grano vendido para consumo humano pertenece a Cereales. Los alimentos terminados permanecen en sus categorías. La maquinaria de campo pertenece a Maquinaria y equipos agrícolas.",
+    "intro": "Esta página trata de piensos para animales de granja y aves, incluidos piensos compuestos, grano para alimentación animal y mezclas forrajeras, heno, salvado, premezclas y aditivos proteicos o minerales. Un anuncio no indica un valor nutricional, un uso veterinario ni una autorización, salvo que el vendedor lo escriba.",
+    "boundary": "Los animales vivos no se ofrecen aquí. El grano vendido para consumo humano pertenece a Cereales. Los alimentos terminados permanecen en sus categorías. La maquinaria agrícola pertenece a Maquinaria y equipos agrícolas.",
     "browseOffers": "Ver ofertas de piensos",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de piensos publicadas",
@@ -3293,7 +3293,7 @@
       "6": "Los valores nutritivos solo si el anuncio los indica"
     },
     "producersTitle": "Qué deben indicar los vendedores de piensos",
-    "producersIntro": "Una oferta útil nombra el pienso y el envase, sin atribuir propiedades nutricionales que el anuncio no indique.",
+    "producersIntro": "Una oferta útil nombra el pienso y el envase, sin atribuir al pienso propiedades nutricionales que no estén indicadas en el anuncio.",
     "producersLead": "Un anuncio de pienso útil suele indicar:",
     "producers": {
       "1": "El nombre del pienso",
@@ -3311,8 +3311,8 @@
   },
   "packagingCategory": {
     "title": "Cajas, cajones, sacos y palés",
-    "intro": "Esta página trata de envases y embalajes para productos de granja y alimentos, incluidas cajas, cajones de madera y de plástico, sacos y big bags, tarros de vidrio, botellas, envases alimentarios, film de embalaje y palés. Un anuncio no indica contacto alimentario, reciclabilidad ni medidas, salvo que el vendedor lo escriba.",
-    "boundary": "El producto dentro del envase permanece en su categoría de producto. Las máquinas de envasado pertenecen a Equipos de procesamiento agrícola. El film vendido para el cultivo, como el film de invernadero, pertenece a Materiales e insumos agrícolas.",
+    "intro": "Esta página trata de envases y embalajes para productos de granja y alimentos, incluidas cajas, cajones de madera y de plástico, sacos y big bags, tarros de vidrio, botellas, envases alimentarios, lámina de embalaje y palés. Un anuncio no indica contacto alimentario, reciclabilidad ni medidas, salvo que el vendedor lo escriba.",
+    "boundary": "El producto dentro del envase permanece en su categoría de producto. Las máquinas de envasado pertenecen a Equipos de procesamiento agrícola. El lámina vendido para el cultivo, como el lámina de invernadero, pertenece a Materiales e insumos agrícolas.",
     "browseOffers": "Ver ofertas de envases",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de envases publicadas",
@@ -3327,7 +3327,7 @@
       "2": "Cajones de madera y de plástico",
       "3": "Sacos y big bags",
       "4": "Tarros de vidrio y botellas",
-      "5": "Envases alimentarios y film de embalaje",
+      "5": "Envases alimentarios y lámina de embalaje",
       "6": "Palés"
     },
     "assortmentNote": "Estos ejemplos ilustran los productos que pertenecen a la categoría. No significa que esos productos o proveedores estén actualmente publicados en la plataforma.",
@@ -3360,7 +3360,7 @@
   },
   "agriculturalSuppliesCategory": {
     "title": "Film de acolchado, mallas e insumos de cultivo",
-    "intro": "Esta página trata de materiales usados durante el crecimiento de los cultivos, incluido film de acolchado, film de invernadero vendido por separado, agrotextiles, mallas antigranizo y de sombreo, cuerda, clips, tutores y otros insumos de cultivo. Un anuncio no indica resistencia a los UV, espesor ni vida útil, salvo que el vendedor lo escriba.",
+    "intro": "Esta página trata de materiales usados durante el crecimiento de los cultivos, incluido lámina de acolchado, lámina de invernadero vendido por separado, agrotextiles, mallas antigranizo y de sombreo, cuerda, clips, tutores y otros insumos de cultivo. Un anuncio no indica resistencia a los UV, espesor ni vida útil, salvo que el vendedor lo escriba.",
     "boundary": "Las estructuras de invernadero completas y los sistemas climáticos pertenecen a Invernaderos y equipos para invernaderos. Los sistemas de riego pertenecen a Sistemas de riego. Los fertilizantes pertenecen a Fertilizantes y nutrición vegetal. Las semillas pertenecen a Semillas y material de plantación.",
     "browseOffers": "Ver ofertas de insumos",
     "postRequest": "Publicar una solicitud de compra",
@@ -3391,7 +3391,7 @@
       "6": "El espesor o la vida útil solo si el anuncio lo indica"
     },
     "producersTitle": "Qué deben indicar los vendedores de insumos",
-    "producersIntro": "Una oferta útil nombra el insumo y deja las estructuras y el riego en sus categorías.",
+    "producersIntro": "Una oferta útil identifica el insumo y mantiene las estructuras de invernadero y los equipos de riego en sus categorías correspondientes.",
     "producersLead": "Un anuncio de insumo útil suele indicar:",
     "producers": {
       "1": "El nombre del material",
@@ -3410,7 +3410,7 @@
   "irrigationCategory": {
     "title": "Riego por goteo, aspersores y bombas",
     "intro": "Esta página trata de equipos de riego, incluida la cinta y los sistemas de riego por goteo, aspersores, bombas de riego, filtros, tuberías, mangueras y controladores o temporizadores. Un anuncio no indica caudal, presión, cobertura ni compatibilidad, salvo que el vendedor lo escriba.",
-    "boundary": "Las estructuras de invernadero pertenecen a Invernaderos y equipos para invernaderos. Los films y las mallas pertenecen a Materiales e insumos agrícolas. La maquinaria que no es equipo de riego pertenece a Maquinaria y equipos agrícolas.",
+    "boundary": "Las estructuras de invernadero pertenecen a Invernaderos y equipos para invernaderos. Los láminas y las mallas pertenecen a Materiales e insumos agrícolas. La maquinaria que no es equipo de riego pertenece a Maquinaria y equipos agrícolas.",
     "browseOffers": "Ver ofertas de riego",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de riego publicadas",
@@ -3440,7 +3440,7 @@
       "6": "El caudal o la presión solo si el anuncio lo indica"
     },
     "producersTitle": "Qué deben indicar los vendedores de equipos de riego",
-    "producersIntro": "Una oferta útil nombra el componente que el comprador instalaría, sin unas prestaciones que el anuncio no especifica.",
+    "producersIntro": "Una oferta útil nombra el componente que el comprador instalaría, sin atribuir prestaciones que el anuncio no especifica.",
     "producersLead": "Un anuncio de riego útil suele indicar:",
     "producers": {
       "1": "El nombre del componente",
@@ -3459,7 +3459,7 @@
   "greenhousesCategory": {
     "title": "Estructuras de invernadero y equipos climáticos",
     "intro": "Esta página trata de estructuras de invernadero y del equipo que las hace funcionar, incluidas estructuras de túnel y de policarbonato, armazones, ventilación, calefacción, refrigeración, luces de cultivo y controles climáticos. Un anuncio no significa que el vendedor instale la estructura, la construya llave en mano o indique unas prestaciones climáticas, salvo que el vendedor lo escriba.",
-    "boundary": "El film de invernadero vendido por separado pertenece a Materiales e insumos agrícolas. El equipo de riego pertenece a Sistemas de riego. Las semillas y los plantones pertenecen a Semillas y material de plantación. La maquinaria de campo pertenece a Maquinaria y equipos agrícolas.",
+    "boundary": "El lámina de invernadero vendido por separado pertenece a Materiales e insumos agrícolas. El equipo de riego pertenece a Sistemas de riego. Las semillas y los plantones pertenecen a Semillas y material de plantación. La maquinaria agrícola pertenece a Maquinaria y equipos agrícolas.",
     "browseOffers": "Ver ofertas de invernaderos",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de invernaderos publicadas",
@@ -3507,7 +3507,7 @@
   },
   "agriculturalMachineryCategory": {
     "title": "Tractores, aperos y cosechadoras",
-    "intro": "Esta página trata de maquinaria de campo y aperos, incluidos tractores, motocultores, arados, cultivadores, gradas, sembradoras, pulverizadores, cosechadoras y máquinas de huerto o viñedo. Un anuncio no significa que la máquina sea nueva, usada, revisada o se venda con recambios, salvo que el vendedor lo escriba. No indica potencia, capacidad ni ancho de trabajo, salvo que el vendedor lo haga.",
+    "intro": "Esta página trata de maquinaria agrícola y aperos, incluidos tractores, motocultores, arados, cultivadores, gradas, sembradoras, pulverizadores, cosechadoras y máquinas de huerto o viñedo. Un anuncio no significa que la máquina sea nueva, usada, revisada o se venda con recambios, salvo que el vendedor lo escriba. No indica potencia, capacidad ni anchura de trabajo, salvo que el vendedor lo haga.",
     "boundary": "Las herramientas de jardín de mano pertenecen a Herramientas y equipos de jardín. El equipo de riego pertenece a Sistemas de riego. Las máquinas de procesamiento pertenecen a Equipos de procesamiento agrícola. El equipo de almacenamiento pertenece a Equipos de almacenamiento agrícola.",
     "browseOffers": "Ver ofertas de maquinaria",
     "postRequest": "Publicar una solicitud de compra",
@@ -3557,7 +3557,7 @@
   "gardenToolsCategory": {
     "title": "Tijeras de poda, palas y pulverizadores de mano",
     "intro": "Esta página trata de herramientas de mano y equipo pequeño de jardín para el cuidado de las plantas, incluidas tijeras de poda, podaderas de dos manos, sierras de jardín, palas, rastrillos, trituradoras y pulverizadores de mano. Un anuncio no indica una potencia, un material ni una durabilidad, salvo que el vendedor lo escriba.",
-    "boundary": "Los tractores y la maquinaria de campo pertenecen a Maquinaria y equipos agrícolas. Las máquinas de procesamiento pertenecen a Equipos de procesamiento agrícola. Los sistemas de riego pertenecen a Sistemas de riego.",
+    "boundary": "Los tractores y la maquinaria agrícola pertenecen a Maquinaria y equipos agrícolas. Las máquinas de procesamiento pertenecen a Equipos de procesamiento agrícola. Los sistemas de riego pertenecen a Sistemas de riego.",
     "browseOffers": "Ver ofertas de herramientas de jardín",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de herramientas de jardín publicadas",
@@ -3606,7 +3606,7 @@
   "processingEquipmentCategory": {
     "title": "Prensas, secaderos y máquinas de envasado",
     "intro": "Esta página trata de máquinas que preparan productos después de la cosecha, incluidas líneas de clasificación y calibrado, lavado y limpieza, triturado y molienda, prensas, secaderos, llenado y embotellado, máquinas de envasado y equipos para vino, queso, frutos secos, fruta o verdura. Un anuncio no indica capacidad, calidad de salida ni un nivel de automatización, salvo que el vendedor lo escriba.",
-    "boundary": "Los alimentos terminados permanecen en su categoría de producto. La maquinaria de campo pertenece a Maquinaria y equipos agrícolas. Las cámaras frigoríficas y los silos pertenecen a Equipos de almacenamiento agrícola. Los materiales de envase pertenecen a Envases y embalajes.",
+    "boundary": "Los alimentos terminados permanecen en su categoría de producto. La maquinaria agrícola pertenece a Maquinaria y equipos agrícolas. Las cámaras frigoríficas y los silos pertenecen a Equipos de almacenamiento agrícola. Los materiales de envase pertenecen a Envases y embalajes.",
     "browseOffers": "Ver ofertas de procesamiento",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de equipos de procesamiento publicadas",
@@ -3654,7 +3654,7 @@
   },
   "storageEquipmentCategory": {
     "title": "Cámaras frigoríficas, silos y ventilación de los espacios de almacenamiento",
-    "intro": "Esta página trata de equipos para guardar cosechas y productos, incluidas cámaras frigoríficas y de congelación, equipos de refrigeración, almacenes de grano, silos, ventilación de los espacios de almacenamiento, control de humedad y sistemas de almacenamiento especializados. Un anuncio no indica una capacidad, un rango de temperatura ni un rendimiento energético, salvo que el vendedor lo escriba.",
+    "intro": "Esta página trata de equipos para guardar cosechas y productos, incluidas cámaras frigoríficas y de congelación, equipos de refrigeración, sistemas de almacenamiento de grano, silos, ventilación de los espacios de almacenamiento, control de humedad y sistemas de almacenamiento especializados. Un anuncio no indica una capacidad, un rango de temperatura ni un rendimiento energético, salvo que el vendedor lo escriba.",
     "boundary": "Las máquinas de procesamiento pertenecen a Equipos de procesamiento agrícola. Los materiales de envase pertenecen a Envases y embalajes. Los edificios que no son equipos de almacenamiento no forman parte de esta categoría.",
     "browseOffers": "Ver ofertas de almacenamiento",
     "postRequest": "Publicar una solicitud de compra",
@@ -3704,7 +3704,7 @@
   "beekeepingEquipmentCategory": {
     "title": "Colmenas, extractores y herramientas de apiario",
     "intro": "Esta página trata de equipos y herramientas apícolas, incluidas colmenas, cuadros, láminas de cera, extractores, ahumadores, herramientas de apiario, ropa de protección y equipos para procesar o envasar productos apícolas. Un anuncio no indica la capacidad de la colmena, el rendimiento del extractor ni un material, salvo que el vendedor lo escriba.",
-    "boundary": "La miel, la cera, el polen y otros productos apícolas vendidos como mercancía pertenecen a Miel y productos apícolas. La maquinaria de campo pertenece a Maquinaria y equipos agrícolas.",
+    "boundary": "La miel, la cera, el polen y otros productos apícolas vendidos como mercancía pertenecen a Miel y productos apícolas. La maquinaria agrícola pertenece a Maquinaria y equipos agrícolas.",
     "browseOffers": "Ver ofertas apícolas",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de equipos apícolas publicadas",
