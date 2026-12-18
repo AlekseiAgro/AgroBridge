@@ -5,6 +5,9 @@ import {
   isProductCategory,
   isProductUnit,
   isPubliclyListedProduct,
+  readSeoIndexLocales,
+  seoRecordCanonicalLocale,
+  seoRecordIsIndexable,
   type FarmDetail,
   type Locale,
   type ProductDetail,
@@ -24,7 +27,12 @@ import {
   requestMetadataCopy,
 } from './seo-page-metadata';
 import { noindexFollowRobots, PRODUCTION_WEB_ORIGIN } from './seo-robots';
-import { localizedPublicUrl, publicCanonicalLocale, publicPathLocales } from './seo-sitemap';
+import {
+  localizedPublicUrl,
+  publicCanonicalLocale,
+  publicPathLocales,
+  recordLanguageAlternates,
+} from './seo-sitemap';
 
 function withDemoIndexing(
   metadata: Metadata,
@@ -39,6 +47,67 @@ function withDemoIndexing(
     ...metadata,
     robots: noindexFollowRobots,
     alternates: { canonical: localizedPublicUrl(locale, path) },
+    ...(openGraph ? { openGraph } : {}),
+  };
+}
+
+function recordIndexLocales(value: unknown): Locale[] {
+  return readSeoIndexLocales(value) ?? [];
+}
+
+/**
+ * Product and farm pages: index a locale only when that version is complete and current.
+ * Other locale URLs stay reachable, noindex, and point at an indexable URL.
+ */
+function withRecordIndexing(
+  metadata: Metadata,
+  locale: string,
+  path: string,
+  record: {
+    isDemo?: boolean;
+    indexableLocales?: readonly string[] | null;
+    sourceLocale?: string | null;
+  },
+): Metadata {
+  if (!isGenuineCatalogSupply({ isDemo: record.isDemo })) {
+    return withDemoIndexing(metadata, locale, path, record.isDemo);
+  }
+  if (!isLocale(locale)) return metadata;
+
+  const indexableLocales = recordIndexLocales(record.indexableLocales);
+  const canonicalLocale = seoRecordCanonicalLocale(
+    locale,
+    indexableLocales,
+    record.sourceLocale,
+  );
+  const indexable = seoRecordIsIndexable(locale, indexableLocales);
+  const openGraph = metadata.openGraph ? { ...metadata.openGraph } : undefined;
+  if (openGraph) {
+    const openGraphLocale = canonicalLocale ?? locale;
+    openGraph.url = localizedPublicUrl(openGraphLocale, path);
+    openGraph.locale = OPEN_GRAPH_LOCALE[openGraphLocale];
+    if (indexable && canonicalLocale) {
+      openGraph.alternateLocale = indexableLocales
+        .filter((alternate) => alternate !== canonicalLocale)
+        .map((alternate) => OPEN_GRAPH_LOCALE[alternate]);
+    } else {
+      delete openGraph.alternateLocale;
+    }
+  }
+
+  return {
+    ...metadata,
+    ...(indexable ? {} : { robots: noindexFollowRobots }),
+    ...(canonicalLocale
+      ? {
+          alternates: indexable
+            ? {
+                canonical: localizedPublicUrl(locale, path),
+                languages: recordLanguageAlternates(path, indexableLocales),
+              }
+            : { canonical: localizedPublicUrl(canonicalLocale, path) },
+        }
+      : {}),
     ...(openGraph ? { openGraph } : {}),
   };
 }
@@ -227,7 +296,7 @@ export async function productPageMetadata(
       : null,
     season: season ? t('product.season', { months: season }) : null,
   });
-  return withDemoIndexing(
+  return withRecordIndexing(
     publicMetadata(
       copy.title,
       copy.description,
@@ -237,7 +306,11 @@ export async function productPageMetadata(
     ),
     locale,
     `/products/${product.id}`,
-    product.isDemo,
+    {
+      isDemo: product.isDemo,
+      indexableLocales: product.indexableLocales,
+      sourceLocale: product.source?.locale,
+    },
   );
 }
 
@@ -276,7 +349,7 @@ export async function farmPageMetadata(farm: FarmDetail, locale: string): Promis
     exports: markets.length ? t('farm.exports', { markets: markets.join(', ') }) : null,
     verified: farm.verified && !farm.isDemo ? t('farm.verified') : null,
   });
-  return withDemoIndexing(
+  return withRecordIndexing(
     publicMetadata(
       copy.title,
       copy.description,
@@ -286,7 +359,11 @@ export async function farmPageMetadata(farm: FarmDetail, locale: string): Promis
     ),
     locale,
     `/farms/${farm.id}`,
-    farm.isDemo,
+    {
+      isDemo: farm.isDemo,
+      indexableLocales: farm.indexableLocales,
+      sourceLocale: farm.source?.locale,
+    },
   );
 }
 
