@@ -11,6 +11,9 @@ import { DemoListingNotice } from '@/components/DemoListingNotice';
 import { EmptyState } from '@/components/EmptyState';
 import { BerriesCategoryPage } from '@/components/BerriesCategoryPage';
 import { GrainsCategoryPage } from '@/components/GrainsCategoryPage';
+import { DairyCategoryPage } from '@/components/DairyCategoryPage';
+import { EggsCategoryPage } from '@/components/EggsCategoryPage';
+import { HoneyCategoryPage } from '@/components/HoneyCategoryPage';
 import { LegumesCategoryPage } from '@/components/LegumesCategoryPage';
 import { FruitsCategoryPage } from '@/components/FruitsCategoryPage';
 import { MushroomsCategoryPage } from '@/components/MushroomsCategoryPage';
@@ -87,6 +90,15 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
   }
   if (category === 'legumes') {
     return <LegumesCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'dairy') {
+    return <DairyCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'honey') {
+    return <HoneyCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'eggs') {
+    return <EggsCategoryPage locale={locale} filters={await searchParams} />;
   }
 
   const t = await getTranslations('categoryPage');
