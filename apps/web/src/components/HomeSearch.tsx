@@ -43,18 +43,24 @@ export function HomeSearch() {
           <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
-        <input
-          id={inputId}
-          className="home-search__input"
-          type="search"
-          name="q"
-          value={q}
-          onChange={(event) => setQ(event.target.value)}
-          placeholder={t('searchPlaceholder')}
-          autoComplete="off"
-          enterKeyHint="search"
-          aria-describedby={hintId}
-        />
+        <div className="home-search__field">
+          <input
+            id={inputId}
+            className="home-search__input"
+            type="search"
+            name="q"
+            value={q}
+            onChange={(event) => setQ(event.target.value)}
+            placeholder={t('searchPlaceholder')}
+            autoComplete="off"
+            enterKeyHint="search"
+            aria-describedby={hintId}
+          />
+          {/* Native placeholders cannot wrap on narrow screens. */}
+          <span aria-hidden="true" className="home-search__example">
+            {t('searchPlaceholder')}
+          </span>
+        </div>
         <button type="submit" className="button button--primary home-search__button">
           {tc('applyFilters')}
         </button>

@@ -18,10 +18,13 @@ describe('homepage visual polish', () => {
   const page = readWeb('src/app/[locale]/page.tsx');
   const css = readWeb('src/app/globals.css');
 
-  it('uses the broad agricultural trade hero image', () => {
-    expect(page).toContain('src="/images/hero/agricultural-trade-hub.jpg"');
-    expect(existsSync(join(WEB, 'public/images/hero/agricultural-trade-hub.jpg'))).toBe(true);
-    expect(existsSync(join(WEB, 'public/images/hero/hazelnut-sample-handover.jpg'))).toBe(false);
+  it('uses a decorative valley backdrop instead of a separate image panel', () => {
+    expect(page).toContain('<div className="home-hero__media" aria-hidden="true" />');
+    expect(page).not.toContain('src="/images/hero/');
+    const backdrop = rule(css, '.home-hero__media');
+    expect(backdrop).toContain('pointer-events: none');
+    expect(backdrop).toContain('/images/hero/kakheti-valley.svg');
+    expect(existsSync(join(WEB, 'public/images/hero/kakheti-valley.svg'))).toBe(true);
   });
 
   it('shows four value propositions without the languages item', () => {
