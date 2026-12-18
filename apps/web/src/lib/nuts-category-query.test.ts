@@ -116,7 +116,7 @@ describe('nuts category page', () => {
     assert.equal(english.assortment['1'], 'Hazelnuts');
     assert.match(english.assortmentNote, /Churchkhela/);
     assert.match(english.assortmentNote, /processed/);
-    assert.match(english.buyers['4'], /Crop year/);
+    assert.match(english.buyers['5'], /Crop year/);
     assert.match(english.assortmentIntro, /not what is currently available/);
     assert.deepEqual(Object.values(english.buyers), [
       'Nut type and variety, where relevant',
