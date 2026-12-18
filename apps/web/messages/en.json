@@ -3654,7 +3654,7 @@
   },
   "storageEquipmentCategory": {
     "title": "Cold rooms, silos and storage ventilation",
-    "intro": "This page is for equipment used to store crops and food, including cold rooms, freezer rooms, refrigeration units, grain stores, silos, storage ventilation, humidity-control equipment, and specialised crop-storage systems. A listing does not state a capacity, a temperature range, or an energy figure unless the seller writes that information.",
+    "intro": "This page is for equipment used to store crops and food, including cold rooms, freezer rooms, refrigeration units, grain storage systems, silos, storage ventilation, humidity-control equipment, and specialised crop-storage systems. A listing does not state a capacity, a temperature range, or an energy figure unless the seller writes that information.",
     "boundary": "Processing machines belong in Agricultural Processing Equipment. Packaging materials belong in Packaging & Containers. General buildings that are not storage equipment are not part of this category.",
     "browseOffers": "Browse storage offers",
     "postRequest": "Post a purchase request",
@@ -3668,7 +3668,7 @@
     "assortment": {
       "1": "Cold rooms and freezer rooms",
       "2": "Refrigeration units",
-      "3": "Grain stores",
+      "3": "Grain storage systems",
       "4": "Silos",
       "5": "Storage ventilation",
       "6": "Humidity control and specialised crop stores"
