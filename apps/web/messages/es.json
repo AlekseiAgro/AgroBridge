@@ -368,7 +368,7 @@
       },
       "berries": {
         "description": "Bayas frescas o congeladas. Las bayas secas van en «Frutas deshidratadas».",
-        "examples": "Fresas, frambuesas, moras, arándanos, grosellas, uvas espinas"
+        "examples": "Fresas, frambuesas, moras, arándanos, grosellas, grosellas espinosas"
       },
       "nuts": {
         "description": "Frutos secos con o sin cáscara. La churchjela y otros dulces de frutos secos van en «Dulces tradicionales».",
@@ -2080,5 +2080,57 @@
     "listOffer": "Publicar una oferta de setas",
     "requestTitle": "¿Busca una seta o una cantidad concreta?",
     "requestBody": "Describa las setas que necesita, incluida la especie, la forma, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
+  },
+  "berriesCategory": {
+    "title": "Bayas frescas y congeladas de Georgia",
+    "intro": "Esta categoría cubre bayas frescas y congeladas, incluidas fresas, frambuesas, moras, arándanos, grosellas y grosellas espinosas. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "boundary": "Las bayas deshidratadas corresponden a «Frutas deshidratadas». Mermeladas, conservas y zumos corresponden a «Mermeladas, encurtidos y conservas» y «Zumos y bebidas».",
+    "browseOffers": "Ver ofertas de bayas",
+    "postRequest": "Publicar una solicitud de compra",
+    "offersTitle": "Ofertas de bayas",
+    "loadError": "No se han podido cargar las ofertas de bayas.",
+    "emptyTitle": "Aún no hay ofertas de bayas publicadas",
+    "emptyBody": "Ahora mismo no hay ofertas de bayas que coincidan. Si busca una baya o una cantidad concreta, puede publicar una solicitud de compra en AgroBridge.",
+    "resetFilters": "Borrar filtros",
+    "assortmentTitle": "Bayas de esta categoría",
+    "assortmentIntro": "La categoría Bayas incluye:",
+    "assortment": {
+      "1": "Fresas",
+      "2": "Frambuesas",
+      "3": "Moras",
+      "4": "Arándanos",
+      "5": "Grosellas",
+      "6": "Grosellas espinosas",
+      "7": "Otras bayas frescas o congeladas"
+    },
+    "assortmentNote": "El surtido es una guía de la categoría y no indica la disponibilidad actual en el mercado.",
+    "buyersTitle": "Qué puede comprobar el comprador",
+    "buyersIntro": "Al revisar ofertas de bayas, el comprador puede comprobar:",
+    "buyers": {
+      "1": "Tipo y variedad de la baya.",
+      "2": "Forma del producto: fresco o congelado.",
+      "3": "Calibre, tamaño y especificaciones de calidad.",
+      "4": "Periodo de cosecha y disponibilidad actual, si se indica.",
+      "5": "Detalles de conservación o congelación, si se indican.",
+      "6": "Cantidad disponible y pedido mínimo.",
+      "7": "Envase, origen y condiciones de entrega."
+    },
+    "producersTitle": "Cómo presentar una oferta de bayas",
+    "producersIntro": "Una oferta clara ayuda al comprador a entender el producto y a valorar si responde a sus requisitos.",
+    "producersLead": "El vendedor debe describir el producto real e indicar:",
+    "producers": {
+      "1": "Tipo y variedad de la baya.",
+      "2": "Forma del producto: fresco o congelado.",
+      "3": "Periodo de cosecha y disponibilidad actual.",
+      "4": "Calidad, tamaño y estado.",
+      "5": "Método de congelación o fecha de envasado, si las bayas están congeladas y se conoce el dato.",
+      "6": "Cantidad disponible.",
+      "7": "Precio y unidad de venta.",
+      "8": "Fotos del producto real.",
+      "9": "Envase, origen y detalles de entrega."
+    },
+    "listOffer": "Publicar una oferta de bayas",
+    "requestTitle": "¿Busca una baya o una cantidad concreta?",
+    "requestBody": "Describa las bayas que necesita, incluido el tipo, la forma, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   }
 }

@@ -2080,5 +2080,57 @@
     "listOffer": "Pilzangebot veröffentlichen",
     "requestTitle": "Suchen Sie einen bestimmten Pilz oder eine bestimmte Menge?",
     "requestBody": "Beschreiben Sie die benötigten Pilze, einschließlich Art, Form, Menge und Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und darauf antworten."
+  },
+  "berriesCategory": {
+    "title": "Frische und tiefgekühlte Beeren aus Georgien",
+    "intro": "Diese Kategorie umfasst frische und tiefgekühlte Beeren, darunter Erdbeeren, Himbeeren, Brombeeren, Heidelbeeren, Johannisbeeren und Stachelbeeren. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
+    "boundary": "Getrocknete Beeren gehören zu „Trockenfrüchte“. Konfitüren, Konserven und Säfte gehören zu „Konfitüren, Eingelegtes & Konserven“ und „Säfte & Getränke“.",
+    "browseOffers": "Beerenangebote ansehen",
+    "postRequest": "Kaufanfrage veröffentlichen",
+    "offersTitle": "Beerenangebote",
+    "loadError": "Die Beerenangebote konnten nicht geladen werden.",
+    "emptyTitle": "Noch keine Beerenangebote veröffentlicht",
+    "emptyBody": "Derzeit sind keine passenden Beerenangebote verfügbar. Wenn Sie eine bestimmte Beere oder eine bestimmte Menge suchen, können Sie auf AgroBridge eine Kaufanfrage veröffentlichen.",
+    "resetFilters": "Filter zurücksetzen",
+    "assortmentTitle": "Beeren in dieser Kategorie",
+    "assortmentIntro": "Zur Kategorie Beeren gehören:",
+    "assortment": {
+      "1": "Erdbeeren",
+      "2": "Himbeeren",
+      "3": "Brombeeren",
+      "4": "Heidelbeeren",
+      "5": "Johannisbeeren",
+      "6": "Stachelbeeren",
+      "7": "Andere frische oder tiefgekühlte Beeren"
+    },
+    "assortmentNote": "Die Übersicht ist ein Leitfaden zur Kategorie und zeigt nicht die aktuelle Verfügbarkeit auf dem Marktplatz.",
+    "buyersTitle": "Worauf Käufer achten sollten",
+    "buyersIntro": "Bei der Prüfung von Beerenangeboten können Käufer Folgendes beachten:",
+    "buyers": {
+      "1": "Beerenart und Sorte.",
+      "2": "Produktform: frisch oder tiefgekühlt.",
+      "3": "Güteklasse, Größe und Qualitätsangaben.",
+      "4": "Erntezeit und aktuelle Verfügbarkeit, soweit angegeben.",
+      "5": "Lager- oder Tiefkühldetails, soweit angegeben.",
+      "6": "Verfügbare Menge und Mindestbestellung.",
+      "7": "Verpackung, Herkunft und Lieferbedingungen."
+    },
+    "producersTitle": "So stellen Sie ein Beerenangebot vor",
+    "producersIntro": "Ein klares Beerenangebot hilft Käufern, das Produkt zu verstehen und zu prüfen, ob es ihren Anforderungen entspricht.",
+    "producersLead": "Verkäufer sollten das tatsächliche Produkt beschreiben und Folgendes angeben:",
+    "producers": {
+      "1": "Beerenart und Sorte.",
+      "2": "Produktform: frisch oder tiefgekühlt.",
+      "3": "Erntezeit und aktuelle Verfügbarkeit.",
+      "4": "Qualität, Größe und Zustand.",
+      "5": "Tiefkühlverfahren oder Packdatum, wenn die Beeren tiefgekühlt sind und die Angabe vorliegt.",
+      "6": "Verfügbare Menge.",
+      "7": "Preis und Verkaufseinheit.",
+      "8": "Fotos des tatsächlichen Produkts.",
+      "9": "Verpackung, Herkunft und Lieferdetails."
+    },
+    "listOffer": "Beerenangebot veröffentlichen",
+    "requestTitle": "Suchen Sie eine bestimmte Beere oder eine bestimmte Menge?",
+    "requestBody": "Beschreiben Sie die benötigten Beeren, einschließlich Art, Form, Menge und Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und darauf antworten."
   }
 }
