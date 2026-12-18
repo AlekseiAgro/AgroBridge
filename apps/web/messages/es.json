@@ -2333,7 +2333,7 @@
     "requestBody": "Describa el producto apícola que necesita, incluido el tipo, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   },
   "eggsCategory": {
-    "title": "Huevos de consumo de Georgia",
+    "title": "Huevos de consumo de origen georgiano",
     "intro": "Esta categoría cubre huevos de consumo, incluidos huevos de gallina, de codorniz y otros huevos comestibles que ofrezca un vendedor. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
     "boundary": "Las aves vivas no forman parte de esta categoría. Los piensos corresponden a «Piensos y aditivos para piensos». Los ovoproductos elaborados corresponden a sus categorías de alimentos.",
     "browseOffers": "Ver ofertas de huevos",
