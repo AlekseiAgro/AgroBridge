@@ -3359,8 +3359,8 @@
     "requestBody": "Publique una solicitud de compra con el artículo, la cantidad y el lugar de entrega. Los proveedores pueden responder con una oferta adecuada."
   },
   "agriculturalSuppliesCategory": {
-    "title": "Film de acolchado, mallas e insumos de cultivo",
-    "intro": "Esta página trata de materiales usados durante el crecimiento de los cultivos, incluido lámina de acolchado, lámina de invernadero vendido por separado, agrotextiles, mallas antigranizo y de sombreo, cuerda, clips, tutores y otros insumos de cultivo. Un anuncio no indica resistencia a los UV, espesor ni vida útil, salvo que el vendedor lo escriba.",
+    "title": "Lámina de acolchado, mallas e insumos de cultivo",
+    "intro": "Esta página trata de materiales usados durante el crecimiento de los cultivos, entre ellos la lámina de acolchado, la lámina de invernadero vendida por separado, los agrotextiles y las mallas antigranizo y de sombreo, cuerda, clips, tutores y otros insumos de cultivo. Un anuncio no indica resistencia a los UV, espesor ni vida útil, salvo que el vendedor lo escriba.",
     "boundary": "Las estructuras de invernadero completas y los sistemas climáticos pertenecen a Invernaderos y equipos para invernaderos. Los sistemas de riego pertenecen a Sistemas de riego. Los fertilizantes pertenecen a Fertilizantes y nutrición vegetal. Las semillas pertenecen a Semillas y material de plantación.",
     "browseOffers": "Ver ofertas de insumos",
     "postRequest": "Publicar una solicitud de compra",
@@ -3372,8 +3372,8 @@
     "assortmentTitle": "Surtido de insumos de cultivo",
     "assortmentIntro": "Esta categoría incluye:",
     "assortment": {
-      "1": "Film de acolchado",
-      "2": "Film de invernadero vendido por separado",
+      "1": "Lámina de acolchado",
+      "2": "Lámina de invernadero vendida por separado",
       "3": "Agrotextiles",
       "4": "Mallas antigranizo y de sombreo",
       "5": "Cuerda",
@@ -3410,7 +3410,7 @@
   "irrigationCategory": {
     "title": "Riego por goteo, aspersores y bombas",
     "intro": "Esta página trata de equipos de riego, incluida la cinta y los sistemas de riego por goteo, aspersores, bombas de riego, filtros, tuberías, mangueras y controladores o temporizadores. Un anuncio no indica caudal, presión, cobertura ni compatibilidad, salvo que el vendedor lo escriba.",
-    "boundary": "Las estructuras de invernadero pertenecen a Invernaderos y equipos para invernaderos. Los láminas y las mallas pertenecen a Materiales e insumos agrícolas. La maquinaria que no es equipo de riego pertenece a Maquinaria y equipos agrícolas.",
+    "boundary": "Las estructuras de invernadero pertenecen a Invernaderos y equipos para invernaderos. Las láminas y las mallas pertenecen a Materiales e insumos agrícolas. La maquinaria que no es equipo de riego pertenece a Maquinaria y equipos agrícolas.",
     "browseOffers": "Ver ofertas de riego",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de riego publicadas",
@@ -3459,7 +3459,7 @@
   "greenhousesCategory": {
     "title": "Estructuras de invernadero y equipos climáticos",
     "intro": "Esta página trata de estructuras de invernadero y del equipo que las hace funcionar, incluidas estructuras de túnel y de policarbonato, armazones, ventilación, calefacción, refrigeración, luces de cultivo y controles climáticos. Un anuncio no significa que el vendedor instale la estructura, la construya llave en mano o indique unas prestaciones climáticas, salvo que el vendedor lo escriba.",
-    "boundary": "La lámina de invernadero vendido por separado pertenece a Materiales e insumos agrícolas. El equipo de riego pertenece a Sistemas de riego. Las semillas y los plantones pertenecen a Semillas y material de plantación. La maquinaria agrícola pertenece a Maquinaria y equipos agrícolas.",
+    "boundary": "La lámina de invernadero vendida por separado pertenece a Materiales e insumos agrícolas. El equipo de riego pertenece a Sistemas de riego. Las semillas y los plantones pertenecen a Semillas y material de plantación. La maquinaria agrícola pertenece a Maquinaria y equipos agrícolas.",
     "browseOffers": "Ver ofertas de invernaderos",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de invernaderos publicadas",
