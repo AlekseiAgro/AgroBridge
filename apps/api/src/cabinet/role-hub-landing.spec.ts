@@ -47,11 +47,11 @@ describe('seller and buyer landing pages', () => {
     expect(shell).toContain('NotificationBell');
   });
 
-  it('keeps the home hero on the dedicated landscape asset', () => {
+  it('keeps the home hero on its dedicated asset', () => {
     const home = readWeb('app/[locale]/page.tsx');
     const media = readWeb('lib/category-media.ts');
-    expect(home).toContain("src=\"/images/hero/farm-landscape.jpg\"");
+    expect(home).toContain("src=\"/images/hero/hazelnut-sample-handover.jpg\"");
     expect(media).toContain("other: '/images/categories/other.jpg'");
-    expect(media).not.toContain("other: '/images/hero/farm-landscape.jpg'");
+    expect(media).not.toContain('/images/hero/');
   });
 });
