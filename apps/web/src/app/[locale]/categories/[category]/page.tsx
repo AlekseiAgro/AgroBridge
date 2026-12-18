@@ -18,9 +18,12 @@ import { HoneyCategoryPage } from '@/components/HoneyCategoryPage';
 import { LegumesCategoryPage } from '@/components/LegumesCategoryPage';
 import { FruitsCategoryPage } from '@/components/FruitsCategoryPage';
 import { MushroomsCategoryPage } from '@/components/MushroomsCategoryPage';
+import { MilledProductsCategoryPage } from '@/components/MilledProductsCategoryPage';
 import { NutsCategoryPage } from '@/components/NutsCategoryPage';
+import { PreservesCategoryPage } from '@/components/PreservesCategoryPage';
 import { TeaCategoryPage } from '@/components/TeaCategoryPage';
 import { VegetablesCategoryPage } from '@/components/VegetablesCategoryPage';
+import { VegetableOilsCategoryPage } from '@/components/VegetableOilsCategoryPage';
 import { SpicesCategoryPage } from '@/components/SpicesCategoryPage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -111,6 +114,15 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
   }
   if (category === 'tea') {
     return <TeaCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'milledProducts') {
+    return <MilledProductsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'preserves') {
+    return <PreservesCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'vegetableOils') {
+    return <VegetableOilsCategoryPage locale={locale} filters={await searchParams} />;
   }
 
   const t = await getTranslations('categoryPage');
