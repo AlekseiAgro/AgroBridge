@@ -2026,5 +2026,59 @@
     "listOffer": "Publier une offre de légumes",
     "requestTitle": "Vous cherchez un légume ou une quantité précise ?",
     "requestBody": "AgroBridge met en relation les producteurs agricoles géorgiens et les acheteurs de produits frais. Consultez les offres de légumes publiées, comparez les informations et contactez les producteurs. L’acheteur peut aussi publier une demande d’achat pour décrire les légumes, les quantités et les conditions de livraison recherchés."
+  },
+  "mushroomsCategory": {
+    "title": "Champignons frais et séchés de Géorgie",
+    "intro": "Cette catégorie couvre les champignons comestibles frais et séchés, y compris les variétés cultivées comme les champignons de Paris et les pleurotes, ainsi que les champignons sauvages comme les girolles et les cèpes. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
+    "boundary": "Cette catégorie est destinée aux champignons comestibles frais et séchés. Les champignons marinés, en conserve ou autrement transformés relèvent des catégories de produits alimentaires transformés correspondantes.",
+    "browseOffers": "Voir les offres de champignons",
+    "postRequest": "Publier une demande d’achat",
+    "offersTitle": "Offres de champignons",
+    "loadError": "Les offres de champignons n’ont pas pu être chargées.",
+    "emptyTitle": "Aucune offre de champignons publiée pour le moment",
+    "emptyBody": "Aucune offre de champignons correspondante n’est disponible pour le moment. Si vous cherchez un champignon ou une quantité précise, vous pouvez publier une demande d’achat sur AgroBridge.",
+    "resetFilters": "Effacer les filtres",
+    "assortmentTitle": "Champignons de cette catégorie",
+    "assortmentIntro": "La catégorie Champignons comprend :",
+    "assortment": {
+      "1": "Champignons de Paris",
+      "2": "Pleurotes",
+      "3": "Shiitakés et autres champignons cultivés",
+      "4": "Girolles",
+      "5": "Cèpes",
+      "6": "Morilles",
+      "7": "Autres champignons sauvages comestibles",
+      "8": "Autres champignons comestibles"
+    },
+    "assortmentNote": "L’assortiment est un guide de la catégorie et n’indique pas la disponibilité actuelle sur la place de marché.",
+    "buyersTitle": "Ce que l’acheteur peut vérifier",
+    "buyersIntro": "Lors de l’examen des offres de champignons, l’acheteur peut vérifier :",
+    "buyers": {
+      "1": "L’espèce et la variété de champignon.",
+      "2": "Si les champignons sont cultivés ou sauvages.",
+      "3": "La forme du produit : frais ou séché.",
+      "4": "La date de récolte ou la période de production, lorsqu’elles sont indiquées.",
+      "5": "L’état, le calibre et la taille du produit.",
+      "6": "La quantité disponible et la commande minimale.",
+      "7": "L’emballage, l’origine et les conditions de livraison."
+    },
+    "producersTitle": "Comment présenter une offre de champignons",
+    "producersIntro": "Une offre claire aide l’acheteur à comprendre le produit et à juger s’il correspond à ses besoins.",
+    "producersLead": "Le vendeur doit décrire le produit réel et indiquer :",
+    "producers": {
+      "1": "L’espèce et la variété de champignon.",
+      "2": "Si les champignons sont cultivés ou sauvages.",
+      "3": "La forme du produit : frais ou séché.",
+      "4": "La date de récolte ou la période de production.",
+      "5": "La qualité, la taille et l’état.",
+      "6": "Le mode de séchage et le taux d’humidité, s’ils s’appliquent et sont connus.",
+      "7": "La quantité disponible.",
+      "8": "Le prix et l’unité de vente.",
+      "9": "Des photos du produit réel.",
+      "10": "L’emballage, l’origine et les détails de livraison."
+    },
+    "listOffer": "Publier une offre de champignons",
+    "requestTitle": "Vous cherchez un champignon ou une quantité précise ?",
+    "requestBody": "Décrivez les champignons recherchés, y compris l’espèce, la forme, la quantité et le lieu de livraison. Les producteurs peuvent consulter les demandes d’achat publiées et y répondre."
   }
 }

@@ -2026,5 +2026,59 @@
     "listOffer": "Publish a vegetable offer",
     "requestTitle": "Looking for a specific vegetable or quantity?",
     "requestBody": "AgroBridge connects Georgian agricultural producers with buyers looking for fresh produce. Explore published vegetable offers, compare product details and contact producers. Buyers can also publish a purchase request to describe the vegetables, quantities and delivery requirements they are looking for."
+  },
+  "mushroomsCategory": {
+    "title": "Fresh and dried mushrooms from Georgia",
+    "intro": "This category covers fresh and dried edible mushrooms, including cultivated varieties such as champignons and oyster mushrooms, as well as wild mushrooms such as chanterelles and porcini. The assortment describes the category, not what is currently available on the marketplace.",
+    "boundary": "This category is intended for fresh and dried edible mushrooms. Pickled, preserved and otherwise processed mushroom products belong in the relevant processed-food categories.",
+    "browseOffers": "Browse mushroom offers",
+    "postRequest": "Post a purchase request",
+    "offersTitle": "Mushroom offers",
+    "loadError": "Mushroom offers could not be loaded.",
+    "emptyTitle": "No mushroom offers published yet",
+    "emptyBody": "No matching mushroom offers are currently available. If you are looking for a specific mushroom or quantity, you can publish a purchase request on AgroBridge.",
+    "resetFilters": "Clear filters",
+    "assortmentTitle": "Mushrooms in this category",
+    "assortmentIntro": "The Mushrooms category includes:",
+    "assortment": {
+      "1": "Champignons",
+      "2": "Oyster mushrooms",
+      "3": "Shiitake and other cultivated mushrooms",
+      "4": "Chanterelles",
+      "5": "Porcini mushrooms",
+      "6": "Morels",
+      "7": "Other edible wild mushrooms",
+      "8": "Other edible mushrooms"
+    },
+    "assortmentNote": "The assortment is a category guide and does not indicate current marketplace availability.",
+    "buyersTitle": "What buyers should look for",
+    "buyersIntro": "When reviewing mushroom offers, buyers may want to check:",
+    "buyers": {
+      "1": "Mushroom species and variety.",
+      "2": "Whether the mushrooms are cultivated or wild.",
+      "3": "Product form: fresh or dried.",
+      "4": "Harvest date or production period, where available.",
+      "5": "Product condition, grade and size.",
+      "6": "Available quantity and minimum order.",
+      "7": "Packaging, origin and delivery arrangements."
+    },
+    "producersTitle": "How to present your mushroom offer",
+    "producersIntro": "A clear mushroom listing helps buyers understand the product and assess whether it meets their requirements.",
+    "producersLead": "Sellers should describe the actual product and include:",
+    "producers": {
+      "1": "Mushroom species and variety.",
+      "2": "Whether the mushrooms are cultivated or wild.",
+      "3": "Product form: fresh or dried.",
+      "4": "Harvest date or production period.",
+      "5": "Quality, size and condition.",
+      "6": "Drying method and moisture content, if applicable and available.",
+      "7": "Available quantity.",
+      "8": "Price and selling unit.",
+      "9": "Photos of the actual product.",
+      "10": "Packaging, origin and delivery details."
+    },
+    "listOffer": "Publish a mushroom offer",
+    "requestTitle": "Looking for a specific mushroom or quantity?",
+    "requestBody": "Describe the mushrooms you need, including species, form, quantity and delivery destination. Producers can review published purchase requests and respond."
   }
 }

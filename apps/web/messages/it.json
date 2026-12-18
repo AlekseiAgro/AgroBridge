@@ -2026,5 +2026,59 @@
     "listOffer": "Pubblica un’offerta di verdura",
     "requestTitle": "Cerchi un ortaggio o una quantità precisa?",
     "requestBody": "AgroBridge mette in contatto i produttori agricoli georgiani con gli acquirenti di prodotti freschi. Consulta le offerte di verdura pubblicate, confronta i dettagli e contatta i produttori. L’acquirente può anche pubblicare una richiesta di acquisto per descrivere gli ortaggi, le quantità e i requisiti di consegna."
+  },
+  "mushroomsCategory": {
+    "title": "Funghi freschi ed essiccati dalla Georgia",
+    "intro": "Questa categoria comprende funghi commestibili freschi ed essiccati, incluse varietà coltivate come champignon e funghi ostrica, e funghi selvatici come finferli e porcini. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
+    "boundary": "Questa categoria è destinata ai funghi commestibili freschi ed essiccati. I funghi sott’olio, conservati o altrimenti trasformati appartengono alle relative categorie di alimenti trasformati.",
+    "browseOffers": "Vedi le offerte di funghi",
+    "postRequest": "Pubblica una richiesta di acquisto",
+    "offersTitle": "Offerte di funghi",
+    "loadError": "Non è stato possibile caricare le offerte di funghi.",
+    "emptyTitle": "Nessuna offerta di funghi pubblicata",
+    "emptyBody": "Al momento non ci sono offerte di funghi corrispondenti. Se cerchi un fungo o una quantità precisa, puoi pubblicare una richiesta di acquisto su AgroBridge.",
+    "resetFilters": "Azzera i filtri",
+    "assortmentTitle": "Funghi in questa categoria",
+    "assortmentIntro": "La categoria Funghi comprende:",
+    "assortment": {
+      "1": "Champignon",
+      "2": "Funghi ostrica",
+      "3": "Shiitake e altri funghi coltivati",
+      "4": "Finferli",
+      "5": "Porcini",
+      "6": "Spugnole",
+      "7": "Altri funghi selvatici commestibili",
+      "8": "Altri funghi commestibili"
+    },
+    "assortmentNote": "L’assortimento è una guida alla categoria e non indica la disponibilità attuale sul marketplace.",
+    "buyersTitle": "Che cosa può verificare l’acquirente",
+    "buyersIntro": "Esaminando le offerte di funghi, l’acquirente può verificare:",
+    "buyers": {
+      "1": "Specie e varietà del fungo.",
+      "2": "Se i funghi sono coltivati o selvatici.",
+      "3": "Forma del prodotto: fresco o essiccato.",
+      "4": "Data di raccolta o periodo di produzione, se indicati.",
+      "5": "Condizione, grado e pezzatura del prodotto.",
+      "6": "Quantità disponibile e ordine minimo.",
+      "7": "Imballaggio, origine e condizioni di consegna."
+    },
+    "producersTitle": "Come presentare un’offerta di funghi",
+    "producersIntro": "Un’offerta chiara aiuta l’acquirente a capire il prodotto e a valutare se risponde alle sue esigenze.",
+    "producersLead": "Il venditore deve descrivere il prodotto reale e indicare:",
+    "producers": {
+      "1": "Specie e varietà del fungo.",
+      "2": "Se i funghi sono coltivati o selvatici.",
+      "3": "Forma del prodotto: fresco o essiccato.",
+      "4": "Data di raccolta o periodo di produzione.",
+      "5": "Qualità, pezzatura e condizione.",
+      "6": "Metodo di essiccazione e umidità, se applicabili e noti.",
+      "7": "Quantità disponibile.",
+      "8": "Prezzo e unità di vendita.",
+      "9": "Foto del prodotto reale.",
+      "10": "Imballaggio, origine e dettagli di consegna."
+    },
+    "listOffer": "Pubblica un’offerta di funghi",
+    "requestTitle": "Cerchi un fungo o una quantità precisa?",
+    "requestBody": "Descrivi i funghi di cui hai bisogno, indicando specie, forma, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   }
 }

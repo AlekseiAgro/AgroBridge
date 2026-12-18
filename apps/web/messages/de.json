@@ -2026,5 +2026,59 @@
     "listOffer": "Gemüseangebot veröffentlichen",
     "requestTitle": "Suchen Sie ein bestimmtes Gemüse oder eine bestimmte Menge?",
     "requestBody": "AgroBridge verbindet georgische Erzeuger mit Käufern, die frische Ware suchen. Sehen Sie veröffentlichte Gemüseangebote an, vergleichen Sie die Angaben und nehmen Sie Kontakt mit den Erzeugern auf. Käufer können auch eine Kaufanfrage veröffentlichen und das gesuchte Gemüse, die Mengen und die Lieferanforderungen beschreiben."
+  },
+  "mushroomsCategory": {
+    "title": "Frische und getrocknete Pilze aus Georgien",
+    "intro": "Diese Kategorie umfasst frische und getrocknete Speisepilze, darunter Kulturpilze wie Champignons und Austernpilze sowie Wildpilze wie Pfifferlinge und Steinpilze. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
+    "boundary": "Diese Kategorie ist für frische und getrocknete Speisepilze bestimmt. Eingelegte, konservierte und anderweitig verarbeitete Pilzprodukte gehören in die entsprechenden Kategorien für verarbeitete Lebensmittel.",
+    "browseOffers": "Pilzangebote ansehen",
+    "postRequest": "Kaufanfrage veröffentlichen",
+    "offersTitle": "Pilzangebote",
+    "loadError": "Die Pilzangebote konnten nicht geladen werden.",
+    "emptyTitle": "Noch keine Pilzangebote veröffentlicht",
+    "emptyBody": "Derzeit sind keine passenden Pilzangebote verfügbar. Wenn Sie einen bestimmten Pilz oder eine bestimmte Menge suchen, können Sie auf AgroBridge eine Kaufanfrage veröffentlichen.",
+    "resetFilters": "Filter zurücksetzen",
+    "assortmentTitle": "Pilze in dieser Kategorie",
+    "assortmentIntro": "Zur Kategorie Pilze gehören:",
+    "assortment": {
+      "1": "Champignons",
+      "2": "Austernpilze",
+      "3": "Shiitake und andere Kulturpilze",
+      "4": "Pfifferlinge",
+      "5": "Steinpilze",
+      "6": "Morcheln",
+      "7": "Andere essbare Wildpilze",
+      "8": "Andere essbare Pilze"
+    },
+    "assortmentNote": "Die Übersicht ist ein Leitfaden zur Kategorie und zeigt nicht die aktuelle Verfügbarkeit auf dem Marktplatz.",
+    "buyersTitle": "Worauf Käufer achten sollten",
+    "buyersIntro": "Bei der Prüfung von Pilzangeboten können Käufer Folgendes beachten:",
+    "buyers": {
+      "1": "Pilzart und Sorte.",
+      "2": "Ob die Pilze kultiviert oder wild sind.",
+      "3": "Produktform: frisch oder getrocknet.",
+      "4": "Erntedatum oder Produktionszeitraum, soweit angegeben.",
+      "5": "Zustand, Güteklasse und Größe.",
+      "6": "Verfügbare Menge und Mindestbestellung.",
+      "7": "Verpackung, Herkunft und Lieferbedingungen."
+    },
+    "producersTitle": "So stellen Sie ein Pilzangebot vor",
+    "producersIntro": "Ein klares Pilzangebot hilft Käufern, das Produkt zu verstehen und zu prüfen, ob es ihren Anforderungen entspricht.",
+    "producersLead": "Verkäufer sollten das tatsächliche Produkt beschreiben und Folgendes angeben:",
+    "producers": {
+      "1": "Pilzart und Sorte.",
+      "2": "Ob die Pilze kultiviert oder wild sind.",
+      "3": "Produktform: frisch oder getrocknet.",
+      "4": "Erntedatum oder Produktionszeitraum.",
+      "5": "Qualität, Größe und Zustand.",
+      "6": "Trocknungsverfahren und Feuchtegehalt, soweit zutreffend und bekannt.",
+      "7": "Verfügbare Menge.",
+      "8": "Preis und Verkaufseinheit.",
+      "9": "Fotos des tatsächlichen Produkts.",
+      "10": "Verpackung, Herkunft und Lieferdetails."
+    },
+    "listOffer": "Pilzangebot veröffentlichen",
+    "requestTitle": "Suchen Sie einen bestimmten Pilz oder eine bestimmte Menge?",
+    "requestBody": "Beschreiben Sie die benötigten Pilze, einschließlich Art, Form, Menge und Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und darauf antworten."
   }
 }
