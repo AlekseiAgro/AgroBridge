@@ -92,10 +92,10 @@
     "ctaSell": "Vendi su AgroBridge",
     "capabilitiesLabel": "Cosa offre la piattaforma",
     "capabilities": {
-      "discover": "Prodotti e fornitori georgiani in un unico posto",
-      "transparency": "Più trasparenza grazie alla moderazione degli annunci e alla verifica dei produttori",
-      "connect": "Richieste di acquisto e offerte che mettono in contatto acquirenti e fornitori",
-      "plan": "Acquisti e forniture pianificati in base ai raccolti e ai preordini"
+      "discover": "Prodotti georgiani in un unico catalogo",
+      "transparency": "Annunci moderati e produttori verificati",
+      "connect": "Richieste d'acquisto e offerte dei fornitori",
+      "plan": "Forniture stagionali e preordini"
     },
     "catalogLink": "Vedi tutto il catalogo",
     "audience": {
