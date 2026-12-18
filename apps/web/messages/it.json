@@ -3213,7 +3213,7 @@
   },
   "growingSubstratesCategory": {
     "title": "Torba, fibra di cocco e terricci",
-    "intro": "Questa pagina riguarda i substrati di coltivazione e i loro componenti, compresi torba, fibra di cocco, agroperlite, vermiculite, lana minerale e terricci pronti. Un annuncio non indica pH, salinità, sterilità o una prestazione tecnica, salvo che il venditore lo scriva.",
+    "intro": "Questa pagina riguarda i substrati di coltivazione e i loro componenti, compresi torba, fibra di cocco, agroperlite, vermiculite, lana minerale e terricci pronti. Un annuncio non indica pH, salinità, sterilità o una caratteristica tecnica, salvo che il venditore lo scriva.",
     "boundary": "Fertilizzanti e nutrizione delle piante appartengono a Fertilizzanti & nutrizione delle piante. Sementi e piantine appartengono a Sementi & materiale di propagazione. Strutture di serra e attrezzature climatiche appartengono a Serre & attrezzature per serre.",
     "browseOffers": "Vedi le offerte di substrati",
     "postRequest": "Pubblica una richiesta di acquisto",
@@ -3440,7 +3440,7 @@
       "6": "Portata o pressione solo se l’annuncio lo indica"
     },
     "producersTitle": "Cosa devono indicare i venditori di attrezzature di irrigazione",
-    "producersIntro": "Un’offerta utile nomina il componente che l’acquirente installerebbe, senza una prestazione che l’annuncio non indica.",
+    "producersIntro": "Un’offerta utile nomina il componente che l’acquirente installerebbe, senza attribuire prestazioni non indicate nell’annuncio.",
     "producersLead": "Un annuncio di irrigazione utile di solito indica:",
     "producers": {
       "1": "Il nome del componente",
@@ -3507,7 +3507,7 @@
   },
   "agriculturalMachineryCategory": {
     "title": "Trattori, attrezzi e mietitrebbie",
-    "intro": "Questa pagina riguarda macchine da campo e attrezzature portate, compresi trattori, motocoltivatori, aratri, coltivatori, erpici, seminatrici, irroratrici, mietitrebbie e macchine per frutteto o vigneto. Un annuncio non significa che la macchina sia nuova, usata, revisionata o venduta con ricambi, salvo che il venditore lo scriva. Non indica potenza, capacità o larghezza di lavoro, salvo che il venditore lo faccia.",
+    "intro": "Questa pagina riguarda macchine da campo e attrezzature portate da trattore, compresi trattori, motocoltivatori, aratri, coltivatori, erpici, seminatrici, irroratrici, mietitrebbie e macchine per frutteto o vigneto. Un annuncio non significa che la macchina sia nuova, usata, revisionata o venduta con ricambi, salvo che il venditore lo scriva. Non indica potenza, capacità o larghezza di lavoro, salvo che il venditore lo faccia.",
     "boundary": "Gli attrezzi da giardino a mano appartengono a Attrezzi & attrezzature da giardino. Le attrezzature di irrigazione appartengono a Sistemi di irrigazione. Le macchine di trasformazione appartengono alle attrezzature per la trasformazione agricola. Le attrezzature di stoccaggio appartengono alle attrezzature per lo stoccaggio agricolo.",
     "browseOffers": "Vedi le offerte di macchine",
     "postRequest": "Pubblica una richiesta di acquisto",
@@ -3703,7 +3703,7 @@
   },
   "beekeepingEquipmentCategory": {
     "title": "Arnie, smielatori e attrezzi da apiario",
-    "intro": "Questa pagina riguarda attrezzature e strumenti per apicoltura, comprese arnie, telaini, fogli di cera, smielatori, affumicatori, attrezzi da apiario, indumenti protettivi e attrezzature per lavorare o confezionare i prodotti dell’alveare. Un annuncio non indica una capacità dell’arnia, una resa dello smielatore o un materiale, salvo che il venditore lo scriva.",
+    "intro": "Questa pagina riguarda attrezzature e strumenti per apicoltura, comprese arnie, telaini, fogli cerei, smielatori, affumicatori, attrezzi da apiario, indumenti protettivi e attrezzature per lavorare o confezionare i prodotti dell’alveare. Un annuncio non indica una capacità dell’arnia, una resa dello smielatore o un materiale, salvo che il venditore lo scriva.",
     "boundary": "Miele, cera, polline e altri prodotti dell’alveare venduti come merci appartengono a Miele & prodotti dell’alveare. Le macchine da campo appartengono a Macchine & attrezzature agricole.",
     "browseOffers": "Vedi le offerte di apicoltura",
     "postRequest": "Pubblica una richiesta di acquisto",
@@ -3716,7 +3716,7 @@
     "assortmentIntro": "Questa categoria comprende:",
     "assortment": {
       "1": "Arnie",
-      "2": "Telaini e fogli di cera",
+      "2": "Telaini e fogli cerei",
       "3": "Smielatori",
       "4": "Affumicatori e attrezzi da apiario",
       "5": "Attrezzatura protettiva",
