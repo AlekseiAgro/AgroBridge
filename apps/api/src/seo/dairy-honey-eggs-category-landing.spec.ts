@@ -32,10 +32,10 @@ const pages = [
   },
   {
     id: 'eggs' as const,
-    title: 'Eggs for food from Georgia | AgroBridge',
+    title: 'Eggs from Georgia | AgroBridge',
     description:
       'Explore eggs for food from Georgian producers, including chicken, quail, and duck eggs. Review published listings or post a purchase request on AgroBridge.',
-    heading: 'Eggs for food from Georgia',
+    heading: 'Eggs',
     component: 'EggsCategoryPage',
     file: 'components/EggsCategoryPage.tsx',
   },

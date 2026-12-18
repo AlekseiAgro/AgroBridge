@@ -2333,7 +2333,7 @@
     "requestBody": "Describe the bee product you need, including type, quantity and delivery destination. Producers can review published purchase requests and respond."
   },
   "eggsCategory": {
-    "title": "Eggs for food from Georgia",
+    "title": "Eggs",
     "intro": "This category covers eggs for food, including chicken eggs, quail eggs, and other edible eggs a seller lists. The assortment describes the category, not what is currently available on the marketplace.",
     "boundary": "Live poultry is not part of this category. Feed belongs in Animal Feed & Feed Additives. Processed egg products belong in their relevant food categories.",
     "browseOffers": "Browse egg offers",

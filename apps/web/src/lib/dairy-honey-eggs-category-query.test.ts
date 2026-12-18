@@ -49,7 +49,7 @@ const pages = [
     assortment: 4,
     buyers: 6,
     producers: 8,
-    title: 'Eggs for food from Georgia',
+    title: 'Eggs',
   },
 ] as const;
 
@@ -115,7 +115,8 @@ describe('dairy, honey and eggs category pages', () => {
       assert.match(source, /canTrade/);
       assert.match(source, /loadError \? <p className="form-error">/);
       assert.match(source, /!loadError && products\.length === 0/);
-      assert.equal(source.includes(page.title), false);
+      assert.equal(source.includes(`<h1>${page.title}</h1>`), false);
+      assert.match(source, /<h1>\{t\('title'\)\}<\/h1>/);
       assert.equal(source.includes('certified'), false);
     }
     for (const id of ['fruits', 'nuts', 'vegetables', 'mushrooms', 'berries', 'grains', 'legumes']) {
