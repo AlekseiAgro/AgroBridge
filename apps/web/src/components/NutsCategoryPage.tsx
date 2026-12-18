@@ -11,9 +11,9 @@ import { getCategoryMediaUrl } from '@/lib/category-media';
 import { nutsCategoryQuery, type NutsFilterInput } from '@/lib/nuts-category-query';
 import { getCurrentUser } from '@/lib/session';
 
-const ASSORTMENT_KEYS = ['1', '2', '3', '4', '5', '6', '7'] as const;
-const BUYER_KEYS = ['1', '2', '3', '4', '5'] as const;
-const PRODUCER_KEYS = ['1', '2', '3', '4', '5', '6', '7'] as const;
+const ASSORTMENT_KEYS = ['1', '2', '3', '4', '5', '6'] as const;
+const BUYER_KEYS = ['1', '2', '3', '4', '5', '6', '7'] as const;
+const PRODUCER_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8'] as const;
 
 type Props = {
   locale: string;
