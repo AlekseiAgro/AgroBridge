@@ -3115,7 +3115,7 @@
   },
   "fertilizersCategory": {
     "title": "Compost, engrais minéraux et nutrition des plantes",
-    "intro": "Cette page concerne les engrais et la nutrition des plantes proposés par des fournisseurs, y compris le compost, le fumier, les engrais minéraux et composés, les produits NPK, l’urée, les oligo-éléments, les biostimulants et les humates. Les exemples décrivent la catégorie, pas les produits actuellement publiés. Une annonce n’indique ni l’efficacité, ni la composition nutritive, ni l’aptitude à une culture, sauf si le vendeur l’écrit.",
+    "intro": "Cette page concerne les engrais et la nutrition des plantes proposés par des fournisseurs, y compris le compost, le fumier, les engrais minéraux et composés, les produits NPK, l’urée, les oligo-éléments, les biostimulants et les humates. Les exemples décrivent la catégorie, pas les produits actuellement référencés. Une annonce n’indique ni l’efficacité, ni la composition nutritive, ni l’aptitude à une culture, sauf si le vendeur l’écrit.",
     "boundary": "Les pesticides et les produits de protection des plantes ne font pas partie de cette catégorie. Les semences et plants appartiennent à Semences & plants. Les substrats appartiennent à Substrats & composants de culture.",
     "browseOffers": "Voir les offres d’engrais",
     "postRequest": "Publier une demande d’achat",
@@ -3195,7 +3195,7 @@
       "6": "La germination ou le traitement seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs de matériel de plantation doivent indiquer",
-    "producersIntro": "Une offre utile nomme la culture et la forme que l’acheteur planterait, et laisse les récoltes destinées à l’alimentation hors de cette catégorie.",
+    "producersIntro": "Une offre utile nomme la culture et la forme que l’acheteur planterait, et laisse les récoltes destinées à l’alimentation humaine hors de cette catégorie.",
     "producersLead": "Une annonce de semences ou de plants utile indique en général :",
     "producers": {
       "1": "Le nom de la culture",
@@ -3213,7 +3213,7 @@
   },
   "growingSubstratesCategory": {
     "title": "Tourbe, fibre de coco et terreaux",
-    "intro": "Cette page concerne les substrats de culture et leurs composants, y compris la tourbe, la fibre de coco, l’agroperlite, la vermiculite, la laine minérale et les terreaux prêts à l’emploi. Une annonce n’indique ni le pH, ni la salinité, ni la stérilité, ni une performance technique, sauf si le vendeur l’écrit.",
+    "intro": "Cette page concerne les substrats de culture et leurs composants, y compris la tourbe, la fibre de coco, l’agroperlite, la vermiculite, la laine minérale et les terreaux prêts à l’emploi. Une annonce n’indique ni le pH, ni la salinité, ni la stérilité, ni des caractéristiques techniques, sauf si le vendeur l’écrit.",
     "boundary": "Les engrais et la nutrition des plantes appartiennent à Engrais & nutrition des plantes. Les semences et les plants appartiennent à Semences & plants. Les structures de serre et les équipements climatiques appartiennent à Serres & équipements de serre.",
     "browseOffers": "Voir les offres de substrats",
     "postRequest": "Publier une demande d’achat",
@@ -3293,8 +3293,8 @@
       "6": "Les valeurs nutritives seulement si l’annonce les indique"
     },
     "producersTitle": "Ce que les vendeurs d’aliments doivent indiquer",
-    "producersIntro": "Une offre utile nomme l’aliment et l’emballage, sans une allégation nutritive que l’annonce ne soutient pas.",
-    "producersLead": "Une annonce d’aliment utile indique en général :",
+    "producersIntro": "Une offre utile nomme l’aliment et l’emballage, sans une affirmation sur la valeur nutritionnelle qui n’est pas étayée par l’annonce.",
+    "producersLead": "Une annonce d’aliments pour animaux utile indique en général :",
     "producers": {
       "1": "Le nom de l’aliment",
       "2": "L’animal, s’il est indiqué",
@@ -3458,7 +3458,7 @@
   },
   "greenhousesCategory": {
     "title": "Structures de serre et équipements climatiques",
-    "intro": "Cette page concerne les structures de serre et les équipements qui les font fonctionner, y compris les tunnels et les structures en polycarbonate, les armatures, la ventilation, le chauffage, le refroidissement, les lampes de culture et les régulateurs climatiques. Une annonce ne signifie pas que le vendeur installe la structure, la construit clé en main ou indique une performance climatique, sauf si le vendeur l’écrit.",
+    "intro": "Cette page concerne les structures de serre et les équipements qui les font fonctionner, y compris les tunnels et les structures en polycarbonate, les armatures, la ventilation, le chauffage, le refroidissement, les lampes de culture et les régulateurs climatiques. Une annonce ne signifie pas que le vendeur installe la structure, la construit clé en main ou indique des performances climatiques, sauf si le vendeur l’écrit.",
     "boundary": "Le film de serre vendu séparément appartient à Matériaux & consommables agricoles. Le matériel d’irrigation appartient à Systèmes d'irrigation. Les semences et les plants appartiennent à Semences & plants. Les machines de plein champ appartiennent à Machines & équipements agricoles.",
     "browseOffers": "Voir les offres de serres",
     "postRequest": "Publier une demande d’achat",
@@ -3499,7 +3499,7 @@
       "5": "Le prix",
       "6": "Des photos",
       "7": "La région du vendeur",
-      "8": "L’installation ou une performance climatique seulement si l’annonce l’indique"
+      "8": "L’installation ou des performances climatiques seulement si l’annonce l’indique"
     },
     "listOffer": "Publier des serres",
     "requestTitle": "Vous cherchez une serre ou un équipement climatique qui n’est pas publié ?",
