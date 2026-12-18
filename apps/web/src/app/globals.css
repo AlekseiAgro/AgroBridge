@@ -203,7 +203,7 @@ body {
 }
 
 :lang(ka) .home__headline {
-  max-width: min(100%, 13em);
+  max-width: min(100%, 15.5em);
   font-size: clamp(2rem, 3.6vw, 3.25rem);
   line-height: 1.2;
   letter-spacing: 0;
@@ -4344,7 +4344,7 @@ body {
 
   .home__headline {
     margin-bottom: 0.75rem;
-    font-size: clamp(1.75rem, 7.9vw, 2.75rem);
+    font-size: clamp(1.625rem, 7.9vw, 2.75rem);
     line-height: 1.1;
   }
 
@@ -4353,11 +4353,11 @@ body {
   }
 
   :lang(ru) .home__headline {
-    font-size: clamp(1.625rem, 7.4vw, 2.75rem);
+    font-size: clamp(1.5rem, 7.4vw, 2.75rem);
   }
 
   :lang(ka) .home__headline {
-    font-size: clamp(1.35rem, 6.4vw, 2rem);
+    font-size: clamp(1.35rem, 6vw, 2rem);
   }
 
   .home__subtitle {
