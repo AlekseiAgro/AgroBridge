@@ -13,7 +13,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link } from '@/i18n/navigation';
 
-const CAPABILITIES = ['moderation', 'verification', 'requests', 'harvest', 'languages'] as const;
+const CAPABILITIES = ['discover', 'transparency', 'connect', 'plan'] as const;
 
 type Props = {
   params: Promise<{ locale: string }>;

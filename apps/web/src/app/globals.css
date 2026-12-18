@@ -298,8 +298,8 @@ body {
 }
 
 .home-capabilities__item {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: 0.55rem;
   color: var(--brand-deep);
   font-size: 0.95rem;
@@ -312,6 +312,7 @@ body {
   flex: 0 0 auto;
   width: 0.45rem;
   height: 0.45rem;
+  margin-top: 0.42em;
   border-radius: 1px;
   background: var(--accent-leaf);
 }
@@ -4214,12 +4215,8 @@ body {
     aspect-ratio: 21 / 8;
   }
 
-  .home-audience {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home-audience__intro {
-    max-width: 44rem;
+  .home-capabilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -4286,6 +4283,10 @@ body {
 
   .home-hero__media {
     display: none;
+  }
+
+  .home-capabilities {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .home__brand {

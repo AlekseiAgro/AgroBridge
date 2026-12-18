@@ -92,11 +92,10 @@
     "ctaSell": "Vendre sur AgroBridge",
     "capabilitiesLabel": "Ce que propose la plateforme",
     "capabilities": {
-      "moderation": "Annonces modérées",
-      "verification": "Vérification des producteurs",
-      "requests": "Demandes d'achat et devis",
-      "harvest": "Planification selon la saison de récolte",
-      "languages": "Sept langues"
+      "discover": "Produits et fournisseurs géorgiens réunis au même endroit",
+      "transparency": "Plus de transparence grâce à la modération des annonces et à la vérification des producteurs",
+      "connect": "Des demandes d'achat et des offres qui relient acheteurs et fournisseurs",
+      "plan": "Achats et approvisionnement planifiés selon les récoltes et les précommandes"
     },
     "catalogLink": "Voir tout le catalogue",
     "audience": {
