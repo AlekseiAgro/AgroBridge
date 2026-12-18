@@ -2526,15 +2526,15 @@
     "requestBody": "Describa el té que necesita, incluidos el tipo, la cantidad y el destino de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   },
   "milledProductCategory": {
-    "title": "Harinas y sémolas de Georgia",
+    "title": "Harinas, sémolas, granos descascarillados y copos de Georgia",
     "intro": "Esta categoría reúne productos de molienda destinados al comercio, entre ellos harina de trigo, otras harinas de cereales, harina de maíz, sémola de maíz, sémola, trigo sarraceno descascarillado y otros granos descascarillados, y copos de avena. También puede figurar harina, sémola o grano descascarillado de legumbres u otros cultivos cuando ese es el producto ofrecido. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
     "boundary": "El cereal entero sin moler corresponde a «Cereales». Las legumbres secas comestibles corresponden a «Legumbres». Los piensos corresponden a «Piensos y aditivos para piensos». La semilla de siembra no es harina ni sémola alimentaria.",
-    "browseOffers": "Ver ofertas de harinas y sémolas",
+    "browseOffers": "Ver ofertas de harinas, sémolas y granos descascarillados",
     "postRequest": "Publicar una solicitud de compra",
-    "offersTitle": "Ofertas de harinas y sémolas",
-    "loadError": "No se han podido cargar las ofertas de harinas y sémolas.",
-    "emptyTitle": "Aún no hay ofertas de harina o sémola publicadas",
-    "emptyBody": "Ahora mismo no hay ofertas de harina o sémola que coincidan. Si busca un producto o una cantidad concreta, puede publicar una solicitud de compra en AgroBridge.",
+    "offersTitle": "Ofertas de harinas, sémolas y granos descascarillados",
+    "loadError": "No se han podido cargar las ofertas de harinas, sémolas y granos descascarillados.",
+    "emptyTitle": "Aún no hay ofertas de harina, sémola o grano descascarillado publicadas",
+    "emptyBody": "Ahora mismo no hay ofertas de harina, sémola o grano descascarillado que coincidan. Si busca un producto o una cantidad concreta, puede publicar una solicitud de compra en AgroBridge.",
     "resetFilters": "Borrar filtros",
     "assortmentTitle": "Productos de molienda de esta categoría",
     "assortmentIntro": "La categoría «Harinas y sémolas» incluye:",
@@ -2548,7 +2548,7 @@
     },
     "assortmentNote": "El surtido es una guía de la categoría y no indica la disponibilidad actual en el mercado.",
     "buyersTitle": "Qué deben revisar los compradores",
-    "buyersIntro": "Al revisar ofertas de harinas y sémolas, los compradores pueden comprobar:",
+    "buyersIntro": "Al revisar ofertas de harinas, sémolas y granos descascarillados, los compradores pueden comprobar:",
     "buyers": {
       "1": "El producto y el cultivo de origen.",
       "2": "La forma, por ejemplo harina, harina de maíz, sémola, granos descascarillados o copos, cuando se indique.",
@@ -2557,7 +2557,7 @@
       "5": "La cantidad y el pedido mínimo, cuando se indique.",
       "6": "El envase, el origen y las condiciones de entrega."
     },
-    "producersTitle": "Cómo presentar su oferta de harina o sémola",
+    "producersTitle": "Cómo presentar su oferta de harina, sémola o grano descascarillado",
     "producersIntro": "Un anuncio claro ayuda a los compradores a entender el producto de molienda y a valorar si cumple sus requisitos.",
     "producersLead": "Los vendedores deben describir el producto real e incluir:",
     "producers": {
@@ -2570,8 +2570,8 @@
       "7": "Fotos del producto real.",
       "8": "El envase, el origen y los detalles de entrega."
     },
-    "listOffer": "Publicar una oferta de harina o sémola",
-    "requestTitle": "¿Busca una harina, una sémola o una cantidad concreta?",
+    "listOffer": "Publicar una oferta de harina, sémola o grano descascarillado",
+    "requestTitle": "¿Busca una harina, una sémola, un grano descascarillado o una cantidad concreta?",
     "requestBody": "Describa el producto de molienda que necesita, incluidos el cultivo, la forma, la cantidad y el destino de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   },
   "preservesCategory": {
@@ -2624,8 +2624,8 @@
     "requestBody": "Describa el producto que necesita, incluidos el ingrediente principal, el envase, la cantidad y el destino de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   },
   "vegetableOilsCategory": {
-    "title": "Aceites vegetales comestibles de Georgia",
-    "intro": "Esta categoría reúne aceites vegetales comestibles destinados al comercio, entre ellos aceite de girasol, aceite de oliva, aceite de nuez, aceite de lino y aceite de pepita de calabaza. También pueden figurar otros aceites vegetales comestibles cuando encajan en esta categoría. El surtido describe la categoría, no lo que está disponible ahora en el mercado, y no significa que cada aceite se produzca en Georgia.",
+    "title": "Aceites vegetales comestibles de proveedores georgianos",
+    "intro": "Esta categoría reúne aceites vegetales comestibles ofrecidos por proveedores en Georgia, entre ellos aceite de girasol, aceite de oliva, aceite de nuez, aceite de lino y aceite de semillas de calabaza. También pueden figurar otros aceites vegetales comestibles cuando encajan en esta categoría. El surtido describe la categoría, no lo que está disponible ahora en el mercado, y no significa que cada aceite se produzca en Georgia.",
     "boundary": "Los aceites esenciales y los hidrolatos corresponden a «Aceites esenciales». Las semillas oleaginosas corresponden a «Oleaginosas». Esta página es para aceites vegetales comestibles, no para aceites aromáticos ni industriales.",
     "browseOffers": "Ver ofertas de aceites vegetales",
     "postRequest": "Publicar una solicitud de compra",
@@ -2641,7 +2641,7 @@
       "2": "Aceite de oliva",
       "3": "Aceite de nuez",
       "4": "Aceite de lino",
-      "5": "Aceite de pepita de calabaza",
+      "5": "Aceite de semillas de calabaza",
       "6": "Otros aceites vegetales comestibles"
     },
     "assortmentNote": "El surtido es una guía de la categoría y no indica la disponibilidad actual en el mercado.",

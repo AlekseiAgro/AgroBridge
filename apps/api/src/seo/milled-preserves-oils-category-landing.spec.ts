@@ -14,10 +14,10 @@ function readWeb(path: string) {
 const pages = [
   {
     id: 'milledProducts' as const,
-    title: 'Flour and groats from Georgia | AgroBridge',
+    title: 'Flour, semolina, groats and flakes from Georgia | AgroBridge',
     description:
-      'Explore flour, meal, groats, semolina, and flakes from Georgian producers, including wheat flour, cornmeal, buckwheat, and oat flakes. Review published listings or post a purchase request on AgroBridge.',
-    heading: 'Flour and groats from Georgia',
+      'Explore flour, meal, groats, semolina, and flakes from Georgian producers, including wheat flour, cornmeal, buckwheat groats, and oat flakes. Review published listings or post a purchase request on AgroBridge.',
+    heading: 'Flour, semolina, groats and flakes from Georgia',
     component: 'MilledProductsCategoryPage',
     file: 'components/MilledProductsCategoryPage.tsx',
     namespace: 'milledProductCategory',
@@ -26,7 +26,7 @@ const pages = [
     id: 'preserves' as const,
     title: 'Preserves, pickles and canned goods from Georgia | AgroBridge',
     description:
-      'Explore jams, compotes, pickles, and canned fruit and vegetables from Georgian producers, including tkemali and jonjoli where a seller lists them. Review published listings or post a purchase request on AgroBridge.',
+      'Explore jams and fruit preserves, compotes, pickles, marinated vegetables, and canned fruit and vegetables from Georgian producers, including tkemali and jonjoli where a seller lists them. Review published listings or post a purchase request on AgroBridge.',
     heading: 'Preserves, pickles and canned goods from Georgia',
     component: 'PreservesCategoryPage',
     file: 'components/PreservesCategoryPage.tsx',
@@ -34,10 +34,10 @@ const pages = [
   },
   {
     id: 'vegetableOils' as const,
-    title: 'Edible vegetable oils from Georgia | AgroBridge',
+    title: 'Edible vegetable oils from Georgian suppliers | AgroBridge',
     description:
-      'Explore edible sunflower, olive, walnut, flaxseed, and pumpkin seed oil from Georgian producers. Review published listings or post a purchase request on AgroBridge.',
-    heading: 'Edible vegetable oils from Georgia',
+      'Explore edible sunflower, olive, walnut, flaxseed, and pumpkin seed oil from Georgian suppliers. Review published listings or post a purchase request on AgroBridge.',
+    heading: 'Edible vegetable oils from Georgian suppliers',
     component: 'VegetableOilsCategoryPage',
     file: 'components/VegetableOilsCategoryPage.tsx',
     namespace: 'vegetableOilsCategory',

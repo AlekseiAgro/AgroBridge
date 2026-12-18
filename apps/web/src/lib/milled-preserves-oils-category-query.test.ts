@@ -25,7 +25,7 @@ const pages = [
     assortment: 6,
     buyers: 6,
     producers: 8,
-    title: 'Flour and groats from Georgia',
+    title: 'Flour, semolina, groats and flakes from Georgia',
     keepsGrowing: false,
   },
   {
@@ -51,7 +51,7 @@ const pages = [
     assortment: 6,
     buyers: 6,
     producers: 8,
-    title: 'Edible vegetable oils from Georgia',
+    title: 'Edible vegetable oils from Georgian suppliers',
     keepsGrowing: false,
   },
 ] as const;

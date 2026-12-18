@@ -2526,15 +2526,15 @@
     "requestBody": "Descrivi il tè di cui hai bisogno, indicando tipo, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   },
   "milledProductCategory": {
-    "title": "Farine e semole dalla Georgia",
+    "title": "Farine, semole, cereali decorticati e fiocchi dalla Georgia",
     "intro": "Questa categoria comprende prodotti di macinazione destinati al commercio, tra cui farina di frumento, altre farine di cereali, farina di mais, semola di mais, semola, grano saraceno decorticato e altri cereali decorticati, e fiocchi d’avena. Farina, semola o cereali decorticati di legumi o di altre colture possono comparire qui quando è questo il prodotto offerto. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
     "boundary": "I cereali interi non macinati rientrano in «Cereali». I legumi secchi alimentari rientrano in «Legumi». I mangimi rientrano in «Mangimi & additivi per mangimi». Le sementi non sono farina né semola alimentare.",
-    "browseOffers": "Vedi le offerte di farine e semole",
+    "browseOffers": "Vedi le offerte di farine, semole e cereali decorticati",
     "postRequest": "Pubblica una richiesta di acquisto",
-    "offersTitle": "Offerte di farine e semole",
-    "loadError": "Non è stato possibile caricare le offerte di farine e semole.",
-    "emptyTitle": "Nessuna offerta di farina o semola pubblicata",
-    "emptyBody": "Al momento non ci sono offerte di farina o semola corrispondenti. Se cerchi un prodotto o una quantità precisa, puoi pubblicare una richiesta di acquisto su AgroBridge.",
+    "offersTitle": "Offerte di farine, semole e cereali decorticati",
+    "loadError": "Non è stato possibile caricare le offerte di farine, semole e cereali decorticati.",
+    "emptyTitle": "Nessuna offerta di farina, semola o cereale decorticato pubblicata",
+    "emptyBody": "Al momento non ci sono offerte di farina, semola o cereale decorticato corrispondenti. Se cerchi un prodotto o una quantità precisa, puoi pubblicare una richiesta di acquisto su AgroBridge.",
     "resetFilters": "Azzera i filtri",
     "assortmentTitle": "Prodotti di macinazione di questa categoria",
     "assortmentIntro": "La categoria «Farine & semole» comprende:",
@@ -2548,7 +2548,7 @@
     },
     "assortmentNote": "L’assortimento è una guida alla categoria e non indica la disponibilità attuale sul marketplace.",
     "buyersTitle": "Cosa devono verificare gli acquirenti",
-    "buyersIntro": "Quando esaminano le offerte di farine e semole, gli acquirenti possono verificare:",
+    "buyersIntro": "Quando esaminano le offerte di farine, semole e cereali decorticati, gli acquirenti possono verificare:",
     "buyers": {
       "1": "Il prodotto e la coltura di origine.",
       "2": "La forma, ad esempio farina, farina di mais, semola, cereali decorticati o fiocchi, se indicata.",
@@ -2557,7 +2557,7 @@
       "5": "La quantità e l’ordine minimo, se indicati.",
       "6": "La confezione, l’origine e le condizioni di consegna."
     },
-    "producersTitle": "Come presentare la tua offerta di farina o semola",
+    "producersTitle": "Come presentare la tua offerta di farina, semola o cereale decorticato",
     "producersIntro": "Un annuncio chiaro aiuta gli acquirenti a capire il prodotto di macinazione e a valutare se soddisfa le loro esigenze.",
     "producersLead": "I venditori devono descrivere il prodotto reale e indicare:",
     "producers": {
@@ -2570,8 +2570,8 @@
       "7": "Foto del prodotto reale.",
       "8": "Confezione, origine e dettagli di consegna."
     },
-    "listOffer": "Pubblica un’offerta di farina o semola",
-    "requestTitle": "Cerchi una farina, una semola o una quantità precisa?",
+    "listOffer": "Pubblica un’offerta di farina, semola o cereale decorticato",
+    "requestTitle": "Cerchi una farina, una semola, un cereale decorticato o una quantità precisa?",
     "requestBody": "Descrivi il prodotto di macinazione di cui hai bisogno, indicando coltura, forma, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   },
   "preservesCategory": {
@@ -2624,8 +2624,8 @@
     "requestBody": "Descrivi il prodotto di cui hai bisogno, indicando l’ingrediente principale, la confezione, la quantità e il luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   },
   "vegetableOilsCategory": {
-    "title": "Oli vegetali alimentari dalla Georgia",
-    "intro": "Questa categoria comprende oli vegetali alimentari destinati al commercio, tra cui olio di girasole, olio di oliva, olio di noce, olio di lino e olio di semi di zucca. Altri oli vegetali alimentari possono comparire qui quando rientrano in questa categoria. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace, e non significa che ogni olio sia prodotto in Georgia.",
+    "title": "Oli vegetali alimentari di fornitori georgiani",
+    "intro": "Questa categoria comprende oli vegetali alimentari proposti da fornitori in Georgia, tra cui olio di girasole, olio di oliva, olio di noce, olio di lino e olio di semi di zucca. Altri oli vegetali alimentari possono comparire qui quando rientrano in questa categoria. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace, e non significa che ogni olio sia prodotto in Georgia.",
     "boundary": "Gli oli essenziali e gli idrolati rientrano in «Oli essenziali». I semi oleosi rientrano in «Semi oleosi». Questa pagina riguarda gli oli vegetali alimentari, non gli oli aromatici o industriali.",
     "browseOffers": "Vedi le offerte di oli vegetali",
     "postRequest": "Pubblica una richiesta di acquisto",

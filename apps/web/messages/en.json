@@ -2526,7 +2526,7 @@
     "requestBody": "Describe the tea you need, including type, quantity and delivery destination. Producers can review published purchase requests and respond."
   },
   "milledProductCategory": {
-    "title": "Flour and groats from Georgia",
+    "title": "Flour, semolina, groats and flakes from Georgia",
     "intro": "This category covers milled products for trade, including wheat flour, other cereal flours, cornmeal, corn grits, semolina, groats, and oat flakes. Flour or groats made from legumes or other crops can also be listed here when that is what the seller offers. The assortment describes the category, not what is currently available on the marketplace.",
     "boundary": "Whole, unmilled cereal grain belongs in Grains. Dry edible pulses belong in Legumes. Animal feed belongs in Animal Feed & Feed Additives. Planting seed belongs in Seeds & Planting Material.",
     "browseOffers": "Browse flour and groat offers",
@@ -2543,7 +2543,7 @@
       "2": "Other cereal flours",
       "3": "Cornmeal and corn grits",
       "4": "Semolina",
-      "5": "Buckwheat and other groats",
+      "5": "Buckwheat groats and other groats",
       "6": "Oat flakes"
     },
     "assortmentNote": "The assortment is a category guide and does not indicate current marketplace availability.",
@@ -2576,14 +2576,14 @@
   },
   "preservesCategory": {
     "title": "Preserves, pickles and canned goods from Georgia",
-    "intro": "This category covers preserved fruit and vegetable products for trade, including jams, fruit preserves, confitures, compotes, pickled vegetables, marinated vegetables, and canned fruit and vegetables. Tkemali and jonjoli are examples a seller may list. The assortment describes the category, not what is currently available on the marketplace.",
+    "intro": "This category covers preserved fruit and vegetable products for trade, including jams and fruit preserves, compotes, pickled vegetables, marinated vegetables, and canned fruit and vegetables. Tkemali and jonjoli are examples a seller may list. The assortment describes the category, not what is currently available on the marketplace.",
     "boundary": "Fresh fruit and vegetables belong in Fruits and Vegetables. Plain dried fruit belongs in Dried Fruits. Churchkhela, tklapi, and gozinaki belong in Traditional Sweets. Juice, nectar, and other juice products belong in Juices & Beverages.",
-    "browseOffers": "Browse preserve offers",
+    "browseOffers": "Browse preserves listings",
     "postRequest": "Post a purchase request",
-    "offersTitle": "Preserve offers",
-    "loadError": "Preserve offers could not be loaded.",
-    "emptyTitle": "No preserve offers published yet",
-    "emptyBody": "No matching preserve offers are currently published. If you are looking for a specific product or quantity, you can publish a purchase request on AgroBridge.",
+    "offersTitle": "Preserves listings",
+    "loadError": "Preserves listings could not be loaded.",
+    "emptyTitle": "No preserves listings published yet",
+    "emptyBody": "No matching preserves listings are currently published. If you are looking for a specific product or quantity, you can publish a purchase request on AgroBridge.",
     "resetFilters": "Clear filters",
     "assortmentTitle": "Preserved products in this category",
     "assortmentIntro": "The Preserves, Pickles & Canned Goods category includes:",
@@ -2597,7 +2597,7 @@
     },
     "assortmentNote": "The assortment is a category guide and does not indicate current marketplace availability.",
     "buyersTitle": "What buyers should look for",
-    "buyersIntro": "When reviewing preserve offers, buyers may want to check:",
+    "buyersIntro": "When reviewing preserves listings, buyers may want to check:",
     "buyers": {
       "1": "Exact product and main ingredient.",
       "2": "Preparation, such as jam, compote, pickle, marinade, or canned product, where stated.",
@@ -2606,7 +2606,7 @@
       "5": "Quantity, minimum order, and storage conditions, where stated.",
       "6": "Packaging, origin and delivery arrangements."
     },
-    "producersTitle": "How to present your preserve offer",
+    "producersTitle": "How to present your preserves listing",
     "producersIntro": "A clear listing helps buyers understand the preserved product and assess whether it meets their requirements.",
     "producersLead": "Sellers should describe the actual product and include:",
     "producers": {
@@ -2619,13 +2619,13 @@
       "7": "Photos of the actual product.",
       "8": "Packaging, origin, storage and delivery details."
     },
-    "listOffer": "Publish a preserve offer",
+    "listOffer": "Publish a preserves listing",
     "requestTitle": "Looking for a specific preserve or quantity?",
     "requestBody": "Describe the preserve you need, including the product, main ingredient, pack, quantity and delivery destination. Producers can review published purchase requests and respond."
   },
   "vegetableOilsCategory": {
-    "title": "Edible vegetable oils from Georgia",
-    "intro": "This category covers edible plant oils for trade, including sunflower oil, olive oil, walnut oil, flaxseed oil, and pumpkin seed oil. Other edible plant oils can be listed here when they fit this category. The assortment describes the category, not what is currently available on the marketplace, and it does not mean that every oil is produced in Georgia.",
+    "title": "Edible vegetable oils from Georgian suppliers",
+    "intro": "This category covers edible plant oils offered by suppliers in Georgia, including sunflower oil, olive oil, walnut oil, flaxseed oil, and pumpkin seed oil. Other edible plant oils can be listed here when they fit this category. The assortment describes the category, not what is currently available on the marketplace, and it does not mean that every oil is produced in Georgia.",
     "boundary": "Essential oils and hydrolats belong in Essential Oils. Oilseeds belong in Oilseeds. This page is for edible vegetable oils, not aromatic oils or industrial oils.",
     "browseOffers": "Browse vegetable oil offers",
     "postRequest": "Post a purchase request",
