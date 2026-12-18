@@ -2527,7 +2527,7 @@
   },
   "milledProductCategory": {
     "title": "Flour, semolina, groats and flakes from Georgia",
-    "intro": "This category covers milled products for trade, including wheat flour, other cereal flours, cornmeal, corn grits, semolina, groats, and oat flakes. Flour or groats made from legumes or other crops can also be listed here when that is what the seller offers. The assortment describes the category, not what is currently available on the marketplace.",
+    "intro": "This category includes flour and other milled products offered for sale, such as wheat flour, other cereal flours, cornmeal, corn grits, semolina, groats, and oat flakes. Flour or groats made from legumes or other crops can also be listed here when that is what the seller offers. The assortment describes the category, not what is currently available on the marketplace.",
     "boundary": "Whole, unmilled cereal grain belongs in Grains. Dry edible pulses belong in Legumes. Animal feed belongs in Animal Feed & Feed Additives. Planting seed belongs in Seeds & Planting Material.",
     "browseOffers": "Browse flour and groat offers",
     "postRequest": "Post a purchase request",
