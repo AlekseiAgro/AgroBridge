@@ -2748,7 +2748,7 @@
     "buyers": {
       "1": "Il dolce esatto e gli ingredienti principali, se indicati.",
       "2": "Se il prodotto è churchkhela, tklapi, gozinaki, pelamushi o un altro dolce finito.",
-      "3": "Forma a pezzo, in confezione o sfusa, se indicata.",
+      "3": "Vendita al pezzo, in confezione o sfusa, se indicato.",
       "4": "Peso netto, se indicato.",
       "5": "Quantità e ordine minimo, se indicati.",
       "6": "Imballaggio e condizioni di consegna, se indicati."
@@ -2759,7 +2759,7 @@
     "producers": {
       "1": "Il dolce esatto.",
       "2": "Gli ingredienti principali, se noti.",
-      "3": "Forma a pezzo, in confezione o sfusa.",
+      "3": "Vendita al pezzo, in confezione o sfusa.",
       "4": "Peso netto.",
       "5": "Quantità disponibile.",
       "6": "Prezzo e unità di vendita.",
@@ -2772,7 +2772,7 @@
   },
   "juicesCategory": {
     "title": "Succhi di frutta e verdura, nettari e bevande analcoliche",
-    "intro": "Questa categoria comprende succo di frutta, succo di frutti di bosco, succo di verdura, miscele di succhi, nettari, bevande analcoliche, sciroppi e concentrati di succo offerti in vendita. L’offerta deve nominare la bevanda e il frutto o l’ortaggio. L’assortimento descrive la categoria, non ciò che è disponibile ora. Questa pagina non dichiara assenza di additivi, spremitura, trattamento termico o stato biologico.",
+    "intro": "Questa categoria comprende succo di frutta, succo di frutti di bosco, succo di verdura, miscele di succhi, nettari, bevande analcoliche, sciroppi e concentrati di succo offerti in vendita. L’offerta deve nominare la bevanda e il frutto o l’ortaggio. L’assortimento descrive la categoria, non ciò che è disponibile ora. Questa pagina non fornisce indicazioni su additivi, metodi di spremitura, trattamento termico o eventuale certificazione biologica.",
     "boundary": "Il vino appartiene a Vino. Superalcolici e distillati appartengono a Superalcolici & distillati. L’acqua minerale appartiene ad Acqua minerale. Frutta e ortaggi freschi restano in Frutta e Verdura. Composte e frutta in conserva appartengono a Confetture, sottaceti & conserve. Oli essenziali e oli vegetali hanno categorie proprie.",
     "browseOffers": "Vedi le offerte di succhi e bevande",
     "postRequest": "Pubblica una richiesta di acquisto",
