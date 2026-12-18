@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 390" preserveAspectRatio="xMidYMax slice">
+  <style>
+    @media (max-width: 1100px) {
+      #sky { display: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="mist">
+      <stop stop-color="#fff" stop-opacity=".84"/>
+      <stop offset=".13" stop-color="#fff" stop-opacity=".66"/>
+      <stop offset=".31" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".44" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".56" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".69" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".87" stop-color="#fff" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".84"/>
+    </linearGradient>
+    <mask id="valley">
+      <path fill="url(#mist)" d="M0 0h1440v390H0z"/>
+    </mask>
+    <linearGradient id="peaks" x2="0" y2="1">
+      <stop stop-color="#94aba1" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#e4e9d3" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#eab755"/>
+      <stop offset="1" stop-color="#f8dc92" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="meadow" x2=".15" y2="1">
+      <stop stop-color="#c5cf83"/>
+      <stop offset="1" stop-color="#78966a"/>
+    </linearGradient>
+    <linearGradient id="vines" x2=".1" y2="1">
+      <stop stop-color="#89a668"/>
+      <stop offset="1" stop-color="#48795d"/>
+    </linearGradient>
+    <g id="cypress">
+      <path fill="#425f46" d="M-1 0v-12h2V0z"/>
+      <path fill="#477452" d="M0-68C-4-59-9-31-7-17S5 1 7-15C9-28 4-58 0-68Z"/>
+      <path fill="#91a558" d="M0-68Q-4-38 0-9Q9-17 0-68Z"/>
+    </g>
+    <g id="grove">
+      <path fill="#567e59" d="M0 0q-1-12 10-11 4-13 18-8 8 2 9 11 11-6 15 8z"/>
+      <path fill="#7d995e" d="M12-12q7-13 19-4l4 6q-8-3-10 5-2-9-13-7"/>
+    </g>
+    <g id="farm">
+      <path fill="#f7efd1" d="M0 0v-23l14-12 15 12V0z"/>
+      <path fill="#c5bb8b" d="M29 0v-23h53V0z"/>
+      <path fill="#a9643d" d="m-4-22 18-16h53l19 16H28L14-34 1-22z"/>
+      <path fill="#c78650" d="M14-38h53l16 13H29z"/>
+      <path fill="#5c6b4b" d="M9 0v-12a5 5 0 0 1 10 0V0zm27-10v-7h5v7zm12 0v-7h5v7zm12 0v-7h5v7zm12 0v-7h5v7z"/>
+      <circle cx="14" cy="-24" r="2.5" fill="#a9643d"/>
+    </g>
+    <path id="bird" d="M0 0q6-2 11 4 3-7 10-8" fill="none" stroke="#587361" stroke-width="1.6" stroke-linecap="round"/>
+  </defs>
+  <g mask="url(#valley)">
+    <g id="sky">
+      <circle cx="1261" cy="107" r="53" fill="url(#sun)"/>
+      <use href="#bird" transform="translate(174 76) rotate(9)"/>
+      <use href="#bird" transform="translate(209 55) scale(.76)"/>
+      <use href="#bird" transform="translate(229 78) scale(.57)"/>
+    </g>
+    <!-- Distant Caucasus ridges -->
+    <path fill="url(#peaks)" d="M0 102l37 17 27-8 18 8 19-6 42 31 19-3 24-14 18 6 15-10 32 20 22-6 48 26 20-4 87 48 180 64H0z"/>
+    <path fill="url(#peaks)" d="M1440 75l-35 25-18-3-24 23-30-13-16 12-24-7-14 11-20 3-35 26-20-5-49 19-25-9-25 13-19-2-23 14-41 7-53 35-140 53h611z"/>
+    <path fill="#fffdf0" opacity=".68" d="m37 119 27-8 18 8 19-6 36 27-33-16-4 5-11-6-9 5-15-13-18 10zm125 22 24-14 18 6 15-10 32 20-30-12-11 10-17-6-8-4zm1278-66-35 25-18-3-24 23-30-13-16 12-24-7-14 11-20 3-31 23 33-14 11 1 19-17 21 8 23-13 26 20 14-15 13-4 3-10 17 3z"/>
+    <path fill="#87a794" opacity=".49" d="M0 135q36 4 79 27t72 13q65-25 137 19t126 33l93 57H0zm1440-14q-68 7-117 40t-97 15q-28-11-71 12t-105 30l-124 58h514z"/>
+    <path fill="#72987b" opacity=".57" d="M0 159q36 3 101 33t90 19q53-11 111 15t174 49L0 328zm1440-4q-35 15-96 21t-106 34q-30 15-77 19t-157 50l436 47z"/>
+    <!-- Patchwork in the valley -->
+    <path fill="#d9cc80" d="M0 223q93 18 229 17t287 64L0 350zm1440-42q-107 22-164 59-68 5-124 18t-165 55l453 36z"/>
+    <path fill="#93af78" d="M0 194q127 4 255 68t314 60v68H0zm1440 20q-136 11-201 52t-367 67v57h568z"/>
+    <path fill="none" stroke="#f4ebc4" stroke-width="2" d="M0 201q146 7 273 77M0 210q132 6 262 70M1440 224q-104 9-201 54m201-42q-85 6-198 49"/>
+    <path fill="#769761" d="M0 230q126-21 285 55 124-20 297 38v67H0zm1440 2q-131-14-234 50-127-3-289 39v69h523z"/>
+    <g transform="translate(30 247)">
+      <use href="#cypress" transform="translate(7 -7) scale(.91)"/>
+      <use href="#cypress" transform="translate(22 -9) scale(1.13)"/>
+      <use href="#farm" transform="translate(91 -3) scale(.62)"/>
+      <use href="#farm" transform="translate(33 -1) scale(.94)"/>
+      <use href="#grove" transform="translate(-32 1) scale(1.4)"/>
+      <use href="#grove" x="83" y="7"/>
+      <use href="#cypress" transform="translate(154 9) scale(.79)"/>
+      <use href="#cypress" transform="translate(166 9) scale(.57)"/>
+      <use href="#grove" x="139" y="13"/>
+      <use href="#grove" transform="translate(198 21) scale(.55)"/>
+    </g>
+    <path fill="url(#meadow)" d="M0 243q111-14 251 33t356 65v49H0zm1440 35q-147-29-288 14t-352 54v44h640z"/>
+    <path fill="none" stroke="#eee2a1" stroke-width="2" d="M0 251q95-16 241 31M0 260q87-15 214 20M0 270q63-12 183 13M0 281q83-8 150 7M0 294q56-7 112-1"/>
+    <path fill="#d6c673" d="M0 314q153-55 322-11t357 45v42H0z"/>
+    <path fill="none" stroke="#abae63" stroke-width="3" d="M0 323q131-46 244-29M0 334q123-42 213-36M0 347q108-41 189-44M0 361q93-39 167-52"/>
+    <g transform="translate(1440 279)">
+      <use href="#grove" x="-56" y="-7"/>
+      <use href="#cypress" transform="translate(-61 -7) scale(.92)"/>
+      <use href="#cypress" transform="translate(-79 -7) scale(1.34)"/>
+      <use href="#cypress" transform="translate(-98 -6) scale(1.1)"/>
+      <use href="#grove" transform="translate(-155 0) scale(1.45)"/>
+      <use href="#grove" x="-189" y="6"/>
+      <use href="#cypress" transform="translate(-238 13) scale(.8)"/>
+      <use href="#cypress" transform="translate(-225 10) scale(.59)"/>
+      <use href="#grove" transform="translate(-282 16) scale(.8)"/>
+      <use href="#grove" transform="translate(-319 23) scale(.6)"/>
+    </g>
+    <!-- Furrows sweep toward the centre of the valley. -->
+    <path fill="url(#vines)" d="M1440 263c-189 2-273 25-424 65-68 19-147 28-246 31v31h670z"/>
+    <path fill="#e6dc93" d="M1440 269q-107 0-241 29 122-22 241-25zm0 10q-141 2-268 31 139-23 268-25zm0 14q-173 4-312 32 149-21 312-25zm0 18q-163-1-347 29 184-20 347-19zm0 24q-188-2-398 22 205-13 398-9zm0 35q-80-5-194-3l-254 12q265-3 448 9z"/>
+    <path fill="#698f5c" d="M0 375q151-92 334-68t311 56v27H0z"/>
+    <path fill="#b2c479" d="M0 390q164-96 315-82Q166 304 23 390zm61 0q126-83 273-79-137 4-249 79zm70 0q98-70 216-76-116 14-186 76zm80 0q61-51 149-71-77 25-115 71zm86 0q32-44 82-66-40 29-47 66zm96 0q-7-32 8-60-1 30 29 60z"/>
+    <path fill="#436f50" d="M0 313q111 3 289 77H0zm1440-12q-132 19-283 89h283z"/>
+    <path fill="#8fab64" d="M0 321q88 6 218 51Q96 337 0 332zm0 21q69 2 207 48h-25Q88 362 0 358zm0 33q64 2 120 15H0zm1440-63q-96 11-218 59 125-40 218-47zm0 24q-77 8-204 54h27q93-31 177-38zm0 33q-54 2-129 21h129z"/>
+  </g>
+</svg>

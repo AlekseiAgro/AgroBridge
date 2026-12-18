@@ -354,7 +354,7 @@ describe('public header mobile navigation', () => {
     expect(home).toContain('<SiteHeader />');
     expect(home).toContain("{t('ctaPrimary')}");
     expect(home).toContain("{t('ctaSell')}");
-    expect(home).toContain('home-hero__image');
+    expect(home).toContain('home-hero__media');
     expect(css).toContain('.site-header__menu-button');
     expect(css).not.toMatch(/\.site-header[^{]*\{[^}]*overflow-x:\s*hidden/);
     expect(css).not.toMatch(/html[^{]*\{[^}]*overflow-x:\s*hidden/);

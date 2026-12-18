@@ -48,9 +48,9 @@ describe('seller and buyer landing pages', () => {
   });
 
   it('keeps the home hero on its dedicated asset', () => {
-    const home = readWeb('app/[locale]/page.tsx');
+    const css = readWeb('app/globals.css');
     const media = readWeb('lib/category-media.ts');
-    expect(home).toContain("src=\"/images/hero/agricultural-trade-hub.jpg\"");
+    expect(css).toContain('/images/hero/kakheti-valley.svg');
     expect(media).toContain("other: '/images/categories/other.jpg'");
     expect(media).not.toContain('/images/hero/');
   });

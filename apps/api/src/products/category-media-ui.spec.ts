@@ -114,11 +114,10 @@ describe('category media mapping', () => {
     expect(hashes.every((row) => row.bytes > 20_000 && row.bytes < 600_000)).toBe(true);
   });
 
-  it('keeps other on its own still, independent from the restored home hero', () => {
+  it('keeps other on its own still, independent from the home hero', () => {
     const otherHash = sha256(publicFileFor(CATEGORY_MEDIA.other));
-    const heroHash = sha256(join(WEB_PUBLIC, 'images/hero/agricultural-trade-hub.jpg'));
+    const heroHash = sha256(join(WEB_PUBLIC, 'images/hero/kakheti-valley.svg'));
     expect(CATEGORY_MEDIA.other).toBe('/images/categories/other.jpg');
-    expect(existsSync(join(WEB_PUBLIC, 'images/hero/agricultural-trade-hub.jpg'))).toBe(true);
     expect(otherHash).not.toBe(heroHash);
 
     for (const category of SHOWCASE_CATEGORIES) {

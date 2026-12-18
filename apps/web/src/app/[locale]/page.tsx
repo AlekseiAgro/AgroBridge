@@ -53,22 +53,24 @@ export default async function HomePage({ params }: Props) {
               <HomeSearch />
               <div className="home__actions">
                 <Link className="button button--ghost" href="/catalog">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
                   {t('ctaPrimary')}
                 </Link>
                 <Link className="button button--ghost" href="/sellers">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                    <path d="M4 11v10h16V11M2 9l2-6h16l2 6a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 2 9Z" />
+                    <path d="M9 21v-6h6v6" />
+                  </svg>
                   {t('ctaSell')}
                 </Link>
               </div>
             </div>
-            <div className="home-hero__media" aria-hidden>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/hero/agricultural-trade-hub.jpg"
-                alt=""
-                className="home-hero__image"
-                fetchPriority="high"
-              />
-            </div>
+            <div className="home-hero__media" aria-hidden="true" />
           </div>
           <ul className="home-capabilities" aria-label={t('capabilitiesLabel')}>
             {CAPABILITIES.map((capability) => (
