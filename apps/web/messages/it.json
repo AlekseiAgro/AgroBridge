@@ -2795,7 +2795,7 @@
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Nel consultare le offerte di succhi e bevande, l’acquirente dovrebbe verificare:",
     "buyers": {
-      "1": "La bevanda esatta e il frutto, i frutti di bosco o l’ortaggio, se indicati.",
+      "1": "La bevanda esatta e la frutta, i frutti di bosco o la verdura, se indicati.",
       "2": "Se il prodotto è succo, nettare, bevanda analcolica, sciroppo o concentrato.",
       "3": "Bottiglia, cartone o altro imballaggio, se indicato.",
       "4": "Volume, se indicato.",
@@ -2807,7 +2807,7 @@
     "producersLead": "Il venditore deve descrivere la bevanda effettiva e indicare:",
     "producers": {
       "1": "La bevanda esatta.",
-      "2": "Frutto, bacca o ortaggio, se noto.",
+      "2": "Frutta, frutti di bosco o verdura, se noti.",
       "3": "Succo, nettare, bevanda analcolica, sciroppo o concentrato.",
       "4": "Bottiglia, cartone o altro imballaggio.",
       "5": "Volume.",
