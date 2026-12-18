@@ -3115,7 +3115,7 @@
   },
   "fertilizersCategory": {
     "title": "Kompost, Mineraldünger und Pflanzenernährung",
-    "intro": "Diese Seite gilt für Dünger und Pflanzenernährung von Lieferanten, einschließlich Kompost, Mist, mineralischen und Mehrnährstoffdüngern, NPK-Produkten, Harnstoff, Mikronährstoffen, Biostimulanzien und Humaten. Die Beispiele beschreiben die Kategorie, nicht die derzeit veröffentlichten Produkte. Ein Angebot nennt weder Wirkung noch Nährstoffzusammensetzung oder Eignung für eine Kultur, sofern der Verkäufer das nicht angibt.",
+    "intro": "Hier finden Sie Angebote für Dünger und Pflanzenernährung von Lieferanten, einschließlich Kompost, Mist, mineralischen und Mehrnährstoffdüngern, NPK-Produkten, Harnstoff, Mikronährstoffen, Biostimulanzien und Humaten. Die Beispiele beschreiben die Kategorie, nicht die derzeit veröffentlichten Produkte. Ein Angebot nennt weder Wirkung noch Nährstoffzusammensetzung oder Eignung für eine Kultur, sofern der Verkäufer das nicht angibt.",
     "boundary": "Pflanzenschutzmittel gehören nicht zu dieser Kategorie. Saatgut und Pflanzgut gehören zu Saatgut & Pflanzgut. Substrate gehören zu Substrate & Kultursubstrat-Komponenten.",
     "browseOffers": "Düngerangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3164,7 +3164,7 @@
   },
   "seedsCategory": {
     "title": "Saatgut, Jungpflanzen und Pflanzgut",
-    "intro": "Diese Seite gilt für Saat- und Pflanzgut zum Anbau, einschließlich Gemüse-, Obst- und Getreidesaatgut, Pflanzkartoffeln, Jungpflanzen, Obstbaumsetzlingen, Reben, Erdbeerpflanzen und Zwiebeln oder Knollen zur Pflanzung. Ein Angebot nennt weder Keimfähigkeit noch Sortenreinheit oder eine Saatgutbehandlung, sofern der Verkäufer das nicht angibt.",
+    "intro": "Hier finden Sie Angebote für Saat- und Pflanzgut zum Anbau, einschließlich Gemüse-, Obst- und Getreidesaatgut, Pflanzkartoffeln, Jungpflanzen, Obstbaumsetzlingen, Reben, Erdbeerpflanzen und Zwiebeln oder Knollen zur Pflanzung. Ein Angebot nennt weder Keimfähigkeit noch Sortenreinheit oder eine Saatgutbehandlung, sofern der Verkäufer das nicht angibt.",
     "boundary": "Erntegut für Nahrung oder Verarbeitung bleibt in seiner Produktkategorie, einschließlich Obst, Gemüse und Getreide. Ölsaaten als Rohpartien gehören zu Ölsaaten. Zierpflanzen und Schnittblumen gehören zu Blumen & Zierpflanzen. Dünger gehört zu Dünger & Pflanzenernährung.",
     "browseOffers": "Pflanzgut ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3213,7 +3213,7 @@
   },
   "growingSubstratesCategory": {
     "title": "Torf, Kokos und Blumenerden",
-    "intro": "Diese Seite gilt für Kultursubstrate und ihre Bestandteile, einschließlich Torf, Kokos, Agroperlit, Vermiculit, Mineralwolle und fertigen Blumenerden. Ein Angebot nennt weder pH noch Salzgehalt, Sterilität oder eine technische Leistung, sofern der Verkäufer das nicht angibt.",
+    "intro": "Hier finden Sie Angebote für Kultursubstrate und ihre Bestandteile, einschließlich Torf, Kokos, Agroperlit, Vermiculit, Mineralwolle und fertigen Blumenerden. Ein Angebot nennt weder pH noch Salzgehalt, Sterilität oder eine technische Leistung, sofern der Verkäufer das nicht angibt.",
     "boundary": "Dünger und Pflanzenernährung gehören zu Dünger & Pflanzenernährung. Saatgut und Jungpflanzen gehören zu Saatgut & Pflanzgut. Gewächshausbauten und Klimatechnik gehören zu Gewächshäuser & Gewächshaustechnik.",
     "browseOffers": "Substratangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3262,8 +3262,8 @@
   },
   "animalFeedCategory": {
     "title": "Mischfutter, Heu und Futterzusätze",
-    "intro": "Diese Seite gilt für Futter für Nutztiere und Geflügel, einschließlich Mischfutter, Futtergetreide und Mischungen, Heu, Kleie, Vormischungen und Eiweiß- oder Mineralzusätze. Ein Angebot nennt weder einen Nährwert noch eine tierärztliche Verwendung oder eine Zulassung, sofern der Verkäufer das nicht angibt.",
-    "boundary": "Lebende Tiere werden hier nicht angeboten. Getreide für die menschliche Ernährung gehört zu Getreide. Fertige Lebensmittel bleiben in ihren Kategorien. Feldmaschinen gehören zu Landmaschinen & Geräte.",
+    "intro": "Hier finden Sie Angebote für Futter für Nutztiere und Geflügel, einschließlich Mischfutter, Futtergetreide und Mischungen, Heu, Kleie, Vormischungen und Eiweiß- oder Mineralzusätze. Ein Angebot nennt weder einen Nährwert noch eine tierärztliche Verwendung oder eine Zulassung, sofern der Verkäufer das nicht angibt.",
+    "boundary": "Lebende Tiere werden hier nicht angeboten. Getreide für die menschliche Ernährung gehört zu Getreide. Fertige Lebensmittel bleiben in ihren Kategorien. Landmaschinen gehören zu Landmaschinen & Geräte.",
     "browseOffers": "Futterangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
     "offersTitle": "Veröffentlichte Futterangebote",
@@ -3311,7 +3311,7 @@
   },
   "packagingCategory": {
     "title": "Schachteln, Kisten, Säcke und Paletten",
-    "intro": "Diese Seite gilt für Verpackungen und Behälter für Hof- und Lebensmittel, einschließlich Schachteln, Holz- und Kunststoffkisten, Säcken und Big Bags, Gläsern, Flaschen, Lebensmittelbehältern, Verpackungsfolie und Paletten. Ein Angebot nennt weder Lebensmittelkontakt, Recyclingfähigkeit noch Maße, sofern der Verkäufer das nicht angibt.",
+    "intro": "Hier finden Sie Angebote für Verpackungen und Behälter für Hof- und Lebensmittel, einschließlich Schachteln, Holz- und Kunststoffkisten, Säcken und Big Bags, Gläsern, Flaschen, Lebensmittelbehältern, Verpackungsfolie und Paletten. Ein Angebot nennt weder Eignung für den Lebensmittelkontakt, Recyclingfähigkeit noch Maße, sofern der Verkäufer das nicht angibt.",
     "boundary": "Das Produkt in der Verpackung bleibt in seiner Produktkategorie. Verpackungsmaschinen gehören zu Anlagen zur Verarbeitung von Agrarprodukten. Folie für den Anbau, etwa Gewächshausfolie, gehört zu Agrarmaterialien & Verbrauchsmaterial.",
     "browseOffers": "Verpackungsangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3339,7 +3339,7 @@
       "3": "Die Größe, wenn das Angebot sie nennt",
       "4": "Die Menge und die Verkaufseinheit",
       "5": "Ob er einzeln, als Pack oder auf Palette verkauft wird",
-      "6": "Lebensmittelkontakt nur, wenn das Angebot das nennt"
+      "6": "Eignung für den Lebensmittelkontakt nur, wenn das Angebot das nennt"
     },
     "producersTitle": "Was Verpackungsverkäufer angeben sollten",
     "producersIntro": "Ein brauchbares Angebot nennt die leere Verpackung, nicht das Produkt, das hineinkommen könnte.",
@@ -3359,17 +3359,17 @@
     "requestBody": "Veröffentlichen Sie eine Kaufanfrage mit dem Artikel, der Menge und dem Lieferort. Lieferanten können mit einem passenden Angebot antworten."
   },
   "agriculturalSuppliesCategory": {
-    "title": "Mulchfolie, Netze und Anbauverbrauch",
-    "intro": "Diese Seite gilt für Materialien, die während des Wachstums eingesetzt werden, einschließlich Mulchfolie, einzeln verkaufter Gewächshausfolie, Agrotextilien, Hagel- und Schattiernetzen, Schnur, Klammern, Stäben und anderem Anbauverbrauch. Ein Angebot nennt weder UV-Beständigkeit noch Dicke oder Lebensdauer, sofern der Verkäufer das nicht angibt.",
+    "title": "Mulchfolie, Netze und Verbrauchsmaterial für den Pflanzenbau",
+    "intro": "Hier finden Sie Angebote für Materialien, die während des Wachstums eingesetzt werden, einschließlich Mulchfolie, einzeln verkaufter Gewächshausfolie, Agrotextilien, Hagel- und Schattiernetzen, Schnur, Klammern, Stäben und anderem Verbrauchsmaterial für den Pflanzenbau. Ein Angebot nennt weder UV-Beständigkeit noch Dicke oder Lebensdauer, sofern der Verkäufer das nicht angibt.",
     "boundary": "Fertige Gewächshausbauten und Klimasysteme gehören zu Gewächshäuser & Gewächshaustechnik. Bewässerungssysteme gehören zu Bewässerungssysteme. Dünger gehört zu Dünger & Pflanzenernährung. Saatgut gehört zu Saatgut & Pflanzgut.",
-    "browseOffers": "Angebote für Anbauverbrauch ansehen",
+    "browseOffers": "Angebote für Verbrauchsmaterial für den Pflanzenbau ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
-    "offersTitle": "Veröffentlichte Angebote für Anbauverbrauch",
-    "loadError": "Angebote für Anbauverbrauch konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
-    "emptyTitle": "Keine Angebote für Anbauverbrauch passen zu diesen Filtern",
+    "offersTitle": "Veröffentlichte Angebote für Verbrauchsmaterial für den Pflanzenbau",
+    "loadError": "Angebote für Verbrauchsmaterial für den Pflanzenbau konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "emptyTitle": "Keine Angebote für Verbrauchsmaterial für den Pflanzenbau passen zu diesen Filtern",
     "emptyBody": "Versuchen Sie ein anderes Material, eine andere Region oder Verfügbarkeit, oder setzen Sie die Filter zurück. Ein leeres Ergebnis beschreibt nicht jedes Verbrauchsmaterial, das ein Lieferant anbieten könnte.",
     "resetFilters": "Filter zurücksetzen",
-    "assortmentTitle": "Sortiment an Anbauverbrauch",
+    "assortmentTitle": "Sortiment an Verbrauchsmaterial für den Pflanzenbau",
     "assortmentIntro": "Zu dieser Kategorie gehören:",
     "assortment": {
       "1": "Mulchfolie",
@@ -3381,7 +3381,7 @@
     },
     "assortmentNote": "Diese Beispiele beschreiben die Kategorie. Sie bedeuten nicht, dass eine Breite oder ein Lieferant derzeit veröffentlicht ist.",
     "buyersTitle": "Was Käufer prüfen sollten",
-    "buyersIntro": "Ein Käufer von Anbauverbrauch braucht das Material und die Menge.",
+    "buyersIntro": "Ein Käufer von Verbrauchsmaterial für den Pflanzenbau braucht das Material und die Menge.",
     "buyers": {
       "1": "Den Materialnamen",
       "2": "Die Breite oder Größe, wenn angegeben",
@@ -3390,9 +3390,9 @@
       "5": "Den Preis",
       "6": "Dicke oder Lebensdauer nur, wenn das Angebot das nennt"
     },
-    "producersTitle": "Was Verkäufer von Anbauverbrauch angeben sollten",
+    "producersTitle": "Was Verkäufer von Verbrauchsmaterial für den Pflanzenbau angeben sollten",
     "producersIntro": "Ein brauchbares Angebot nennt das Verbrauchsmaterial und lässt Bauten und Bewässerung in ihren Kategorien.",
-    "producersLead": "Ein brauchbares Angebot für Anbauverbrauch nennt in der Regel:",
+    "producersLead": "Ein brauchbares Angebot für Verbrauchsmaterial für den Pflanzenbau nennt in der Regel:",
     "producers": {
       "1": "Den Materialnamen",
       "2": "Die Breite oder Größe, wenn bekannt",
@@ -3403,13 +3403,13 @@
       "7": "Die Region des Verkäufers",
       "8": "Dicke oder Haltbarkeit nur, wenn das Angebot das angibt"
     },
-    "listOffer": "Anbauverbrauch einstellen",
+    "listOffer": "Verbrauchsmaterial für den Pflanzenbau einstellen",
     "requestTitle": "Suchen Sie ein Verbrauchsmaterial, das nicht veröffentlicht ist?",
     "requestBody": "Veröffentlichen Sie eine Kaufanfrage mit dem Material, der Menge und dem Lieferort. Lieferanten können mit einem passenden Angebot antworten."
   },
   "irrigationCategory": {
     "title": "Tropfbewässerung, Regner und Pumpen",
-    "intro": "Diese Seite gilt für Bewässerungsgeräte, einschließlich Tropfbändern und Tropfsystemen, Regnern, Pumpen für die Bewässerung, Filtern, Rohren, Schläuchen und Steuerungen oder Zeitschaltuhren. Ein Angebot nennt weder Durchfluss noch Druck, Abdeckung oder Eignung, sofern der Verkäufer das nicht angibt.",
+    "intro": "Hier finden Sie Angebote für Bewässerungsgeräte, einschließlich Tropfbändern und Tropfsystemen, Regnern, Pumpen für die Bewässerung, Filtern, Rohren, Schläuchen und Steuerungen oder Zeitschaltuhren. Ein Angebot nennt weder Durchfluss noch Druck, Abdeckung oder Eignung, sofern der Verkäufer das nicht angibt.",
     "boundary": "Gewächshausbauten gehören zu Gewächshäuser & Gewächshaustechnik. Folien und Netze gehören zu Agrarmaterialien & Verbrauchsmaterial. Maschinen, die keine Bewässerungsgeräte sind, gehören zu Landmaschinen & Geräte.",
     "browseOffers": "Bewässerungsangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3458,8 +3458,8 @@
   },
   "greenhousesCategory": {
     "title": "Gewächshausbauten und Klimatechnik",
-    "intro": "Diese Seite gilt für Gewächshausbauten und die Technik, die sie betreibt, einschließlich Tunnel- und Polycarbonatbauten, Gerüsten, Lüftung, Heizung, Kühlung, Pflanzenlampen und Klimasteuerungen. Ein Angebot bedeutet nicht, dass der Verkäufer den Bau montiert, schlüsselfertig errichtet oder eine Klimaleistung nennt, sofern der Verkäufer das nicht schreibt.",
-    "boundary": "Einzeln verkaufte Gewächshausfolie gehört zu Agrarmaterialien & Verbrauchsmaterial. Bewässerungsgeräte gehören zu Bewässerungssysteme. Saatgut und Jungpflanzen gehören zu Saatgut & Pflanzgut. Feldmaschinen gehören zu Landmaschinen & Geräte.",
+    "intro": "Hier finden Sie Angebote für Gewächshausbauten und die Technik, die sie betreibt, einschließlich Tunnel- und Polycarbonatbauten, Gerüsten, Lüftung, Heizung, Kühlung, Pflanzenlampen und Klimasteuerungen. Ein Angebot bedeutet nicht, dass der Verkäufer den Bau montiert, schlüsselfertig errichtet oder eine Klimaleistung nennt, sofern der Verkäufer das nicht schreibt.",
+    "boundary": "Einzeln verkaufte Gewächshausfolie gehört zu Agrarmaterialien & Verbrauchsmaterial. Bewässerungsgeräte gehören zu Bewässerungssysteme. Saatgut und Jungpflanzen gehören zu Saatgut & Pflanzgut. Landmaschinen gehören zu Landmaschinen & Geräte.",
     "browseOffers": "Gewächshausangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
     "offersTitle": "Veröffentlichte Gewächshausangebote",
@@ -3507,7 +3507,7 @@
   },
   "agriculturalMachineryCategory": {
     "title": "Traktoren, Geräte und Erntemaschinen",
-    "intro": "Diese Seite gilt für Feldmaschinen und Anbaugeräte, einschließlich Traktoren, Einachsschleppern, Pflügen, Grubbern, Eggen, Sämaschinen, Spritzen, Erntemaschinen und Maschinen für Obstbau oder Weinberg. Ein Angebot bedeutet nicht, dass die Maschine neu, gebraucht, gewartet oder mit Ersatzteilen verkauft wird, sofern der Verkäufer das nicht schreibt. Es nennt weder Leistung noch Arbeitsbreite, sofern der Verkäufer das nicht tut.",
+    "intro": "Hier finden Sie Angebote für Landmaschinen und Anbaugeräte, einschließlich Traktoren, Einachsschleppern, Pflügen, Grubbern, Eggen, Sämaschinen, Spritzen, Erntemaschinen und Maschinen für Obstbau oder Weinbau. Ein Angebot bedeutet nicht, dass die Maschine neu, gebraucht, gewartet oder mit Ersatzteilen verkauft wird, sofern der Verkäufer das nicht schreibt. Es nennt weder Leistung noch Arbeitsbreite, sofern der Verkäufer das nicht tut.",
     "boundary": "Handgeräte für den Garten gehören zu Gartenwerkzeuge & -geräte. Bewässerungsgeräte gehören zu Bewässerungssysteme. Verarbeitungsmaschinen gehören zu Anlagen zur Verarbeitung von Agrarprodukten. Lagertechnik gehört zu Lagertechnik für Agrarprodukte.",
     "browseOffers": "Maschinenangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3524,7 +3524,7 @@
       "3": "Sämaschinen",
       "4": "Spritzen",
       "5": "Erntemaschinen",
-      "6": "Anbaugeräte und Maschinen für Obstbau oder Weinberg"
+      "6": "Anbaugeräte und Maschinen für Obstbau oder Weinbau"
     },
     "assortmentNote": "Diese Beispiele beschreiben die Kategorie. Sie bedeuten nicht, dass ein Modell oder ein Lieferant derzeit veröffentlicht ist.",
     "buyersTitle": "Was Käufer prüfen sollten",
@@ -3556,8 +3556,8 @@
   },
   "gardenToolsCategory": {
     "title": "Schneidwerkzeuge, Spaten und Handspritzen",
-    "intro": "Diese Seite gilt für Handwerkzeuge und kleine Gartengeräte zur Pflanzenpflege, einschließlich Scheren, Astscheren, Gartensägen, Spaten, Rechen, Häckslern und Handspritzen. Ein Angebot nennt weder eine Leistung noch ein Material oder eine Haltbarkeit, sofern der Verkäufer das nicht angibt.",
-    "boundary": "Traktoren und Feldmaschinen gehören zu Landmaschinen & Geräte. Verarbeitungsmaschinen gehören zu Anlagen zur Verarbeitung von Agrarprodukten. Bewässerungssysteme gehören zu Bewässerungssysteme.",
+    "intro": "Hier finden Sie Angebote für Handwerkzeuge und kleine Gartengeräte zur Pflanzenpflege, einschließlich Scheren, Astscheren, Gartensägen, Spaten, Rechen, Häckslern und Handspritzen. Ein Angebot nennt weder eine Leistung noch ein Material oder eine Haltbarkeit, sofern der Verkäufer das nicht angibt.",
+    "boundary": "Traktoren und Landmaschinen gehören zu Landmaschinen & Geräte. Verarbeitungsmaschinen gehören zu Anlagen zur Verarbeitung von Agrarprodukten. Bewässerungssysteme gehören zu Bewässerungssysteme.",
     "browseOffers": "Angebote für Gartengeräte ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
     "offersTitle": "Veröffentlichte Angebote für Gartengeräte",
@@ -3605,8 +3605,8 @@
   },
   "processingEquipmentCategory": {
     "title": "Pressen, Trockner und Packmaschinen",
-    "intro": "Diese Seite gilt für Maschinen, die Erntegut nach der Ernte aufbereiten, einschließlich Sortier- und Kalibrierlinien, Wasch- und Reinigungsgeräten, Zerkleinerungs- und Mahlmaschinen, Pressen, Trocknern, Abfüll- und Packmaschinen sowie Geräten für Wein, Käse, Nüsse, Obst oder Gemüse. Ein Angebot nennt weder Durchsatz noch Ausbringungsqualität oder einen Automatisierungsgrad, sofern der Verkäufer das nicht angibt.",
-    "boundary": "Fertige Lebensmittel bleiben in ihrer Produktkategorie. Feldmaschinen gehören zu Landmaschinen & Geräte. Kühlräume und Silos gehören zu Lagertechnik für Agrarprodukte. Verpackungsmaterial gehört zu Verpackungen & Behälter.",
+    "intro": "Hier finden Sie Angebote für Maschinen, die Erntegut nach der Ernte aufbereiten, einschließlich Sortier- und Kalibrierlinien, Wasch- und Reinigungsgeräten, Zerkleinerungs- und Mahlmaschinen, Pressen, Trocknern, Abfüll- und Packmaschinen sowie Geräten für Wein, Käse, Nüsse, Obst oder Gemüse. Ein Angebot nennt weder Durchsatz noch Qualität des Endprodukts oder einen Automatisierungsgrad, sofern der Verkäufer das nicht angibt.",
+    "boundary": "Fertige Lebensmittel bleiben in ihrer Produktkategorie. Landmaschinen gehören zu Landmaschinen & Geräte. Kühlräume und Silos gehören zu Lagertechnik für Agrarprodukte. Verpackungsmaterial gehört zu Verpackungen & Behälter.",
     "browseOffers": "Angebote für Verarbeitung ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
     "offersTitle": "Veröffentlichte Angebote für Verarbeitungsanlagen",
@@ -3653,8 +3653,8 @@
     "requestBody": "Veröffentlichen Sie eine Kaufanfrage mit dem Vorgang, dem Maschinentyp und dem Lieferort. Lieferanten können mit einem passenden Angebot antworten."
   },
   "storageEquipmentCategory": {
-    "title": "Kühlräume, Silos und Lagerlüftung",
-    "intro": "Diese Seite gilt für Geräte zur Lagerung von Ernte und Lebensmitteln, einschließlich Kühl- und Gefrierräumen, Kälteaggregaten, Getreidelagern, Silos, Lagerlüftung, Feuchteregelung und besonderen Lagersystemen. Ein Angebot nennt weder eine Kapazität noch einen Temperaturbereich oder eine Energiezahl, sofern der Verkäufer das nicht angibt.",
+    "title": "Kühlräume, Silos und Lüftung von Lagerräumen",
+    "intro": "Hier finden Sie Angebote für Geräte zur Lagerung von Ernte und Lebensmitteln, einschließlich Kühl- und Gefrierräumen, Kälteaggregaten, Getreidelagern, Silos, Lüftung von Lagerräumen, Feuchteregelung und besonderen Lagersystemen. Ein Angebot nennt weder eine Kapazität noch einen Temperaturbereich oder den Energieverbrauch, sofern der Verkäufer das nicht angibt.",
     "boundary": "Verarbeitungsmaschinen gehören zu Anlagen zur Verarbeitung von Agrarprodukten. Verpackungsmaterial gehört zu Verpackungen & Behälter. Gebäude, die keine Lagertechnik sind, gehören nicht zu dieser Kategorie.",
     "browseOffers": "Lagerangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3670,7 +3670,7 @@
       "2": "Kälteaggregate",
       "3": "Getreidelager",
       "4": "Silos",
-      "5": "Lagerlüftung",
+      "5": "Lüftung von Lagerräumen",
       "6": "Feuchteregelung und besondere Lager"
     },
     "assortmentNote": "Diese Beispiele beschreiben die Kategorie. Sie bedeuten nicht, dass eine Kapazität oder ein Lieferant derzeit veröffentlicht ist.",
@@ -3703,8 +3703,8 @@
   },
   "beekeepingEquipmentCategory": {
     "title": "Beuten, Schleudern und Imkereigeräte",
-    "intro": "Diese Seite gilt für Imkereibedarf und Werkzeuge, einschließlich Beuten, Rähmchen, Mittelwänden, Honigschleudern, Smokern, Imkereigeräten, Schutzkleidung und Geräten zum Verarbeiten oder Verpacken von Bienenprodukten. Ein Angebot nennt weder ein Beutenvolumen noch eine Schleuderleistung oder ein Material, sofern der Verkäufer das nicht angibt.",
-    "boundary": "Honig, Bienenwachs, Pollen und andere als Ware verkaufte Bienenprodukte gehören zu Honig & Bienenprodukte. Feldmaschinen gehören zu Landmaschinen & Geräte.",
+    "intro": "Hier finden Sie Angebote für Imkereibedarf und Werkzeuge, einschließlich Beuten, Rähmchen, Mittelwänden, Honigschleudern, Smokern, Imkereigeräten, Schutzkleidung und Geräten zum Verarbeiten oder Verpacken von Bienenprodukten. Ein Angebot nennt weder ein Beutenvolumen noch eine Schleuderleistung oder ein Material, sofern der Verkäufer das nicht angibt.",
+    "boundary": "Honig, Bienenwachs, Pollen und andere als Ware verkaufte Bienenprodukte gehören zu Honig & Bienenprodukte. Landmaschinen gehören zu Landmaschinen & Geräte.",
     "browseOffers": "Imkerangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
     "offersTitle": "Veröffentlichte Angebote für Imkereibedarf",
