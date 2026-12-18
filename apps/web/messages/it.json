@@ -2184,5 +2184,55 @@
     "listOffer": "Pubblica un’offerta di cereali",
     "requestTitle": "Cerchi un cereale o una quantità precisa?",
     "requestBody": "Descrivi il cereale di cui hai bisogno, indicando tipo, stato pulito o non pulito, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
+  },
+  "legumesCategory": {
+    "title": "Legumi secchi dalla Georgia",
+    "intro": "Questa categoria comprende legumi secchi destinati all’alimentazione, tra cui fagioli secchi, lenticchie, ceci, piselli secchi e fagioli mungo. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
+    "boundary": "I fagioli freschi e gli altri legumi venduti come verdura fresca rientrano in «Verdura». Le sementi destinate alla semina rientrano in «Sementi & materiale di propagazione». Le farine e gli altri prodotti macinati rientrano in «Farine & semole». Gli alimenti finiti o preparati rientrano nelle rispettive categorie di alimenti trasformati. Le miscele per mangimi non rientrano in questa categoria.",
+    "browseOffers": "Vedi le offerte di legumi",
+    "postRequest": "Pubblica una richiesta di acquisto",
+    "offersTitle": "Offerte di legumi",
+    "loadError": "Non è stato possibile caricare le offerte di legumi.",
+    "emptyTitle": "Nessuna offerta di legumi pubblicata",
+    "emptyBody": "Al momento non ci sono offerte di legumi corrispondenti. Se cerchi un legume o una quantità precisa, puoi pubblicare una richiesta di acquisto su AgroBridge.",
+    "resetFilters": "Azzera i filtri",
+    "assortmentTitle": "Legumi in questa categoria",
+    "assortmentIntro": "La categoria Legumi comprende:",
+    "assortment": {
+      "1": "Fagioli secchi",
+      "2": "Lenticchie",
+      "3": "Ceci",
+      "4": "Piselli secchi",
+      "5": "Fagioli mungo",
+      "6": "Altri legumi secchi comparabili"
+    },
+    "assortmentNote": "L’assortimento è una guida alla categoria e non indica la disponibilità attuale sul marketplace.",
+    "buyersTitle": "Cosa dovrebbero verificare gli acquirenti",
+    "buyersIntro": "Quando esaminano le offerte di legumi, gli acquirenti possono controllare:",
+    "buyers": {
+      "1": "Tipo e varietà del legume.",
+      "2": "Forma intera, spezzata o altrimenti lavorata, se pertinente.",
+      "3": "Qualità alimentare o altra specifica indicata, se dichiarata.",
+      "4": "Umidità e condizione, se disponibili.",
+      "5": "Annata e informazioni sul raccolto, se disponibili.",
+      "6": "Quantità e ordine minimo, se indicati.",
+      "7": "Imballaggio, origine e condizioni di consegna."
+    },
+    "producersTitle": "Come presentare la tua offerta di legumi",
+    "producersIntro": "Un’offerta chiara aiuta gli acquirenti a capire il prodotto e a valutare se soddisfa le loro esigenze.",
+    "producersLead": "I venditori dovrebbero descrivere il prodotto reale e indicare:",
+    "producers": {
+      "1": "Tipo e varietà del legume.",
+      "2": "Forma e condizione del prodotto.",
+      "3": "Qualità o grado, se noti.",
+      "4": "Annata e informazioni sul raccolto, se note.",
+      "5": "Quantità disponibile.",
+      "6": "Prezzo e unità di vendita.",
+      "7": "Foto del prodotto reale.",
+      "8": "Imballaggio, origine e dettagli di consegna."
+    },
+    "listOffer": "Pubblica un’offerta di legumi",
+    "requestTitle": "Cerchi un legume o una quantità precisa?",
+    "requestBody": "Descrivi i legumi di cui hai bisogno, indicando tipo, forma, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   }
 }

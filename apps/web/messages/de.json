@@ -2184,5 +2184,55 @@
     "listOffer": "Getreideangebot veröffentlichen",
     "requestTitle": "Suchen Sie ein bestimmtes Getreide oder eine bestimmte Menge?",
     "requestBody": "Beschreiben Sie das benötigte Getreide, einschließlich Art, gereinigtem oder ungereinigtem Zustand, Menge und Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und darauf antworten."
+  },
+  "legumesCategory": {
+    "title": "Trockene Hülsenfrüchte aus Georgien",
+    "intro": "Diese Kategorie umfasst trockene Speisehülsenfrüchte, darunter trockene Bohnen, Linsen, Kichererbsen, getrocknete Erbsen und Mungbohnen. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
+    "boundary": "Frische Bohnen und andere Hülsenfrüchte, die als frisches Gemüse verkauft werden, gehören zu „Gemüse“. Saatgut gehört zu „Saatgut & Pflanzgut“. Mehl und andere gemahlene Erzeugnisse gehören zu „Mehl & Grütze“. Fertige oder zubereitete Lebensmittel gehören in die jeweils passende Kategorie für verarbeitete Lebensmittel. Futtermischungen gehören nicht in diese Kategorie.",
+    "browseOffers": "Hülsenfruchtangebote ansehen",
+    "postRequest": "Kaufanfrage veröffentlichen",
+    "offersTitle": "Hülsenfruchtangebote",
+    "loadError": "Die Hülsenfruchtangebote konnten nicht geladen werden.",
+    "emptyTitle": "Noch keine Hülsenfruchtangebote veröffentlicht",
+    "emptyBody": "Derzeit sind keine passenden Hülsenfruchtangebote veröffentlicht. Wenn Sie eine bestimmte Hülsenfrucht oder eine bestimmte Menge suchen, können Sie auf AgroBridge eine Kaufanfrage veröffentlichen.",
+    "resetFilters": "Filter zurücksetzen",
+    "assortmentTitle": "Hülsenfrüchte in dieser Kategorie",
+    "assortmentIntro": "Zur Kategorie Hülsenfrüchte gehören:",
+    "assortment": {
+      "1": "Trockene Bohnen",
+      "2": "Linsen",
+      "3": "Kichererbsen",
+      "4": "Getrocknete Erbsen",
+      "5": "Mungbohnen",
+      "6": "Andere vergleichbare trockene Speisehülsenfrüchte"
+    },
+    "assortmentNote": "Die Übersicht ist ein Leitfaden zur Kategorie und zeigt keine aktuelle Verfügbarkeit auf dem Marktplatz.",
+    "buyersTitle": "Worauf Käufer achten sollten",
+    "buyersIntro": "Beim Prüfen von Hülsenfruchtangeboten können Käufer Folgendes beachten:",
+    "buyers": {
+      "1": "Art und Sorte der Hülsenfrucht.",
+      "2": "Ganze, geschälte oder anderweitig verarbeitete Form, soweit relevant.",
+      "3": "Lebensmittelqualität oder eine andere angegebene Qualitätsspezifikation, soweit angegeben.",
+      "4": "Feuchtigkeit und Zustand, soweit verfügbar.",
+      "5": "Erntejahr und Ernteangaben, soweit verfügbar.",
+      "6": "Menge und Mindestbestellung, soweit angegeben.",
+      "7": "Verpackung, Herkunft und Lieferbedingungen."
+    },
+    "producersTitle": "So stellen Sie Ihr Hülsenfruchtangebot vor",
+    "producersIntro": "Ein klares Angebot hilft Käufern, das Produkt zu verstehen und zu prüfen, ob es ihren Anforderungen entspricht.",
+    "producersLead": "Verkäufer sollten das tatsächliche Produkt beschreiben und Folgendes angeben:",
+    "producers": {
+      "1": "Art und Sorte der Hülsenfrucht.",
+      "2": "Form und Zustand des Produkts.",
+      "3": "Qualität oder Güteklasse, soweit bekannt.",
+      "4": "Erntejahr und Ernteangaben, soweit bekannt.",
+      "5": "Verfügbare Menge.",
+      "6": "Preis und Verkaufseinheit.",
+      "7": "Fotos des tatsächlichen Produkts.",
+      "8": "Verpackung, Herkunft und Lieferdetails."
+    },
+    "listOffer": "Hülsenfruchtangebot veröffentlichen",
+    "requestTitle": "Suchen Sie eine bestimmte Hülsenfrucht oder eine bestimmte Menge?",
+    "requestBody": "Beschreiben Sie die benötigten Hülsenfrüchte, einschließlich Art, Form, Menge und Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und darauf antworten."
   }
 }
