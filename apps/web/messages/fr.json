@@ -2356,11 +2356,11 @@
     "buyersIntro": "Lors de l’examen d’offres d’œufs, les acheteurs peuvent vérifier :",
     "buyers": {
       "1": "Le type d’œuf.",
-      "2": "Le conditionnement, par exemple à l’unité, par douzaine ou en plateaux, lorsqu’il est indiqué.",
+      "2": "Le format de vente, par exemple à l’unité, par douzaine ou en plateaux, lorsqu’il est indiqué.",
       "3": "Le calibre, lorsqu’il est indiqué.",
       "4": "La date d’emballage, lorsqu’elle est disponible.",
       "5": "La quantité et la commande minimale, lorsqu’elles sont indiquées.",
-      "6": "Le conditionnement, l’origine et les conditions de livraison."
+      "6": "L’emballage, l’origine et les conditions de livraison."
     },
     "producersTitle": "Comment présenter votre offre d’œufs",
     "producersIntro": "Une offre claire aide les acheteurs à comprendre le produit et à juger s’il répond à leurs besoins.",
