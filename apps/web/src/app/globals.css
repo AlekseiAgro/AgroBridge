@@ -8079,7 +8079,10 @@ body {
 .tea-category__hero,
 .milled-product-category__hero,
 .preserve-category__hero,
-.vegetable-oil-category__hero {
+.vegetable-oil-category__hero,
+.wine-category__hero,
+.traditional-sweet-category__hero,
+.juice-category__hero {
   display: grid;
   grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
   gap: 1.25rem 1.5rem;
@@ -8102,7 +8105,10 @@ body {
 .tea-category__image,
 .milled-product-category__image,
 .preserve-category__image,
-.vegetable-oil-category__image {
+.vegetable-oil-category__image,
+.wine-category__image,
+.traditional-sweet-category__image,
+.juice-category__image {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -8126,7 +8132,10 @@ body {
 .tea-category h1 ,
 .milled-product-category h1 ,
 .preserve-category h1 ,
-.vegetable-oil-category h1 {
+.vegetable-oil-category h1,
+.wine-category h1,
+.traditional-sweet-category h1,
+.juice-category h1 {
   margin: 0.2rem 0 0.45rem;
 }
 
@@ -8145,7 +8154,10 @@ body {
 .tea-category__hero .page__subtitle ,
 .milled-product-category__hero .page__subtitle ,
 .preserve-category__hero .page__subtitle ,
-.vegetable-oil-category__hero .page__subtitle {
+.vegetable-oil-category__hero .page__subtitle,
+.wine-category__hero .page__subtitle,
+.traditional-sweet-category__hero .page__subtitle,
+.juice-category__hero .page__subtitle {
   margin-bottom: 0;
 }
 
@@ -8162,7 +8174,10 @@ body {
 .tea-category__boundary,
 .milled-product-category__boundary,
 .preserve-category__boundary,
-.vegetable-oil-category__boundary {
+.vegetable-oil-category__boundary,
+.wine-category__boundary,
+.traditional-sweet-category__boundary,
+.juice-category__boundary {
   margin: 0.75rem 0 0;
   max-width: 42rem;
   line-height: 1.55;
@@ -8186,6 +8201,9 @@ body {
 .milled-product-category__actions,
 .preserve-category__actions,
 .vegetable-oil-category__actions,
+.wine-category__actions,
+.traditional-sweet-category__actions,
+.juice-category__actions,
 .nut-category__request p:last-child,
 .vegetable-category__request p:last-child,
 .mushroom-category__request p:last-child,
@@ -8201,6 +8219,9 @@ body {
 .milled-product-category__request p:last-child,
 .preserve-category__request p:last-child,
 .vegetable-oil-category__request p:last-child,
+.wine-category__request p:last-child,
+.traditional-sweet-category__request p:last-child,
+.juice-category__request p:last-child,
 .nut-category__notes p:last-child,
 .vegetable-category__notes p:last-child,
 .mushroom-category__notes p:last-child,
@@ -8215,7 +8236,10 @@ body {
 .tea-category__notes p:last-child ,
 .milled-product-category__notes p:last-child ,
 .preserve-category__notes p:last-child ,
-.vegetable-oil-category__notes p:last-child {
+.vegetable-oil-category__notes p:last-child,
+.wine-category__notes p:last-child,
+.traditional-sweet-category__notes p:last-child,
+.juice-category__notes p:last-child {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -8237,7 +8261,10 @@ body {
 .tea-category__offers,
 .milled-product-category__offers,
 .preserve-category__offers,
-.vegetable-oil-category__offers {
+.vegetable-oil-category__offers,
+.wine-category__offers,
+.traditional-sweet-category__offers,
+.juice-category__offers {
   scroll-margin-top: 1rem;
 }
 
@@ -8259,6 +8286,9 @@ body {
 .milled-product-category__offers h2,
 .preserve-category__offers h2,
 .vegetable-oil-category__offers h2,
+.wine-category__offers h2,
+.traditional-sweet-category__offers h2,
+.juice-category__offers h2,
 .nut-category__notes h2,
 .vegetable-category__notes h2,
 .mushroom-category__notes h2,
@@ -8274,6 +8304,9 @@ body {
 .milled-product-category__notes h2,
 .preserve-category__notes h2,
 .vegetable-oil-category__notes h2,
+.wine-category__notes h2,
+.traditional-sweet-category__notes h2,
+.juice-category__notes h2,
 .nut-category__request h2,
 .vegetable-category__request h2,
 .mushroom-category__request h2,
@@ -8288,7 +8321,10 @@ body {
 .tea-category__request h2 ,
 .milled-product-category__request h2 ,
 .preserve-category__request h2 ,
-.vegetable-oil-category__request h2 {
+.vegetable-oil-category__request h2,
+.wine-category__request h2,
+.traditional-sweet-category__request h2,
+.juice-category__request h2 {
   margin: 0 0 0.55rem;
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.45rem;
@@ -8313,6 +8349,9 @@ body {
 .milled-product-category__notes,
 .preserve-category__notes,
 .vegetable-oil-category__notes,
+.wine-category__notes,
+.traditional-sweet-category__notes,
+.juice-category__notes,
 .nut-category__request,
 .vegetable-category__request,
 .mushroom-category__request,
@@ -8327,7 +8366,10 @@ body {
 .tea-category__request,
 .milled-product-category__request,
 .preserve-category__request,
-.vegetable-oil-category__request {
+.vegetable-oil-category__request,
+.wine-category__request,
+.traditional-sweet-category__request,
+.juice-category__request {
   margin-top: 2.25rem;
   max-width: 46rem;
 }
@@ -8349,6 +8391,9 @@ body {
 .milled-product-category__notes p,
 .preserve-category__notes p,
 .vegetable-oil-category__notes p,
+.wine-category__notes p,
+.traditional-sweet-category__notes p,
+.juice-category__notes p,
 .nut-category__request p,
 .vegetable-category__request p,
 .mushroom-category__request p,
@@ -8363,7 +8408,10 @@ body {
 .tea-category__request p ,
 .milled-product-category__request p ,
 .preserve-category__request p ,
-.vegetable-oil-category__request p {
+.vegetable-oil-category__request p,
+.wine-category__request p,
+.traditional-sweet-category__request p,
+.juice-category__request p {
   margin: 0.4rem 0 0;
   line-height: 1.55;
 }
@@ -8383,7 +8431,10 @@ body {
 .tea-category__notes ul ,
 .milled-product-category__notes ul ,
 .preserve-category__notes ul ,
-.vegetable-oil-category__notes ul {
+.vegetable-oil-category__notes ul,
+.wine-category__notes ul,
+.traditional-sweet-category__notes ul,
+.juice-category__notes ul {
   margin: 0.7rem 0 0;
   padding-left: 1.15rem;
 }
@@ -8403,7 +8454,10 @@ body {
 .tea-category__notes li + li ,
 .milled-product-category__notes li + li ,
 .preserve-category__notes li + li ,
-.vegetable-oil-category__notes li + li {
+.vegetable-oil-category__notes li + li,
+.wine-category__notes li + li,
+.traditional-sweet-category__notes li + li,
+.juice-category__notes li + li {
   margin-top: 0.3rem;
 }
 
@@ -8422,7 +8476,10 @@ body {
 .tea-category .product-list ,
 .milled-product-category .product-list ,
 .preserve-category .product-list ,
-.vegetable-oil-category .product-list {
+.vegetable-oil-category .product-list,
+.wine-category .product-list,
+.traditional-sweet-category .product-list,
+.juice-category .product-list {
   margin-top: 0.25rem;
 }
 
@@ -8456,7 +8513,10 @@ body {
   .tea-category__hero,
 .milled-product-category__hero,
 .preserve-category__hero,
-.vegetable-oil-category__hero {
+.vegetable-oil-category__hero,
+.wine-category__hero,
+.traditional-sweet-category__hero,
+.juice-category__hero {
     grid-template-columns: 1fr;
   }
 
@@ -8475,7 +8535,10 @@ body {
   .tea-category__image,
 .milled-product-category__image,
 .preserve-category__image,
-.vegetable-oil-category__image {
+.vegetable-oil-category__image,
+.wine-category__image,
+.traditional-sweet-category__image,
+.juice-category__image {
     max-height: 10rem;
   }
 }
