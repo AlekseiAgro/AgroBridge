@@ -4337,6 +4337,10 @@ body {
     letter-spacing: 0.075em;
   }
 
+  :lang(ru) .home__platform {
+    text-wrap: wrap;
+  }
+
   .home__platform::before {
     flex-basis: 1.25rem;
   }
