@@ -3115,7 +3115,7 @@
   },
   "fertilizersCategory": {
     "title": "Compost, fertilizantes minerales y nutrición vegetal",
-    "intro": "Esta página trata de fertilizantes y nutrición vegetal que ofrecen proveedores, incluido compost, estiércol, fertilizantes minerales y compuestos, productos NPK, urea, micronutrientes, bioestimulantes y humatos. Los ejemplos describen la categoría, no los productos publicados ahora. Un anuncio no indica eficacia, composición nutritiva ni idoneidad para un cultivo, salvo que el vendedor lo escriba.",
+    "intro": "Esta página trata de fertilizantes y nutrición vegetal que ofrecen proveedores, incluido el compost, estiércol, fertilizantes minerales y compuestos, productos NPK, urea, micronutrientes, bioestimulantes y humatos. Los ejemplos describen la categoría, no los productos publicados ahora. Un anuncio no indica eficacia, composición nutritiva ni idoneidad para un cultivo, salvo que el vendedor lo escriba.",
     "boundary": "Los plaguicidas y los productos de protección vegetal no forman parte de esta categoría. Las semillas y el material de plantación pertenecen a Semillas y material de plantación. Los sustratos pertenecen a Sustratos y componentes de cultivo.",
     "browseOffers": "Ver ofertas de fertilizantes",
     "postRequest": "Publicar una solicitud de compra",
@@ -3213,7 +3213,7 @@
   },
   "growingSubstratesCategory": {
     "title": "Turba, fibra de coco y sustratos de maceta",
-    "intro": "Esta página trata de sustratos de cultivo y sus componentes, incluida turba, fibra de coco, agroperlita, vermiculita, lana mineral y sustratos listos. Un anuncio no indica pH, salinidad, esterilidad ni un rendimiento técnico, salvo que el vendedor lo escriba.",
+    "intro": "Esta página trata de sustratos de cultivo y sus componentes, incluida la turba, fibra de coco, agroperlita, vermiculita, lana mineral y sustratos listos. Un anuncio no indica pH, salinidad, esterilidad ni un prestaciones técnicas, salvo que el vendedor lo escriba.",
     "boundary": "Los fertilizantes y la nutrición vegetal pertenecen a Fertilizantes y nutrición vegetal. Las semillas y los plantones pertenecen a Semillas y material de plantación. Las estructuras de invernadero y los equipos climáticos pertenecen a Invernaderos y equipos para invernaderos.",
     "browseOffers": "Ver ofertas de sustratos",
     "postRequest": "Publicar una solicitud de compra",
@@ -3409,7 +3409,7 @@
   },
   "irrigationCategory": {
     "title": "Riego por goteo, aspersores y bombas",
-    "intro": "Esta página trata de equipos de riego, incluida cinta y sistemas por goteo, aspersores, bombas de riego, filtros, tuberías, mangueras y controladores o temporizadores. Un anuncio no indica caudal, presión, cobertura ni compatibilidad, salvo que el vendedor lo escriba.",
+    "intro": "Esta página trata de equipos de riego, incluida la cinta y los sistemas de riego por goteo, aspersores, bombas de riego, filtros, tuberías, mangueras y controladores o temporizadores. Un anuncio no indica caudal, presión, cobertura ni compatibilidad, salvo que el vendedor lo escriba.",
     "boundary": "Las estructuras de invernadero pertenecen a Invernaderos y equipos para invernaderos. Los films y las mallas pertenecen a Materiales e insumos agrícolas. La maquinaria que no es equipo de riego pertenece a Maquinaria y equipos agrícolas.",
     "browseOffers": "Ver ofertas de riego",
     "postRequest": "Publicar una solicitud de compra",
@@ -3458,7 +3458,7 @@
   },
   "greenhousesCategory": {
     "title": "Estructuras de invernadero y equipos climáticos",
-    "intro": "Esta página trata de estructuras de invernadero y del equipo que las hace funcionar, incluidas estructuras de túnel y de policarbonato, armazones, ventilación, calefacción, refrigeración, luces de cultivo y controles climáticos. Un anuncio no significa que el vendedor instale la estructura, la construya llave en mano o indique un rendimiento climático, salvo que el vendedor lo escriba.",
+    "intro": "Esta página trata de estructuras de invernadero y del equipo que las hace funcionar, incluidas estructuras de túnel y de policarbonato, armazones, ventilación, calefacción, refrigeración, luces de cultivo y controles climáticos. Un anuncio no significa que el vendedor instale la estructura, la construya llave en mano o indique unas prestaciones climáticas, salvo que el vendedor lo escriba.",
     "boundary": "El film de invernadero vendido por separado pertenece a Materiales e insumos agrícolas. El equipo de riego pertenece a Sistemas de riego. Las semillas y los plantones pertenecen a Semillas y material de plantación. La maquinaria de campo pertenece a Maquinaria y equipos agrícolas.",
     "browseOffers": "Ver ofertas de invernaderos",
     "postRequest": "Publicar una solicitud de compra",
@@ -3499,7 +3499,7 @@
       "5": "El precio",
       "6": "Fotos",
       "7": "La región del vendedor",
-      "8": "La instalación o un rendimiento climático solo si el anuncio lo indica"
+      "8": "La instalación o unas prestaciones climáticas solo si el anuncio lo indica"
     },
     "listOffer": "Publicar invernaderos",
     "requestTitle": "¿Busca un invernadero o un equipo climático que no está publicado?",
@@ -3653,8 +3653,8 @@
     "requestBody": "Publique una solicitud de compra con el proceso, el tipo de máquina y el lugar de entrega. Los proveedores pueden responder con una oferta adecuada."
   },
   "storageEquipmentCategory": {
-    "title": "Cámaras frigoríficas, silos y ventilación de almacenamiento",
-    "intro": "Esta página trata de equipos para guardar cosechas y productos, incluidas cámaras frigoríficas y de congelación, equipos de refrigeración, almacenes de grano, silos, ventilación de almacenamiento, control de humedad y sistemas de almacenamiento especializados. Un anuncio no indica una capacidad, un rango de temperatura ni un rendimiento energético, salvo que el vendedor lo escriba.",
+    "title": "Cámaras frigoríficas, silos y ventilación de los espacios de almacenamiento",
+    "intro": "Esta página trata de equipos para guardar cosechas y productos, incluidas cámaras frigoríficas y de congelación, equipos de refrigeración, almacenes de grano, silos, ventilación de los espacios de almacenamiento, control de humedad y sistemas de almacenamiento especializados. Un anuncio no indica una capacidad, un rango de temperatura ni un rendimiento energético, salvo que el vendedor lo escriba.",
     "boundary": "Las máquinas de procesamiento pertenecen a Equipos de procesamiento agrícola. Los materiales de envase pertenecen a Envases y embalajes. Los edificios que no son equipos de almacenamiento no forman parte de esta categoría.",
     "browseOffers": "Ver ofertas de almacenamiento",
     "postRequest": "Publicar una solicitud de compra",
@@ -3703,7 +3703,7 @@
   },
   "beekeepingEquipmentCategory": {
     "title": "Colmenas, extractores y herramientas de apiario",
-    "intro": "Esta página trata de equipos y herramientas apícolas, incluidas colmenas, cuadros, láminas de cera, extractores, ahumadores, herramientas de apiario, ropa de protección y equipos para procesar o envasar productos apícolas. Un anuncio no indica una capacidad de colmena, un rendimiento del extractor ni un material, salvo que el vendedor lo escriba.",
+    "intro": "Esta página trata de equipos y herramientas apícolas, incluidas colmenas, cuadros, láminas de cera, extractores, ahumadores, herramientas de apiario, ropa de protección y equipos para procesar o envasar productos apícolas. Un anuncio no indica la capacidad de la colmena, el rendimiento del extractor ni un material, salvo que el vendedor lo escriba.",
     "boundary": "La miel, la cera, el polen y otros productos apícolas vendidos como mercancía pertenecen a Miel y productos apícolas. La maquinaria de campo pertenece a Maquinaria y equipos agrícolas.",
     "browseOffers": "Ver ofertas apícolas",
     "postRequest": "Publicar una solicitud de compra",
