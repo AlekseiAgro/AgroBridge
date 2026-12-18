@@ -9,21 +9,20 @@ function source(path: string): string {
 
 function catalogCard(): string {
   const page = source('app/[locale]/catalog/page.tsx');
-  const start = page.indexOf('{products.map((product) => {');
-  const end = page.indexOf('</ul>', start);
-  expect(start).toBeGreaterThan(-1);
-  expect(end).toBeGreaterThan(start);
-  return page.slice(start, end);
+  expect(page).toContain('<CatalogProductCard');
+  return source('components/CatalogProductCard.tsx');
 }
 
 describe('general catalog product cards', () => {
   it('do not render the product description, an excerpt, or a placeholder for it', () => {
     const page = source('app/[locale]/catalog/page.tsx');
+    const card = source('components/CatalogProductCard.tsx');
     expect(page).not.toContain('catalogDisplayDescription');
+    expect(card).not.toContain('catalogDisplayDescription');
     expect(page).not.toMatch(/\.description\b/);
+    expect(card).not.toMatch(/\.description\b/);
     expect(page).not.toContain('product-list__desc');
-
-    const card = catalogCard();
+    expect(card).not.toContain('product-list__desc');
     expect(card).not.toMatch(/description|excerpt|line-clamp|lineClamp|truncate/i);
   });
 

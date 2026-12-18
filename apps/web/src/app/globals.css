@@ -8064,6 +8064,79 @@ body {
   list-style: none;
 }
 
+.fruit-category__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.fruit-category__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 12rem;
+  object-fit: cover;
+  border-radius: 1.15rem;
+}
+
+.fruit-category h1 {
+  margin: 0.2rem 0 0.45rem;
+}
+
+.fruit-category__hero .page__subtitle {
+  margin-bottom: 0;
+}
+
+.fruit-category__actions,
+.fruit-category__request p:last-child,
+.fruit-category__notes p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.fruit-category__offers {
+  scroll-margin-top: 1rem;
+}
+
+.fruit-category__offers h2,
+.fruit-category__notes h2,
+.fruit-category__request h2 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--brand-deep);
+}
+
+.fruit-category__notes,
+.fruit-category__request {
+  margin-top: 2.25rem;
+  max-width: 46rem;
+}
+
+.fruit-category__notes p,
+.fruit-category__request p {
+  margin: 0.4rem 0 0;
+  line-height: 1.55;
+}
+
+.fruit-category__notes ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.fruit-category__notes li + li {
+  margin-top: 0.3rem;
+}
+
+.fruit-category .product-list {
+  margin-top: 0.25rem;
+}
+
 @media (max-width: 900px) {
   .products-landing__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8077,5 +8150,13 @@ body {
 
   .products-landing__card-title {
     min-height: 0;
+  }
+
+  .fruit-category__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .fruit-category__image {
+    max-height: 10rem;
   }
 }

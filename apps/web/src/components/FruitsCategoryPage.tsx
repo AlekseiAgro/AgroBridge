@@ -1,0 +1,157 @@
+import { canTrade, type ProductSummary } from '@agrobridge/shared';
+import { getTranslations } from 'next-intl/server';
+import { CatalogFilters } from '@/components/CatalogFilters';
+import { CatalogProductCard } from '@/components/CatalogProductCard';
+import { EmptyState } from '@/components/EmptyState';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
+import { Link } from '@/i18n/navigation';
+import { apiRequest } from '@/lib/api';
+import { getCategoryMediaUrl } from '@/lib/category-media';
+import { fruitsCategoryQuery, type FruitsFilterInput } from '@/lib/fruits-category-query';
+import { getCurrentUser } from '@/lib/session';
+
+const ASSORTMENT_KEYS = ['1', '2', '3', '4', '5', '6', '7'] as const;
+const BUYER_KEYS = ['1', '2', '3', '4', '5'] as const;
+const PRODUCER_KEYS = ['1', '2', '3', '4', '5', '6', '7'] as const;
+
+type Props = {
+  locale: string;
+  filters: FruitsFilterInput;
+};
+
+export async function FruitsCategoryPage({ locale, filters }: Props) {
+  const t = await getTranslations('fruitsCategory');
+  const tPage = await getTranslations('categoryPage');
+  const tc = await getTranslations('catalog');
+  const tr = await getTranslations();
+  const query = fruitsCategoryQuery(filters);
+  const user = await getCurrentUser();
+  const offerHref = user && canTrade(user.role) ? '/dashboard/products/new' : '/register';
+
+  let products: ProductSummary[] = [];
+  let loadError = false;
+  try {
+    const params = new URLSearchParams(query.apiQuery);
+    params.set('locale', locale);
+    products = await apiRequest<ProductSummary[]>(`/products?${params.toString()}`);
+  } catch {
+    loadError = true;
+  }
+
+  return (
+    <div className="page">
+      <SiteHeader />
+      <main className="page__main page__main--wide fruit-category">
+        <section className="fruit-category__hero">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={getCategoryMediaUrl('fruits')}
+            alt=""
+            className="fruit-category__image"
+          />
+          <div>
+            <p className="products-landing__eyebrow">
+              <Link href="/products">{tPage('back')}</Link>
+            </p>
+            <h1>{t('title')}</h1>
+            <p className="page__subtitle">{t('intro')}</p>
+            <div className="fruit-category__actions">
+              <a className="button button--primary" href="#fruit-offers">
+                {t('browseOffers')}
+              </a>
+              <Link href="/requests/new" className="button button--ghost">
+                {t('postRequest')}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="fruit-offers" className="fruit-category__offers" aria-labelledby="fruit-offers-title">
+          <h2 id="fruit-offers-title">{t('offersTitle')}</h2>
+          <CatalogFilters
+            lockedCategory="fruits"
+            resultsPath="/categories/fruits"
+            initialQ={query.q}
+            initialRegion={query.region}
+            initialHarvestStatus={query.harvestStatus}
+            initialPreorder={query.preorder}
+            initialInSeason={query.inSeason}
+          />
+          {loadError ? <p className="form-error">{t('loadError')}</p> : null}
+          {!loadError && products.length === 0 ? (
+            <EmptyState
+              title={t('emptyTitle')}
+              body={t('emptyBody')}
+              actions={
+                <>
+                  {query.hasFilters ? (
+                    <Link href="/categories/fruits" className="button button--ghost">
+                      {t('resetFilters')}
+                    </Link>
+                  ) : null}
+                  <Link href="/requests/new" className="button button--primary">
+                    {t('postRequest')}
+                  </Link>
+                </>
+              }
+            />
+          ) : null}
+          {!loadError && products.length > 0 ? (
+            <ul className="product-list">
+              {products.map((product) => (
+                <CatalogProductCard key={product.id} product={product} t={tc} tr={tr} />
+              ))}
+            </ul>
+          ) : null}
+        </section>
+
+        <section className="fruit-category__notes" aria-labelledby="fruit-assortment-title">
+          <h2 id="fruit-assortment-title">{t('assortmentTitle')}</h2>
+          <p>{t('assortmentIntro')}</p>
+          <ul>
+            {ASSORTMENT_KEYS.map((key) => (
+              <li key={key}>{t(`assortment.${key}`)}</li>
+            ))}
+          </ul>
+          <p>{t('assortmentNote')}</p>
+        </section>
+
+        <section className="fruit-category__notes" aria-labelledby="fruit-buyers-title">
+          <h2 id="fruit-buyers-title">{t('buyersTitle')}</h2>
+          <ul>
+            {BUYER_KEYS.map((key) => (
+              <li key={key}>{t(`buyers.${key}`)}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="fruit-category__notes" aria-labelledby="fruit-producers-title">
+          <h2 id="fruit-producers-title">{t('producersTitle')}</h2>
+          <p>{t('producersIntro')}</p>
+          <ul>
+            {PRODUCER_KEYS.map((key) => (
+              <li key={key}>{t(`producers.${key}`)}</li>
+            ))}
+          </ul>
+          <p>
+            <Link href={offerHref} className="button button--primary">
+              {t('listOffer')}
+            </Link>
+          </p>
+        </section>
+
+        <section className="fruit-category__request" aria-labelledby="fruit-request-title">
+          <h2 id="fruit-request-title">{t('requestTitle')}</h2>
+          <p>{t('requestBody')}</p>
+          <p>
+            <Link href="/requests/new" className="button button--primary">
+              {t('postRequest')}
+            </Link>
+          </p>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

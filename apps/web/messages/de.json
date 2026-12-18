@@ -1875,5 +1875,50 @@
     "catalogLink": "Katalogergebnisse ansehen",
     "requestsLink": "Kaufanfragen ansehen",
     "demo": "DEMO"
+  },
+  "fruitsCategory": {
+    "title": "Frisches Obst aus Georgien",
+    "intro": "Sehen Sie frische Obstangebote georgischer Erzeuger. Vergleichen Sie verfügbare Produkte, lernen Sie Sorten kennen und finden Sie Lieferanten für Ihr Unternehmen.",
+    "browseOffers": "Obstangebote ansehen",
+    "postRequest": "Kaufanfrage veröffentlichen",
+    "offersTitle": "Obstangebote",
+    "loadError": "Die Obstangebote konnten nicht geladen werden.",
+    "emptyTitle": "Noch keine Obstangebote veröffentlicht",
+    "emptyBody": "In dieser Kategorie gibt es derzeit keine veröffentlichten Angebote. Wenn Sie eine bestimmte Frucht oder Menge suchen, können Sie auf AgroBridge eine Kaufanfrage veröffentlichen.",
+    "resetFilters": "Filter zurücksetzen",
+    "assortmentTitle": "Welches Obst in diese Kategorie gehört",
+    "assortmentIntro": "Diese Arten von frischem Obst gehören hierher. Die Liste beschreibt das Sortiment. Sie bedeutet nicht, dass etwas davon gerade angeboten wird.",
+    "assortment": {
+      "1": "Äpfel und Birnen",
+      "2": "Pfirsiche, Nektarinen und Aprikosen",
+      "3": "Pflaumen und anderes Steinobst",
+      "4": "Kakis und Granatäpfel",
+      "5": "Zitrusfrüchte",
+      "6": "Trauben",
+      "7": "Kiwi"
+    },
+    "assortmentNote": "Trockenobst, Säfte und Konserven haben jeweils eine eigene Kategorie.",
+    "buyersTitle": "Worauf Käufer achten sollten",
+    "buyers": {
+      "1": "Sorte und die Angaben im Angebot",
+      "2": "Erntestatus und ob das Obst jetzt verfügbar ist",
+      "3": "Menge und Bestellanforderungen, die der Verkäufer nennt",
+      "4": "Verpackung",
+      "5": "Herkunft und wie die Lieferung geregelt ist"
+    },
+    "producersTitle": "So stellen Sie ein Obstangebot vor",
+    "producersIntro": "Ein nützliches Angebot nennt die Frucht und die Angaben, die ein Käufer zum Vergleich braucht.",
+    "producers": {
+      "1": "Obstart und Sorte",
+      "2": "Region und Herkunft",
+      "3": "Aktuelle Verfügbarkeit oder erwartete Ernte",
+      "4": "Eine realistische Menge",
+      "5": "Preis und Einheit",
+      "6": "Fotos des tatsächlichen Produkts",
+      "7": "Verpackung und Lieferdetails"
+    },
+    "listOffer": "Obstangebot veröffentlichen",
+    "requestTitle": "Suchen Sie eine bestimmte Frucht oder Menge?",
+    "requestBody": "Beschreiben Sie das benötigte Obst, die Menge und den Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und antworten."
   }
 }

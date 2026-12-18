@@ -354,7 +354,10 @@ describe('listing requirement i18n', () => {
   });
 
   it('links catalog and product pages to the farm profile', () => {
-    const catalog = readFileSync(join(WEB, 'src/app/[locale]/catalog/page.tsx'), 'utf8');
+    const catalog = readFileSync(join(WEB, 'src/components/CatalogProductCard.tsx'), 'utf8');
+    expect(readFileSync(join(WEB, 'src/app/[locale]/catalog/page.tsx'), 'utf8')).toContain(
+      '<CatalogProductCard',
+    );
     const product = readFileSync(join(WEB, 'src/app/[locale]/products/[id]/page.tsx'), 'utf8');
     const mobileStack = readFileSync(
       join(__dirname, '../../../mobile/src/navigation/RootStack.tsx'),

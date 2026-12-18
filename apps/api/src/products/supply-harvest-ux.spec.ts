@@ -309,7 +309,8 @@ describe('web harvest UX is limited to categories that have a harvest', () => {
     expect(filters).not.toContain("seasonality === 'harvest' ? (");
     expect(filters).toContain("if (preorder) params.set('preorder', 'true');");
     expect(filters).toContain("seasonality !== 'none' ? (");
-    expect(filters).toContain('harvestStatusesForCategory(category)');
+    expect(filters).toContain('harvestStatusesForCategory(activeCategory)');
+    expect(filters).toContain('const activeCategory = lockedCategory ?? category;');
     expect(filters).toContain("th('availabilityLabel')");
   });
 

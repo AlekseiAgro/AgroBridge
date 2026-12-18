@@ -9,6 +9,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { DemoListingNotice } from '@/components/DemoListingNotice';
 import { EmptyState } from '@/components/EmptyState';
+import { FruitsCategoryPage } from '@/components/FruitsCategoryPage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link, redirect } from '@/i18n/navigation';
@@ -21,6 +22,14 @@ import { getCategoryMediaUrl } from '@/lib/category-media';
 
 type Props = {
   params: Promise<{ locale: string; category: string }>;
+  searchParams: Promise<{
+    q?: string | string[];
+    region?: string | string[];
+    harvestStatus?: string | string[];
+    preorder?: string | string[];
+    inSeason?: string | string[];
+    category?: string | string[];
+  }>;
 };
 
 export function generateStaticParams() {
@@ -46,12 +55,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function CategoryLandingPage({ params }: Props) {
+export default async function CategoryLandingPage({ params, searchParams }: Props) {
   const { locale, category } = await params;
   setRequestLocale(locale);
   const alias = aliasedCategory(category);
   if (alias) redirect({ href: `/categories/${alias}`, locale });
   if (!isCategoryLandingId(category)) notFound();
+  if (category === 'fruits') {
+    return <FruitsCategoryPage locale={locale} filters={await searchParams} />;
+  }
 
   const t = await getTranslations('categoryPage');
   const tc = await getTranslations('catalog');
