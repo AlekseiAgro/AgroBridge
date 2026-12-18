@@ -188,7 +188,7 @@ const en: LocaleCopy = {
   },
   fertilizers: {
     title: "Compost, NPK fertilizers and plant nutrition | AgroBridge",
-    description: "Fertilizers and plant nutrition from suppliers, including compost, manure, mineral fertilizers, concimi NPK, urea, micronutrients, biostimulants, and humates. Review published offers or post a purchase request.",
+    description: "Fertilizers and plant nutrition from suppliers, including compost, manure, mineral fertilizers, NPK fertilizers, urea, micronutrients, biostimulants, and humates. Review published offers or post a purchase request.",
     intro: "This category is for fertilizers and plant nutrition. A listing does not state effectiveness or nutrient composition unless the seller writes that information. Pesticides and plant-protection products are not part of this category.",
     producers: "Name the fertilizer, the form, and the pack. Do not list pesticides here.",
     buyers: "Buyers can review published fertilizer offers or post a purchase request with the product, the quantity, and the delivery location.",

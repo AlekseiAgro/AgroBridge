@@ -14,9 +14,9 @@ function readWeb(path: string) {
 const pages = [
   {
     id: 'fertilizers' as const,
-    title: 'Compost, NPK and plant nutrition | AgroBridge',
+    title: 'Compost, NPK fertilizers and plant nutrition | AgroBridge',
     description:
-      'Fertilizers and plant nutrition from suppliers, including compost, manure, mineral fertilizers, NPK, urea, micronutrients, biostimulants, and humates. Review published offers or post a purchase request.',
+      'Fertilizers and plant nutrition from suppliers, including compost, manure, mineral fertilizers, NPK fertilizers, urea, micronutrients, biostimulants, and humates. Review published offers or post a purchase request.',
     heading: 'Compost, mineral fertilizers and plant nutrition',
     component: 'FertilizersCategoryPage',
     file: 'components/FertilizersCategoryPage.tsx',
@@ -46,7 +46,7 @@ const pages = [
     id: 'animalFeed' as const,
     title: 'Compound feed, hay and feed additives | AgroBridge',
     description:
-      'Feed for farm animals and poultry, including compound feed, feed grain, hay, bran, premixes, and mineral additives. Review published offers or post a purchase request.',
+      'Feed for farm animals and poultry, including compound feed, feed grain and grain mixes, hay, bran, premixes, and mineral additives. Review published offers or post a purchase request.',
     heading: 'Compound feed, hay and feed additives',
     component: 'AnimalFeedCategoryPage',
     file: 'components/AnimalFeedCategoryPage.tsx',
@@ -66,7 +66,7 @@ const pages = [
     id: 'agriculturalSupplies' as const,
     title: 'Mulch film, shade nets and plant supports | AgroBridge',
     description:
-      'Growing consumables, including mulch film, greenhouse film, agrotextiles, hail and shade nets, twine, clips, and stakes. Review published offers or post a purchase request.',
+      'Growing consumables, including mulch film, greenhouse film sold separately, agrotextiles, hail and shade nets, twine, clips, and stakes. Review published offers or post a purchase request.',
     heading: 'Mulch film, nets and growing consumables',
     component: 'AgriculturalSuppliesCategoryPage',
     file: 'components/AgriculturalSuppliesCategoryPage.tsx',
@@ -96,7 +96,7 @@ const pages = [
     id: 'agriculturalMachinery' as const,
     title: 'Tractors, implements and harvesters | AgroBridge',
     description:
-      'Field machinery, including tractors, tillage tools, seeders, sprayers, harvesters, and orchard or vineyard machines. Review published offers or post a purchase request.',
+      'Agricultural machinery, including tractors, tillage tools, seeders, sprayers, harvesters, and orchard or vineyard machines. Review published offers or post a purchase request.',
     heading: 'Tractors, implements and harvesters',
     component: 'AgriculturalMachineryCategoryPage',
     file: 'components/AgriculturalMachineryCategoryPage.tsx',
@@ -126,7 +126,7 @@ const pages = [
     id: 'storageEquipment' as const,
     title: 'Cold rooms, silos and storage ventilation | AgroBridge',
     description:
-      'Storage equipment for crops and food, including cold rooms, refrigeration, grain stores, silos, and humidity control. Review published offers or post a purchase request.',
+      'Storage equipment for crops and food, including cold rooms, refrigeration, grain storage systems, silos, and humidity control. Review published offers or post a purchase request.',
     heading: 'Cold rooms, silos and storage ventilation',
     component: 'StorageEquipmentCategoryPage',
     file: 'components/StorageEquipmentCategoryPage.tsx',
@@ -136,7 +136,7 @@ const pages = [
     id: 'beekeepingEquipment' as const,
     title: 'Hives, extractors and apiary tools | AgroBridge',
     description:
-      'Beekeeping equipment, including hives, frames, foundation, extractors, smokers, protective clothing, and packing equipment. Review published offers or post a purchase request.',
+      'Beekeeping equipment, including hives, frames, wax foundation sheets, honey extractors, smokers, protective clothing, and packing equipment. Review published offers or post a purchase request.',
     heading: 'Hives, extractors and apiary tools',
     component: 'BeekeepingEquipmentCategoryPage',
     file: 'components/BeekeepingEquipmentCategoryPage.tsx',

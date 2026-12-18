@@ -344,8 +344,9 @@ describe('supply category pages', () => {
     assert.match(seeds.boundary, /Oilseeds/);
     assert.match(seeds.boundary, /Flowers & Ornamental Plants/);
     assert.match(seeds.boundary, /Fertilizers & Plant Nutrition/);
-    assert.match(seeds.emptyBody, /planting season/);
+    assert.match(seeds.emptyBody, /availability/);
     assert.equal(seeds.emptyBody.toLowerCase().includes('harvest'), false);
+    assert.match(seeds.buyers['5'], /planting season/);
     assert.equal(seeds.intro.toLowerCase().includes('growing'), false);
 
     const substrates = JSON.parse(read('../messages/en.json')).growingSubstratesCategory;
@@ -392,7 +393,7 @@ describe('supply category pages', () => {
 
     const bees = JSON.parse(read('../messages/en.json')).beekeepingEquipmentCategory;
     assert.match(bees.boundary, /Honey & Bee Products/);
-    assert.match(bees.assortmentNote, /does not list honey/);
+    assert.match(bees.intro, /honey extractors/);
 
     for (const page of pages) {
       if (page.planting) continue;
