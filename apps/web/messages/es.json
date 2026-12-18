@@ -368,7 +368,7 @@
       },
       "berries": {
         "description": "Bayas frescas o congeladas. Las bayas secas van en «Frutas deshidratadas».",
-        "examples": "Fresas, frambuesas, moras, arándanos, grosellas, uvas espinas"
+        "examples": "Fresas, frambuesas, moras, arándanos, grosellas, grosellas espinosas"
       },
       "nuts": {
         "description": "Frutos secos con o sin cáscara. La churchjela y otros dulces de frutos secos van en «Dulces tradicionales».",
@@ -2083,7 +2083,7 @@
   },
   "berriesCategory": {
     "title": "Bayas frescas y congeladas de Georgia",
-    "intro": "Esta categoría cubre bayas frescas y congeladas, incluidas fresas, frambuesas, moras, arándanos, grosellas y uvas espinas. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "intro": "Esta categoría cubre bayas frescas y congeladas, incluidas fresas, frambuesas, moras, arándanos, grosellas y grosellas espinosas. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
     "boundary": "Las bayas deshidratadas corresponden a «Frutas deshidratadas». Mermeladas, conservas y zumos corresponden a «Mermeladas, encurtidos y conservas» y «Zumos y bebidas».",
     "browseOffers": "Ver ofertas de bayas",
     "postRequest": "Publicar una solicitud de compra",
@@ -2100,7 +2100,7 @@
       "3": "Moras",
       "4": "Arándanos",
       "5": "Grosellas",
-      "6": "Uvas espinas",
+      "6": "Grosellas espinosas",
       "7": "Otras bayas frescas o congeladas"
     },
     "assortmentNote": "El surtido es una guía de la categoría y no indica la disponibilidad actual en el mercado.",
