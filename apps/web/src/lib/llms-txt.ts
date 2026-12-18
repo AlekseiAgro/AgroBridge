@@ -8,6 +8,7 @@ export const LLMS_TXT_CONTENT_TYPE = 'text/plain; charset=utf-8';
 /** Public sections listed in /llms.txt. Each path is a real locale-prefixed page. */
 const PUBLIC_SECTIONS = [
   '/catalog',
+  '/products',
   '/buyers',
   '/sellers',
   '/how-it-works',

@@ -63,6 +63,10 @@
       "quantity": "Quantity: {quantity}.",
       "variety": "Variety: {variety}.",
       "packaging": "Packaging: {packaging}."
+    },
+    "products": {
+      "title": "Georgian agricultural product categories | AgroBridge",
+      "description": "Browse Georgian agricultural product categories and open the matching catalog results or purchase requests."
     }
   },
   "notFound": {
@@ -224,7 +228,8 @@
     "notificationsUnread": "Notifications, {count} unread",
     "purchaseRequestsUnread": "My purchase requests, {count} unread",
     "myQuotesUnread": "My quotes, {count} unread",
-    "settings": "Settings"
+    "settings": "Settings",
+    "products": "Products"
   },
   "footer": {
     "tagline": "Connecting Georgian farms with buyers worldwide.",
@@ -1850,5 +1855,12 @@
     "close": "Close",
     "privacyLink": "Read the Privacy Policy",
     "settingsButton": "Cookie settings"
+  },
+  "productsPage": {
+    "eyebrow": "Product categories",
+    "title": "Georgian agricultural products",
+    "lead": "These categories follow the AgroBridge catalog. Open a category for buyer and producer notes, then check current listings or purchase requests. A category page does not mean supply is available.",
+    "catalogLink": "Open the catalog",
+    "requestsLink": "View purchase requests"
   }
 }

@@ -9,6 +9,7 @@ const WEB_SRC = join(__dirname, '../../../web/src');
 
 const PUBLIC_SECTIONS = [
   '/catalog',
+  '/products',
   '/buyers',
   '/sellers',
   '/how-it-works',

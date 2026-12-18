@@ -79,6 +79,7 @@ function flattenStrings(value: unknown, prefix = ''): Record<string, string> {
 const PUBLIC_PAGES = [
   'app/[locale]/page.tsx',
   'app/[locale]/catalog/page.tsx',
+  'app/[locale]/products/page.tsx',
   'app/[locale]/products/[id]/page.tsx',
   'app/[locale]/farms/[id]/page.tsx',
   'app/[locale]/requests/page.tsx',
@@ -329,6 +330,7 @@ describe('localized SEO message templates', () => {
   const staticPages = [
     'home',
     'catalog',
+    'products',
     'requests',
     'buyers',
     'sellers',
@@ -740,10 +742,11 @@ describe('public Open Graph metadata', () => {
   });
 
   it('uses the brand logo and a query-free localized url on generic pages', async () => {
-    const pages = ['home', 'catalog', 'requests', 'buyers', 'sellers', 'howItWorks', 'support', 'legal', 'terms', 'privacy'] as const;
+    const pages = ['home', 'catalog', 'products', 'requests', 'buyers', 'sellers', 'howItWorks', 'support', 'legal', 'terms', 'privacy'] as const;
     const paths: Record<(typeof pages)[number], string> = {
       home: '',
       catalog: '/catalog',
+      products: '/products',
       requests: '/requests',
       buyers: '/buyers',
       sellers: '/sellers',

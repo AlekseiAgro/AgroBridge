@@ -115,6 +115,7 @@ function withRecordIndexing(
 export const STATIC_SEO_PAGES = [
   'home',
   'catalog',
+  'products',
   'requests',
   'buyers',
   'sellers',
@@ -130,6 +131,7 @@ export type StaticSeoPage = (typeof STATIC_SEO_PAGES)[number];
 const STATIC_PAGE_PATH: Record<StaticSeoPage, string> = {
   home: '',
   catalog: '/catalog',
+  products: '/products',
   requests: '/requests',
   buyers: '/buyers',
   sellers: '/sellers',
