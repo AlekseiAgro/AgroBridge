@@ -3,6 +3,7 @@ import {
   LEGACY_CATEGORY_ALIASES,
   SELECTABLE_PRODUCT_CATEGORIES,
   type ProductSummary,
+  type SelectableProductCategory,
 } from '@agrobridge/shared';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -33,6 +34,19 @@ import { EssentialOilsCategoryPage } from '@/components/EssentialOilsCategoryPag
 import { FlowersCategoryPage } from '@/components/FlowersCategoryPage';
 import { OilseedsCategoryPage } from '@/components/OilseedsCategoryPage';
 import { SpiritsCategoryPage } from '@/components/SpiritsCategoryPage';
+import { FertilizersCategoryPage } from '@/components/FertilizersCategoryPage';
+import { SeedsCategoryPage } from '@/components/SeedsCategoryPage';
+import { GrowingSubstratesCategoryPage } from '@/components/GrowingSubstratesCategoryPage';
+import { AnimalFeedCategoryPage } from '@/components/AnimalFeedCategoryPage';
+import { PackagingCategoryPage } from '@/components/PackagingCategoryPage';
+import { AgriculturalSuppliesCategoryPage } from '@/components/AgriculturalSuppliesCategoryPage';
+import { IrrigationCategoryPage } from '@/components/IrrigationCategoryPage';
+import { GreenhousesCategoryPage } from '@/components/GreenhousesCategoryPage';
+import { AgriculturalMachineryCategoryPage } from '@/components/AgriculturalMachineryCategoryPage';
+import { GardenToolsCategoryPage } from '@/components/GardenToolsCategoryPage';
+import { ProcessingEquipmentCategoryPage } from '@/components/ProcessingEquipmentCategoryPage';
+import { StorageEquipmentCategoryPage } from '@/components/StorageEquipmentCategoryPage';
+import { BeekeepingEquipmentCategoryPage } from '@/components/BeekeepingEquipmentCategoryPage';
 import { SpicesCategoryPage } from '@/components/SpicesCategoryPage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -160,16 +174,58 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
   if (category === 'spirits') {
     return <SpiritsCategoryPage locale={locale} filters={await searchParams} />;
   }
+  if (category === 'fertilizers') {
+    return <FertilizersCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'seeds') {
+    return <SeedsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'growingSubstrates') {
+    return <GrowingSubstratesCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'animalFeed') {
+    return <AnimalFeedCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'packaging') {
+    return <PackagingCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'agriculturalSupplies') {
+    return <AgriculturalSuppliesCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'irrigation') {
+    return <IrrigationCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'greenhouses') {
+    return <GreenhousesCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'agriculturalMachinery') {
+    return <AgriculturalMachineryCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'gardenTools') {
+    return <GardenToolsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'processingEquipment') {
+    return <ProcessingEquipmentCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'storageEquipment') {
+    return <StorageEquipmentCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'beekeepingEquipment') {
+    return <BeekeepingEquipmentCategoryPage locale={locale} filters={await searchParams} />;
+  }
 
+  // Every current category has a dedicated page. TypeScript narrows the
+  // remainder to never, while this generic landing stays the fallback.
+  const fallbackCategory = category as SelectableProductCategory;
   const t = await getTranslations('categoryPage');
   const tc = await getTranslations('catalog');
-  const copy = categoryLandingCopy(isLocale(locale) ? locale : 'en', category);
-  const name = tc(`categories.${category}`);
+  const copy = categoryLandingCopy(isLocale(locale) ? locale : 'en', fallbackCategory);
+  const name = tc(`categories.${fallbackCategory}`);
 
   let products: ProductSummary[] = [];
   let loadError = false;
   try {
-    const query = new URLSearchParams({ category, locale });
+    const query = new URLSearchParams({ category: fallbackCategory, locale });
     products = await apiRequest<ProductSummary[]>(`/products?${query.toString()}`);
   } catch {
     loadError = true;
@@ -184,7 +240,7 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
         </p>
         <h1>{name}</h1>
         <img
-          src={getCategoryMediaUrl(category)}
+          src={getCategoryMediaUrl(fallbackCategory)}
           alt=""
           className="category-landing__image"
         />
@@ -200,7 +256,7 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
         </section>
         <section className="category-landing__section">
           <h2>{t('examples')}</h2>
-          <p>{tc(`categoryGuide.${category}.examples`)}</p>
+          <p>{tc(`categoryGuide.${fallbackCategory}.examples`)}</p>
         </section>
 
         <section className="category-landing__section">

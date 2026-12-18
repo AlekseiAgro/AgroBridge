@@ -8088,7 +8088,20 @@ body {
 .essential-oil-category__hero,
 .flower-category__hero,
 .oilseed-category__hero,
-.spirit-category__hero {
+.spirit-category__hero,
+.fertilizer-category__hero,
+.seed-category__hero,
+.growing-substrate-category__hero,
+.animal-feed-category__hero,
+.packaging-category__hero,
+.agricultural-supply-category__hero,
+.irrigation-category__hero,
+.greenhouse-category__hero,
+.agricultural-machinery-category__hero,
+.garden-tool-category__hero,
+.processing-equipment-category__hero,
+.storage-equipment-category__hero,
+.beekeeping-equipment-category__hero {
   display: grid;
   grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
   gap: 1.25rem 1.5rem;
@@ -8120,7 +8133,20 @@ body {
 .essential-oil-category__image,
 .flower-category__image,
 .oilseed-category__image,
-.spirit-category__image {
+.spirit-category__image,
+.fertilizer-category__image,
+.seed-category__image,
+.growing-substrate-category__image,
+.animal-feed-category__image,
+.packaging-category__image,
+.agricultural-supply-category__image,
+.irrigation-category__image,
+.greenhouse-category__image,
+.agricultural-machinery-category__image,
+.garden-tool-category__image,
+.processing-equipment-category__image,
+.storage-equipment-category__image,
+.beekeeping-equipment-category__image {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -8153,7 +8179,20 @@ body {
 .essential-oil-category h1,
 .flower-category h1,
 .oilseed-category h1,
-.spirit-category h1 {
+.spirit-category h1,
+.fertilizer-category h1,
+.seed-category h1,
+.growing-substrate-category h1,
+.animal-feed-category h1,
+.packaging-category h1,
+.agricultural-supply-category h1,
+.irrigation-category h1,
+.greenhouse-category h1,
+.agricultural-machinery-category h1,
+.garden-tool-category h1,
+.processing-equipment-category h1,
+.storage-equipment-category h1,
+.beekeeping-equipment-category h1 {
   margin: 0.2rem 0 0.45rem;
 }
 
@@ -8181,7 +8220,20 @@ body {
 .essential-oil-category__hero .page__subtitle,
 .flower-category__hero .page__subtitle,
 .oilseed-category__hero .page__subtitle,
-.spirit-category__hero .page__subtitle {
+.spirit-category__hero .page__subtitle,
+.fertilizer-category__hero .page__subtitle,
+.seed-category__hero .page__subtitle,
+.growing-substrate-category__hero .page__subtitle,
+.animal-feed-category__hero .page__subtitle,
+.packaging-category__hero .page__subtitle,
+.agricultural-supply-category__hero .page__subtitle,
+.irrigation-category__hero .page__subtitle,
+.greenhouse-category__hero .page__subtitle,
+.agricultural-machinery-category__hero .page__subtitle,
+.garden-tool-category__hero .page__subtitle,
+.processing-equipment-category__hero .page__subtitle,
+.storage-equipment-category__hero .page__subtitle,
+.beekeeping-equipment-category__hero .page__subtitle {
   margin-bottom: 0;
 }
 
@@ -8207,7 +8259,20 @@ body {
 .essential-oil-category__boundary,
 .flower-category__boundary,
 .oilseed-category__boundary,
-.spirit-category__boundary {
+.spirit-category__boundary,
+.fertilizer-category__boundary,
+.seed-category__boundary,
+.growing-substrate-category__boundary,
+.animal-feed-category__boundary,
+.packaging-category__boundary,
+.agricultural-supply-category__boundary,
+.irrigation-category__boundary,
+.greenhouse-category__boundary,
+.agricultural-machinery-category__boundary,
+.garden-tool-category__boundary,
+.processing-equipment-category__boundary,
+.storage-equipment-category__boundary,
+.beekeeping-equipment-category__boundary {
   margin: 0.75rem 0 0;
   max-width: 42rem;
   line-height: 1.55;
@@ -8240,6 +8305,19 @@ body {
 .flower-category__actions,
 .oilseed-category__actions,
 .spirit-category__actions,
+.fertilizer-category__actions,
+.seed-category__actions,
+.growing-substrate-category__actions,
+.animal-feed-category__actions,
+.packaging-category__actions,
+.agricultural-supply-category__actions,
+.irrigation-category__actions,
+.greenhouse-category__actions,
+.agricultural-machinery-category__actions,
+.garden-tool-category__actions,
+.processing-equipment-category__actions,
+.storage-equipment-category__actions,
+.beekeeping-equipment-category__actions,
 .nut-category__request p:last-child,
 .vegetable-category__request p:last-child,
 .mushroom-category__request p:last-child,
@@ -8264,6 +8342,19 @@ body {
 .flower-category__request p:last-child,
 .oilseed-category__request p:last-child,
 .spirit-category__request p:last-child,
+.fertilizer-category__request p:last-child,
+.seed-category__request p:last-child,
+.growing-substrate-category__request p:last-child,
+.animal-feed-category__request p:last-child,
+.packaging-category__request p:last-child,
+.agricultural-supply-category__request p:last-child,
+.irrigation-category__request p:last-child,
+.greenhouse-category__request p:last-child,
+.agricultural-machinery-category__request p:last-child,
+.garden-tool-category__request p:last-child,
+.processing-equipment-category__request p:last-child,
+.storage-equipment-category__request p:last-child,
+.beekeeping-equipment-category__request p:last-child,
 .nut-category__notes p:last-child,
 .vegetable-category__notes p:last-child,
 .mushroom-category__notes p:last-child,
@@ -8287,7 +8378,20 @@ body {
 .essential-oil-category__notes p:last-child,
 .flower-category__notes p:last-child,
 .oilseed-category__notes p:last-child,
-.spirit-category__notes p:last-child {
+.spirit-category__notes p:last-child,
+.fertilizer-category__notes p:last-child,
+.seed-category__notes p:last-child,
+.growing-substrate-category__notes p:last-child,
+.animal-feed-category__notes p:last-child,
+.packaging-category__notes p:last-child,
+.agricultural-supply-category__notes p:last-child,
+.irrigation-category__notes p:last-child,
+.greenhouse-category__notes p:last-child,
+.agricultural-machinery-category__notes p:last-child,
+.garden-tool-category__notes p:last-child,
+.processing-equipment-category__notes p:last-child,
+.storage-equipment-category__notes p:last-child,
+.beekeeping-equipment-category__notes p:last-child {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -8318,7 +8422,20 @@ body {
 .essential-oil-category__offers,
 .flower-category__offers,
 .oilseed-category__offers,
-.spirit-category__offers {
+.spirit-category__offers,
+.fertilizer-category__offers,
+.seed-category__offers,
+.growing-substrate-category__offers,
+.animal-feed-category__offers,
+.packaging-category__offers,
+.agricultural-supply-category__offers,
+.irrigation-category__offers,
+.greenhouse-category__offers,
+.agricultural-machinery-category__offers,
+.garden-tool-category__offers,
+.processing-equipment-category__offers,
+.storage-equipment-category__offers,
+.beekeeping-equipment-category__offers {
   scroll-margin-top: 1rem;
 }
 
@@ -8349,6 +8466,19 @@ body {
 .flower-category__offers h2,
 .oilseed-category__offers h2,
 .spirit-category__offers h2,
+.fertilizer-category__offers h2,
+.seed-category__offers h2,
+.growing-substrate-category__offers h2,
+.animal-feed-category__offers h2,
+.packaging-category__offers h2,
+.agricultural-supply-category__offers h2,
+.irrigation-category__offers h2,
+.greenhouse-category__offers h2,
+.agricultural-machinery-category__offers h2,
+.garden-tool-category__offers h2,
+.processing-equipment-category__offers h2,
+.storage-equipment-category__offers h2,
+.beekeeping-equipment-category__offers h2,
 .nut-category__notes h2,
 .vegetable-category__notes h2,
 .mushroom-category__notes h2,
@@ -8373,6 +8503,19 @@ body {
 .flower-category__notes h2,
 .oilseed-category__notes h2,
 .spirit-category__notes h2,
+.fertilizer-category__notes h2,
+.seed-category__notes h2,
+.growing-substrate-category__notes h2,
+.animal-feed-category__notes h2,
+.packaging-category__notes h2,
+.agricultural-supply-category__notes h2,
+.irrigation-category__notes h2,
+.greenhouse-category__notes h2,
+.agricultural-machinery-category__notes h2,
+.garden-tool-category__notes h2,
+.processing-equipment-category__notes h2,
+.storage-equipment-category__notes h2,
+.beekeeping-equipment-category__notes h2,
 .nut-category__request h2,
 .vegetable-category__request h2,
 .mushroom-category__request h2,
@@ -8396,7 +8539,20 @@ body {
 .essential-oil-category__request h2,
 .flower-category__request h2,
 .oilseed-category__request h2,
-.spirit-category__request h2 {
+.spirit-category__request h2,
+.fertilizer-category__request h2,
+.seed-category__request h2,
+.growing-substrate-category__request h2,
+.animal-feed-category__request h2,
+.packaging-category__request h2,
+.agricultural-supply-category__request h2,
+.irrigation-category__request h2,
+.greenhouse-category__request h2,
+.agricultural-machinery-category__request h2,
+.garden-tool-category__request h2,
+.processing-equipment-category__request h2,
+.storage-equipment-category__request h2,
+.beekeeping-equipment-category__request h2 {
   margin: 0 0 0.55rem;
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.45rem;
@@ -8430,6 +8586,19 @@ body {
 .flower-category__notes,
 .oilseed-category__notes,
 .spirit-category__notes,
+.fertilizer-category__notes,
+.seed-category__notes,
+.growing-substrate-category__notes,
+.animal-feed-category__notes,
+.packaging-category__notes,
+.agricultural-supply-category__notes,
+.irrigation-category__notes,
+.greenhouse-category__notes,
+.agricultural-machinery-category__notes,
+.garden-tool-category__notes,
+.processing-equipment-category__notes,
+.storage-equipment-category__notes,
+.beekeeping-equipment-category__notes,
 .nut-category__request,
 .vegetable-category__request,
 .mushroom-category__request,
@@ -8453,7 +8622,20 @@ body {
 .essential-oil-category__request,
 .flower-category__request,
 .oilseed-category__request,
-.spirit-category__request {
+.spirit-category__request,
+.fertilizer-category__request,
+.seed-category__request,
+.growing-substrate-category__request,
+.animal-feed-category__request,
+.packaging-category__request,
+.agricultural-supply-category__request,
+.irrigation-category__request,
+.greenhouse-category__request,
+.agricultural-machinery-category__request,
+.garden-tool-category__request,
+.processing-equipment-category__request,
+.storage-equipment-category__request,
+.beekeeping-equipment-category__request {
   margin-top: 2.25rem;
   max-width: 46rem;
 }
@@ -8484,6 +8666,19 @@ body {
 .flower-category__notes p,
 .oilseed-category__notes p,
 .spirit-category__notes p,
+.fertilizer-category__notes p,
+.seed-category__notes p,
+.growing-substrate-category__notes p,
+.animal-feed-category__notes p,
+.packaging-category__notes p,
+.agricultural-supply-category__notes p,
+.irrigation-category__notes p,
+.greenhouse-category__notes p,
+.agricultural-machinery-category__notes p,
+.garden-tool-category__notes p,
+.processing-equipment-category__notes p,
+.storage-equipment-category__notes p,
+.beekeeping-equipment-category__notes p,
 .nut-category__request p,
 .vegetable-category__request p,
 .mushroom-category__request p,
@@ -8507,7 +8702,20 @@ body {
 .essential-oil-category__request p,
 .flower-category__request p,
 .oilseed-category__request p,
-.spirit-category__request p {
+.spirit-category__request p,
+.fertilizer-category__request p,
+.seed-category__request p,
+.growing-substrate-category__request p,
+.animal-feed-category__request p,
+.packaging-category__request p,
+.agricultural-supply-category__request p,
+.irrigation-category__request p,
+.greenhouse-category__request p,
+.agricultural-machinery-category__request p,
+.garden-tool-category__request p,
+.processing-equipment-category__request p,
+.storage-equipment-category__request p,
+.beekeeping-equipment-category__request p {
   margin: 0.4rem 0 0;
   line-height: 1.55;
 }
@@ -8536,7 +8744,20 @@ body {
 .essential-oil-category__notes ul,
 .flower-category__notes ul,
 .oilseed-category__notes ul,
-.spirit-category__notes ul {
+.spirit-category__notes ul,
+.fertilizer-category__notes ul,
+.seed-category__notes ul,
+.growing-substrate-category__notes ul,
+.animal-feed-category__notes ul,
+.packaging-category__notes ul,
+.agricultural-supply-category__notes ul,
+.irrigation-category__notes ul,
+.greenhouse-category__notes ul,
+.agricultural-machinery-category__notes ul,
+.garden-tool-category__notes ul,
+.processing-equipment-category__notes ul,
+.storage-equipment-category__notes ul,
+.beekeeping-equipment-category__notes ul {
   margin: 0.7rem 0 0;
   padding-left: 1.15rem;
 }
@@ -8565,7 +8786,20 @@ body {
 .essential-oil-category__notes li + li,
 .flower-category__notes li + li,
 .oilseed-category__notes li + li,
-.spirit-category__notes li + li {
+.spirit-category__notes li + li,
+.fertilizer-category__notes li + li,
+.seed-category__notes li + li,
+.growing-substrate-category__notes li + li,
+.animal-feed-category__notes li + li,
+.packaging-category__notes li + li,
+.agricultural-supply-category__notes li + li,
+.irrigation-category__notes li + li,
+.greenhouse-category__notes li + li,
+.agricultural-machinery-category__notes li + li,
+.garden-tool-category__notes li + li,
+.processing-equipment-category__notes li + li,
+.storage-equipment-category__notes li + li,
+.beekeeping-equipment-category__notes li + li {
   margin-top: 0.3rem;
 }
 
@@ -8593,7 +8827,20 @@ body {
 .essential-oil-category .product-list,
 .flower-category .product-list,
 .oilseed-category .product-list,
-.spirit-category .product-list {
+.spirit-category .product-list,
+.fertilizer-category .product-list,
+.seed-category .product-list,
+.growing-substrate-category .product-list,
+.animal-feed-category .product-list,
+.packaging-category .product-list,
+.agricultural-supply-category .product-list,
+.irrigation-category .product-list,
+.greenhouse-category .product-list,
+.agricultural-machinery-category .product-list,
+.garden-tool-category .product-list,
+.processing-equipment-category .product-list,
+.storage-equipment-category .product-list,
+.beekeeping-equipment-category .product-list {
   margin-top: 0.25rem;
 }
 
@@ -8636,7 +8883,20 @@ body {
 .essential-oil-category__hero,
 .flower-category__hero,
 .oilseed-category__hero,
-.spirit-category__hero {
+.spirit-category__hero,
+.fertilizer-category__hero,
+.seed-category__hero,
+.growing-substrate-category__hero,
+.animal-feed-category__hero,
+.packaging-category__hero,
+.agricultural-supply-category__hero,
+.irrigation-category__hero,
+.greenhouse-category__hero,
+.agricultural-machinery-category__hero,
+.garden-tool-category__hero,
+.processing-equipment-category__hero,
+.storage-equipment-category__hero,
+.beekeeping-equipment-category__hero {
     grid-template-columns: 1fr;
   }
 
@@ -8664,7 +8924,20 @@ body {
 .essential-oil-category__image,
 .flower-category__image,
 .oilseed-category__image,
-.spirit-category__image {
+.spirit-category__image,
+.fertilizer-category__image,
+.seed-category__image,
+.growing-substrate-category__image,
+.animal-feed-category__image,
+.packaging-category__image,
+.agricultural-supply-category__image,
+.irrigation-category__image,
+.greenhouse-category__image,
+.agricultural-machinery-category__image,
+.garden-tool-category__image,
+.processing-equipment-category__image,
+.storage-equipment-category__image,
+.beekeeping-equipment-category__image {
     max-height: 10rem;
   }
 }
