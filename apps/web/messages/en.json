@@ -1921,7 +1921,7 @@
     "requestTitle": "Looking for a specific fruit or quantity?",
     "requestBody": "Describe the fruit you need, the required quantity and delivery destination. Producers can review published purchase requests and respond."
   },
-  "nutsCategory":   {
+  "nutsCategory": {
     "title": "Nuts from Georgia",
     "intro": "Explore nut offers from Georgian producers. Compare in-shell, shelled, dried and roasted nuts, and find suppliers for your business.",
     "browseOffers": "Browse nut offers",
@@ -1932,35 +1932,37 @@
     "emptyBody": "There are currently no published offers in this category. If you are looking for a specific nut or quantity, you can publish a purchase request on AgroBridge.",
     "resetFilters": "Clear filters",
     "assortmentTitle": "Nuts in this category",
-    "assortmentIntro": "These are the kinds of nuts and preparations that belong here. The list describes the assortment. It does not mean any of them is on offer right now.",
+    "assortmentIntro": "This category covers edible nuts offered in-shell, shelled, dried or roasted. The list describes the category, not what is currently available.",
     "assortment": {
       "1": "Hazelnuts",
       "2": "Walnuts",
       "3": "Almonds",
       "4": "Chestnuts",
       "5": "Pistachios",
-      "6": "Other edible nuts",
-      "7": "In-shell, shelled, dried and roasted"
+      "6": "Other edible nuts"
     },
     "assortmentNote": "Nut pastes, oils, flours and other processed nut products belong in the relevant processed-product categories. Churchkhela and other ready-made nut sweets belong in Traditional Sweets.",
     "buyersTitle": "What buyers should check",
     "buyers": {
-      "1": "Nut type and whether it is in-shell, shelled, dried or roasted",
-      "2": "Grade, and whether the listing states organic",
-      "3": "Moisture percentage, when the seller publishes it",
-      "4": "Crop year, when the seller states it",
-      "5": "Quantity, packaging, origin and delivery arrangements"
+      "1": "Nut type and variety, where relevant",
+      "2": "Whether the nuts are offered in-shell or shelled",
+      "3": "Grade and other specifications stated by the seller",
+      "4": "Moisture content, if provided",
+      "5": "Crop year and current availability",
+      "6": "Quantity and minimum order, if applicable",
+      "7": "Packaging, origin and delivery arrangements"
     },
     "producersTitle": "How to present a nut offer",
-    "producersIntro": "A useful offer names the nut and the facts a buyer needs in order to compare it.",
+    "producersIntro": "A clear offer gives buyers the details they need to assess and compare the product.",
     "producers": {
-      "1": "Nut type and form: in-shell, shelled, dried or roasted",
-      "2": "Grade, organic status and moisture percentage when you know them",
-      "3": "Crop year, when you know it",
-      "4": "Region and origin",
-      "5": "Current availability or the expected harvest",
-      "6": "A realistic quantity, price and unit",
-      "7": "Photographs of the actual product, plus packaging and delivery details"
+      "1": "Nut type and variety",
+      "2": "Form: in-shell or shelled; dried or roasted, where applicable",
+      "3": "Grade and relevant quality specifications",
+      "4": "Moisture content, if measured",
+      "5": "Crop year and available quantity",
+      "6": "Price and unit",
+      "7": "Photos of the actual product",
+      "8": "Packaging and delivery details"
     },
     "listOffer": "Publish a nut offer",
     "requestTitle": "Looking for a specific nut or quantity?",
