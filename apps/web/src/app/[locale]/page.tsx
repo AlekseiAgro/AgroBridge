@@ -13,7 +13,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link } from '@/i18n/navigation';
 
-const CAPABILITIES = ['moderation', 'verification', 'requests', 'harvest', 'languages'] as const;
+const CAPABILITIES = ['discover', 'transparency', 'connect', 'plan'] as const;
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -63,7 +63,7 @@ export default async function HomePage({ params }: Props) {
             <div className="home-hero__media" aria-hidden>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/hero/hazelnut-sample-handover.jpg"
+                src="/images/hero/agricultural-trade-hub.jpg"
                 alt=""
                 className="home-hero__image"
                 fetchPriority="high"

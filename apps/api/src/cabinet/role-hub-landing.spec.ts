@@ -50,7 +50,7 @@ describe('seller and buyer landing pages', () => {
   it('keeps the home hero on its dedicated asset', () => {
     const home = readWeb('app/[locale]/page.tsx');
     const media = readWeb('lib/category-media.ts');
-    expect(home).toContain("src=\"/images/hero/hazelnut-sample-handover.jpg\"");
+    expect(home).toContain("src=\"/images/hero/agricultural-trade-hub.jpg\"");
     expect(media).toContain("other: '/images/categories/other.jpg'");
     expect(media).not.toContain('/images/hero/');
   });

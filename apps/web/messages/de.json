@@ -92,11 +92,10 @@
     "ctaSell": "Auf AgroBridge verkaufen",
     "capabilitiesLabel": "Was die Plattform bietet",
     "capabilities": {
-      "moderation": "Moderierte Angebote",
-      "verification": "Erzeugerverifizierung",
-      "requests": "Kaufanfragen und Angebote",
-      "harvest": "Planung nach Erntesaison",
-      "languages": "Sieben Sprachen"
+      "discover": "Georgische Produkte und Anbieter an einem Ort",
+      "transparency": "Mehr Transparenz durch moderierte Angebote und Erzeugerprüfung",
+      "connect": "Kaufanfragen und Angebote, die Käufer und Anbieter zusammenbringen",
+      "plan": "Einkauf und Lieferung abgestimmt auf Erntesaison und Vorbestellungen"
     },
     "catalogLink": "Zum vollständigen Katalog",
     "audience": {
