@@ -2431,7 +2431,7 @@
   "spicesCategory": {
     "title": "Erbe e spezie dalla Georgia",
     "intro": "Questa categoria comprende erbe da cucina e spezie, fresche o essiccate, inclusi condimenti e miscele che un venditore indica, ad esempio dragoncello, coriandolo fresco, aneto, prezzemolo, basilico viola, foglie di alloro, khmeli-suneli, fieno greco blu o sale svano. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
-    "boundary": "Le piante medicinali e aromatiche rientrano in «Piante officinali & aromatiche». Il tè confezionato rientra in «Tè». Gli oli essenziali rientrano in «Oli essenziali». La verdura che non è un’erba da cucina rientra in «Verdura».",
+    "boundary": "Le piante medicinali e aromatiche rientrano in «Piante officinali & aromatiche». Il tè lavorato rientra in «Tè». Gli oli essenziali rientrano in «Oli essenziali». La verdura che non è un’erba da cucina rientra in «Verdura».",
     "browseOffers": "Vedi le offerte di erbe e spezie",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di erbe e spezie",
