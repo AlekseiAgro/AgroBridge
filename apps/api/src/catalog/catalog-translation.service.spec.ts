@@ -1,8 +1,16 @@
 import { LocaleCode, MessageTranslationStatus } from '@prisma/client';
 import {
   CatalogTranslationService,
+  machineTranslationEnabled,
   productSourceHash,
 } from './catalog-translation.service';
+
+describe('machine translation gate', () => {
+  it('stays off for the mock provider and on for a real provider', () => {
+    expect(machineTranslationEnabled('mock')).toBe(false);
+    expect(machineTranslationEnabled('openai')).toBe(true);
+  });
+});
 
 describe('CatalogTranslationService', () => {
   const hash = productSourceHash({

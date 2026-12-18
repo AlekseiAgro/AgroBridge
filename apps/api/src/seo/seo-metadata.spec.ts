@@ -452,8 +452,8 @@ describe('server metadata wiring', () => {
     expect(helper).toContain('if (!isPubliclyListedProduct(product)) return {};');
     expect(helper).toContain("if (request.status !== 'open') return {};");
     expect(helper).toContain('distinctPublicOrigin');
-    expect(helper).toContain('product.display?.title');
-    expect(helper).toContain('product.display?.description');
+    expect(helper).toContain('seoListingTitle(product.title, product.display)');
+    expect(helper).toContain('seoListingDescription(product.description, product.display)');
     expect(helper).toContain('openGraph');
     expect(helper).not.toContain('twitter');
     expect(helper).toContain('alternates: { canonical:');
@@ -710,6 +710,58 @@ describe('public Open Graph metadata', () => {
       'ru',
     );
     expect(stored.description).toContain('A farm in Kakheti.');
+  });
+
+  it('builds metadata from a new listing and keeps a copied source description out of a translation', async () => {
+    const created = await productPageMetadata(
+      product({
+        title: 'New hazelnut lot',
+        description: 'In-shell hazelnuts from Guria.',
+        category: 'nuts',
+        images: [image('/api/uploads/products/prod12345/hazelnut.jpg', 'hazelnut')],
+      }),
+      'en',
+    );
+    expect(created.title).toContain('New hazelnut lot');
+    expect(created.description).toContain('In-shell hazelnuts from Guria.');
+
+    const mixed = await productPageMetadata(
+      product({
+        title: 'Fresh Kakheti peaches',
+        description: 'Seasonal peaches.',
+        images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')],
+        display: {
+          locale: 'ru',
+          title: 'Свежие персики',
+          description: 'Seasonal peaches.',
+          variety: null,
+          originPlace: null,
+          translationStatus: 'completed',
+        },
+      }),
+      'ru',
+    );
+    expect(mixed.title).toContain('Свежие персики');
+    expect(mixed.description).not.toContain('Seasonal peaches.');
+    expect(mixed.description).not.toContain('Fresh Kakheti peaches');
+
+    const translated = await productPageMetadata(
+      product({
+        description: 'Seasonal peaches.',
+        images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')],
+        display: {
+          locale: 'ru',
+          title: 'Свежие персики',
+          description: 'Сезонные персики.',
+          variety: null,
+          originPlace: null,
+          translationStatus: 'completed',
+        },
+      }),
+      'ru',
+    );
+    expect(translated.description).toContain('Сезонные персики.');
+    expect(translated.description).not.toContain('Seasonal peaches.');
   });
 
   it('uses the logo for an open request and omits closed requests', async () => {

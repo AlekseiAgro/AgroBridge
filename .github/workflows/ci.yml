@@ -75,6 +75,9 @@ jobs:
           pnpm --filter @agrobridge/api exec jest --runInBand --runTestsByPath "${test_paths[@]}" \
             --testNamePattern='^(?!.*(?:hides a published draft title from public getById and keeps a real title visible|does not count a repeat view from the same visitor within 24 hours)).*$'
 
+      - name: Run SEO and translation gate tests
+        run: pnpm --filter @agrobridge/api exec jest --runInBand src/seo src/translation/translation.service.spec.ts src/catalog/catalog-translation.service.spec.ts
+
   web:
     name: Web tests and type-check
     runs-on: ubuntu-latest

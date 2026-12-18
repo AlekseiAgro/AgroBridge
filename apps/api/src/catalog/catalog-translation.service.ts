@@ -79,6 +79,11 @@ export function sameCatalogSource(left: string | null | undefined, right: string
   return left === right;
 }
 
+/** Machine translation runs only after a real provider replaces the mock. */
+export function machineTranslationEnabled(providerName: string): boolean {
+  return providerName !== 'mock';
+}
+
 type FieldMap = Record<string, string | null>;
 
 @Injectable()
@@ -109,7 +114,7 @@ export class CatalogTranslationService implements OnModuleInit {
    */
   async backfill(): Promise<void> {
     await this.applySeedDictionary();
-    if (this.translation.providerName === 'mock') {
+    if (!machineTranslationEnabled(this.translation.providerName)) {
       this.logger.log(
         'Catalog machine translation skipped: TRANSLATION_PROVIDER is mock. Seed-dictionary rows were applied.',
       );
