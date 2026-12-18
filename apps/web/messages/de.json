@@ -2287,7 +2287,7 @@
   "honeyCategory": {
     "title": "Honig und Bienenprodukte aus Georgien",
     "intro": "Diese Kategorie umfasst Honig und andere Bienenprodukte, darunter Blütenhonig, dessen Sorte oder Herkunft der Verkäufer angibt, Waben, Wachs, Propolis und Pollen. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
-    "boundary": "Beuten, Rähmchen, Schleudern und andere Werkzeuge gehören zu „Imkereibedarf & Werkzeuge“. Ein Angebot nennt die botanische Herkunft oder die Herkunft nur, wenn der Verkäufer diese Angabe selbst macht. Diese Seite nennt weder Produktionsmenge noch Exportbereitschaft.",
+    "boundary": "Beuten, Rähmchen, Schleudern und andere Werkzeuge gehören zu „Imkereibedarf & Werkzeuge“. Ein Angebot nennt die botanische oder geografische Herkunft nur, wenn der Verkäufer diese Angabe selbst macht. Diese Seite nennt weder Produktionsmenge noch Exportbereitschaft.",
     "browseOffers": "Honigangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
     "offersTitle": "Angebote für Honig und Bienenprodukte",
