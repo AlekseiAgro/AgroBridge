@@ -84,10 +84,44 @@
     "register": "Registrati",
     "account": "Il mio account",
     "ctaFarm": "Gestisci l’azienda",
-    "categoriesTitle": "Gruppi di prodotti",
-    "categoriesLead": "Frutta, verdura, bacche, noci, vino, latticini, miele, acqua minerale, spezie, tè, alloro, oli essenziali e prodotti biologici dai produttori georgiani.",
-    "ctaBuyer": "Sono un acquirente",
-    "ctaSeller": "Sono un venditore"
+    "categoriesTitle": "Scopri l'offerta georgiana",
+    "categoriesLead": "Sfoglia le offerte per gruppo di prodotti o passa direttamente a forniture e attrezzature agricole.",
+    "searchLabel": "Cerca prodotti agricoli",
+    "searchPlaceholder": "Nocciole, miele, vino, latticini…",
+    "searchHint": "Cerca per prodotto, varietà o produttore.",
+    "ctaSell": "Vendi su AgroBridge",
+    "capabilitiesLabel": "Cosa offre la piattaforma",
+    "capabilities": {
+      "moderation": "Annunci moderati",
+      "verification": "Verifica dei produttori",
+      "requests": "Richieste di acquisto e preventivi",
+      "harvest": "Pianificazione per stagione di raccolta",
+      "languages": "Sette lingue"
+    },
+    "catalogLink": "Vedi tutto il catalogo",
+    "audience": {
+      "buyers": {
+        "title": "Per gli acquirenti",
+        "points": {
+          "browse": "Consulta le offerte moderate di produttori e fornitori georgiani.",
+          "request": "Pubblica una richiesta di acquisto e ricevi offerte dai fornitori.",
+          "quote": "Richiedi preventivi e concorda le condizioni direttamente con il venditore."
+        },
+        "link": "Come funzionano gli acquisti"
+      },
+      "sellers": {
+        "title": "Per produttori e fornitori",
+        "points": {
+          "publish": "Pubblica offerte verificate prima della messa online.",
+          "respond": "Rispondi alle richieste di acquisto degli acquirenti con la tua offerta.",
+          "harvest": "Indica il periodo di raccolta e la disponibilità al preordine."
+        },
+        "link": "Come funziona la vendita"
+      }
+    },
+    "closingTitle": "Inizia a commerciare su AgroBridge",
+    "closingText": "Crea un account per pubblicare richieste di acquisto, offrire i tuoi prodotti e parlare direttamente con i partner commerciali.",
+    "closingTextSignedIn": "Continua nel tuo account: annunci, richieste di acquisto e conversazioni in un unico posto."
   },
   "auth": {
     "loginTitle": "Bentornato",

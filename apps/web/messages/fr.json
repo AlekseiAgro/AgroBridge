@@ -84,10 +84,44 @@
     "register": "Inscription",
     "account": "Mon compte",
     "ctaFarm": "Gérer ma ferme",
-    "categoriesTitle": "Groupes de produits",
-    "categoriesLead": "Fruits, légumes, baies, noix, vin, produits laitiers, miel, eau minérale, épices, thé, feuille de laurier, huiles essentielles et produits biologiques des producteurs géorgiens.",
-    "ctaBuyer": "Je suis acheteur",
-    "ctaSeller": "Je suis vendeur"
+    "categoriesTitle": "Découvrir l'offre géorgienne",
+    "categoriesLead": "Parcourez les offres par groupe de produits ou accédez directement aux fournitures et équipements agricoles.",
+    "searchLabel": "Rechercher des produits agricoles",
+    "searchPlaceholder": "Noisettes, miel, vin, produits laitiers…",
+    "searchHint": "Recherchez par produit, variété ou producteur.",
+    "ctaSell": "Vendre sur AgroBridge",
+    "capabilitiesLabel": "Ce que propose la plateforme",
+    "capabilities": {
+      "moderation": "Annonces modérées",
+      "verification": "Vérification des producteurs",
+      "requests": "Demandes d'achat et devis",
+      "harvest": "Planification selon la saison de récolte",
+      "languages": "Sept langues"
+    },
+    "catalogLink": "Voir tout le catalogue",
+    "audience": {
+      "buyers": {
+        "title": "Pour les acheteurs",
+        "points": {
+          "browse": "Parcourez les offres modérées de producteurs et fournisseurs géorgiens.",
+          "request": "Publiez une demande d'achat et recevez des offres de fournisseurs.",
+          "quote": "Demandez des devis et convenez des conditions directement avec le vendeur."
+        },
+        "link": "Comment fonctionnent les achats"
+      },
+      "sellers": {
+        "title": "Pour les producteurs et fournisseurs",
+        "points": {
+          "publish": "Publiez des offres vérifiées avant leur mise en ligne.",
+          "respond": "Répondez aux demandes d'achat des acheteurs avec votre offre.",
+          "harvest": "Indiquez la période de récolte et la possibilité de précommande."
+        },
+        "link": "Comment fonctionne la vente"
+      }
+    },
+    "closingTitle": "Commencez à commercer sur AgroBridge",
+    "closingText": "Créez un compte pour publier des demandes d'achat, proposer vos produits et échanger directement avec vos partenaires commerciaux.",
+    "closingTextSignedIn": "Continuez dans votre compte : annonces, demandes d'achat et conversations au même endroit."
   },
   "auth": {
     "loginTitle": "Bon retour",

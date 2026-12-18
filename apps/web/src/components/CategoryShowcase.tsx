@@ -2,6 +2,14 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { CATEGORY_MEDIA, SHOWCASE_CATEGORIES } from '@/lib/category-media';
 
+const SUPPLY_CATEGORIES = [
+  'fertilizers',
+  'seeds',
+  'packaging',
+  'irrigation',
+  'agriculturalMachinery',
+] as const;
+
 export async function CategoryShowcase() {
   const t = await getTranslations('home');
   const tc = await getTranslations('catalog');
@@ -26,7 +34,9 @@ export async function CategoryShowcase() {
               <img
                 src={CATEGORY_MEDIA[category]}
                 alt={tc(`categoryAlts.${category}`)}
-                className="category-tile__image"
+                className={`category-tile__image category-tile__image--${category}`}
+                loading="lazy"
+                decoding="async"
               />
               <span className="category-tile__veil" aria-hidden />
               <span className="category-tile__label">
@@ -35,7 +45,27 @@ export async function CategoryShowcase() {
             </Link>
           </li>
         ))}
+        <li>
+          <Link href="/catalog" className="category-tile category-tile--all">
+            <span className="category-tile__label home-arrow-link">{t('catalogLink')}</span>
+          </Link>
+        </li>
       </ul>
+
+      <nav className="category-supplies" aria-labelledby="category-supplies-title">
+        <h3 id="category-supplies-title" className="category-supplies__title">
+          {tc('categoryGroups.supplies')}
+        </h3>
+        <ul className="category-supplies__list">
+          {SUPPLY_CATEGORIES.map((category) => (
+            <li key={category}>
+              <Link href={`/catalog?category=${category}`} className="category-supplies__link">
+                {tc(`categories.${category}`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 }

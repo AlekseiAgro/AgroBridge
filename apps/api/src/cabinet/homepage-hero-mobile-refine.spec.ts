@@ -26,6 +26,10 @@ type Measure = {
   gap: number;
   headlineTop: number;
   buttonsExtra: number[];
+  searchBottom: number;
+  searchWidth: number;
+  mediaWidth: number;
+  visibleLogos: number;
   drawerHasWordmark: boolean;
 };
 
@@ -62,7 +66,7 @@ function fixture(css: string): string {
     <div class="home">
       <section class="home-hero">
         <div class="home-hero__shell">
-          <header class="site-header site-header--light">
+          <header class="site-header">
             <button type="button" class="site-header__menu-button">
               <span class="site-header__menu-icon" aria-hidden="true"></span>
               <span class="sr-only">Menu</span>
@@ -82,17 +86,39 @@ function fixture(css: string): string {
               </div>
             </div>
           </header>
-          <div class="home-hero__content">
-            <p class="home__brand">
-              <img class="brand-logo" alt="AgroBridge" width="200" height="100" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
-            </p>
-            <h1 class="home__headline">Грузинские хозяйства. Покупатели по всему миру.</h1>
-            <p class="home__subtitle">От грузинских ферм к мировым рынкам</p>
-            <div class="home__actions">
-              <a class="button button--primary" href="/buyers">Я покупатель</a>
-              <a class="button button--accent" href="/sellers">Я продавец</a>
+          <div class="home-hero__layout">
+            <div class="home-hero__content">
+              <p class="home__brand">
+                <img class="brand-logo" alt="AgroBridge" width="200" height="100" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+              </p>
+              <p class="home__platform">Глобальная B2B-платформа сельхозторговли</p>
+              <h1 class="home__headline">Грузинские хозяйства. Покупатели по всему миру.</h1>
+              <p class="home__subtitle">Находите грузинских производителей, изучайте сельхозпродукцию, публикуйте запросы на покупку и обменивайтесь предложениями с покупателями и поставщиками в Грузии и на международных рынках.</p>
+              <form class="home-search" role="search" action="/ru/catalog" method="get">
+                <label class="sr-only" for="home-q">Поиск сельхозпродукции</label>
+                <div class="home-search__bar">
+                  <svg class="home-search__icon" width="20" height="20" aria-hidden="true"></svg>
+                  <input id="home-q" class="home-search__input" type="search" name="q" placeholder="Фундук, мёд, вино, молочные продукты…" />
+                  <button type="submit" class="button button--primary home-search__button">Искать</button>
+                </div>
+                <p class="home-search__hint">Ищите по продукту, сорту или производителю.</p>
+              </form>
+              <div class="home__actions">
+                <a class="button button--ghost" href="/catalog">Смотреть продукцию</a>
+                <a class="button button--ghost" href="/sellers">Продавайте на AgroBridge</a>
+              </div>
+            </div>
+            <div class="home-hero__media" aria-hidden="true">
+              <img class="home-hero__image" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
             </div>
           </div>
+          <ul class="home-capabilities">
+            <li class="home-capabilities__item">Модерируемые объявления</li>
+            <li class="home-capabilities__item">Проверка производителей</li>
+            <li class="home-capabilities__item">Запросы на покупку и предложения</li>
+            <li class="home-capabilities__item">Планирование по сезону урожая</li>
+            <li class="home-capabilities__item">Семь языков</li>
+          </ul>
         </div>
       </section>
     </div>
@@ -109,7 +135,7 @@ const MEASURE_JS = `(() => {
   const header = document.querySelector('.site-header');
   const wordmark = document.querySelector('.auth-brand__wordmark');
   const headerLogo = document.querySelector('.site-header .auth-brand .brand-logo');
-  const heroLogo = document.querySelector('.home__brand .brand-logo');
+  const heroLogo = document.querySelector('.home__brand');
   const content = document.querySelector('.home-hero__content');
   const headline = document.querySelector('.home__headline');
   const overflowers = [];
@@ -143,7 +169,13 @@ const MEASURE_JS = `(() => {
       ? Math.round(content.getBoundingClientRect().top - header.getBoundingClientRect().bottom)
       : 0,
     headlineTop: headline ? Math.round(headline.getBoundingClientRect().top) : 0,
-    buttonsExtra: [...document.querySelectorAll('.home__actions .button')].map((button) => extra(root, button)),
+    buttonsExtra: [...document.querySelectorAll('.home__actions .button, .home-search__button')].map((button) => extra(root, button)),
+    searchBottom: Math.round(document.querySelector('.home-search__bar').getBoundingClientRect().bottom),
+    searchWidth: Math.round(document.querySelector('.home-search__bar').getBoundingClientRect().width),
+    mediaWidth: Math.round(document.querySelector('.home-hero__media').getBoundingClientRect().width),
+    visibleLogos: [...document.querySelectorAll('.brand-logo')].filter(
+      (logo) => getComputedStyle(logo).display !== 'none' && logo.getBoundingClientRect().width > 0,
+    ).length,
     drawerHasWordmark: Boolean(document.querySelector('.site-header__drawer .auth-brand__wordmark')),
   };
 })()`;
@@ -284,24 +316,24 @@ describe('homepage hero mobile refine', () => {
     { width: 1280, height: 900 },
   ];
 
-  it('keeps the graphic logo in the hero and uses a header wordmark only on mobile', () => {
+  it('keeps one official logo per viewport and puts catalog search in the hero', () => {
     expect(header).toContain('<BrandLogo />');
     expect(header).toContain('auth-brand__wordmark');
     expect(header).toContain('AgroBridge');
     expect(home).toContain('home__brand');
     expect(home).toContain('<BrandLogo />');
     expect(home).toContain("{t('headline')}");
-    expect(home).toContain("{t('ctaBuyer')}");
-    expect(home).toContain("{t('ctaSeller')}");
+    expect(home).toContain('<HomeSearch />');
+    expect(home).toContain("{t('ctaPrimary')}");
+    expect(home).toContain("{t('ctaSell')}");
     expect(css).toContain('.auth-brand__wordmark');
-    expect(css).toContain('.home-hero__content {\n    margin-top: 1.1rem;\n    margin-bottom: auto;');
-    expect(css).not.toContain('.home-hero__content {\n    margin-top: auto;\n    margin-bottom: 1.5rem;');
+    expect(css).not.toContain('hero-drift');
     expect(css).not.toMatch(/\.site-header[^{]*\{[^}]*overflow-x:\s*hidden/);
     expect(css).not.toMatch(/html[^{]*\{[^}]*overflow-x:\s*hidden/);
   });
 
   (chrome ? it : it.skip)(
-    'tightens mobile hero spacing without changing tablet or desktop brand',
+    'keeps the hero search on the first screen without horizontal overflow',
     async () => {
       if (!chrome) return;
       const launched = await launchChrome(chrome);
@@ -317,22 +349,28 @@ describe('homepage hero mobile refine', () => {
           expect(result.overflowX.html).not.toBe('hidden');
           expect(result.overflowX.body).not.toBe('hidden');
           expect(result.overflowX.header).not.toBe('hidden');
-          expect(result.heroLogoDisplay).not.toBe('none');
           expect(result.drawerHasWordmark).toBe(false);
           expect(result.buttonsExtra.every((value) => value === 0)).toBe(true);
           expect(result.wordmarkExtra).toBe(0);
 
+          expect(result.searchBottom).toBeLessThanOrEqual(viewport.height);
+          expect(result.searchWidth).toBeGreaterThanOrEqual(Math.min(viewport.width - 40, 480));
+          expect(result.visibleLogos).toBe(1);
+
           if (mobile) {
             expect(result.headerLogoDisplay).toBe('none');
+            expect(result.heroLogoDisplay).not.toBe('none');
             expect(result.wordmarkDisplay).not.toBe('none');
+            expect(result.mediaWidth).toBe(0);
             expect(result.gap).toBeGreaterThanOrEqual(12);
             expect(result.gap).toBeLessThanOrEqual(40);
             expect(result.headlineTop).toBeGreaterThan(result.contentTop);
             expect(result.contentTop).toBeLessThan(viewport.height * 0.28);
           } else {
             expect(result.headerLogoDisplay).not.toBe('none');
+            expect(result.heroLogoDisplay).toBe('none');
             expect(result.wordmarkDisplay).toBe('none');
-            expect(result.gap).toBeGreaterThan(80);
+            expect(result.mediaWidth).toBeGreaterThan(0);
           }
         }
       } finally {
