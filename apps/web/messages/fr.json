@@ -3136,7 +3136,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur d’engrais a en général besoin du produit, de la forme et de la quantité.",
+    "buyersIntro": "Pour comparer les offres d’engrais, l’acheteur doit connaître le nom du produit, sa forme et la quantité.",
     "buyers": {
       "1": "Le nom de l’engrais",
       "2": "S’il est organique, minéral ou composé",
@@ -3146,7 +3146,7 @@
       "6": "La composition nutritive seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs d’engrais doivent indiquer",
-    "producersIntro": "Une offre claire nomme le produit et l’emballage, sans une recommandation agronomique qui n’est pas étayée par l’annonce.",
+    "producersIntro": "L’annonce doit identifier l’engrais et son conditionnement. N’ajoutez des recommandations agronomiques propres à une culture que si elles sont étayées par les informations sur le produit.",
     "producersLead": "Une annonce d’engrais utile indique en général :",
     "producers": {
       "1": "Le nom du produit",
@@ -3185,7 +3185,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur de matériel de plantation a besoin de la culture, de la forme et de la quantité.",
+    "buyersIntro": "Pour les semences et plants, l’acheteur doit vérifier la culture, le type de matériel végétal et la quantité.",
     "buyers": {
       "1": "Le nom de la culture ou de la variété, s’il est indiqué",
       "2": "Si l’offre est une semence, un plant, un scion ou un bulbe",
@@ -3195,7 +3195,7 @@
       "6": "La germination ou le traitement seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs de matériel de plantation doivent indiquer",
-    "producersIntro": "Une offre utile nomme la culture et la forme que l’acheteur planterait, et laisse les récoltes destinées à l’alimentation humaine hors de cette catégorie.",
+    "producersIntro": "L’annonce doit préciser la culture et le type de matériel végétal proposé. Les récoltes destinées à l’alimentation ou à la transformation doivent rester dans leurs catégories de produits.",
     "producersLead": "Une annonce de semences ou de plants utile indique en général :",
     "producers": {
       "1": "Le nom de la culture",
@@ -3234,7 +3234,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur de substrat a besoin du matériau, de l’emballage et de la quantité.",
+    "buyersIntro": "Pour les substrats, il faut vérifier le type de matériau, le volume du conditionnement et la quantité disponible.",
     "buyers": {
       "1": "Le nom du matériau ou du mélange",
       "2": "S’il s’agit d’un matériau seul ou d’un mélange prêt",
@@ -3244,7 +3244,7 @@
       "6": "Le pH ou la composition seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs de substrats doivent indiquer",
-    "producersIntro": "Une offre utile nomme le matériau et l’emballage que l’acheteur recevrait.",
+    "producersIntro": "L’annonce doit préciser le matériau ou le mélange du substrat ainsi que le volume du conditionnement.",
     "producersLead": "Une annonce de substrat utile indique en général :",
     "producers": {
       "1": "Le nom du matériau ou du mélange",
@@ -3283,7 +3283,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur d’aliment a besoin du produit, de l’animal s’il est indiqué, et de la quantité.",
+    "buyersIntro": "Pour les aliments pour animaux, il faut vérifier le type d’aliment, l’espèce concernée si elle est indiquée, et la quantité disponible.",
     "buyers": {
       "1": "Le nom de l’aliment",
       "2": "L’animal ou la volaille pour lequel il est proposé, s’il est indiqué",
@@ -3293,7 +3293,7 @@
       "6": "Les valeurs nutritives seulement si l’annonce les indique"
     },
     "producersTitle": "Ce que les vendeurs d’aliments doivent indiquer",
-    "producersIntro": "Une offre utile nomme l’aliment et l’emballage, sans une affirmation sur la valeur nutritionnelle qui n’est pas étayée par l’annonce.",
+    "producersIntro": "L’annonce doit identifier l’aliment pour animaux et son conditionnement. N’ajoutez des informations nutritionnelles que si elles sont étayées par les données disponibles.",
     "producersLead": "Une annonce d’aliments pour animaux utile indique en général :",
     "producers": {
       "1": "Le nom de l’aliment",
@@ -3332,7 +3332,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur d’emballage a besoin de l’article, du matériau et de la quantité.",
+    "buyersIntro": "Pour les emballages, il faut vérifier le type, le matériau et la quantité.",
     "buyers": {
       "1": "L’article d’emballage",
       "2": "Le matériau",
@@ -3342,7 +3342,7 @@
       "6": "Le contact alimentaire seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs d’emballage doivent indiquer",
-    "producersIntro": "Une offre utile nomme l’emballage vide, pas le produit qui pourrait y entrer.",
+    "producersIntro": "Indiquez l’emballage vide lui-même, et non le produit qui pourra y être conditionné.",
     "producersLead": "Une annonce d’emballage utile indique en général :",
     "producers": {
       "1": "Le nom de l’article",
@@ -3381,7 +3381,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur de consommables a besoin du matériau et de la quantité.",
+    "buyersIntro": "Pour les consommables agricoles, il faut vérifier le matériau, ses dimensions ou la longueur du rouleau, et la quantité.",
     "buyers": {
       "1": "Le nom du matériau",
       "2": "La largeur ou la taille, si elle est indiquée",
@@ -3391,7 +3391,7 @@
       "6": "L’épaisseur ou la durée de vie seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs de consommables doivent indiquer",
-    "producersIntro": "Une offre utile nomme le consommable et laisse les structures et l’irrigation dans leurs catégories.",
+    "producersIntro": "Identifiez le consommable ; les structures de serre et le matériel d’irrigation doivent rester dans leurs catégories respectives.",
     "producersLead": "Une annonce de consommable utile indique en général :",
     "producers": {
       "1": "Le nom du matériau",
@@ -3430,7 +3430,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur de matériel d’irrigation a besoin du composant et de la quantité.",
+    "buyersIntro": "Pour le matériel d’irrigation, il faut identifier le composant et vérifier ses dimensions et la quantité.",
     "buyers": {
       "1": "Le nom du composant",
       "2": "La taille ou le diamètre, s’il est indiqué",
@@ -3440,7 +3440,7 @@
       "6": "Le débit ou la pression seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs de matériel d’irrigation doivent indiquer",
-    "producersIntro": "Une offre utile nomme le composant que l’acheteur installerait, sans une performance que l’annonce n’indique pas.",
+    "producersIntro": "Identifiez le composant d’irrigation et n’ajoutez ses caractéristiques techniques que si elles figurent dans l’annonce.",
     "producersLead": "Une annonce d’irrigation utile indique en général :",
     "producers": {
       "1": "Le nom du composant",
@@ -3479,7 +3479,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur de serre ou d’équipement climatique a besoin du produit et de la taille, si elle est indiquée.",
+    "buyersIntro": "Pour une serre ou ses équipements, il faut vérifier le type de structure ou d’équipement, les dimensions et les éléments inclus.",
     "buyers": {
       "1": "Si l’offre est une structure, une armature ou un équipement climatique",
       "2": "La taille, si elle est indiquée",
@@ -3489,7 +3489,7 @@
       "6": "L’installation seulement si l’annonce la propose"
     },
     "producersTitle": "Ce que les vendeurs de serres doivent indiquer",
-    "producersIntro": "Une offre utile nomme la structure ou l’équipement et ce que l’acheteur recevrait.",
+    "producersIntro": "Décrivez la structure de serre ou l’équipement et précisez exactement ce qui est inclus dans l’offre.",
     "producersLead": "Une annonce de serre utile indique en général :",
     "producers": {
       "1": "Le nom de la structure ou de l’équipement",
@@ -3528,7 +3528,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur de machines a besoin du type de machine et de ce que l’annonce inclut réellement.",
+    "buyersIntro": "Pour les machines agricoles, il faut identifier le type de machine et vérifier ce qui est inclus dans l’offre.",
     "buyers": {
       "1": "Le nom de la machine ou de l’outil",
       "2": "S’il s’agit d’un tracteur, d’un outil ou d’une machine de récolte",
@@ -3538,7 +3538,7 @@
       "6": "La puissance, la largeur ou les pièces seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs de machines doivent indiquer",
-    "producersIntro": "Une offre utile nomme la machine et laisse l’état et les chiffres techniques au texte du vendeur.",
+    "producersIntro": "Identifiez la machine ; indiquez son état et ses caractéristiques techniques uniquement s’ils sont connus et précisés dans l’annonce.",
     "producersLead": "Une annonce de machine utile indique en général :",
     "producers": {
       "1": "Le nom de la machine",
@@ -3577,7 +3577,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur d’outils de jardin a besoin de l’outil et de savoir s’il est vendu seul ou en lot.",
+    "buyersIntro": "Pour les outils de jardin, il faut vérifier le type d’outil et s’il est vendu à l’unité ou en lot.",
     "buyers": {
       "1": "Le nom de l’outil",
       "2": "S’il est vendu seul ou en lot",
@@ -3587,7 +3587,7 @@
       "6": "La puissance ou le matériau seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs d’outils de jardin doivent indiquer",
-    "producersIntro": "Une offre utile nomme l’outil que l’acheteur utiliserait à la main ou comme petit matériel de jardin.",
+    "producersIntro": "Identifiez l’outil et son usage prévu pour le jardin ou l’entretien des plantes.",
     "producersLead": "Une annonce d’outil de jardin utile indique en général :",
     "producers": {
       "1": "Le nom de l’outil",
@@ -3626,7 +3626,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur d’équipement de transformation a besoin du procédé et de la machine.",
+    "buyersIntro": "Pour les équipements de transformation, il faut identifier l’opération et la machine proposée pour la réaliser.",
     "buyers": {
       "1": "Le nom de la machine",
       "2": "Le procédé qu’elle effectue",
@@ -3636,7 +3636,7 @@
       "6": "Le débit ou l’automatisation seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs d’équipements de transformation doivent indiquer",
-    "producersIntro": "Une offre utile nomme la machine et le procédé, sans un débit que l’annonce n’indique pas.",
+    "producersIntro": "Identifiez la machine et l’opération de transformation qu’elle réalise. N’indiquez le débit ou le niveau d’automatisation que si ces données figurent dans l’annonce.",
     "producersLead": "Une annonce de transformation utile indique en général :",
     "producers": {
       "1": "Le nom de la machine",
@@ -3675,7 +3675,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur d’équipement de stockage a besoin du type de stockage et de ce que l’offre inclut.",
+    "buyersIntro": "Pour le matériel de stockage, il faut identifier le type de système et vérifier le contenu de l’offre.",
     "buyers": {
       "1": "Le nom de l’équipement",
       "2": "S’il s’agit d’une chambre, d’un silo ou d’un appareil de contrôle",
@@ -3685,7 +3685,7 @@
       "6": "La plage de température ou la capacité seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs d’équipements de stockage doivent indiquer",
-    "producersIntro": "Une offre utile nomme le matériel de stockage et laisse la capacité au texte du vendeur.",
+    "producersIntro": "Identifiez le matériel de stockage ; n’indiquez la capacité ou la plage de température que si ces données figurent dans l’annonce.",
     "producersLead": "Une annonce de stockage utile indique en général :",
     "producers": {
       "1": "Le nom de l’équipement",
@@ -3724,7 +3724,7 @@
     },
     "assortmentNote": "Ces exemples illustrent les produits qui relèvent de cette catégorie. Ils ne signifient pas que ces produits ou fournisseurs sont actuellement référencés sur la plateforme.",
     "buyersTitle": "Ce que l’acheteur doit vérifier",
-    "buyersIntro": "Un acheteur de matériel apicole a besoin de l’article et de savoir s’il est vendu seul ou en lot.",
+    "buyersIntro": "Pour le matériel apicole, il faut identifier l’article et vérifier s’il est vendu à l’unité ou en lot.",
     "buyers": {
       "1": "Le nom de l’article",
       "2": "S’il s’agit d’une ruche, d’un outil ou d’un matériel d’emballage",
@@ -3734,7 +3734,7 @@
       "6": "La capacité ou le matériau seulement si l’annonce l’indique"
     },
     "producersTitle": "Ce que les vendeurs de matériel apicole doivent indiquer",
-    "producersIntro": "Une offre utile nomme le matériel et laisse le miel et les autres produits de la ruche dans Miel & produits de la ruche.",
+    "producersIntro": "Identifiez le matériel apicole ; le miel et les autres produits de la ruche doivent rester dans leur catégorie de produits.",
     "producersLead": "Une annonce apicole utile indique en général :",
     "producers": {
       "1": "Le nom de l’article",
