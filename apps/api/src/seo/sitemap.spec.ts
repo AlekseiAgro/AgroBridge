@@ -1,6 +1,12 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
-import { DEFAULT_LOCALE, LEGAL_LOCALES, LOCALES, SELECTABLE_PRODUCT_CATEGORIES } from '@agrobridge/shared';
+import {
+  DEFAULT_LOCALE,
+  LEGAL_LOCALES,
+  LOCALES,
+  SELECTABLE_PRODUCT_CATEGORIES,
+  SEO_INDEX_LOCALES,
+} from '@agrobridge/shared';
 import { PRODUCTION_SITEMAP_URL, PRODUCTION_WEB_ORIGIN } from '../../../web/src/lib/seo-robots';
 import {
   LEGAL_PUBLIC_PATHS,
@@ -140,13 +146,20 @@ describe('public record filtering for sitemap', () => {
 
   it('includes only supplied public product, farm, and open request ids', () => {
     const entries = buildPublicSitemapEntries({
-      products: [{ id: 'prodPublic1', updatedAt: '2026-02-02T00:00:00.000Z' }],
+      products: [
+        {
+          id: 'prodPublic1',
+          updatedAt: '2026-02-02T00:00:00.000Z',
+          indexableLocales: [...SEO_INDEX_LOCALES],
+        },
+      ],
       farms: [
         {
           id: 'farmPublic1',
           updatedAt: '2026-03-03T00:00:00.000Z',
           description: 'Orchard',
           productCount: 0,
+          indexableLocales: [...SEO_INDEX_LOCALES],
         },
       ],
       requests: [{ id: 'reqPublic1', updatedAt: '2026-04-04T00:00:00.000Z' }],
@@ -213,7 +226,12 @@ describe('sitemap lastmod and farm eligibility', () => {
   it('uses the product updatedAt for every locale and keeps sold-out products', () => {
     const before = Date.now();
     const products = [
-      { id: 'soldOutProd1', updatedAt: PRODUCT_UPDATED_AT, harvestStatus: 'soldOut' },
+      {
+        id: 'soldOutProd1',
+        updatedAt: PRODUCT_UPDATED_AT,
+        harvestStatus: 'soldOut',
+        indexableLocales: [...SEO_INDEX_LOCALES],
+      },
     ];
     const entries = buildPublicSitemapEntries({
       products,
@@ -221,7 +239,7 @@ describe('sitemap lastmod and farm eligibility', () => {
       requests: [],
     });
     const productEntries = urlsFor(entries, '/products/soldOutProd1');
-    expect(productEntries).toHaveLength(LOCALES.length);
+    expect(productEntries).toHaveLength(SEO_INDEX_LOCALES.length);
     expect(new Set(productEntries.map((entry) => entry.lastModified?.toISOString()))).toEqual(
       new Set([PRODUCT_UPDATED_AT]),
     );
@@ -242,12 +260,14 @@ describe('sitemap lastmod and farm eligibility', () => {
           updatedAt: FARM_UPDATED_AT,
           description: 'Family orchard',
           productCount: 0,
+          indexableLocales: [...SEO_INDEX_LOCALES],
         },
         {
           id: 'farmWithGoods',
           updatedAt: FARM_UPDATED_AT,
           description: '   ',
           productCount: 1,
+          indexableLocales: [...SEO_INDEX_LOCALES],
         },
         {
           id: 'farmEmpty001',
@@ -262,7 +282,7 @@ describe('sitemap lastmod and farm eligibility', () => {
 
     for (const id of ['farmDescribed', 'farmWithGoods']) {
       const farmEntries = urlsFor(entries, `/farms/${id}`);
-      expect(farmEntries).toHaveLength(LOCALES.length);
+      expect(farmEntries).toHaveLength(SEO_INDEX_LOCALES.length);
       expect(new Set(farmEntries.map((entry) => entry.lastModified?.toISOString()))).toEqual(
         new Set([FARM_UPDATED_AT]),
       );
@@ -279,12 +299,14 @@ describe('sitemap lastmod and farm eligibility', () => {
           description: 'Tea garden',
           productCount: 0,
           updatedAt: FARM_UPDATED_AT,
+          indexableLocales: [...SEO_INDEX_LOCALES],
         },
         {
           id: 'farmWithGoods',
           description: '',
           productCount: 2,
           updatedAt: FARM_UPDATED_AT,
+          indexableLocales: [...SEO_INDEX_LOCALES],
         },
         {
           id: 'farmWhitespace',
@@ -314,7 +336,7 @@ describe('sitemap lastmod and farm eligibility', () => {
     const entries = buildPublicSitemapEntries(records);
     expect(urlsFor(entries, '/farms/farmWhitespace')).toHaveLength(0);
     expect(urlsFor(entries, '/farms/farmFactsOnly')).toHaveLength(0);
-    expect(urlsFor(entries, '/farms/farmDescribed')).toHaveLength(LOCALES.length);
+    expect(urlsFor(entries, '/farms/farmDescribed')).toHaveLength(SEO_INDEX_LOCALES.length);
   });
 
   it('uses purchase-request updatedAt and still excludes closed requests', async () => {
@@ -339,13 +361,16 @@ describe('sitemap lastmod and farm eligibility', () => {
 
   it('does not stamp static pages or invalid entity timestamps', () => {
     const entries = buildPublicSitemapEntries({
-      products: [{ id: 'badDateProd1', updatedAt: 'not-a-date' }],
+      products: [
+        { id: 'badDateProd1', updatedAt: 'not-a-date', indexableLocales: [...SEO_INDEX_LOCALES] },
+      ],
       farms: [
         {
           id: 'badDateFarm1',
           updatedAt: '',
           description: 'Orchard',
           productCount: 0,
+          indexableLocales: [...SEO_INDEX_LOCALES],
         },
       ],
       requests: [{ id: 'badDateReq01', updatedAt: '   ' }],
@@ -367,8 +392,15 @@ describe('sitemap lastmod and farm eligibility', () => {
       expect(entry).not.toHaveProperty('priority');
     }
 
-    for (const snippet of ['/products/badDateProd1', '/farms/badDateFarm1', '/requests/badDateReq01']) {
+    for (const snippet of ['/products/badDateProd1', '/farms/badDateFarm1']) {
       const matched = urlsFor(entries, snippet);
+      expect(matched).toHaveLength(SEO_INDEX_LOCALES.length);
+      for (const entry of matched) {
+        expect(entry.lastModified).toBeUndefined();
+      }
+    }
+    {
+      const matched = urlsFor(entries, '/requests/badDateReq01');
       expect(matched).toHaveLength(LOCALES.length);
       for (const entry of matched) {
         expect(entry.lastModified).toBeUndefined();
@@ -417,39 +449,220 @@ describe('legal documents in the sitemap', () => {
     }
   });
 
-  it('drops exactly 15 fallback legal URLs and leaves record URLs untouched', () => {
+  it('drops exactly 15 fallback legal URLs and indexes products and farms only in SEO locales', () => {
     const records = {
-      products: Array.from({ length: 38 }, (_, i) => ({ id: `product${String(i).padStart(4, '0')}` })),
+      products: Array.from({ length: 38 }, (_, i) => ({
+        id: `product${String(i).padStart(4, '0')}`,
+        indexableLocales: [...SEO_INDEX_LOCALES],
+      })),
       farms: Array.from({ length: 34 }, (_, i) => ({
         id: `farmrec${String(i).padStart(4, '0')}`,
         description: 'Orchard',
         productCount: 1,
+        indexableLocales: [...SEO_INDEX_LOCALES],
       })),
       requests: Array.from({ length: 13 }, (_, i) => ({ id: `request${String(i).padStart(4, '0')}` })),
     };
-    const recordCount = records.products.length + records.farms.length + records.requests.length;
     const entries = buildPublicSitemapEntries(records);
+    const productAndFarmCount = records.products.length + records.farms.length;
 
     expect(ENGLISH_FALLBACK_LOCALES.length * LEGAL_PUBLIC_PATHS.length).toBe(15);
+    const recordCount = productAndFarmCount + records.requests.length;
     expect(
       LOCALES.length *
         (STATIC_PUBLIC_PATHS.length + SELECTABLE_PRODUCT_CATEGORIES.length + recordCount),
     ).toBe(938);
-    expect(entries).toHaveLength(923);
-    expect(entries.filter((entry) => /\/(products|farms|requests)\//.test(entry.url))).toHaveLength(
-      LOCALES.length * recordCount,
+    expect(entries.filter((entry) => /\/(products|farms)\//.test(entry.url))).toHaveLength(
+      SEO_INDEX_LOCALES.length * productAndFarmCount,
     );
+    expect(entries.filter((entry) => /\/requests\//.test(entry.url))).toHaveLength(
+      LOCALES.length * records.requests.length,
+    );
+    expect(entries).toHaveLength(
+      STATIC_ENTRY_COUNT +
+        SEO_INDEX_LOCALES.length * productAndFarmCount +
+        LOCALES.length * records.requests.length,
+    );
+  });
+
+  it('omits untranslated product and farm locales from the sitemap and hreflang', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [{ id: 'kaOnlyProd1', indexableLocales: ['ka'] }],
+      farms: [
+        {
+          id: 'kaEnFarm01',
+          description: 'Orchard',
+          productCount: 1,
+          indexableLocales: ['ka', 'en'],
+        },
+      ],
+      requests: [],
+    });
+    expect(urlsFor(entries, '/products/kaOnlyProd1').map((entry) => entry.url)).toEqual([
+      `${PRODUCTION_WEB_ORIGIN}/ka/products/kaOnlyProd1`,
+    ]);
+    const farmEntries = urlsFor(entries, '/farms/kaEnFarm01');
+    expect(farmEntries.map((entry) => entry.url).sort()).toEqual([
+      `${PRODUCTION_WEB_ORIGIN}/en/farms/kaEnFarm01`,
+      `${PRODUCTION_WEB_ORIGIN}/ka/farms/kaEnFarm01`,
+    ]);
+    expect(farmEntries[0]?.alternates.languages).toEqual({
+      ka: `${PRODUCTION_WEB_ORIGIN}/ka/farms/kaEnFarm01`,
+      en: `${PRODUCTION_WEB_ORIGIN}/en/farms/kaEnFarm01`,
+      'x-default': `${PRODUCTION_WEB_ORIGIN}/en/farms/kaEnFarm01`,
+    });
+    expect(entries.some((entry) => entry.url.includes('/de/products/kaOnlyProd1'))).toBe(false);
+    expect(entries.some((entry) => entry.url.includes('/ru/farms/kaEnFarm01'))).toBe(false);
+  });
+
+  it('indexes a product and a farm in all seven locales when every locale is complete', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [{ id: 'allLocaleProd', indexableLocales: [...LOCALES] }],
+      farms: [
+        {
+          id: 'allLocaleFarm',
+          description: 'Orchard',
+          productCount: 1,
+          indexableLocales: [...LOCALES],
+        },
+      ],
+      requests: [],
+    });
+    const expectedLanguages = (path: string) => ({
+      ...Object.fromEntries(
+        LOCALES.map((locale) => [locale, `${PRODUCTION_WEB_ORIGIN}/${locale}${path}`]),
+      ),
+      'x-default': `${PRODUCTION_WEB_ORIGIN}/en${path}`,
+    });
+
+    for (const path of ['/products/allLocaleProd', '/farms/allLocaleFarm']) {
+      const recordEntries = urlsFor(entries, path);
+      expect(recordEntries).toHaveLength(LOCALES.length);
+      for (const locale of LOCALES) {
+        expect(recordEntries.map((entry) => entry.url)).toContain(
+          `${PRODUCTION_WEB_ORIGIN}/${locale}${path}`,
+        );
+      }
+      expect(recordEntries[0]?.alternates.languages).toEqual(expectedLanguages(path));
+    }
+  });
+
+  it('keeps incomplete locales out of the sitemap when only some of the seven are indexable', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [{ id: 'deFrProd001', indexableLocales: ['de', 'fr'] }],
+      farms: [],
+      requests: [],
+    });
+    expect(urlsFor(entries, '/products/deFrProd001').map((entry) => entry.url).sort()).toEqual([
+      `${PRODUCTION_WEB_ORIGIN}/de/products/deFrProd001`,
+      `${PRODUCTION_WEB_ORIGIN}/fr/products/deFrProd001`,
+    ]);
+    expect(urlsFor(entries, '/products/deFrProd001')[0]?.alternates.languages).toEqual({
+      de: `${PRODUCTION_WEB_ORIGIN}/de/products/deFrProd001`,
+      fr: `${PRODUCTION_WEB_ORIGIN}/fr/products/deFrProd001`,
+      'x-default': `${PRODUCTION_WEB_ORIGIN}/de/products/deFrProd001`,
+    });
+  });
+
+  it('omits a product or farm from the sitemap when no locale is indexable', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [{ id: 'noIndexProd1', indexableLocales: [] }],
+      farms: [
+        {
+          id: 'noIndexFarm1',
+          description: 'Orchard',
+          productCount: 1,
+          indexableLocales: [],
+        },
+      ],
+      requests: [],
+    });
+    expect(urlsFor(entries, '/products/noIndexProd1')).toHaveLength(0);
+    expect(urlsFor(entries, '/farms/noIndexFarm1')).toHaveLength(0);
+  });
+
+  it('keeps the farm sitemap rule on description or a public product', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [],
+      farms: [
+        {
+          id: 'farmWithDesc',
+          description: 'Family orchard',
+          productCount: 0,
+          indexableLocales: ['ka', 'en'],
+        },
+        {
+          id: 'farmProducts',
+          description: '',
+          productCount: 2,
+          indexableLocales: ['de'],
+        },
+        {
+          id: 'farmHistory1',
+          description: '',
+          productCount: 0,
+          history: 'Since 1990',
+          indexableLocales: ['ka', 'ru'],
+        },
+        {
+          id: 'farmMarkets1',
+          description: null,
+          productCount: 0,
+          exportMarkets: ['Germany'],
+          indexableLocales: ['en', 'de'],
+        },
+        {
+          id: 'farmNoPublic',
+          description: '   ',
+          productCount: 0,
+          indexableLocales: ['ka'],
+        },
+      ],
+      requests: [],
+    });
+
+    expect(urlsFor(entries, '/farms/farmWithDesc').map((entry) => entry.url).sort()).toEqual([
+      `${PRODUCTION_WEB_ORIGIN}/en/farms/farmWithDesc`,
+      `${PRODUCTION_WEB_ORIGIN}/ka/farms/farmWithDesc`,
+    ]);
+    expect(urlsFor(entries, '/farms/farmProducts').map((entry) => entry.url)).toEqual([
+      `${PRODUCTION_WEB_ORIGIN}/de/farms/farmProducts`,
+    ]);
+    expect(urlsFor(entries, '/farms/farmHistory1')).toHaveLength(0);
+    expect(urlsFor(entries, '/farms/farmMarkets1')).toHaveLength(0);
+    expect(urlsFor(entries, '/farms/farmNoPublic')).toHaveLength(0);
+  });
+
+  it('keeps a product out of the sitemap when the API declares no indexable locale', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [{ id: 'undeclared1' }],
+      farms: [],
+      requests: [],
+    });
+    expect(urlsFor(entries, '/products/undeclared1')).toHaveLength(0);
   });
 
   it('excludes demo products and farms and keeps real supply', () => {
     const entries = buildPublicSitemapEntries({
       products: [
-        { id: 'realproduct1', isDemo: false },
-        { id: 'demoproduct1', isDemo: true },
+        { id: 'realproduct1', isDemo: false, indexableLocales: [...SEO_INDEX_LOCALES] },
+        { id: 'demoproduct1', isDemo: true, indexableLocales: [...SEO_INDEX_LOCALES] },
       ],
       farms: [
-        { id: 'realfarm001', description: 'Orchard', productCount: 1, isDemo: false },
-        { id: 'demofarm0001', description: 'Example orchard', productCount: 2, isDemo: true },
+        {
+          id: 'realfarm001',
+          description: 'Orchard',
+          productCount: 1,
+          isDemo: false,
+          indexableLocales: [...SEO_INDEX_LOCALES],
+        },
+        {
+          id: 'demofarm0001',
+          description: 'Example orchard',
+          productCount: 2,
+          isDemo: true,
+          indexableLocales: [...SEO_INDEX_LOCALES],
+        },
       ],
       requests: [],
     });
@@ -478,7 +691,10 @@ describe('legal documents in the sitemap', () => {
     const list = farms.slice(farms.indexOf('async list()'), farms.indexOf('async getById('));
     expect(list).toContain('this.prisma.farm.findMany({');
     expect(list).toContain('include:');
+    expect(list).toContain('translations: true');
     expect(farms).toContain('const isDemo = farm.isDemo === true');
+    expect(farms).toContain('indexableLocales: farmIndexableLocales');
+    expect(products).toContain('indexableLocales: productIndexableLocales');
 
     const records = await loadPublicSitemapRecordIds(async (path) => {
       if (path === '/products') {

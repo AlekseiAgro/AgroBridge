@@ -6,7 +6,10 @@ import {
   LOCALES,
   SELECTABLE_PRODUCT_CATEGORIES,
   legalLocaleFor,
+  readSeoIndexLocales,
+  seoRecordXDefaultLocale,
   type Locale,
+  type SeoIndexLocale,
 } from '@agrobridge/shared';
 import { PRODUCTION_WEB_ORIGIN } from './seo-robots';
 
@@ -38,6 +41,11 @@ export type SitemapEntity = {
   updatedAt?: string | null;
   /** Example seed listing. Kept in the catalog and omitted from the sitemap. */
   isDemo?: boolean;
+  /**
+   * Locales that may be indexed for this product or farm.
+   * Missing means the API did not declare any, so the record stays out of the sitemap.
+   */
+  indexableLocales?: SeoIndexLocale[];
 };
 
 export type SitemapFarm = SitemapEntity & {
@@ -92,9 +100,28 @@ export function languageAlternates(path = ''): Record<string, string> {
   return languages;
 }
 
+/** hreflang set for one product or farm, limited to locales that passed the index rule. */
+export function recordLanguageAlternates(
+  path: string,
+  indexableLocales: readonly string[],
+): Record<string, string> {
+  const languages: Record<string, string> = {};
+  const locales = readSeoIndexLocales([...indexableLocales]) ?? [];
+  for (const locale of locales) {
+    languages[locale] = localizedPublicUrl(locale, path);
+  }
+  const fallback = seoRecordXDefaultLocale(locales);
+  if (fallback) languages['x-default'] = localizedPublicUrl(fallback, path);
+  return languages;
+}
+
 const EMPTY_RECORDS: PublicSitemapRecords = { products: [], farms: [], requests: [] };
 
-/** A farm is a sitemap landing page only when it has public prose or a public product. */
+/**
+ * A farm is a sitemap landing page only when it has public prose or a public product.
+ * History, export markets, or a completed translation can make a locale indexable,
+ * but they do not by themselves put a thin farm page in the sitemap.
+ */
 export function isSitemapFarm(farm: {
   description?: string | null;
   productCount?: number | null;
@@ -136,7 +163,14 @@ function entitiesFromUnknown(value: unknown): SitemapEntity[] {
     if (!isGenuineCatalogSupply({ isDemo: 'isDemo' in item && item.isDemo === true })) continue;
     if ('status' in item && item.status !== undefined && item.status !== 'open') continue;
     seen.add(id);
-    records.push({ id, updatedAt: readUpdatedAt(item) });
+    const indexableLocales = readSeoIndexLocales(
+      'indexableLocales' in item ? item.indexableLocales : undefined,
+    );
+    records.push({
+      id,
+      updatedAt: readUpdatedAt(item),
+      ...(indexableLocales ? { indexableLocales } : {}),
+    });
   }
   return records;
 }
@@ -155,11 +189,15 @@ function farmsFromUnknown(value: unknown): SitemapFarm[] {
       'productCount' in item && typeof item.productCount === 'number' ? item.productCount : 0;
     if (!isSitemapFarm({ description, productCount })) continue;
     seen.add(id);
+    const indexableLocales = readSeoIndexLocales(
+      'indexableLocales' in item ? item.indexableLocales : undefined,
+    );
     records.push({
       id,
       updatedAt: readUpdatedAt(item),
       description,
       productCount,
+      ...(indexableLocales ? { indexableLocales } : {}),
     });
   }
   return records;
@@ -197,6 +235,24 @@ function entriesForPath(path: string, lastModified?: Date): SitemapUrlEntry[] {
   });
 }
 
+function entriesForRecord(
+  path: string,
+  indexableLocales: readonly string[] | undefined,
+  lastModified?: Date,
+): SitemapUrlEntry[] {
+  const locales = readSeoIndexLocales(indexableLocales ? [...indexableLocales] : undefined) ?? [];
+  if (locales.length === 0) return [];
+  const languages = recordLanguageAlternates(path, locales);
+  return locales.map((locale) => {
+    const entry: SitemapUrlEntry = {
+      url: localizedPublicUrl(locale, path),
+      alternates: { languages },
+    };
+    if (lastModified) entry.lastModified = lastModified;
+    return entry;
+  });
+}
+
 export function buildPublicSitemapEntries(
   records: PublicSitemapRecords = EMPTY_RECORDS,
 ): SitemapUrlEntry[] {
@@ -212,11 +268,23 @@ export function buildPublicSitemapEntries(
 
   for (const product of records.products) {
     if (!isGenuineCatalogSupply(product)) continue;
-    entries.push(...entriesForPath(`/products/${product.id}`, sitemapLastModified(product.updatedAt)));
+    entries.push(
+      ...entriesForRecord(
+        `/products/${product.id}`,
+        product.indexableLocales,
+        sitemapLastModified(product.updatedAt),
+      ),
+    );
   }
   for (const farm of records.farms) {
     if (!isGenuineCatalogSupply(farm) || !isSitemapFarm(farm)) continue;
-    entries.push(...entriesForPath(`/farms/${farm.id}`, sitemapLastModified(farm.updatedAt)));
+    entries.push(
+      ...entriesForRecord(
+        `/farms/${farm.id}`,
+        farm.indexableLocales,
+        sitemapLastModified(farm.updatedAt),
+      ),
+    );
   }
   for (const request of records.requests) {
     entries.push(...entriesForPath(`/requests/${request.id}`, sitemapLastModified(request.updatedAt)));

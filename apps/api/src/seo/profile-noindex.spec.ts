@@ -7,7 +7,7 @@ import {
   noindexRobots,
   robotsDisallowPaths,
 } from '../../../web/src/lib/seo-robots';
-import { languageAlternates, STATIC_PUBLIC_PATHS } from '../../../web/src/lib/seo-sitemap';
+import { STATIC_PUBLIC_PATHS } from '../../../web/src/lib/seo-sitemap';
 
 const WEB_SRC = join(__dirname, '../../../web/src');
 
@@ -54,12 +54,8 @@ describe('public profile and review noindex', () => {
   });
 
   it('keeps canonical, hreflang, sitemap membership, and robots.txt crawl access', () => {
-    expect(publicPageHtmlMetadata('en', '/en/products/abc12345')?.alternates?.canonical).toBe(
-      'https://agrobridge.ge/en/products/abc12345',
-    );
-    expect(languageAlternates('/products/abc12345')['x-default']).toBe(
-      'https://agrobridge.ge/en/products/abc12345',
-    );
+    expect(publicPageHtmlMetadata('en', '/en/products/abc12345')).toBeNull();
+    expect(readWeb('lib/seo-public-metadata.ts')).toContain('withRecordIndexing');
     expect(publicPageHtmlMetadata('en', '/en/catalog')?.alternates?.canonical).toBe(
       'https://agrobridge.ge/en/catalog',
     );
