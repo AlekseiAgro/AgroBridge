@@ -1862,5 +1862,18 @@
     "lead": "Ces catégories suivent le catalogue AgroBridge. Ouvrez une catégorie pour les notes destinées aux acheteurs et aux producteurs, puis consultez les offres en cours ou les demandes d’achat. Une page de catégorie ne signifie pas qu’une offre est disponible.",
     "catalogLink": "Ouvrir le catalogue",
     "requestsLink": "Voir les demandes d’achat"
+  },
+  "categoryPage": {
+    "back": "Toutes les catégories de produits",
+    "producers": "Pour les producteurs",
+    "buyers": "Pour les acheteurs",
+    "examples": "Exemples dans cette catégorie",
+    "listings": "Offres actuelles",
+    "emptyTitle": "Aucune offre actuelle",
+    "emptyBody": "Aucune offre publiée n’est listée dans cette catégorie pour le moment. Vous pouvez ouvrir le catalogue ou publier une demande d’achat.",
+    "loadError": "Les offres actuelles n’ont pas pu être chargées.",
+    "catalogLink": "Voir les résultats du catalogue",
+    "requestsLink": "Voir les demandes d’achat",
+    "demo": "DÉMO"
   }
 }

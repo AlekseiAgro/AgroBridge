@@ -1862,5 +1862,18 @@
     "lead": "Die Kategorien entsprechen dem AgroBridge-Katalog. Öffnen Sie eine Kategorie für Hinweise an Käufer und Erzeuger und prüfen Sie danach aktuelle Angebote oder Kaufanfragen. Eine Kategorieseite bedeutet nicht, dass Ware verfügbar ist.",
     "catalogLink": "Katalog öffnen",
     "requestsLink": "Kaufanfragen ansehen"
+  },
+  "categoryPage": {
+    "back": "Alle Produktkategorien",
+    "producers": "Für Erzeuger",
+    "buyers": "Für Käufer",
+    "examples": "Beispiele in dieser Kategorie",
+    "listings": "Aktuelle Angebote",
+    "emptyTitle": "Keine aktuellen Angebote",
+    "emptyBody": "In dieser Kategorie ist derzeit kein veröffentlichtes Angebot gelistet. Sie können den Katalog öffnen oder eine Kaufanfrage veröffentlichen.",
+    "loadError": "Aktuelle Angebote konnten nicht geladen werden.",
+    "catalogLink": "Katalogergebnisse ansehen",
+    "requestsLink": "Kaufanfragen ansehen",
+    "demo": "DEMO"
   }
 }

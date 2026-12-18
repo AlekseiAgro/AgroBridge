@@ -1862,5 +1862,18 @@
     "lead": "These categories follow the AgroBridge catalog. Open a category for buyer and producer notes, then check current listings or purchase requests. A category page does not mean supply is available.",
     "catalogLink": "Open the catalog",
     "requestsLink": "View purchase requests"
+  },
+  "categoryPage": {
+    "back": "All product categories",
+    "producers": "For producers",
+    "buyers": "For buyers",
+    "examples": "Examples in this category",
+    "listings": "Current listings",
+    "emptyTitle": "No current listings",
+    "emptyBody": "No published offer is listed in this category right now. You can still open the catalog or publish a purchase request.",
+    "loadError": "Current listings could not be loaded.",
+    "catalogLink": "See catalog results",
+    "requestsLink": "View purchase requests",
+    "demo": "DEMO"
   }
 }

@@ -28,6 +28,9 @@ describe('public HTML path classification', () => {
   it('treats sitemap public surfaces and public record pages as indexable', () => {
     expect(isPublicIndexableSuffix('')).toBe(true);
     expect(isPublicIndexableSuffix('/catalog')).toBe(true);
+    expect(isPublicIndexableSuffix('/products')).toBe(true);
+    expect(isPublicIndexableSuffix('/categories/fruits')).toBe(true);
+    expect(isPublicIndexableSuffix('/categories/wine')).toBe(true);
     expect(isPublicIndexableSuffix('/requests')).toBe(true);
     expect(isPublicIndexableSuffix('/products/cmsdawx9x0089p524j84r6e2i')).toBe(true);
     expect(isPublicIndexableSuffix('/farms/cmu61musi000bs301nxen98ah')).toBe(true);
@@ -48,6 +51,9 @@ describe('public HTML path classification', () => {
     expect(isPublicIndexableSuffix('/login')).toBe(false);
     expect(isPublicIndexableSuffix('/products/../secret')).toBe(false);
     expect(isPublicIndexableSuffix('/products/abc')).toBe(false);
+    expect(isPublicIndexableSuffix('/categories/bayLeaf')).toBe(false);
+    expect(isPublicIndexableSuffix('/categories/other')).toBe(false);
+    expect(isPublicIndexableSuffix('/categories/not-a-category')).toBe(false);
   });
 });
 
