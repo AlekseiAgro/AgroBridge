@@ -2772,7 +2772,7 @@
   },
   "juicesCategory": {
     "title": "Zumos de fruta y hortaliza, néctares y bebidas sin alcohol",
-    "intro": "Esta categoría incluye zumo de fruta, zumo de bayas, zumo de hortaliza, mezclas de zumo, néctares, bebidas sin alcohol, siropes y concentrados de zumo ofrecidos a la venta. La oferta debe nombrar la bebida y la fruta u hortaliza. El surtido describe la categoría, no lo que está disponible ahora. Esta página no afirma ausencia de aditivos, prensado, tratamiento térmico ni condición ecológica.",
+    "intro": "Esta categoría incluye zumo de fruta, zumo de frutos rojos, zumo de verduras, mezclas de zumo, néctares, bebidas sin alcohol, siropes y concentrados de zumo ofrecidos a la venta. La oferta debe nombrar la bebida y la fruta u hortaliza. El surtido describe la categoría, no lo que está disponible ahora. Esta página no afirma ausencia de aditivos, prensado, tratamiento térmico ni condición ecológica.",
     "boundary": "El vino pertenece a Vino. Las bebidas espirituosas y destilados pertenecen a Bebidas espirituosas y destilados. El agua mineral pertenece a Agua mineral. La fruta y las hortalizas frescas permanecen en Frutas y Verduras. Las compotas y la fruta en conserva pertenecen a Mermeladas, encurtidos y conservas. Los aceites esenciales y los aceites vegetales tienen categorías propias.",
     "browseOffers": "Ver ofertas de zumos y bebidas",
     "postRequest": "Publicar una solicitud de compra",
@@ -2785,7 +2785,7 @@
     "assortmentIntro": "Esta categoría incluye:",
     "assortment": {
       "1": "Zumo de fruta",
-      "2": "Zumo de bayas",
+      "2": "Zumo de frutos rojos",
       "3": "Zumo de hortaliza",
       "4": "Mezclas de zumo y néctares",
       "5": "Bebidas sin alcohol",
@@ -2795,7 +2795,7 @@
     "buyersTitle": "Qué debe revisar el comprador",
     "buyersIntro": "Al revisar ofertas de zumos y bebidas, el comprador debería comprobar:",
     "buyers": {
-      "1": "La bebida exacta y la fruta, baya u hortaliza, si se indican.",
+      "1": "La bebida exacta y la fruta, frutos rojos o verduras, si se indican.",
       "2": "Si el producto es zumo, néctar, bebida sin alcohol, sirope o concentrado.",
       "3": "Botella, cartón u otro envase, si se indica.",
       "4": "Volumen, si se indica.",
