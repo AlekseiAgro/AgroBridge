@@ -2132,5 +2132,57 @@
     "listOffer": "Beerenangebot veröffentlichen",
     "requestTitle": "Suchen Sie eine bestimmte Beere oder eine bestimmte Menge?",
     "requestBody": "Beschreiben Sie die benötigten Beeren, einschließlich Art, Form, Menge und Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und darauf antworten."
+  },
+  "grainsCategory": {
+    "title": "Getreide aus Georgien",
+    "intro": "Diese Kategorie umfasst Getreide nach der Ernte oder Reinigung, darunter Weizen, Mais, Gerste, Hafer, Roggen und Reis. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
+    "boundary": "Mehl und Grütze gehören zu „Mehl & Grütze“. Futtermischungen gehören zu „Futtermittel & Futterzusätze“. Getreide als Saatgut gehört zu „Saatgut & Pflanzgut“.",
+    "browseOffers": "Getreideangebote ansehen",
+    "postRequest": "Kaufanfrage veröffentlichen",
+    "offersTitle": "Getreideangebote",
+    "loadError": "Die Getreideangebote konnten nicht geladen werden.",
+    "emptyTitle": "Noch keine Getreideangebote veröffentlicht",
+    "emptyBody": "Derzeit sind keine passenden Getreideangebote veröffentlicht. Wenn Sie ein bestimmtes Getreide oder eine bestimmte Menge suchen, können Sie auf AgroBridge eine Kaufanfrage veröffentlichen.",
+    "resetFilters": "Filter zurücksetzen",
+    "assortmentTitle": "Getreide in dieser Kategorie",
+    "assortmentIntro": "Zur Kategorie Getreide gehören:",
+    "assortment": {
+      "1": "Weizen",
+      "2": "Mais",
+      "3": "Gerste",
+      "4": "Hafer",
+      "5": "Roggen",
+      "6": "Reis",
+      "7": "Anderes Getreide"
+    },
+    "assortmentNote": "Die Übersicht ist ein Leitfaden zur Kategorie und zeigt nicht die aktuelle Verfügbarkeit auf dem Marktplatz.",
+    "buyersTitle": "Worauf Käufer achten sollten",
+    "buyersIntro": "Bei der Prüfung von Getreideangeboten können Käufer Folgendes beachten:",
+    "buyers": {
+      "1": "Getreideart und Sorte.",
+      "2": "Ob das Getreide gereinigt oder ungereinigt ist.",
+      "3": "Feuchtigkeit, soweit angegeben.",
+      "4": "Erntejahr, soweit angegeben.",
+      "5": "Güteklasse oder Qualitätsangaben, soweit angegeben.",
+      "6": "Menge und Mindestbestellung, soweit angegeben.",
+      "7": "Sack- oder lose Ware, Herkunft und Lieferbedingungen."
+    },
+    "producersTitle": "So stellen Sie ein Getreideangebot vor",
+    "producersIntro": "Ein klares Getreideangebot hilft Käufern, das Produkt zu verstehen und zu prüfen, ob es ihren Anforderungen entspricht.",
+    "producersLead": "Verkäufer sollten das tatsächliche Produkt beschreiben und Folgendes angeben:",
+    "producers": {
+      "1": "Getreideart und Sorte.",
+      "2": "Ob das Getreide gereinigt oder ungereinigt ist.",
+      "3": "Feuchtigkeit, wenn sie bekannt ist.",
+      "4": "Erntejahr, wenn es vorliegt.",
+      "5": "Qualität oder Zustand.",
+      "6": "Menge.",
+      "7": "Preis und Verkaufseinheit.",
+      "8": "Fotos des tatsächlichen Produkts.",
+      "9": "Sack- oder lose Ware, Herkunft und Lieferdetails."
+    },
+    "listOffer": "Getreideangebot veröffentlichen",
+    "requestTitle": "Suchen Sie ein bestimmtes Getreide oder eine bestimmte Menge?",
+    "requestBody": "Beschreiben Sie das benötigte Getreide, einschließlich Art, gereinigtem oder ungereinigtem Zustand, Menge und Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und darauf antworten."
   }
 }

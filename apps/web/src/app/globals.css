@@ -8068,7 +8068,8 @@ body {
 .nut-category__hero,
 .vegetable-category__hero,
 .mushroom-category__hero,
-.berry-category__hero {
+.berry-category__hero,
+.grain-category__hero {
   display: grid;
   grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
   gap: 1.25rem 1.5rem;
@@ -8080,7 +8081,8 @@ body {
 .nut-category__image,
 .vegetable-category__image,
 .mushroom-category__image,
-.berry-category__image {
+.berry-category__image,
+.grain-category__image {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -8093,7 +8095,8 @@ body {
 .nut-category h1,
 .vegetable-category h1,
 .mushroom-category h1,
-.berry-category h1 {
+.berry-category h1,
+.grain-category h1 {
   margin: 0.2rem 0 0.45rem;
 }
 
@@ -8101,13 +8104,15 @@ body {
 .nut-category__hero .page__subtitle,
 .vegetable-category__hero .page__subtitle,
 .mushroom-category__hero .page__subtitle,
-.berry-category__hero .page__subtitle {
+.berry-category__hero .page__subtitle,
+.grain-category__hero .page__subtitle {
   margin-bottom: 0;
 }
 
 .vegetable-category__boundary,
 .mushroom-category__boundary,
-.berry-category__boundary {
+.berry-category__boundary,
+.grain-category__boundary {
   margin: 0.75rem 0 0;
   max-width: 42rem;
   line-height: 1.55;
@@ -8120,14 +8125,17 @@ body {
 .vegetable-category__actions,
 .mushroom-category__actions,
 .berry-category__actions,
+.grain-category__actions,
 .nut-category__request p:last-child,
 .vegetable-category__request p:last-child,
 .mushroom-category__request p:last-child,
 .berry-category__request p:last-child,
+.grain-category__request p:last-child,
 .nut-category__notes p:last-child,
 .vegetable-category__notes p:last-child,
 .mushroom-category__notes p:last-child,
-.berry-category__notes p:last-child {
+.berry-category__notes p:last-child,
+.grain-category__notes p:last-child {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -8138,7 +8146,8 @@ body {
 .nut-category__offers,
 .vegetable-category__offers,
 .mushroom-category__offers,
-.berry-category__offers {
+.berry-category__offers,
+.grain-category__offers {
   scroll-margin-top: 1rem;
 }
 
@@ -8149,14 +8158,17 @@ body {
 .vegetable-category__offers h2,
 .mushroom-category__offers h2,
 .berry-category__offers h2,
+.grain-category__offers h2,
 .nut-category__notes h2,
 .vegetable-category__notes h2,
 .mushroom-category__notes h2,
 .berry-category__notes h2,
+.grain-category__notes h2,
 .nut-category__request h2,
 .vegetable-category__request h2,
 .mushroom-category__request h2,
-.berry-category__request h2 {
+.berry-category__request h2,
+.grain-category__request h2 {
   margin: 0 0 0.55rem;
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.45rem;
@@ -8170,10 +8182,12 @@ body {
 .vegetable-category__notes,
 .mushroom-category__notes,
 .berry-category__notes,
+.grain-category__notes,
 .nut-category__request,
 .vegetable-category__request,
 .mushroom-category__request,
-.berry-category__request {
+.berry-category__request,
+.grain-category__request {
   margin-top: 2.25rem;
   max-width: 46rem;
 }
@@ -8184,10 +8198,12 @@ body {
 .vegetable-category__notes p,
 .mushroom-category__notes p,
 .berry-category__notes p,
+.grain-category__notes p,
 .nut-category__request p,
 .vegetable-category__request p,
 .mushroom-category__request p,
-.berry-category__request p {
+.berry-category__request p,
+.grain-category__request p {
   margin: 0.4rem 0 0;
   line-height: 1.55;
 }
@@ -8196,7 +8212,8 @@ body {
 .nut-category__notes ul,
 .vegetable-category__notes ul,
 .mushroom-category__notes ul,
-.berry-category__notes ul {
+.berry-category__notes ul,
+.grain-category__notes ul {
   margin: 0.7rem 0 0;
   padding-left: 1.15rem;
 }
@@ -8205,7 +8222,8 @@ body {
 .nut-category__notes li + li,
 .vegetable-category__notes li + li,
 .mushroom-category__notes li + li,
-.berry-category__notes li + li {
+.berry-category__notes li + li,
+.grain-category__notes li + li {
   margin-top: 0.3rem;
 }
 
@@ -8213,7 +8231,8 @@ body {
 .nut-category .product-list,
 .vegetable-category .product-list,
 .mushroom-category .product-list,
-.berry-category .product-list {
+.berry-category .product-list,
+.grain-category .product-list {
   margin-top: 0.25rem;
 }
 
@@ -8236,7 +8255,8 @@ body {
   .nut-category__hero,
   .vegetable-category__hero,
   .mushroom-category__hero,
-  .berry-category__hero {
+  .berry-category__hero,
+  .grain-category__hero {
     grid-template-columns: 1fr;
   }
 
@@ -8244,7 +8264,8 @@ body {
   .nut-category__image,
   .vegetable-category__image,
   .mushroom-category__image,
-  .berry-category__image {
+  .berry-category__image,
+  .grain-category__image {
     max-height: 10rem;
   }
 }

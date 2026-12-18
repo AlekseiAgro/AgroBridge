@@ -2132,5 +2132,57 @@
     "listOffer": "Pubblica un’offerta di bacche",
     "requestTitle": "Cerchi una bacca o una quantità precisa?",
     "requestBody": "Descrivi le bacche di cui hai bisogno, indicando tipo, forma, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
+  },
+  "grainsCategory": {
+    "title": "Cereali dalla Georgia",
+    "intro": "Questa categoria comprende cereali in granella dopo la raccolta o la pulizia, tra cui frumento, mais, orzo, avena, segale e riso. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
+    "boundary": "Farine e semole rientrano in «Farine & semole». Le miscele per mangimi rientrano in «Mangimi & additivi per mangimi». Il cereale venduto come semente rientra in «Sementi & materiale di propagazione».",
+    "browseOffers": "Vedi le offerte di cereali",
+    "postRequest": "Pubblica una richiesta di acquisto",
+    "offersTitle": "Offerte di cereali",
+    "loadError": "Non è stato possibile caricare le offerte di cereali.",
+    "emptyTitle": "Nessuna offerta di cereali pubblicata",
+    "emptyBody": "Al momento non ci sono offerte di cereali corrispondenti. Se cerchi un cereale o una quantità precisa, puoi pubblicare una richiesta di acquisto su AgroBridge.",
+    "resetFilters": "Azzera i filtri",
+    "assortmentTitle": "Cereali in questa categoria",
+    "assortmentIntro": "La categoria Cereali comprende:",
+    "assortment": {
+      "1": "Frumento",
+      "2": "Mais",
+      "3": "Orzo",
+      "4": "Avena",
+      "5": "Segale",
+      "6": "Riso",
+      "7": "Altri cereali"
+    },
+    "assortmentNote": "L’assortimento è una guida alla categoria e non indica la disponibilità attuale sul marketplace.",
+    "buyersTitle": "Che cosa può verificare l’acquirente",
+    "buyersIntro": "Esaminando le offerte di cereali, l’acquirente può verificare:",
+    "buyers": {
+      "1": "Tipo e varietà del cereale.",
+      "2": "Se la granella è pulita o non pulita.",
+      "3": "Umidità, se indicata.",
+      "4": "Annata, se indicata.",
+      "5": "Classe o specifiche di qualità, se indicate.",
+      "6": "Quantità e ordine minimo, se indicati.",
+      "7": "Imballaggio in sacchi o sfuso, origine e condizioni di consegna."
+    },
+    "producersTitle": "Come presentare un’offerta di cereali",
+    "producersIntro": "Un’offerta chiara aiuta l’acquirente a capire il prodotto e a valutare se risponde alle sue esigenze.",
+    "producersLead": "Il venditore deve descrivere il prodotto reale e indicare:",
+    "producers": {
+      "1": "Tipo e varietà del cereale.",
+      "2": "Se la granella è pulita o non pulita.",
+      "3": "Umidità, se nota.",
+      "4": "Annata, se nota.",
+      "5": "Qualità o condizione.",
+      "6": "Quantità.",
+      "7": "Prezzo e unità di vendita.",
+      "8": "Foto del prodotto reale.",
+      "9": "Imballaggio in sacchi o sfuso, origine e dettagli di consegna."
+    },
+    "listOffer": "Pubblica un’offerta di cereali",
+    "requestTitle": "Cerchi un cereale o una quantità precisa?",
+    "requestBody": "Descrivi il cereale di cui hai bisogno, indicando tipo, stato pulito o non pulito, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   }
 }

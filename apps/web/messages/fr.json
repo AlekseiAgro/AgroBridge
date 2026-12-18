@@ -2132,5 +2132,57 @@
     "listOffer": "Publier une offre de baies",
     "requestTitle": "Vous cherchez une baie ou une quantité précise ?",
     "requestBody": "Décrivez les baies recherchées, y compris le type, la forme, la quantité et le lieu de livraison. Les producteurs peuvent consulter les demandes d’achat publiées et y répondre."
+  },
+  "grainsCategory": {
+    "title": "Céréales de Géorgie",
+    "intro": "Cette catégorie couvre les céréales en grains après récolte ou nettoyage, notamment le blé, le maïs, l’orge, l’avoine, le seigle et le riz. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
+    "boundary": "Les farines et gruaux relèvent de « Farines & gruaux ». Les mélanges fourragers relèvent de « Aliments pour animaux & additifs ». Le grain vendu comme semence relève de « Semences & plants ».",
+    "browseOffers": "Voir les offres de céréales",
+    "postRequest": "Publier une demande d’achat",
+    "offersTitle": "Offres de céréales",
+    "loadError": "Les offres de céréales n’ont pas pu être chargées.",
+    "emptyTitle": "Aucune offre de céréales publiée pour le moment",
+    "emptyBody": "Aucune offre de céréales correspondante n’est publiée pour le moment. Si vous cherchez une céréale ou une quantité précise, vous pouvez publier une demande d’achat sur AgroBridge.",
+    "resetFilters": "Effacer les filtres",
+    "assortmentTitle": "Céréales de cette catégorie",
+    "assortmentIntro": "La catégorie Céréales comprend :",
+    "assortment": {
+      "1": "Blé",
+      "2": "Maïs",
+      "3": "Orge",
+      "4": "Avoine",
+      "5": "Seigle",
+      "6": "Riz",
+      "7": "Autres céréales"
+    },
+    "assortmentNote": "L’assortiment est un guide de la catégorie et n’indique pas la disponibilité actuelle sur la place de marché.",
+    "buyersTitle": "Ce que l’acheteur peut vérifier",
+    "buyersIntro": "Lors de l’examen des offres de céréales, l’acheteur peut vérifier :",
+    "buyers": {
+      "1": "Le type et la variété de céréale.",
+      "2": "Si le grain est nettoyé ou non.",
+      "3": "L’humidité, lorsqu’elle est indiquée.",
+      "4": "L’année de récolte, lorsqu’elle est indiquée.",
+      "5": "La classe ou les spécifications de qualité, lorsqu’elles sont indiquées.",
+      "6": "La quantité et la commande minimale, lorsqu’elles sont indiquées.",
+      "7": "Le conditionnement en sac ou en vrac, l’origine et les conditions de livraison."
+    },
+    "producersTitle": "Comment présenter une offre de céréales",
+    "producersIntro": "Une offre claire aide l’acheteur à comprendre le produit et à juger s’il correspond à ses besoins.",
+    "producersLead": "Le vendeur doit décrire le produit réel et indiquer :",
+    "producers": {
+      "1": "Le type et la variété de céréale.",
+      "2": "Si le grain est nettoyé ou non.",
+      "3": "L’humidité, si elle est connue.",
+      "4": "L’année de récolte, si elle est connue.",
+      "5": "La qualité ou l’état.",
+      "6": "La quantité.",
+      "7": "Le prix et l’unité de vente.",
+      "8": "Des photos du produit réel.",
+      "9": "Le conditionnement en sac ou en vrac, l’origine et les détails de livraison."
+    },
+    "listOffer": "Publier une offre de céréales",
+    "requestTitle": "Vous cherchez une céréale ou une quantité précise ?",
+    "requestBody": "Décrivez la céréale recherchée, y compris le type, l’état nettoyé ou non, la quantité et le lieu de livraison. Les producteurs peuvent consulter les demandes d’achat publiées et y répondre."
   }
 }

@@ -2132,5 +2132,57 @@
     "listOffer": "Publish a berry offer",
     "requestTitle": "Looking for a specific berry or quantity?",
     "requestBody": "Describe the berries you need, including type, form, quantity and delivery destination. Producers can review published purchase requests and respond."
+  },
+  "grainsCategory": {
+    "title": "Cereal grain from Georgia",
+    "intro": "This category covers cereal grain as harvested or cleaned, including wheat, maize, barley, oats, rye, and rice. The assortment describes the category, not what is currently available on the marketplace.",
+    "boundary": "Flour and groats belong in Flour & Groats. Feed mixtures belong in Animal Feed & Feed Additives. Grain sold as planting seed belongs in Seeds & Planting Material.",
+    "browseOffers": "Browse grain offers",
+    "postRequest": "Post a purchase request",
+    "offersTitle": "Grain offers",
+    "loadError": "Grain offers could not be loaded.",
+    "emptyTitle": "No grain offers published yet",
+    "emptyBody": "No matching grain offers are currently published. If you are looking for a specific grain or quantity, you can publish a purchase request on AgroBridge.",
+    "resetFilters": "Clear filters",
+    "assortmentTitle": "Grains in this category",
+    "assortmentIntro": "The Grains category includes:",
+    "assortment": {
+      "1": "Wheat",
+      "2": "Maize",
+      "3": "Barley",
+      "4": "Oats",
+      "5": "Rye",
+      "6": "Rice",
+      "7": "Other cereal grains"
+    },
+    "assortmentNote": "The assortment is a category guide and does not indicate current marketplace availability.",
+    "buyersTitle": "What buyers should look for",
+    "buyersIntro": "When reviewing grain offers, buyers may want to check:",
+    "buyers": {
+      "1": "Grain type and variety.",
+      "2": "Whether the grain is cleaned or uncleaned.",
+      "3": "Moisture, where stated.",
+      "4": "Crop year, where stated.",
+      "5": "Grade or quality specifications, where stated.",
+      "6": "Quantity and minimum order, where stated.",
+      "7": "Bag or bulk packaging, origin and delivery arrangements."
+    },
+    "producersTitle": "How to present your grain offer",
+    "producersIntro": "A clear grain listing helps buyers understand the product and assess whether it meets their requirements.",
+    "producersLead": "Sellers should describe the actual product and include:",
+    "producers": {
+      "1": "Grain type and variety.",
+      "2": "Whether the grain is cleaned or uncleaned.",
+      "3": "Moisture, if known.",
+      "4": "Crop year, if available.",
+      "5": "Grade or condition.",
+      "6": "Quantity.",
+      "7": "Price and selling unit.",
+      "8": "Photos of the actual product.",
+      "9": "Bag or bulk packaging, origin and delivery details."
+    },
+    "listOffer": "Publish a grain offer",
+    "requestTitle": "Looking for a specific grain or quantity?",
+    "requestBody": "Describe the grain you need, including type, cleaned or uncleaned state, quantity and delivery destination. Producers can review published purchase requests and respond."
   }
 }
