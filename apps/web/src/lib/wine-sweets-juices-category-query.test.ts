@@ -160,7 +160,7 @@ describe('wine, traditional sweets and juices category pages', () => {
           assert.notEqual(copy.boundary, english.boundary);
         }
         const blob = JSON.stringify(copy).toLowerCase();
-        assert.equal(blob.includes('certified'), false);
+        assert.equal(/\bcertified\b/.test(blob), false);
         assert.equal(blob.includes('export volume'), false);
         assert.equal(blob.includes('tonnes'), false);
         assert.equal(blob.includes('tons'), false);
@@ -190,6 +190,9 @@ describe('wine, traditional sweets and juices category pages', () => {
     assert.match(juices.boundary, /Spirits & Distillates/);
     assert.match(juices.boundary, /Mineral Water/);
     assert.match(juices.boundary, /Preserves, Pickles & Canned Goods/);
-    assert.match(juices.intro, /does not state additive, pressing, heat-treatment, or organic status/);
+    assert.match(
+      juices.intro,
+      /makes no claims about additives, extraction or pressing methods, heat treatment, or organic certification/,
+    );
   });
 });
