@@ -1921,7 +1921,7 @@
     "requestTitle": "Suchen Sie eine bestimmte Frucht oder Menge?",
     "requestBody": "Beschreiben Sie das benötigte Obst, die Menge und den Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und antworten."
   },
-  "nutsCategory":   {
+  "nutsCategory": {
     "title": "Nüsse aus Georgien",
     "intro": "Sehen Sie Nussangebote georgischer Erzeuger. Vergleichen Sie Nüsse in der Schale, geschält, getrocknet und geröstet und finden Sie Lieferanten für Ihr Unternehmen.",
     "browseOffers": "Nussangebote ansehen",
@@ -1932,35 +1932,37 @@
     "emptyBody": "In dieser Kategorie gibt es derzeit keine veröffentlichten Angebote. Wenn Sie eine bestimmte Nuss oder Menge suchen, können Sie auf AgroBridge eine Kaufanfrage veröffentlichen.",
     "resetFilters": "Filter zurücksetzen",
     "assortmentTitle": "Welche Nüsse in diese Kategorie gehören",
-    "assortmentIntro": "Diese Nussarten und Zubereitungen gehören in diese Kategorie. Die Liste beschreibt das Sortiment und sagt nicht, dass etwas davon gerade angeboten wird.",
+    "assortmentIntro": "Diese Kategorie umfasst essbare Nüsse in der Schale, geschält, getrocknet oder geröstet. Die Liste beschreibt den Umfang der Kategorie, nicht die aktuelle Verfügbarkeit.",
     "assortment": {
       "1": "Haselnüsse",
       "2": "Walnüsse",
       "3": "Mandeln",
       "4": "Kastanien",
       "5": "Pistazien",
-      "6": "Andere essbare Nüsse",
-      "7": "In der Schale, geschält, getrocknet und geröstet"
+      "6": "Andere essbare Nüsse"
     },
-    "assortmentNote": "Nusspasten, Öle, Mehle und andere verarbeitete Nussprodukte gehören in die jeweiligen Kategorien für verarbeitete Produkte. Churchkhela und andere fertige Süßwaren aus Nüssen gehören zu den traditionellen Süßwaren.",
+    "assortmentNote": "Nusspasten, Öle, Mehle und andere verarbeitete Nussprodukte gehören in die entsprechenden Kategorien für verarbeitete Produkte. Churchkhela und andere fertige Nusssüßwaren gehören zu den traditionellen Süßwaren.",
     "buyersTitle": "Worauf Käufer achten sollten",
     "buyers": {
-      "1": "Nussart und ob sie in der Schale, geschält, getrocknet oder geröstet ist",
-      "2": "Güteklasse und ob das Angebot Bio angibt",
-      "3": "Feuchtegehalt, wenn der Verkäufer ihn angibt",
-      "4": "Erntejahr, wenn der Verkäufer es nennt",
-      "5": "Menge, Verpackung, Herkunft und Lieferbedingungen"
+      "1": "Nussart und Sorte, sofern relevant",
+      "2": "Ob die Nüsse in der Schale oder geschält angeboten werden",
+      "3": "Güteklasse und weitere vom Verkäufer angegebene Spezifikationen",
+      "4": "Feuchtigkeitsgehalt, sofern angegeben",
+      "5": "Erntejahr und aktuelle Verfügbarkeit",
+      "6": "Menge und Mindestbestellmenge, sofern relevant",
+      "7": "Verpackung, Herkunft und Lieferbedingungen"
     },
     "producersTitle": "So erstellen Sie ein Nussangebot",
-    "producersIntro": "Ein gutes Angebot nennt die Nuss und die Angaben, die ein Käufer für den Vergleich braucht.",
+    "producersIntro": "Ein gutes Angebot enthält die Angaben, die Käufer zur Beurteilung und zum Vergleich des Produkts benötigen.",
     "producers": {
-      "1": "Nussart und Form: in der Schale, geschält, getrocknet oder geröstet",
-      "2": "Güteklasse, Bio-Angabe und Feuchtegehalt, wenn Sie sie kennen",
-      "3": "Erntejahr, wenn Sie es kennen",
-      "4": "Region und Herkunft",
-      "5": "Aktuelle Verfügbarkeit oder erwartete Ernte",
-      "6": "Eine realistische Menge, Preis und Einheit",
-      "7": "Fotos der angebotenen Ware sowie Verpackung und Lieferangaben"
+      "1": "Nussart und Sorte",
+      "2": "Form: in der Schale oder geschält; gegebenenfalls getrocknet oder geröstet",
+      "3": "Güteklasse und relevante Qualitätsmerkmale",
+      "4": "Feuchtigkeitsgehalt, sofern gemessen",
+      "5": "Erntejahr und verfügbare Menge",
+      "6": "Preis und Einheit",
+      "7": "Fotos des tatsächlichen Produkts",
+      "8": "Angaben zu Verpackung und Lieferung"
     },
     "listOffer": "Nussangebot veröffentlichen",
     "requestTitle": "Suchen Sie eine bestimmte Nuss oder Menge?",
