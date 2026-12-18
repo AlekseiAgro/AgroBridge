@@ -2381,7 +2381,7 @@
   },
   "driedFruitCategory": {
     "title": "Frutas y bayas deshidratadas de Georgia",
-    "intro": "Esta categoría cubre frutas y bayas deshidratadas para el comercio, incluidos caquis, albaricoques, ciruelas pasas, pasas, manzanas e higos secos. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "intro": "Esta categoría reúne frutas y bayas deshidratadas, incluidos caquis, albaricoques, ciruelas pasas, pasas, manzanas e higos secos. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
     "boundary": "La fruta fresca corresponde a «Frutas». Las bayas frescas y congeladas corresponden a «Bayas». El churchkhela, el tklapi y otros dulces tradicionales corresponden a «Dulces tradicionales». Las mermeladas, las compotas y otras conservas corresponden a «Mermeladas, encurtidos y conservas».",
     "browseOffers": "Ver ofertas de fruta deshidratada",
     "postRequest": "Publicar una solicitud de compra",
@@ -2429,9 +2429,9 @@
     "requestBody": "Describa la fruta o las bayas deshidratadas que necesita, incluidos el tipo, la cantidad y el destino de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   },
   "spicesCategory": {
-    "title": "Hierbas y especias culinarias de Georgia",
-    "intro": "Esta categoría cubre hierbas y especias culinarias, frescas o secas, incluidos condimentos y mezclas que nombra un vendedor, por ejemplo estragón, cilantro, eneldo, perejil, albahaca, hojas de laurel, khmeli-suneli, fenogreco azul o sal svana. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
-    "boundary": "Las plantas medicinales y aromáticas corresponden a «Plantas medicinales y aromáticas». El té terminado corresponde a «Té». Los aceites esenciales corresponden a «Aceites esenciales». Las verduras que no son hierbas culinarias corresponden a «Verduras».",
+    "title": "Hierbas y especias de Georgia",
+    "intro": "Esta categoría reúne hierbas y especias, frescas o secas, incluidos condimentos y mezclas que nombra un vendedor, por ejemplo estragón, cilantro fresco, eneldo, perejil, albahaca morada, hojas de laurel, jmeli-suneli, fenogreco azul o sal de Svanetia. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "boundary": "Las plantas medicinales y aromáticas corresponden a «Plantas medicinales y aromáticas». El té elaborado corresponde a «Té». Los aceites esenciales corresponden a «Aceites esenciales». Las verduras que no son hierbas culinarias corresponden a «Verduras».",
     "browseOffers": "Ver ofertas de hierbas y especias",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de hierbas y especias",
@@ -2455,7 +2455,7 @@
     "buyers": {
       "1": "La hierba, la especia o la mezcla.",
       "2": "La forma fresca o seca, cuando sea relevante.",
-      "3": "La molienda o el corte, por ejemplo entero, triturado o molido, cuando se indique.",
+      "3": "La presentación: entera, troceada o molida, si se indica.",
       "4": "La cantidad y el pedido mínimo, cuando se indique.",
       "5": "El envase y las condiciones de entrega.",
       "6": "El origen, cuando se indique."
@@ -2466,7 +2466,7 @@
     "producers": {
       "1": "La hierba, la especia o la mezcla.",
       "2": "La forma fresca o seca.",
-      "3": "La molienda o el corte, si es relevante.",
+      "3": "La presentación, si es relevante.",
       "4": "La cantidad disponible.",
       "5": "El precio y la unidad de venta.",
       "6": "Fotos del producto real.",
@@ -2479,8 +2479,8 @@
   },
   "teaCategory": {
     "title": "Té de Georgia",
-    "intro": "Esta categoría cubre el té terminado para el comercio, incluido el té negro, verde y blanco y las mezclas listas para infusionar que publique un vendedor. Una oferta publicada describe esa oferta. No indica que el vendedor cultiva o procesa el té. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
-    "boundary": "El material vegetal medicinal o aromático en bruto corresponde a «Plantas medicinales y aromáticas». Las hierbas y especias culinarias corresponden a «Hierbas y especias». Esta página no indica volumen de producción ni preparación para la exportación.",
+    "intro": "Esta categoría reúne té negro, verde y blanco y mezclas de té de hierbas que ofrecen los vendedores. Una oferta publicada describe ese té. No indica que el vendedor cultiva o procesa el té. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "boundary": "El material vegetal medicinal o aromático en bruto corresponde a «Plantas medicinales y aromáticas». Las hierbas y especias corresponden a «Hierbas y especias». Esta página no indica volumen de producción ni preparación para la exportación.",
     "browseOffers": "Ver ofertas de té",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de té",
@@ -2488,14 +2488,14 @@
     "emptyTitle": "Aún no hay ofertas de té publicadas",
     "emptyBody": "Ahora mismo no hay ofertas de té que coincidan. Si busca un té o una cantidad concreta, puede publicar una solicitud de compra en AgroBridge.",
     "resetFilters": "Borrar filtros",
-    "assortmentTitle": "Tés terminados de esta categoría",
+    "assortmentTitle": "Tés de esta categoría",
     "assortmentIntro": "La categoría Té incluye:",
     "assortment": {
       "1": "Té negro",
       "2": "Té verde",
       "3": "Té blanco",
       "4": "Mezclas de té de hierbas",
-      "5": "Otros tés terminados"
+      "5": "Otros tés"
     },
     "assortmentNote": "El surtido es una guía de la categoría y no indica la disponibilidad actual en el mercado.",
     "buyersTitle": "Qué deben revisar los compradores",

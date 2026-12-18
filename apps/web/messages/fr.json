@@ -2381,7 +2381,7 @@
   },
   "driedFruitCategory": {
     "title": "Fruits et baies séchés de Géorgie",
-    "intro": "Cette catégorie couvre les fruits et baies séchés destinés au commerce, y compris les kakis, abricots, pruneaux, raisins secs, pommes et figues séchés. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
+    "intro": "Cette catégorie réunit les fruits et baies séchés, notamment les kakis, abricots, pruneaux, raisins secs, pommes et figues séchés. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
     "boundary": "Les fruits frais relèvent de « Fruits ». Les baies fraîches et surgelées relèvent de « Baies ». Le churchkhela, le tklapi et les autres douceurs traditionnelles relèvent de « Douceurs traditionnelles ». Les confitures, compotes et autres conserves relèvent de « Confitures, pickles & conserves ».",
     "browseOffers": "Voir les offres de fruits séchés",
     "postRequest": "Publier une demande d’achat",
@@ -2429,9 +2429,9 @@
     "requestBody": "Décrivez les fruits ou baies séchés dont vous avez besoin, y compris le type, la quantité et le lieu de livraison. Les producteurs peuvent consulter les demandes d’achat publiées et y répondre."
   },
   "spicesCategory": {
-    "title": "Herbes et épices culinaires de Géorgie",
-    "intro": "Cette catégorie couvre les herbes et épices culinaires, fraîches ou séchées, y compris les assaisonnements et les mélanges qu’un vendeur nomme, par exemple l’estragon, la coriandre, l’aneth, le persil, le basilic, les feuilles de laurier, le khmeli-suneli, le fenugrec bleu ou le sel svane. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
-    "boundary": "Les plantes médicinales et aromatiques relèvent de « Plantes médicinales & aromatiques ». Le thé prêt relève de « Thé ». Les huiles essentielles relèvent de « Huiles essentielles ». Les légumes qui ne sont pas des herbes culinaires relèvent de « Légumes ».",
+    "title": "Herbes et épices de Géorgie",
+    "intro": "Cette catégorie réunit les herbes et épices, fraîches ou séchées, y compris les assaisonnements et les mélanges qu’un vendeur nomme, par exemple l’estragon, la coriandre, l’aneth, le persil, le basilic pourpre, les feuilles de laurier, le khmeli-souneli, le fenugrec bleu ou le sel svane. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
+    "boundary": "Les plantes médicinales et aromatiques relèvent de « Plantes médicinales & aromatiques ». Le thé fini relève de « Thé ». Les huiles essentielles relèvent de « Huiles essentielles ». Les légumes autres que les herbes culinaires relèvent de « Légumes ».",
     "browseOffers": "Voir les offres d’herbes et d’épices",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres d’herbes et d’épices",
@@ -2447,7 +2447,7 @@
       "3": "Épices",
       "4": "Mélanges d’épices",
       "5": "Feuilles de laurier",
-      "6": "Autres assaisonnements culinaires"
+      "6": "Autres assaisonnements"
     },
     "assortmentNote": "L’assortiment est un guide de la catégorie et n’indique pas la disponibilité actuelle sur la place de marché.",
     "buyersTitle": "Ce que les acheteurs doivent vérifier",
@@ -2455,7 +2455,7 @@
     "buyers": {
       "1": "L’herbe, l’épice ou le mélange.",
       "2": "La forme fraîche ou séchée, lorsqu’elle est pertinente.",
-      "3": "La mouture ou la coupe, par exemple entière, concassée ou moulue, lorsqu’elle est indiquée.",
+      "3": "La présentation : entière, concassée ou moulue, si elle est indiquée.",
       "4": "La quantité et la commande minimale, lorsqu’elles sont indiquées.",
       "5": "L’emballage et les conditions de livraison.",
       "6": "L’origine, lorsqu’elle est indiquée."
@@ -2466,7 +2466,7 @@
     "producers": {
       "1": "L’herbe, l’épice ou le mélange.",
       "2": "La forme fraîche ou séchée.",
-      "3": "La mouture ou la coupe, si elle est pertinente.",
+      "3": "La forme, si elle est pertinente.",
       "4": "La quantité disponible.",
       "5": "Le prix et l’unité de vente.",
       "6": "Des photos du produit réel.",
@@ -2479,8 +2479,8 @@
   },
   "teaCategory": {
     "title": "Thé de Géorgie",
-    "intro": "Cette catégorie couvre le thé prêt destiné au commerce, y compris le thé noir, vert et blanc et les mélanges prêts à infuser qu’un vendeur publie. Une offre publiée décrit cette offre. Elle ne montre pas que le vendeur cultive ou transforme le thé. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
-    "boundary": "Les matières végétales médicinales ou aromatiques brutes relèvent de « Plantes médicinales & aromatiques ». Les herbes et épices culinaires relèvent de « Herbes & épices ». Cette page n’indique ni volume de production ni préparation à l’export.",
+    "intro": "Cette catégorie réunit le thé fini, notamment le thé noir, vert et blanc et les mélanges de thé aux herbes proposés par les vendeurs. Une offre publiée décrit ce thé. Elle ne montre pas que le vendeur cultive ou transforme le thé. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
+    "boundary": "Les matières végétales médicinales ou aromatiques brutes relèvent de « Plantes médicinales & aromatiques ». Les herbes et épices relèvent de « Herbes & épices ». Cette page n’indique ni volume de production ni préparation à l’exportation.",
     "browseOffers": "Voir les offres de thé",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres de thé",
@@ -2488,14 +2488,14 @@
     "emptyTitle": "Aucune offre de thé publiée pour le moment",
     "emptyBody": "Aucune offre de thé correspondante n’est publiée pour le moment. Si vous cherchez un thé ou une quantité précise, vous pouvez publier une demande d’achat sur AgroBridge.",
     "resetFilters": "Effacer les filtres",
-    "assortmentTitle": "Thés prêts de cette catégorie",
+    "assortmentTitle": "Thés de cette catégorie",
     "assortmentIntro": "La catégorie Thé comprend :",
     "assortment": {
       "1": "Thé noir",
       "2": "Thé vert",
       "3": "Thé blanc",
       "4": "Mélanges de thé aux herbes",
-      "5": "Autres thés prêts"
+      "5": "Autres thés"
     },
     "assortmentNote": "L’assortiment est un guide de la catégorie et n’indique pas la disponibilité actuelle sur la place de marché.",
     "buyersTitle": "Ce que les acheteurs doivent vérifier",

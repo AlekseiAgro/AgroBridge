@@ -2430,7 +2430,7 @@
   },
   "spicesCategory": {
     "title": "Culinary herbs and spices from Georgia",
-    "intro": "This category covers culinary herbs and spices, fresh or dried, including seasonings and blends a seller chooses to name, such as tarragon, coriander, dill, parsley, basil, bay leaves, khmeli-suneli, blue fenugreek, or Svan salt. The assortment describes the category, not what is currently available on the marketplace.",
+    "intro": "This category covers culinary herbs and spices, fresh or dried, including seasonings and blends sellers choose to list, such as tarragon, coriander, dill, parsley, basil, bay leaves, khmeli-suneli, blue fenugreek, and Svan salt. The assortment describes the category, not what is currently available on the marketplace.",
     "boundary": "Medicinal and aromatic plants belong in Medicinal & Aromatic Plants. Finished tea belongs in Tea. Essential oils belong in Essential Oils. Vegetables that are not culinary herbs belong in Vegetables.",
     "browseOffers": "Browse herb and spice offers",
     "postRequest": "Post a purchase request",
@@ -2455,7 +2455,7 @@
     "buyers": {
       "1": "Herb, spice, or blend.",
       "2": "Fresh or dried form, where relevant.",
-      "3": "Grind or cut, such as whole, crushed, or ground, where stated.",
+      "3": "Form, such as whole, crushed, or ground, where stated.",
       "4": "Quantity and minimum order, where stated.",
       "5": "Packaging and delivery arrangements.",
       "6": "Origin, where stated."
@@ -2466,7 +2466,7 @@
     "producers": {
       "1": "Herb, spice, or blend.",
       "2": "Fresh or dried form.",
-      "3": "Grind or cut, if relevant.",
+      "3": "Form, such as whole, crushed, or ground, if relevant.",
       "4": "Available quantity.",
       "5": "Price and selling unit.",
       "6": "Photos of the actual product.",
@@ -2479,7 +2479,7 @@
   },
   "teaCategory": {
     "title": "Tea from Georgia",
-    "intro": "This category covers finished tea for trade, including black, green, and white tea and ready-to-brew blends a seller lists. A published listing describes that offer. It does not show that the seller grows or processes the tea. The assortment describes the category, not what is currently available on the marketplace.",
+    "intro": "This category covers finished tea, including black, green, and white tea and herbal tea blends offered by sellers. A published listing describes that offer. It does not show that the seller grows or processes the tea. The assortment describes the category, not what is currently available on the marketplace.",
     "boundary": "Raw medicinal or aromatic plant material belongs in Medicinal & Aromatic Plants. Culinary herbs and spices belong in Herbs & Spices. This page does not state production volume or export readiness.",
     "browseOffers": "Browse tea offers",
     "postRequest": "Post a purchase request",

@@ -2381,7 +2381,7 @@
   },
   "driedFruitCategory": {
     "title": "Trockenfrüchte und getrocknete Beeren aus Georgien",
-    "intro": "Diese Kategorie umfasst Trockenfrüchte und getrocknete Beeren für den Handel, darunter getrocknete Kaki, Aprikosen, Pflaumen, Rosinen, Äpfel und Feigen. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
+    "intro": "Diese Kategorie umfasst Trockenfrüchte und getrocknete Beeren, darunter getrocknete Kaki, Aprikosen, Pflaumen, Rosinen, Äpfel und Feigen. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
     "boundary": "Frisches Obst gehört zu „Obst“. Frische und gefrorene Beeren gehören zu „Beeren“. Churchkhela, Tklapi und andere traditionelle Süßwaren gehören zu „Traditionelle Süßwaren“. Konfitüren, Kompotte und andere Konserven gehören zu „Konfitüren, Eingelegtes & Konserven“.",
     "browseOffers": "Trockenfruchtangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -2396,17 +2396,17 @@
       "1": "Trockenfrüchte",
       "2": "Getrocknete Beeren",
       "3": "Getrocknete Kaki",
-      "4": "Getrocknete Aprikosen, Pflaumen und Rosinen",
+      "4": "Getrocknete Aprikosen, Trockenpflaumen und Rosinen",
       "5": "Getrocknete Äpfel und Feigen",
       "6": "Andere Trockenfrüchte"
     },
     "assortmentNote": "Die Übersicht ist ein Leitfaden zur Kategorie und zeigt keine aktuelle Verfügbarkeit auf dem Marktplatz.",
     "buyersTitle": "Worauf Käufer achten sollten",
-    "buyersIntro": "Beim Prüfen von Trockenfruchtangeboten können Käufer Folgendes prüfen:",
+    "buyersIntro": "Beim Prüfen von Trockenfruchtangeboten können Käufer auf Folgendes achten:",
     "buyers": {
       "1": "Frucht oder Beere und die Sorte, sofern angegeben.",
       "2": "Getrocknete Form, etwa ganze Frucht, Hälften oder Stücke, sofern angegeben.",
-      "3": "Zustand oder Feuchte, sofern angegeben.",
+      "3": "Zustand oder Feuchtigkeit, sofern angegeben.",
       "4": "Erntejahr, sofern verfügbar.",
       "5": "Menge und Mindestbestellung, sofern angegeben.",
       "6": "Verpackung, Herkunft und Lieferbedingungen."
@@ -2429,8 +2429,8 @@
     "requestBody": "Beschreiben Sie die Trockenfrüchte oder getrockneten Beeren, die Sie benötigen, einschließlich Art, Menge und Lieferort. Erzeuger können veröffentlichte Kaufanfragen prüfen und darauf antworten."
   },
   "spicesCategory": {
-    "title": "Kulinarische Kräuter und Gewürze aus Georgien",
-    "intro": "Diese Kategorie umfasst kulinarische Kräuter und Gewürze, frisch oder getrocknet, einschließlich Würzmitteln und Mischungen, die ein Verkäufer nennt, etwa Estragon, Koriander, Dill, Petersilie, Basilikum, Lorbeerblätter, Chmeli-Suneli, blauen Bockshornklee oder swanisches Salz. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
+    "title": "Küchenkräuter und Gewürze aus Georgien",
+    "intro": "Diese Kategorie umfasst Küchenkräuter und Gewürze, frisch oder getrocknet, einschließlich Würzmitteln und Mischungen, die ein Verkäufer nennt, etwa Estragon, Koriandergrün, Dill, Petersilie, Purpurbasilikum, Lorbeerblätter, Chmeli-Suneli, Schabziger Klee oder Swanetisches Salz. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
     "boundary": "Heil- und Aromapflanzen gehören zu „Heil- & Aromapflanzen“. Fertiger Tee gehört zu „Tee“. Ätherische Öle gehören zu „Ätherische Öle“. Gemüse, das kein Küchenkraut ist, gehört zu „Gemüse“.",
     "browseOffers": "Kräuter- und Gewürzangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -2447,15 +2447,15 @@
       "3": "Gewürze",
       "4": "Gewürzmischungen",
       "5": "Lorbeerblätter",
-      "6": "Andere kulinarische Würzmittel"
+      "6": "Weitere Würzmittel"
     },
     "assortmentNote": "Die Übersicht ist ein Leitfaden zur Kategorie und zeigt keine aktuelle Verfügbarkeit auf dem Marktplatz.",
     "buyersTitle": "Worauf Käufer achten sollten",
-    "buyersIntro": "Beim Prüfen von Kräuter- und Gewürzangeboten können Käufer Folgendes prüfen:",
+    "buyersIntro": "Beim Prüfen von Kräuter- und Gewürzangeboten können Käufer auf Folgendes achten:",
     "buyers": {
       "1": "Kraut, Gewürz oder Mischung.",
       "2": "Frische oder getrocknete Form, sofern relevant.",
-      "3": "Mahlgrad oder Schnitt, etwa ganz, zerstoßen oder gemahlen, sofern angegeben.",
+      "3": "Mahlgrad, etwa ganz, geschrotet oder gemahlen, sofern angegeben.",
       "4": "Menge und Mindestbestellung, sofern angegeben.",
       "5": "Verpackung und Lieferbedingungen.",
       "6": "Herkunft, sofern angegeben."
@@ -2466,7 +2466,7 @@
     "producers": {
       "1": "Kraut, Gewürz oder Mischung.",
       "2": "Frische oder getrocknete Form.",
-      "3": "Mahlgrad oder Schnitt, falls relevant.",
+      "3": "Mahlgrad, falls relevant.",
       "4": "Verfügbare Menge.",
       "5": "Preis und Verkaufseinheit.",
       "6": "Fotos des tatsächlichen Produkts.",
@@ -2479,7 +2479,7 @@
   },
   "teaCategory": {
     "title": "Tee aus Georgien",
-    "intro": "Diese Kategorie umfasst fertigen Tee für den Handel, darunter schwarzen, grünen und weißen Tee sowie aufgussfertige Mischungen, die ein Verkäufer veröffentlicht. Ein veröffentlichtes Angebot beschreibt dieses Angebot. Es zeigt nicht, dass der Verkäufer den Tee anbaut oder verarbeitet. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
+    "intro": "Diese Kategorie umfasst Tee, darunter schwarzen, grünen und weißen Tee sowie Kräuterteemischungen, die ein Verkäufer anbietet. Ein veröffentlichtes Angebot beschreibt diese Ware. Es zeigt nicht, dass der Verkäufer den Tee anbaut oder verarbeitet. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
     "boundary": "Rohes pflanzliches Material für Heil- oder Aromazwecke gehört zu „Heil- & Aromapflanzen“. Küchenkräuter und Gewürze gehören zu „Kräuter & Gewürze“. Diese Seite nennt keine Produktionsmenge und keine Exportbereitschaft.",
     "browseOffers": "Teeangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -2488,18 +2488,18 @@
     "emptyTitle": "Noch keine Teeangebote veröffentlicht",
     "emptyBody": "Derzeit sind keine passenden Teeangebote veröffentlicht. Wenn Sie einen bestimmten Tee oder eine bestimmte Menge suchen, können Sie auf AgroBridge eine Kaufanfrage veröffentlichen.",
     "resetFilters": "Filter zurücksetzen",
-    "assortmentTitle": "Fertige Tees in dieser Kategorie",
+    "assortmentTitle": "Tee in dieser Kategorie",
     "assortmentIntro": "Die Kategorie Tee umfasst:",
     "assortment": {
       "1": "Schwarzer Tee",
       "2": "Grüner Tee",
       "3": "Weißer Tee",
       "4": "Kräuterteemischungen",
-      "5": "Andere fertige Tees"
+      "5": "Weitere Teesorten"
     },
     "assortmentNote": "Die Übersicht ist ein Leitfaden zur Kategorie und zeigt keine aktuelle Verfügbarkeit auf dem Marktplatz.",
     "buyersTitle": "Worauf Käufer achten sollten",
-    "buyersIntro": "Beim Prüfen von Teeangeboten können Käufer Folgendes prüfen:",
+    "buyersIntro": "Beim Prüfen von Teeangeboten können Käufer auf Folgendes achten:",
     "buyers": {
       "1": "Teeart, etwa schwarz, grün, weiß oder eine Mischung.",
       "2": "Blattform, etwa loser Tee oder eine abgepackte Mischung, sofern angegeben.",
