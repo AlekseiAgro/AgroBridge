@@ -168,6 +168,7 @@ body {
   line-height: 1.35;
   text-transform: uppercase;
   text-wrap: balance;
+  hyphens: none;
 }
 
 .home__platform::before,
@@ -4234,13 +4235,15 @@ body {
   .home-hero__media {
     height: 10rem;
     opacity: 0.68;
-    mask-image: linear-gradient(transparent, black 55%);
+    mask-image:
+      radial-gradient(ellipse 24% 100% at bottom left, black 35%, transparent),
+      radial-gradient(ellipse 24% 100% at bottom right, black 35%, transparent);
   }
 }
 
 @media (max-width: 1023px) {
   .home-hero__content {
-    padding: 2.5rem 0 4rem;
+    padding: 2.5rem 0 2.75rem;
   }
 
   .home-capabilities {
