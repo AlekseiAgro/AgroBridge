@@ -83,9 +83,10 @@ function withRecordIndexing(
   const indexable = seoRecordIsIndexable(locale, indexableLocales);
   const openGraph = metadata.openGraph ? { ...metadata.openGraph } : undefined;
   if (openGraph) {
-    openGraph.url = localizedPublicUrl(canonicalLocale, path);
-    openGraph.locale = OPEN_GRAPH_LOCALE[canonicalLocale];
-    if (indexable) {
+    const openGraphLocale = canonicalLocale ?? locale;
+    openGraph.url = localizedPublicUrl(openGraphLocale, path);
+    openGraph.locale = OPEN_GRAPH_LOCALE[openGraphLocale];
+    if (indexable && canonicalLocale) {
       openGraph.alternateLocale = indexableLocales
         .filter((alternate) => alternate !== canonicalLocale)
         .map((alternate) => OPEN_GRAPH_LOCALE[alternate]);
@@ -97,12 +98,16 @@ function withRecordIndexing(
   return {
     ...metadata,
     ...(indexable ? {} : { robots: noindexFollowRobots }),
-    alternates: indexable
+    ...(canonicalLocale
       ? {
-          canonical: localizedPublicUrl(locale, path),
-          languages: recordLanguageAlternates(path, indexableLocales),
+          alternates: indexable
+            ? {
+                canonical: localizedPublicUrl(locale, path),
+                languages: recordLanguageAlternates(path, indexableLocales),
+              }
+            : { canonical: localizedPublicUrl(canonicalLocale, path) },
         }
-      : { canonical: localizedPublicUrl(canonicalLocale, path) },
+      : {}),
     ...(openGraph ? { openGraph } : {}),
   };
 }

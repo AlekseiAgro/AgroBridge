@@ -534,6 +534,75 @@ describe('legal documents in the sitemap', () => {
     });
   });
 
+  it('omits a product or farm from the sitemap when no locale is indexable', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [{ id: 'noIndexProd1', indexableLocales: [] }],
+      farms: [
+        {
+          id: 'noIndexFarm1',
+          description: 'Orchard',
+          productCount: 1,
+          indexableLocales: [],
+        },
+      ],
+      requests: [],
+    });
+    expect(urlsFor(entries, '/products/noIndexProd1')).toHaveLength(0);
+    expect(urlsFor(entries, '/farms/noIndexFarm1')).toHaveLength(0);
+  });
+
+  it('keeps the farm sitemap rule on description or a public product', () => {
+    const entries = buildPublicSitemapEntries({
+      products: [],
+      farms: [
+        {
+          id: 'farmWithDesc',
+          description: 'Family orchard',
+          productCount: 0,
+          indexableLocales: ['ka', 'en'],
+        },
+        {
+          id: 'farmProducts',
+          description: '',
+          productCount: 2,
+          indexableLocales: ['de'],
+        },
+        {
+          id: 'farmHistory1',
+          description: '',
+          productCount: 0,
+          history: 'Since 1990',
+          indexableLocales: ['ka', 'ru'],
+        },
+        {
+          id: 'farmMarkets1',
+          description: null,
+          productCount: 0,
+          exportMarkets: ['Germany'],
+          indexableLocales: ['en', 'de'],
+        },
+        {
+          id: 'farmNoPublic',
+          description: '   ',
+          productCount: 0,
+          indexableLocales: ['ka'],
+        },
+      ],
+      requests: [],
+    });
+
+    expect(urlsFor(entries, '/farms/farmWithDesc').map((entry) => entry.url).sort()).toEqual([
+      `${PRODUCTION_WEB_ORIGIN}/en/farms/farmWithDesc`,
+      `${PRODUCTION_WEB_ORIGIN}/ka/farms/farmWithDesc`,
+    ]);
+    expect(urlsFor(entries, '/farms/farmProducts').map((entry) => entry.url)).toEqual([
+      `${PRODUCTION_WEB_ORIGIN}/de/farms/farmProducts`,
+    ]);
+    expect(urlsFor(entries, '/farms/farmHistory1')).toHaveLength(0);
+    expect(urlsFor(entries, '/farms/farmMarkets1')).toHaveLength(0);
+    expect(urlsFor(entries, '/farms/farmNoPublic')).toHaveLength(0);
+  });
+
   it('keeps a product out of the sitemap when the API declares no indexable locale', () => {
     const entries = buildPublicSitemapEntries({
       products: [{ id: 'undeclared1' }],

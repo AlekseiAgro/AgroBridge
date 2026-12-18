@@ -115,7 +115,11 @@ export function recordLanguageAlternates(
 
 const EMPTY_RECORDS: PublicSitemapRecords = { products: [], farms: [], requests: [] };
 
-/** A farm is a sitemap landing page only when it has public prose or a public product. */
+/**
+ * A farm is a sitemap landing page only when it has public prose or a public product.
+ * History, export markets, or a completed translation can make a locale indexable,
+ * but they do not by themselves put a thin farm page in the sitemap.
+ */
 export function isSitemapFarm(farm: {
   description?: string | null;
   productCount?: number | null;

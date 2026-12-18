@@ -1017,4 +1017,54 @@ describe('Open Graph site name and locale', () => {
     expect(italian.robots).toEqual({ index: false, follow: true });
     expect(italian.alternates?.canonical).toBe('https://agrobridge.ge/it/farms/farm12345');
   });
+
+  it('omits canonical and hreflang when a product or farm has no indexable locale', async () => {
+    const unindexedProduct = product({
+      images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')],
+      source: {
+        locale: 'ka',
+        title: 'ატამი',
+        description: 'სეზონური ატამი.',
+        variety: null,
+        originPlace: null,
+      },
+      indexableLocales: [],
+    });
+    const productMetadata = await productPageMetadata(unindexedProduct, 'de');
+    expect(productMetadata.robots).toEqual({ index: false, follow: true });
+    expect(productMetadata.alternates?.canonical).toBeUndefined();
+    expect(productMetadata.alternates?.languages).toBeUndefined();
+    expect((productMetadata.openGraph as { url?: string } | undefined)?.url).toBe(
+      'https://agrobridge.ge/de/products/prod12345',
+    );
+
+    const missingSource = await productPageMetadata(
+      product({
+        images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')],
+        source: undefined,
+        indexableLocales: [],
+      }),
+      'en',
+    );
+    expect(missingSource.robots).toEqual({ index: false, follow: true });
+    expect(missingSource.alternates?.canonical).toBeUndefined();
+    expect(missingSource.alternates?.languages).toBeUndefined();
+
+    const farmMetadata = await farmPageMetadata(
+      farm({
+        source: {
+          locale: 'ka',
+          description: 'კახეთის ფერმა.',
+          history: null,
+          ownershipType: null,
+          exportMarkets: [],
+        },
+        indexableLocales: [],
+      }),
+      'fr',
+    );
+    expect(farmMetadata.robots).toEqual({ index: false, follow: true });
+    expect(farmMetadata.alternates?.canonical).toBeUndefined();
+    expect(farmMetadata.alternates?.languages).toBeUndefined();
+  });
 });

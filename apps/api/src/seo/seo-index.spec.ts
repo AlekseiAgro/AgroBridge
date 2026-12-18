@@ -184,4 +184,65 @@ describe('translation-aware SEO index locales', () => {
     expect(seoRecordXDefaultLocale(['ka'])).toBe('ka');
     expect(seoRecordXDefaultLocale(['de', 'es'])).toBe('de');
   });
+
+  it('returns no indexable locale when the source is missing or invalid and no translation qualifies', () => {
+    expect(
+      productIndexableLocales({
+        title: 'Peach',
+        description: 'Seasonal peach.',
+        currentSourceHash: HASH,
+        translations: [productTranslation('en', 'Peach', { status: 'pending' })],
+      }),
+    ).toEqual([]);
+    expect(
+      productIndexableLocales({
+        sourceLocale: 'pt',
+        title: 'Peach',
+        description: 'Seasonal peach.',
+        currentSourceHash: HASH,
+        translations: [
+          productTranslation('de', 'Pfirsich', { sourceHash: 'old' }),
+          productTranslation('fr', 'Pêche', { sourceHash: null }),
+          productTranslation('it', 'Pesca', { status: 'failed' }),
+        ],
+      }),
+    ).toEqual([]);
+    expect(
+      farmIndexableLocales({
+        sourceLocale: '',
+        description: 'A farm in Kakheti.',
+        currentSourceHash: HASH,
+        translations: [
+          { locale: 'en', status: 'completed', description: 'A farm in Kakheti.', sourceHash: 'old' },
+        ],
+      }),
+    ).toEqual([]);
+  });
+
+  it('indexes a history-only farm locale without treating that as sitemap eligibility', () => {
+    expect(
+      farmIndexableLocales({
+        sourceLocale: 'ka',
+        history: '1990 წლიდან.',
+        currentSourceHash: HASH,
+        translations: [
+          { locale: 'en', status: 'completed', history: 'Since 1990.', sourceHash: HASH },
+        ],
+      }),
+    ).toEqual(['ka', 'en']);
+  });
+
+  it('still indexes a qualifying translation when the stored source locale is missing', () => {
+    expect(
+      productIndexableLocales({
+        title: 'Peach',
+        description: 'Seasonal peach.',
+        currentSourceHash: HASH,
+        translations: [productTranslation('es', 'Melocotón')],
+      }),
+    ).toEqual(['es']);
+    expect(seoRecordCanonicalLocale('de', [], 'ka')).toBeNull();
+    expect(seoRecordCanonicalLocale('de', ['es'], null)).toBe('es');
+    expect(seoRecordXDefaultLocale([])).toBeNull();
+  });
 });

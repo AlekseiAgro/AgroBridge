@@ -151,17 +151,19 @@ function firstIndexableLocale(indexableLocales: readonly string[]): SeoIndexLoca
  * An indexable page stays on itself. Any other locale points at the source
  * language when that language is indexable, otherwise English, otherwise the
  * first indexable locale in the shared locale order.
+ * Returns null when the record has no indexable locale, so a noindex page is
+ * not given a self-referencing canonical.
  */
 export function seoRecordCanonicalLocale(
   requested: Locale,
   indexableLocales: readonly string[],
   sourceLocale?: string | null,
-): Locale {
+): Locale | null {
   if (seoRecordIsIndexable(requested, indexableLocales)) return requested;
   const source = sourceIndexLocale(sourceLocale);
   if (source && indexableLocales.includes(source)) return source;
   if (indexableLocales.includes('en')) return 'en';
-  return firstIndexableLocale(indexableLocales) ?? requested;
+  return firstIndexableLocale(indexableLocales);
 }
 
 /** Prefer English when it is indexable; otherwise the first indexable locale. */
