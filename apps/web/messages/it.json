@@ -3654,7 +3654,7 @@
   },
   "storageEquipmentCategory": {
     "title": "Celle frigorifere, silos e ventilazione dei locali di stoccaggio",
-    "intro": "Questa pagina riguarda le attrezzature per la conservazione dei raccolti e dei prodotti, comprese celle frigorifere e di congelamento, gruppi frigoriferi, magazzini per cereali, silos, ventilazione dei locali di stoccaggio, controllo dell’umidità e sistemi di stoccaggio specializzati. Un annuncio non indica una capacità, un intervallo di temperatura o una prestazione energetica, salvo che il venditore lo scriva.",
+    "intro": "Questa pagina riguarda le attrezzature per la conservazione dei raccolti e dei prodotti, comprese celle frigorifere e di congelamento, gruppi frigoriferi, sistemi di stoccaggio dei cereali, silos, ventilazione dei locali di stoccaggio, controllo dell’umidità e sistemi di stoccaggio specializzati. Un annuncio non indica una capacità, un intervallo di temperatura o una prestazione energetica, salvo che il venditore lo scriva.",
     "boundary": "Le macchine di trasformazione appartengono alle attrezzature per la trasformazione agricola. I materiali di imballaggio appartengono a Imballaggi & contenitori. Gli edifici che non sono attrezzature di stoccaggio non fanno parte di questa categoria.",
     "browseOffers": "Vedi le offerte di stoccaggio",
     "postRequest": "Pubblica una richiesta di acquisto",
@@ -3668,7 +3668,7 @@
     "assortment": {
       "1": "Celle frigorifere e di congelamento",
       "2": "Gruppi frigoriferi",
-      "3": "Magazzini per cereali",
+      "3": "Sistemi di stoccaggio dei cereali",
       "4": "Silos",
       "5": "Ventilazione di stoccaggio",
       "6": "Controllo dell’umidità e depositi specializzati"
