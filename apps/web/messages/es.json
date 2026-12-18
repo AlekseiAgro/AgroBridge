@@ -3312,7 +3312,7 @@
   "packagingCategory": {
     "title": "Cajas, cajones, sacos y palés",
     "intro": "Esta página trata de envases y embalajes para productos de granja y alimentos, incluidas cajas, cajones de madera y de plástico, sacos y big bags, tarros de vidrio, botellas, envases alimentarios, lámina de embalaje y palés. Un anuncio no indica contacto alimentario, reciclabilidad ni medidas, salvo que el vendedor lo escriba.",
-    "boundary": "El producto dentro del envase permanece en su categoría de producto. Las máquinas de envasado pertenecen a Equipos de procesamiento agrícola. El lámina vendido para el cultivo, como el lámina de invernadero, pertenece a Materiales e insumos agrícolas.",
+    "boundary": "El producto dentro del envase permanece en su categoría de producto. Las máquinas de envasado pertenecen a Equipos de procesamiento agrícola. La lámina vendida para el cultivo, como el lámina de invernadero, pertenece a Materiales e insumos agrícolas.",
     "browseOffers": "Ver ofertas de envases",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de envases publicadas",
