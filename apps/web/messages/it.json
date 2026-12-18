@@ -3312,7 +3312,7 @@
   "packagingCategory": {
     "title": "Scatole, cassette, sacchi e pallet",
     "intro": "Questa pagina riguarda imballaggi e contenitori per prodotti agricoli e alimentari, comprese scatole, cassette di legno e di plastica, sacchi e big bag, vasetti di vetro, bottiglie, contenitori alimentari, film da imballaggio e pallet. Un annuncio non indica contatto alimentare, riciclabilità o dimensioni, salvo che il venditore lo scriva.",
-    "boundary": "Il prodotto dentro l’imballaggio resta nella sua categoria di prodotto. Le macchine per imballaggio appartengono a Attrezzature per la trasformazione agricola. Il film venduto per la coltivazione, come il film per serre, appartiene a Materiali & consumabili agricoli.",
+    "boundary": "Il prodotto dentro l’imballaggio resta nella sua categoria di prodotto. Le macchine per imballaggio appartengono alle attrezzature per la trasformazione agricola. Il film venduto per la coltivazione, come il film per serre, appartiene a Materiali & consumabili agricoli.",
     "browseOffers": "Vedi le offerte di imballaggio",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di imballaggio pubblicate",
@@ -3507,8 +3507,8 @@
   },
   "agriculturalMachineryCategory": {
     "title": "Trattori, attrezzi e mietitrebbie",
-    "intro": "Questa pagina riguarda macchine da campo e attrezzi portati, compresi trattori, motocoltivatori, aratri, coltivatori, erpici, seminatrici, irroratrici, mietitrebbie e macchine per frutteto o vigneto. Un annuncio non significa che la macchina sia nuova, usata, revisionata o venduta con ricambi, salvo che il venditore lo scriva. Non indica potenza, capacità o larghezza di lavoro, salvo che il venditore lo faccia.",
-    "boundary": "Gli attrezzi da giardino a mano appartengono a Attrezzi & attrezzature da giardino. Le attrezzature di irrigazione appartengono a Sistemi di irrigazione. Le macchine di trasformazione appartengono a Attrezzature per la trasformazione agricola. Le attrezzature di stoccaggio appartengono a Attrezzature per lo stoccaggio agricolo.",
+    "intro": "Questa pagina riguarda macchine da campo e attrezzature portate, compresi trattori, motocoltivatori, aratri, coltivatori, erpici, seminatrici, irroratrici, mietitrebbie e macchine per frutteto o vigneto. Un annuncio non significa che la macchina sia nuova, usata, revisionata o venduta con ricambi, salvo che il venditore lo scriva. Non indica potenza, capacità o larghezza di lavoro, salvo che il venditore lo faccia.",
+    "boundary": "Gli attrezzi da giardino a mano appartengono a Attrezzi & attrezzature da giardino. Le attrezzature di irrigazione appartengono a Sistemi di irrigazione. Le macchine di trasformazione appartengono alle attrezzature per la trasformazione agricola. Le attrezzature di stoccaggio appartengono alle attrezzature per lo stoccaggio agricolo.",
     "browseOffers": "Vedi le offerte di macchine",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di macchine pubblicate",
@@ -3557,7 +3557,7 @@
   "gardenToolsCategory": {
     "title": "Forbici da potatura, vanghe e irroratori a mano",
     "intro": "Questa pagina riguarda attrezzi a mano e piccole attrezzature da giardino per la cura delle piante, comprese forbici da potatura, troncarami, seghe da giardino, vanghe, rastrelli, biotrituratori e irroratori a mano. Un annuncio non indica una potenza, un materiale o una durata, salvo che il venditore lo scriva.",
-    "boundary": "Trattori e macchine da campo appartengono a Macchine & attrezzature agricole. Le macchine di trasformazione appartengono a Attrezzature per la trasformazione agricola. I sistemi di irrigazione appartengono a Sistemi di irrigazione.",
+    "boundary": "Trattori e macchine da campo appartengono a Macchine & attrezzature agricole. Le macchine di trasformazione appartengono alle attrezzature per la trasformazione agricola. I sistemi di irrigazione appartengono a Sistemi di irrigazione.",
     "browseOffers": "Vedi le offerte di attrezzi da giardino",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di attrezzi da giardino pubblicate",
@@ -3605,8 +3605,8 @@
   },
   "processingEquipmentCategory": {
     "title": "Presse, essiccatoi e macchine confezionatrici",
-    "intro": "Questa pagina riguarda le macchine che preparano i prodotti dopo la raccolta, comprese linee di selezione e calibratura, lavaggio e pulizia, frantumazione e macinazione, presse, essiccatoi, riempimento e imbottigliamento, macchine confezionatrici e attrezzature per vino, formaggio, noci, frutta o verdura. Un annuncio non indica capacità produttiva, qualità in uscita o un livello di automazione, salvo che il venditore lo scriva.",
-    "boundary": "Gli alimenti finiti restano nella loro categoria di prodotto. Le macchine da campo appartengono a Macchine & attrezzature agricole. Celle frigorifere e silos appartengono a Attrezzature per lo stoccaggio agricolo. I materiali di imballaggio appartengono a Imballaggi & contenitori.",
+    "intro": "Questa pagina riguarda le macchine che preparano i prodotti dopo la raccolta, comprese linee di selezione e calibratura, lavaggio e pulizia, frantumazione e macinazione, presse, essiccatoi, riempimento e imbottigliamento, macchine confezionatrici e attrezzature per vino, formaggio, frutta a guscio, frutta o verdura. Un annuncio non indica capacità produttiva, qualità in uscita o un livello di automazione, salvo che il venditore lo scriva.",
+    "boundary": "Gli alimenti finiti restano nella loro categoria di prodotto. Le macchine da campo appartengono a Macchine & attrezzature agricole. Celle frigorifere e silos appartengono alle attrezzature per lo stoccaggio agricolo. I materiali di imballaggio appartengono a Imballaggi & contenitori.",
     "browseOffers": "Vedi le offerte di trasformazione",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di attrezzature per la trasformazione pubblicate",
@@ -3653,9 +3653,9 @@
     "requestBody": "Pubblica una richiesta di acquisto con il processo, il tipo di macchina e il luogo di consegna. I fornitori possono rispondere con un’offerta adatta."
   },
   "storageEquipmentCategory": {
-    "title": "Celle frigorifere, silos e ventilazione di stoccaggio",
-    "intro": "Questa pagina riguarda le attrezzature per conservare raccolti e prodotti, comprese celle frigorifere e di congelamento, gruppi frigoriferi, magazzini per cereali, silos, ventilazione di stoccaggio, controllo dell’umidità e sistemi di stoccaggio specializzati. Un annuncio non indica una capacità, un intervallo di temperatura o una prestazione energetica, salvo che il venditore lo scriva.",
-    "boundary": "Le macchine di trasformazione appartengono a Attrezzature per la trasformazione agricola. I materiali di imballaggio appartengono a Imballaggi & contenitori. Gli edifici che non sono attrezzature di stoccaggio non fanno parte di questa categoria.",
+    "title": "Celle frigorifere, silos e ventilazione dei locali di stoccaggio",
+    "intro": "Questa pagina riguarda le attrezzature per conservare raccolti e prodotti, comprese celle frigorifere e di congelamento, gruppi frigoriferi, magazzini per cereali, silos, ventilazione dei locali di stoccaggio, controllo dell’umidità e sistemi di stoccaggio specializzati. Un annuncio non indica una capacità, un intervallo di temperatura o una prestazione energetica, salvo che il venditore lo scriva.",
+    "boundary": "Le macchine di trasformazione appartengono alle attrezzature per la trasformazione agricola. I materiali di imballaggio appartengono a Imballaggi & contenitori. Gli edifici che non sono attrezzature di stoccaggio non fanno parte di questa categoria.",
     "browseOffers": "Vedi le offerte di stoccaggio",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di attrezzature per lo stoccaggio pubblicate",
@@ -3704,7 +3704,7 @@
   "beekeepingEquipmentCategory": {
     "title": "Arnie, smielatori e attrezzi da apiario",
     "intro": "Questa pagina riguarda attrezzature e strumenti per apicoltura, comprese arnie, telaini, fogli di cera, smielatori, affumicatori, attrezzi da apiario, indumenti protettivi e attrezzature per lavorare o confezionare i prodotti dell’alveare. Un annuncio non indica una capacità dell’arnia, una resa dello smielatore o un materiale, salvo che il venditore lo scriva.",
-    "boundary": "Miele, cera, polline e altri prodotti dell’alveare venduti come merci appartengono a Miele & prodotti dell'alveare. Le macchine da campo appartengono a Macchine & attrezzature agricole.",
+    "boundary": "Miele, cera, polline e altri prodotti dell’alveare venduti come merci appartengono a Miele & prodotti dell’alveare. Le macchine da campo appartengono a Macchine & attrezzature agricole.",
     "browseOffers": "Vedi le offerte di apicoltura",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di attrezzature per apicoltura pubblicate",
@@ -3734,7 +3734,7 @@
       "6": "Capacità o materiale solo se l’annuncio lo indica"
     },
     "producersTitle": "Cosa devono indicare i venditori di attrezzature per apicoltura",
-    "producersIntro": "Un’offerta utile nomina l’attrezzatura e lascia miele e altri prodotti dell’alveare in Miele & prodotti dell'alveare.",
+    "producersIntro": "Un’offerta utile nomina l’attrezzatura e lascia miele e altri prodotti dell’alveare in Miele & prodotti dell’alveare.",
     "producersLead": "Un annuncio di apicoltura utile di solito indica:",
     "producers": {
       "1": "Il nome dell’articolo",
