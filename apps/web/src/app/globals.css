@@ -8076,7 +8076,10 @@ body {
 .egg-category__hero,
 .dried-fruit-category__hero,
 .spice-category__hero,
-.tea-category__hero {
+.tea-category__hero,
+.milled-product-category__hero,
+.preserve-category__hero,
+.vegetable-oil-category__hero {
   display: grid;
   grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
   gap: 1.25rem 1.5rem;
@@ -8096,7 +8099,10 @@ body {
 .egg-category__image,
 .dried-fruit-category__image,
 .spice-category__image,
-.tea-category__image {
+.tea-category__image,
+.milled-product-category__image,
+.preserve-category__image,
+.vegetable-oil-category__image {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -8117,7 +8123,10 @@ body {
 .egg-category h1,
 .dried-fruit-category h1,
 .spice-category h1,
-.tea-category h1 {
+.tea-category h1 ,
+.milled-product-category h1 ,
+.preserve-category h1 ,
+.vegetable-oil-category h1 {
   margin: 0.2rem 0 0.45rem;
 }
 
@@ -8133,7 +8142,10 @@ body {
 .egg-category__hero .page__subtitle,
 .dried-fruit-category__hero .page__subtitle,
 .spice-category__hero .page__subtitle,
-.tea-category__hero .page__subtitle {
+.tea-category__hero .page__subtitle ,
+.milled-product-category__hero .page__subtitle ,
+.preserve-category__hero .page__subtitle ,
+.vegetable-oil-category__hero .page__subtitle {
   margin-bottom: 0;
 }
 
@@ -8147,7 +8159,10 @@ body {
 .egg-category__boundary,
 .dried-fruit-category__boundary,
 .spice-category__boundary,
-.tea-category__boundary {
+.tea-category__boundary,
+.milled-product-category__boundary,
+.preserve-category__boundary,
+.vegetable-oil-category__boundary {
   margin: 0.75rem 0 0;
   max-width: 42rem;
   line-height: 1.55;
@@ -8168,6 +8183,9 @@ body {
 .dried-fruit-category__actions,
 .spice-category__actions,
 .tea-category__actions,
+.milled-product-category__actions,
+.preserve-category__actions,
+.vegetable-oil-category__actions,
 .nut-category__request p:last-child,
 .vegetable-category__request p:last-child,
 .mushroom-category__request p:last-child,
@@ -8180,6 +8198,9 @@ body {
 .dried-fruit-category__request p:last-child,
 .spice-category__request p:last-child,
 .tea-category__request p:last-child,
+.milled-product-category__request p:last-child,
+.preserve-category__request p:last-child,
+.vegetable-oil-category__request p:last-child,
 .nut-category__notes p:last-child,
 .vegetable-category__notes p:last-child,
 .mushroom-category__notes p:last-child,
@@ -8191,7 +8212,10 @@ body {
 .egg-category__notes p:last-child,
 .dried-fruit-category__notes p:last-child,
 .spice-category__notes p:last-child,
-.tea-category__notes p:last-child {
+.tea-category__notes p:last-child ,
+.milled-product-category__notes p:last-child ,
+.preserve-category__notes p:last-child ,
+.vegetable-oil-category__notes p:last-child {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -8210,7 +8234,10 @@ body {
 .egg-category__offers,
 .dried-fruit-category__offers,
 .spice-category__offers,
-.tea-category__offers {
+.tea-category__offers,
+.milled-product-category__offers,
+.preserve-category__offers,
+.vegetable-oil-category__offers {
   scroll-margin-top: 1rem;
 }
 
@@ -8229,6 +8256,9 @@ body {
 .dried-fruit-category__offers h2,
 .spice-category__offers h2,
 .tea-category__offers h2,
+.milled-product-category__offers h2,
+.preserve-category__offers h2,
+.vegetable-oil-category__offers h2,
 .nut-category__notes h2,
 .vegetable-category__notes h2,
 .mushroom-category__notes h2,
@@ -8241,6 +8271,9 @@ body {
 .dried-fruit-category__notes h2,
 .spice-category__notes h2,
 .tea-category__notes h2,
+.milled-product-category__notes h2,
+.preserve-category__notes h2,
+.vegetable-oil-category__notes h2,
 .nut-category__request h2,
 .vegetable-category__request h2,
 .mushroom-category__request h2,
@@ -8252,7 +8285,10 @@ body {
 .egg-category__request h2,
 .dried-fruit-category__request h2,
 .spice-category__request h2,
-.tea-category__request h2 {
+.tea-category__request h2 ,
+.milled-product-category__request h2 ,
+.preserve-category__request h2 ,
+.vegetable-oil-category__request h2 {
   margin: 0 0 0.55rem;
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.45rem;
@@ -8274,6 +8310,9 @@ body {
 .dried-fruit-category__notes,
 .spice-category__notes,
 .tea-category__notes,
+.milled-product-category__notes,
+.preserve-category__notes,
+.vegetable-oil-category__notes,
 .nut-category__request,
 .vegetable-category__request,
 .mushroom-category__request,
@@ -8285,7 +8324,10 @@ body {
 .egg-category__request,
 .dried-fruit-category__request,
 .spice-category__request,
-.tea-category__request {
+.tea-category__request,
+.milled-product-category__request,
+.preserve-category__request,
+.vegetable-oil-category__request {
   margin-top: 2.25rem;
   max-width: 46rem;
 }
@@ -8304,6 +8346,9 @@ body {
 .dried-fruit-category__notes p,
 .spice-category__notes p,
 .tea-category__notes p,
+.milled-product-category__notes p,
+.preserve-category__notes p,
+.vegetable-oil-category__notes p,
 .nut-category__request p,
 .vegetable-category__request p,
 .mushroom-category__request p,
@@ -8315,7 +8360,10 @@ body {
 .egg-category__request p,
 .dried-fruit-category__request p,
 .spice-category__request p,
-.tea-category__request p {
+.tea-category__request p ,
+.milled-product-category__request p ,
+.preserve-category__request p ,
+.vegetable-oil-category__request p {
   margin: 0.4rem 0 0;
   line-height: 1.55;
 }
@@ -8332,7 +8380,10 @@ body {
 .egg-category__notes ul,
 .dried-fruit-category__notes ul,
 .spice-category__notes ul,
-.tea-category__notes ul {
+.tea-category__notes ul ,
+.milled-product-category__notes ul ,
+.preserve-category__notes ul ,
+.vegetable-oil-category__notes ul {
   margin: 0.7rem 0 0;
   padding-left: 1.15rem;
 }
@@ -8349,7 +8400,10 @@ body {
 .egg-category__notes li + li,
 .dried-fruit-category__notes li + li,
 .spice-category__notes li + li,
-.tea-category__notes li + li {
+.tea-category__notes li + li ,
+.milled-product-category__notes li + li ,
+.preserve-category__notes li + li ,
+.vegetable-oil-category__notes li + li {
   margin-top: 0.3rem;
 }
 
@@ -8365,7 +8419,10 @@ body {
 .egg-category .product-list,
 .dried-fruit-category .product-list,
 .spice-category .product-list,
-.tea-category .product-list {
+.tea-category .product-list ,
+.milled-product-category .product-list ,
+.preserve-category .product-list ,
+.vegetable-oil-category .product-list {
   margin-top: 0.25rem;
 }
 
@@ -8396,7 +8453,10 @@ body {
   .egg-category__hero,
   .dried-fruit-category__hero,
   .spice-category__hero,
-  .tea-category__hero {
+  .tea-category__hero,
+.milled-product-category__hero,
+.preserve-category__hero,
+.vegetable-oil-category__hero {
     grid-template-columns: 1fr;
   }
 
@@ -8412,7 +8472,10 @@ body {
   .egg-category__image,
   .dried-fruit-category__image,
   .spice-category__image,
-  .tea-category__image {
+  .tea-category__image,
+.milled-product-category__image,
+.preserve-category__image,
+.vegetable-oil-category__image {
     max-height: 10rem;
   }
 }
