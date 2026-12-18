@@ -3507,7 +3507,7 @@
   },
   "agriculturalMachineryCategory": {
     "title": "Tracteurs, outils et moissonneuses",
-    "intro": "Cette page concerne les machines de plein champ et les outils portés, y compris les tracteurs, les motoculteurs, les charrues, les cultivateurs, les herses, les semoirs, les pulvérisateurs, les moissonneuses et les machines pour verger ou vignoble. Une annonce ne signifie pas que la machine est neuve, d’occasion, entretenue ou vendue avec des pièces, sauf si le vendeur l’écrit. Elle n’indique ni la puissance, ni la largeur de travail, sauf si le vendeur le fait.",
+    "intro": "Cette page concerne les machines agricoles de plein champ et les outils portés, y compris les tracteurs, les motoculteurs, les charrues, les cultivateurs, les herses, les semoirs, les pulvérisateurs, les moissonneuses et les machines pour verger ou vignoble. Une annonce ne signifie pas que la machine est neuve, d’occasion, entretenue ou vendue avec des pièces, sauf si le vendeur l’écrit. Elle n’indique ni la puissance, ni la largeur de travail, sauf si le vendeur le fait.",
     "boundary": "Les outils de jardin à main appartiennent à Outils & équipements de jardin. Le matériel d’irrigation appartient à Systèmes d'irrigation. Les machines de transformation appartiennent à Équipements de transformation agricole. Le matériel de stockage appartient à Équipements de stockage agricole.",
     "browseOffers": "Voir les offres de machines",
     "postRequest": "Publier une demande d’achat",
@@ -3557,7 +3557,7 @@
   "gardenToolsCategory": {
     "title": "Sécateurs, bêches et pulvérisateurs à main",
     "intro": "Cette page concerne les outils à main et le petit matériel de jardin pour le soin des plantes, y compris les sécateurs, les ébrancheurs, les scies de jardin, les bêches, les râteaux, les broyeurs et les pulvérisateurs à main. Une annonce n’indique ni une puissance, ni un matériau, ni une durabilité, sauf si le vendeur l’écrit.",
-    "boundary": "Les tracteurs et les machines de plein champ appartiennent à Machines & équipements agricoles. Les machines de transformation appartiennent à Équipements de transformation agricole. Les systèmes d’irrigation appartiennent à Systèmes d'irrigation.",
+    "boundary": "Les tracteurs et les machines agricoles de plein champ appartiennent à Machines & équipements agricoles. Les machines de transformation appartiennent à Équipements de transformation agricole. Les systèmes d’irrigation appartiennent à Systèmes d'irrigation.",
     "browseOffers": "Voir les offres d’outils de jardin",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres d’outils de jardin publiées",
@@ -3605,7 +3605,7 @@
   },
   "processingEquipmentCategory": {
     "title": "Presses, séchoirs et machines d’emballage",
-    "intro": "Cette page concerne les machines qui préparent les produits après la récolte, y compris les lignes de tri et de calibrage, le lavage et le nettoyage, le broyage et la mouture, les presses, les séchoirs, le remplissage et l’embouteillage, les machines d’emballage et le matériel pour le vin, le fromage, les noix, les fruits ou les légumes. Une annonce n’indique ni le débit, ni la qualité de sortie, ni un niveau d’automatisation, sauf si le vendeur l’écrit.",
+    "intro": "Cette page concerne les machines qui préparent les produits après la récolte, y compris les lignes de tri et de calibrage, le lavage et le nettoyage, le broyage et la mouture, les presses, les séchoirs, le remplissage et l’embouteillage, les machines d’emballage et le matériel pour le vin, le fromage, les noix, les fruits ou les légumes. Une annonce n’indique ni le débit, ni la qualité du produit obtenu, ni un niveau d’automatisation, sauf si le vendeur l’écrit.",
     "boundary": "Les denrées finies restent dans leur catégorie de produit. Les machines de plein champ appartiennent à Machines & équipements agricoles. Les chambres froides et les silos appartiennent à Équipements de stockage agricole. Les matériaux d’emballage appartiennent à Emballages & contenants.",
     "browseOffers": "Voir les offres de transformation",
     "postRequest": "Publier une demande d’achat",
@@ -3653,8 +3653,8 @@
     "requestBody": "Publiez une demande d’achat avec le procédé, le type de machine et le lieu de livraison. Les fournisseurs peuvent répondre par une offre adaptée."
   },
   "storageEquipmentCategory": {
-    "title": "Chambres froides, silos et ventilation de stockage",
-    "intro": "Cette page concerne le matériel de stockage des récoltes et des denrées, y compris les chambres froides et de congélation, les groupes frigorifiques, les greniers, les silos, la ventilation de stockage, le contrôle de l’humidité et les systèmes de stockage spécialisés. Une annonce n’indique ni une capacité, ni une plage de température, ni une performance énergétique, sauf si le vendeur l’écrit.",
+    "title": "Chambres froides, silos et ventilation des locaux de stockage",
+    "intro": "Cette page concerne le matériel de stockage des récoltes et des denrées, y compris les chambres froides et de congélation, les groupes frigorifiques, les silos à grains, les silos, la ventilation des locaux de stockage, le contrôle de l’humidité et les systèmes de stockage spécialisés. Une annonce n’indique ni une capacité, ni une plage de température, ni une performance énergétique, sauf si le vendeur l’écrit.",
     "boundary": "Les machines de transformation appartiennent à Équipements de transformation agricole. Les matériaux d’emballage appartiennent à Emballages & contenants. Les bâtiments qui ne sont pas du matériel de stockage ne font pas partie de cette catégorie.",
     "browseOffers": "Voir les offres de stockage",
     "postRequest": "Publier une demande d’achat",
