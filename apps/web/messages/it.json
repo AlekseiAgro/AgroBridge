@@ -2333,7 +2333,7 @@
     "requestBody": "Descrivi il prodotto dell’alveare di cui hai bisogno, indicando tipo, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   },
   "eggsCategory": {
-    "title": "Uova da consumo dalla Georgia",
+    "title": "Uova di consumo di origine georgiana",
     "intro": "Questa categoria comprende uova da consumo, tra cui uova di gallina, di quaglia e altre uova alimentari proposte da un venditore. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
     "boundary": "Il pollame vivo non fa parte di questa categoria. I mangimi rientrano in «Mangimi & additivi per mangimi». I derivati dell’uovo rientrano nelle categorie alimentari corrispondenti.",
     "browseOffers": "Vedi le offerte di uova",
