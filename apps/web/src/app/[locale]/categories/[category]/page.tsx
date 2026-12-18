@@ -11,6 +11,7 @@ import { DemoListingNotice } from '@/components/DemoListingNotice';
 import { EmptyState } from '@/components/EmptyState';
 import { FruitsCategoryPage } from '@/components/FruitsCategoryPage';
 import { NutsCategoryPage } from '@/components/NutsCategoryPage';
+import { VegetablesCategoryPage } from '@/components/VegetablesCategoryPage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link, redirect } from '@/i18n/navigation';
@@ -67,6 +68,9 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
   }
   if (category === 'nuts') {
     return <NutsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'vegetables') {
+    return <VegetablesCategoryPage locale={locale} filters={await searchParams} />;
   }
 
   const t = await getTranslations('categoryPage');
