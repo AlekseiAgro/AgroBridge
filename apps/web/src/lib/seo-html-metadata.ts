@@ -42,6 +42,12 @@ export function isPublicIndexableSuffix(suffix: string): boolean {
   return isPublicRecordId(match[2]);
 }
 
+/** Product and farm pages own canonical and hreflang, because those depend on translation status. */
+export function isTranslationIndexedRecordSuffix(suffix: string): boolean {
+  const match = suffix.match(/^\/(products|farms)\/([^/]+)$/);
+  return Boolean(match && isPublicRecordId(match[2]));
+}
+
 export function publicPageHtmlMetadata(
   locale: string,
   pathname: string | null | undefined,
@@ -49,6 +55,7 @@ export function publicPageHtmlMetadata(
   if (!isLocale(locale)) return null;
   const suffix = publicPathSuffixFromPathname(pathname);
   if (suffix === null || !isPublicIndexableSuffix(suffix)) return null;
+  if (isTranslationIndexedRecordSuffix(suffix)) return null;
 
   const canonicalLocale = publicCanonicalLocale(locale as Locale, suffix);
   // A fallback URL (English legal text under /ru, /de, ...) is not part of the hreflang set.

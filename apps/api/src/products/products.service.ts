@@ -24,6 +24,7 @@ import {
   isWatchEligible,
   presentCatalogText,
   presentFarmText,
+  productIndexableLocales,
   resolveCatalogLocale,
   PUBLICATION_PHOTO_REQUIRED_MESSAGE,
   publicationBlockedForMissingPhoto,
@@ -141,6 +142,7 @@ const productFarmSelect = {
       ownershipType: true,
       exportMarkets: true,
       status: true,
+      sourceHash: true,
     },
   },
 } as const;
@@ -1766,6 +1768,13 @@ export class ProductsService {
       farm,
       source: text.source,
       display: text.display,
+      indexableLocales: productIndexableLocales({
+        sourceLocale: product.sourceLocale,
+        title: product.title,
+        description: product.description,
+        currentSourceHash: productSourceHash(product),
+        translations: product.translations,
+      }),
     };
   }
 
@@ -1822,6 +1831,13 @@ export class ProductsService {
       ...detail,
       source: text.source,
       display: text.display,
+      indexableLocales: productIndexableLocales({
+        sourceLocale: product.sourceLocale,
+        title: product.title,
+        description: product.description,
+        currentSourceHash: productSourceHash(product),
+        translations: product.translations,
+      }),
     };
   }
 
