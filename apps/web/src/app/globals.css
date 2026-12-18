@@ -8082,7 +8082,13 @@ body {
 .vegetable-oil-category__hero,
 .wine-category__hero,
 .traditional-sweet-category__hero,
-.juice-category__hero {
+.juice-category__hero,
+.mineral-water-category__hero,
+.medicinal-plant-category__hero,
+.essential-oil-category__hero,
+.flower-category__hero,
+.oilseed-category__hero,
+.spirit-category__hero {
   display: grid;
   grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
   gap: 1.25rem 1.5rem;
@@ -8108,7 +8114,13 @@ body {
 .vegetable-oil-category__image,
 .wine-category__image,
 .traditional-sweet-category__image,
-.juice-category__image {
+.juice-category__image,
+.mineral-water-category__image,
+.medicinal-plant-category__image,
+.essential-oil-category__image,
+.flower-category__image,
+.oilseed-category__image,
+.spirit-category__image {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -8135,7 +8147,13 @@ body {
 .vegetable-oil-category h1,
 .wine-category h1,
 .traditional-sweet-category h1,
-.juice-category h1 {
+.juice-category h1,
+.mineral-water-category h1,
+.medicinal-plant-category h1,
+.essential-oil-category h1,
+.flower-category h1,
+.oilseed-category h1,
+.spirit-category h1 {
   margin: 0.2rem 0 0.45rem;
 }
 
@@ -8157,7 +8175,13 @@ body {
 .vegetable-oil-category__hero .page__subtitle,
 .wine-category__hero .page__subtitle,
 .traditional-sweet-category__hero .page__subtitle,
-.juice-category__hero .page__subtitle {
+.juice-category__hero .page__subtitle,
+.mineral-water-category__hero .page__subtitle,
+.medicinal-plant-category__hero .page__subtitle,
+.essential-oil-category__hero .page__subtitle,
+.flower-category__hero .page__subtitle,
+.oilseed-category__hero .page__subtitle,
+.spirit-category__hero .page__subtitle {
   margin-bottom: 0;
 }
 
@@ -8177,7 +8201,13 @@ body {
 .vegetable-oil-category__boundary,
 .wine-category__boundary,
 .traditional-sweet-category__boundary,
-.juice-category__boundary {
+.juice-category__boundary,
+.mineral-water-category__boundary,
+.medicinal-plant-category__boundary,
+.essential-oil-category__boundary,
+.flower-category__boundary,
+.oilseed-category__boundary,
+.spirit-category__boundary {
   margin: 0.75rem 0 0;
   max-width: 42rem;
   line-height: 1.55;
@@ -8204,6 +8234,12 @@ body {
 .wine-category__actions,
 .traditional-sweet-category__actions,
 .juice-category__actions,
+.mineral-water-category__actions,
+.medicinal-plant-category__actions,
+.essential-oil-category__actions,
+.flower-category__actions,
+.oilseed-category__actions,
+.spirit-category__actions,
 .nut-category__request p:last-child,
 .vegetable-category__request p:last-child,
 .mushroom-category__request p:last-child,
@@ -8222,6 +8258,12 @@ body {
 .wine-category__request p:last-child,
 .traditional-sweet-category__request p:last-child,
 .juice-category__request p:last-child,
+.mineral-water-category__request p:last-child,
+.medicinal-plant-category__request p:last-child,
+.essential-oil-category__request p:last-child,
+.flower-category__request p:last-child,
+.oilseed-category__request p:last-child,
+.spirit-category__request p:last-child,
 .nut-category__notes p:last-child,
 .vegetable-category__notes p:last-child,
 .mushroom-category__notes p:last-child,
@@ -8239,7 +8281,13 @@ body {
 .vegetable-oil-category__notes p:last-child,
 .wine-category__notes p:last-child,
 .traditional-sweet-category__notes p:last-child,
-.juice-category__notes p:last-child {
+.juice-category__notes p:last-child,
+.mineral-water-category__notes p:last-child,
+.medicinal-plant-category__notes p:last-child,
+.essential-oil-category__notes p:last-child,
+.flower-category__notes p:last-child,
+.oilseed-category__notes p:last-child,
+.spirit-category__notes p:last-child {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -8264,7 +8312,13 @@ body {
 .vegetable-oil-category__offers,
 .wine-category__offers,
 .traditional-sweet-category__offers,
-.juice-category__offers {
+.juice-category__offers,
+.mineral-water-category__offers,
+.medicinal-plant-category__offers,
+.essential-oil-category__offers,
+.flower-category__offers,
+.oilseed-category__offers,
+.spirit-category__offers {
   scroll-margin-top: 1rem;
 }
 
@@ -8289,6 +8343,12 @@ body {
 .wine-category__offers h2,
 .traditional-sweet-category__offers h2,
 .juice-category__offers h2,
+.mineral-water-category__offers h2,
+.medicinal-plant-category__offers h2,
+.essential-oil-category__offers h2,
+.flower-category__offers h2,
+.oilseed-category__offers h2,
+.spirit-category__offers h2,
 .nut-category__notes h2,
 .vegetable-category__notes h2,
 .mushroom-category__notes h2,
@@ -8307,6 +8367,12 @@ body {
 .wine-category__notes h2,
 .traditional-sweet-category__notes h2,
 .juice-category__notes h2,
+.mineral-water-category__notes h2,
+.medicinal-plant-category__notes h2,
+.essential-oil-category__notes h2,
+.flower-category__notes h2,
+.oilseed-category__notes h2,
+.spirit-category__notes h2,
 .nut-category__request h2,
 .vegetable-category__request h2,
 .mushroom-category__request h2,
@@ -8324,7 +8390,13 @@ body {
 .vegetable-oil-category__request h2,
 .wine-category__request h2,
 .traditional-sweet-category__request h2,
-.juice-category__request h2 {
+.juice-category__request h2,
+.mineral-water-category__request h2,
+.medicinal-plant-category__request h2,
+.essential-oil-category__request h2,
+.flower-category__request h2,
+.oilseed-category__request h2,
+.spirit-category__request h2 {
   margin: 0 0 0.55rem;
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.45rem;
@@ -8352,6 +8424,12 @@ body {
 .wine-category__notes,
 .traditional-sweet-category__notes,
 .juice-category__notes,
+.mineral-water-category__notes,
+.medicinal-plant-category__notes,
+.essential-oil-category__notes,
+.flower-category__notes,
+.oilseed-category__notes,
+.spirit-category__notes,
 .nut-category__request,
 .vegetable-category__request,
 .mushroom-category__request,
@@ -8369,7 +8447,13 @@ body {
 .vegetable-oil-category__request,
 .wine-category__request,
 .traditional-sweet-category__request,
-.juice-category__request {
+.juice-category__request,
+.mineral-water-category__request,
+.medicinal-plant-category__request,
+.essential-oil-category__request,
+.flower-category__request,
+.oilseed-category__request,
+.spirit-category__request {
   margin-top: 2.25rem;
   max-width: 46rem;
 }
@@ -8394,6 +8478,12 @@ body {
 .wine-category__notes p,
 .traditional-sweet-category__notes p,
 .juice-category__notes p,
+.mineral-water-category__notes p,
+.medicinal-plant-category__notes p,
+.essential-oil-category__notes p,
+.flower-category__notes p,
+.oilseed-category__notes p,
+.spirit-category__notes p,
 .nut-category__request p,
 .vegetable-category__request p,
 .mushroom-category__request p,
@@ -8411,7 +8501,13 @@ body {
 .vegetable-oil-category__request p,
 .wine-category__request p,
 .traditional-sweet-category__request p,
-.juice-category__request p {
+.juice-category__request p,
+.mineral-water-category__request p,
+.medicinal-plant-category__request p,
+.essential-oil-category__request p,
+.flower-category__request p,
+.oilseed-category__request p,
+.spirit-category__request p {
   margin: 0.4rem 0 0;
   line-height: 1.55;
 }
@@ -8434,7 +8530,13 @@ body {
 .vegetable-oil-category__notes ul,
 .wine-category__notes ul,
 .traditional-sweet-category__notes ul,
-.juice-category__notes ul {
+.juice-category__notes ul,
+.mineral-water-category__notes ul,
+.medicinal-plant-category__notes ul,
+.essential-oil-category__notes ul,
+.flower-category__notes ul,
+.oilseed-category__notes ul,
+.spirit-category__notes ul {
   margin: 0.7rem 0 0;
   padding-left: 1.15rem;
 }
@@ -8457,7 +8559,13 @@ body {
 .vegetable-oil-category__notes li + li,
 .wine-category__notes li + li,
 .traditional-sweet-category__notes li + li,
-.juice-category__notes li + li {
+.juice-category__notes li + li,
+.mineral-water-category__notes li + li,
+.medicinal-plant-category__notes li + li,
+.essential-oil-category__notes li + li,
+.flower-category__notes li + li,
+.oilseed-category__notes li + li,
+.spirit-category__notes li + li {
   margin-top: 0.3rem;
 }
 
@@ -8479,7 +8587,13 @@ body {
 .vegetable-oil-category .product-list,
 .wine-category .product-list,
 .traditional-sweet-category .product-list,
-.juice-category .product-list {
+.juice-category .product-list,
+.mineral-water-category .product-list,
+.medicinal-plant-category .product-list,
+.essential-oil-category .product-list,
+.flower-category .product-list,
+.oilseed-category .product-list,
+.spirit-category .product-list {
   margin-top: 0.25rem;
 }
 
@@ -8516,7 +8630,13 @@ body {
 .vegetable-oil-category__hero,
 .wine-category__hero,
 .traditional-sweet-category__hero,
-.juice-category__hero {
+.juice-category__hero,
+.mineral-water-category__hero,
+.medicinal-plant-category__hero,
+.essential-oil-category__hero,
+.flower-category__hero,
+.oilseed-category__hero,
+.spirit-category__hero {
     grid-template-columns: 1fr;
   }
 
@@ -8538,7 +8658,13 @@ body {
 .vegetable-oil-category__image,
 .wine-category__image,
 .traditional-sweet-category__image,
-.juice-category__image {
+.juice-category__image,
+.mineral-water-category__image,
+.medicinal-plant-category__image,
+.essential-oil-category__image,
+.flower-category__image,
+.oilseed-category__image,
+.spirit-category__image {
     max-height: 10rem;
   }
 }

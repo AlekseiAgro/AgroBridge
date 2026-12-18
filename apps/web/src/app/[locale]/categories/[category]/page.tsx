@@ -27,6 +27,12 @@ import { VegetableOilsCategoryPage } from '@/components/VegetableOilsCategoryPag
 import { WineCategoryPage } from '@/components/WineCategoryPage';
 import { TraditionalSweetsCategoryPage } from '@/components/TraditionalSweetsCategoryPage';
 import { JuicesCategoryPage } from '@/components/JuicesCategoryPage';
+import { MineralWaterCategoryPage } from '@/components/MineralWaterCategoryPage';
+import { MedicinalPlantsCategoryPage } from '@/components/MedicinalPlantsCategoryPage';
+import { EssentialOilsCategoryPage } from '@/components/EssentialOilsCategoryPage';
+import { FlowersCategoryPage } from '@/components/FlowersCategoryPage';
+import { OilseedsCategoryPage } from '@/components/OilseedsCategoryPage';
+import { SpiritsCategoryPage } from '@/components/SpiritsCategoryPage';
 import { SpicesCategoryPage } from '@/components/SpicesCategoryPage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -135,6 +141,24 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
   }
   if (category === 'juices') {
     return <JuicesCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'mineralWater') {
+    return <MineralWaterCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'medicinalPlants') {
+    return <MedicinalPlantsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'essentialOils') {
+    return <EssentialOilsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'flowers') {
+    return <FlowersCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'oilseeds') {
+    return <OilseedsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'spirits') {
+    return <SpiritsCategoryPage locale={locale} filters={await searchParams} />;
   }
 
   const t = await getTranslations('categoryPage');
