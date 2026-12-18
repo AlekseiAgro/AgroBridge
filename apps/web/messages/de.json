@@ -2576,7 +2576,7 @@
   },
   "preservesCategory": {
     "title": "Konfitüren, Eingelegtes und Konserven aus Georgien",
-    "intro": "Diese Kategorie umfasst haltbar gemachtes Obst und Gemüse für den Handel, darunter Konfitüre, Fruchtkonserven, Kompott, eingelegtes Gemüse, mariniertes Gemüse sowie Obst- und Gemüsekonserven. Tkemali und Jonjoli sind Beispiele, die ein Verkäufer anbieten kann. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
+    "intro": "Diese Kategorie umfasst haltbar gemachtes Obst und Gemüse für den Handel, darunter Konfitüre, Kompott, eingelegtes Gemüse, mariniertes Gemüse sowie Obst- und Gemüsekonserven. Tkemali und Jonjoli sind Beispiele, die ein Verkäufer anbieten kann. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
     "boundary": "Frisches Obst und Gemüse gehören zu „Obst“ und „Gemüse“. Einfaches Trockenobst gehört zu „Trockenfrüchte“. Churchkhela, Tklapi und Gozinaki gehören zu „Traditionelle Süßwaren“. Saft, Nektar und andere Saftprodukte gehören zu „Säfte & Getränke“.",
     "browseOffers": "Angebote für Konfitüren, Eingelegtes und Konserven ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -2588,7 +2588,7 @@
     "assortmentTitle": "Haltbar gemachte Produkte in dieser Kategorie",
     "assortmentIntro": "Die Kategorie „Konfitüren, Eingelegtes & Konserven“ umfasst:",
     "assortment": {
-      "1": "Konfitüre und Fruchtkonserven",
+      "1": "Konfitüre",
       "2": "Kompott",
       "3": "Eingelegtes Gemüse",
       "4": "Mariniertes Gemüse",

@@ -2527,7 +2527,7 @@
   },
   "milledProductCategory": {
     "title": "Farine e semole dalla Georgia",
-    "intro": "Questa categoria comprende prodotti di macinazione destinati al commercio, tra cui farina di frumento, altre farine di cereali, farina e semola di mais, semola, grano saraceno e altri cereali spezzati, e fiocchi d’avena. Farina o semola di legumi o di altre colture possono comparire qui quando è questo il prodotto offerto. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
+    "intro": "Questa categoria comprende prodotti di macinazione destinati al commercio, tra cui farina di frumento, altre farine di cereali, farina di mais, semola di mais, semola, grano saraceno decorticato e altri cereali decorticati, e fiocchi d’avena. Farina, semola o cereali decorticati di legumi o di altre colture possono comparire qui quando è questo il prodotto offerto. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
     "boundary": "I cereali interi non macinati rientrano in «Cereali». I legumi secchi alimentari rientrano in «Legumi». I mangimi rientrano in «Mangimi & additivi per mangimi». Le sementi non sono farina né semola alimentare.",
     "browseOffers": "Vedi le offerte di farine e semole",
     "postRequest": "Pubblica una richiesta di acquisto",
@@ -2541,9 +2541,9 @@
     "assortment": {
       "1": "Farina di frumento",
       "2": "Altre farine di cereali",
-      "3": "Farina e semola di mais",
+      "3": "Farina di mais e semola di mais",
       "4": "Semola",
-      "5": "Grano saraceno e altri cereali spezzati",
+      "5": "Grano saraceno decorticato e altri cereali decorticati",
       "6": "Fiocchi d’avena"
     },
     "assortmentNote": "L’assortimento è una guida alla categoria e non indica la disponibilità attuale sul marketplace.",
@@ -2551,7 +2551,7 @@
     "buyersIntro": "Quando esaminano le offerte di farine e semole, gli acquirenti possono verificare:",
     "buyers": {
       "1": "Il prodotto e la coltura di origine.",
-      "2": "La forma, ad esempio farina, farina di mais, semola o fiocchi, se indicata.",
+      "2": "La forma, ad esempio farina, farina di mais, semola, cereali decorticati o fiocchi, se indicata.",
       "3": "La macinazione o il grado di lavorazione, se indicati.",
       "4": "La dimensione del sacco o la confezione, se indicata.",
       "5": "La quantità e l’ordine minimo, se indicati.",
@@ -2562,7 +2562,7 @@
     "producersLead": "I venditori devono descrivere il prodotto reale e indicare:",
     "producers": {
       "1": "Il prodotto e la coltura di origine.",
-      "2": "La forma, ad esempio farina, farina di mais, semola o fiocchi.",
+      "2": "La forma, ad esempio farina, farina di mais, semola, cereali decorticati o fiocchi.",
       "3": "La macinazione o il grado di lavorazione, se rilevanti.",
       "4": "La dimensione del sacco o la confezione.",
       "5": "La quantità disponibile.",
@@ -2576,7 +2576,7 @@
   },
   "preservesCategory": {
     "title": "Confetture, sottaceti e conserve dalla Georgia",
-    "intro": "Questa categoria comprende frutta e verdura conservate destinate al commercio, tra cui confetture, conserve di frutta, composte, sottaceti, verdure marinate e frutta e verdura in conserva. Tkemali e jonjoli sono esempi che un venditore può proporre. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
+    "intro": "Questa categoria comprende frutta e verdura conservate destinate al commercio, tra cui confetture, composte, sottaceti, verdure marinate e frutta e verdura in conserva. Tkemali e jonjoli sono esempi che un venditore può proporre. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
     "boundary": "La frutta e la verdura fresche rientrano in «Frutta» e «Verdura». La frutta essiccata semplice rientra in «Frutta essiccata». Churchkhela, tklapi e gozinaki rientrano in «Dolci tradizionali». Succhi, nettari e altri prodotti a base di succo rientrano in «Succhi & bevande».",
     "browseOffers": "Vedi le offerte di confetture, sottaceti e conserve",
     "postRequest": "Pubblica una richiesta di acquisto",
@@ -2588,7 +2588,7 @@
     "assortmentTitle": "Prodotti conservati di questa categoria",
     "assortmentIntro": "La categoria «Confetture, sottaceti & conserve» comprende:",
     "assortment": {
-      "1": "Confetture e conserve di frutta",
+      "1": "Confetture",
       "2": "Composte",
       "3": "Sottaceti",
       "4": "Verdure marinate",

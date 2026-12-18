@@ -2527,7 +2527,7 @@
   },
   "milledProductCategory": {
     "title": "Harinas y sémolas de Georgia",
-    "intro": "Esta categoría reúne productos de molienda destinados al comercio, entre ellos harina de trigo, otras harinas de cereales, harina y sémola de maíz, sémola, trigo sarraceno y otras sémolas, y copos de avena. También puede figurar harina o sémola de legumbres u otros cultivos cuando ese es el producto ofrecido. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "intro": "Esta categoría reúne productos de molienda destinados al comercio, entre ellos harina de trigo, otras harinas de cereales, harina de maíz, sémola de maíz, sémola, trigo sarraceno descascarillado y otros granos descascarillados, y copos de avena. También puede figurar harina, sémola o grano descascarillado de legumbres u otros cultivos cuando ese es el producto ofrecido. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
     "boundary": "El cereal entero sin moler corresponde a «Cereales». Las legumbres secas comestibles corresponden a «Legumbres». Los piensos corresponden a «Piensos y aditivos para piensos». La semilla de siembra no es harina ni sémola alimentaria.",
     "browseOffers": "Ver ofertas de harinas y sémolas",
     "postRequest": "Publicar una solicitud de compra",
@@ -2541,9 +2541,9 @@
     "assortment": {
       "1": "Harina de trigo",
       "2": "Otras harinas de cereales",
-      "3": "Harina y sémola de maíz",
+      "3": "Harina de maíz y sémola de maíz",
       "4": "Sémola",
-      "5": "Trigo sarraceno y otras sémolas",
+      "5": "Trigo sarraceno descascarillado y otros granos descascarillados",
       "6": "Copos de avena"
     },
     "assortmentNote": "El surtido es una guía de la categoría y no indica la disponibilidad actual en el mercado.",
@@ -2551,7 +2551,7 @@
     "buyersIntro": "Al revisar ofertas de harinas y sémolas, los compradores pueden comprobar:",
     "buyers": {
       "1": "El producto y el cultivo de origen.",
-      "2": "La forma, por ejemplo harina, harina de maíz, sémola o copos, cuando se indique.",
+      "2": "La forma, por ejemplo harina, harina de maíz, sémola, granos descascarillados o copos, cuando se indique.",
       "3": "La molienda o el grado de elaboración, cuando se indique.",
       "4": "El tamaño del saco o el envase, cuando se indique.",
       "5": "La cantidad y el pedido mínimo, cuando se indique.",
@@ -2562,7 +2562,7 @@
     "producersLead": "Los vendedores deben describir el producto real e incluir:",
     "producers": {
       "1": "El producto y el cultivo de origen.",
-      "2": "La forma, por ejemplo harina, harina de maíz, sémola o copos.",
+      "2": "La forma, por ejemplo harina, harina de maíz, sémola, granos descascarillados o copos.",
       "3": "La molienda o el grado de elaboración, si procede.",
       "4": "El tamaño del saco o el envase.",
       "5": "La cantidad disponible.",
@@ -2576,7 +2576,7 @@
   },
   "preservesCategory": {
     "title": "Mermeladas, encurtidos y conservas de Georgia",
-    "intro": "Esta categoría reúne fruta y verdura conservadas destinadas al comercio, entre ellas mermeladas, conservas de fruta, compotas, encurtidos, verduras marinadas y fruta y verdura en conserva. El tkemali y el jonjoli son ejemplos que un vendedor puede ofrecer. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "intro": "Esta categoría reúne fruta y verdura conservadas destinadas al comercio, entre ellas mermeladas, compotas, encurtidos, verduras marinadas y fruta y verdura en conserva. El tkemali y el jonjoli son ejemplos que un vendedor puede ofrecer. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
     "boundary": "La fruta y la verdura frescas corresponden a «Frutas» y «Verduras». La fruta deshidratada simple corresponde a «Frutas deshidratadas». La churchkhela, el tklapi y el gozinaki corresponden a «Dulces tradicionales». Los zumos, néctares y otros productos de zumo corresponden a «Zumos y bebidas».",
     "browseOffers": "Ver ofertas de mermeladas, encurtidos y conservas",
     "postRequest": "Publicar una solicitud de compra",
@@ -2588,7 +2588,7 @@
     "assortmentTitle": "Productos conservados de esta categoría",
     "assortmentIntro": "La categoría «Mermeladas, encurtidos y conservas» incluye:",
     "assortment": {
-      "1": "Mermeladas y conservas de fruta",
+      "1": "Mermeladas",
       "2": "Compotas",
       "3": "Encurtidos",
       "4": "Verduras marinadas",
