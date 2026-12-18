@@ -3115,14 +3115,14 @@
   },
   "fertilizersCategory": {
     "title": "Compost, mineral fertilizers and plant nutrition",
-    "intro": "This page is for fertilizers and plant nutrition offered by suppliers, including compost, manure, mineral and compound fertilizers, NPK products, urea, micronutrients, biostimulants, and humates. The examples describe the category, not the products currently listed. A listing does not state effectiveness, nutrient composition, or suitability for a crop unless the seller writes that information.",
+    "intro": "This page is for fertilizers and plant nutrition offered by suppliers, including compost, manure, mineral and compound fertilizers, NPK fertilizers, urea, micronutrients, biostimulants, and humates. The examples describe the category, not the products currently listed. A listing does not state effectiveness, nutrient composition, or suitability for a crop unless the seller writes that information.",
     "boundary": "Pesticides and plant-protection products are not part of this category. Seeds and planting material belong in Seeds & Planting Material. Growing substrates belong in Growing Substrates & Components.",
     "browseOffers": "Browse fertilizer offers",
     "postRequest": "Post a purchase request",
     "offersTitle": "Published fertilizer offers",
     "loadError": "Fertilizer offers could not be loaded. Please try again.",
     "emptyTitle": "No fertilizer offers match these filters",
-    "emptyBody": "Try another search, region, or availability, or clear the filters. An empty result does not describe every fertilizer a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Fertilizer assortment",
     "assortmentIntro": "This category includes:",
@@ -3130,13 +3130,13 @@
       "1": "Organic fertilizers and compost",
       "2": "Manure and soil amendments",
       "3": "Mineral and compound fertilizers",
-      "4": "NPK products and urea",
+      "4": "NPK fertilizers and urea",
       "5": "Micronutrients",
       "6": "Biostimulants and humates"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a product or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of fertilizer usually needs the product, the form, and the quantity before comparing offers.",
+    "buyersIntro": "A buyer of fertilizer usually needs the product, its form, and the quantity before comparing offers.",
     "buyers": {
       "1": "The fertilizer name",
       "2": "Whether it is organic, mineral, or a compound product",
@@ -3171,7 +3171,7 @@
     "offersTitle": "Published seed and planting offers",
     "loadError": "Planting offers could not be loaded. Please try again.",
     "emptyTitle": "No planting offers match these filters",
-    "emptyBody": "Try another crop, region, or planting season, or clear the filters. An empty result does not describe every seed or plant a nursery could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Seed and planting assortment",
     "assortmentIntro": "This category includes:",
@@ -3183,7 +3183,7 @@
       "5": "Strawberry plants",
       "6": "Bulbs and tubers intended for planting"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a variety or a nursery is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of planting material needs the crop, the form, and the quantity.",
     "buyers": {
@@ -3220,7 +3220,7 @@
     "offersTitle": "Published substrate offers",
     "loadError": "Substrate offers could not be loaded. Please try again.",
     "emptyTitle": "No substrate offers match these filters",
-    "emptyBody": "Try another material, region, or availability, or clear the filters. An empty result does not describe every substrate a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Growing substrate assortment",
     "assortmentIntro": "This category includes:",
@@ -3232,7 +3232,7 @@
       "5": "Mineral wool",
       "6": "Potting mixes and ready-made substrates"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a mix or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of substrate needs the material, the pack, and the quantity.",
     "buyers": {
@@ -3269,7 +3269,7 @@
     "offersTitle": "Published animal feed offers",
     "loadError": "Feed offers could not be loaded. Please try again.",
     "emptyTitle": "No feed offers match these filters",
-    "emptyBody": "Try another feed, region, or availability, or clear the filters. An empty result does not describe every feed a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Animal feed assortment",
     "assortmentIntro": "This category includes:",
@@ -3281,7 +3281,7 @@
       "5": "Premixes",
       "6": "Protein and mineral feed additives"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a feed or a mill is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of feed needs the product, the animal it is for when stated, and the quantity.",
     "buyers": {
@@ -3318,7 +3318,7 @@
     "offersTitle": "Published packaging offers",
     "loadError": "Packaging offers could not be loaded. Please try again.",
     "emptyTitle": "No packaging offers match these filters",
-    "emptyBody": "Try another item, region, or availability, or clear the filters. An empty result does not describe every pack a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Packaging assortment",
     "assortmentIntro": "This category includes:",
@@ -3330,7 +3330,7 @@
       "5": "Food containers and packaging film",
       "6": "Pallets"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a size or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of packaging needs the item, the material, and the quantity.",
     "buyers": {
@@ -3367,7 +3367,7 @@
     "offersTitle": "Published growing-supply offers",
     "loadError": "Growing-supply offers could not be loaded. Please try again.",
     "emptyTitle": "No growing-supply offers match these filters",
-    "emptyBody": "Try another material, region, or availability, or clear the filters. An empty result does not describe every consumable a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Growing consumable assortment",
     "assortmentIntro": "This category includes:",
@@ -3379,7 +3379,7 @@
       "5": "Twine",
       "6": "Plant clips, stakes, and plant supports"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a width or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of growing consumables needs the material and the quantity.",
     "buyers": {
@@ -3416,7 +3416,7 @@
     "offersTitle": "Published irrigation offers",
     "loadError": "Irrigation offers could not be loaded. Please try again.",
     "emptyTitle": "No irrigation offers match these filters",
-    "emptyBody": "Try another item, region, or availability, or clear the filters. An empty result does not describe every component a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Irrigation assortment",
     "assortmentIntro": "This category includes:",
@@ -3428,7 +3428,7 @@
       "5": "Pipes and hoses",
       "6": "Controllers, timers, and related components"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a diameter or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of irrigation equipment needs the component and the quantity.",
     "buyers": {
@@ -3465,7 +3465,7 @@
     "offersTitle": "Published greenhouse offers",
     "loadError": "Greenhouse offers could not be loaded. Please try again.",
     "emptyTitle": "No greenhouse offers match these filters",
-    "emptyBody": "Try another structure or device, region, or availability, or clear the filters. An empty result does not describe every greenhouse a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Greenhouse assortment",
     "assortmentIntro": "This category includes:",
@@ -3477,7 +3477,7 @@
       "5": "Ventilation, heating, and cooling",
       "6": "Grow lights and climate-control equipment"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a size or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of a greenhouse or climate device needs the product and the size when it is stated.",
     "buyers": {
@@ -3514,7 +3514,7 @@
     "offersTitle": "Published machinery offers",
     "loadError": "Machinery offers could not be loaded. Please try again.",
     "emptyTitle": "No machinery offers match these filters",
-    "emptyBody": "Try another machine, region, or availability, or clear the filters. An empty result does not describe every machine a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Farm machinery assortment",
     "assortmentIntro": "This category includes:",
@@ -3526,7 +3526,7 @@
       "5": "Harvesters",
       "6": "Mounted implements and orchard or vineyard machines"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a model or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of machinery needs the machine type and what the listing actually includes.",
     "buyers": {
@@ -3563,7 +3563,7 @@
     "offersTitle": "Published garden-tool offers",
     "loadError": "Garden-tool offers could not be loaded. Please try again.",
     "emptyTitle": "No garden-tool offers match these filters",
-    "emptyBody": "Try another tool, region, or availability, or clear the filters. An empty result does not describe every tool a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Garden tool assortment",
     "assortmentIntro": "This category includes:",
@@ -3575,7 +3575,7 @@
       "5": "Garden shredders",
       "6": "Hand sprayers and other plant-care tools"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a tool or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of garden tools needs the tool and whether it is sold singly or as a set.",
     "buyers": {
@@ -3612,7 +3612,7 @@
     "offersTitle": "Published processing-equipment offers",
     "loadError": "Processing offers could not be loaded. Please try again.",
     "emptyTitle": "No processing offers match these filters",
-    "emptyBody": "Try another machine, region, or availability, or clear the filters. An empty result does not describe every machine a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Processing equipment assortment",
     "assortmentIntro": "This category includes:",
@@ -3624,7 +3624,7 @@
       "5": "Filling, bottling, and packing machines",
       "6": "Winemaking, cheesemaking, and crop-processing equipment"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a capacity or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of processing equipment needs the process and the machine.",
     "buyers": {
@@ -3661,7 +3661,7 @@
     "offersTitle": "Published storage-equipment offers",
     "loadError": "Storage offers could not be loaded. Please try again.",
     "emptyTitle": "No storage offers match these filters",
-    "emptyBody": "Try another item, region, or availability, or clear the filters. An empty result does not describe every store a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Storage equipment assortment",
     "assortmentIntro": "This category includes:",
@@ -3673,7 +3673,7 @@
       "5": "Storage ventilation",
       "6": "Humidity control and specialised crop stores"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a capacity or a supplier is listed now.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of storage equipment needs the type of store and what the offer includes.",
     "buyers": {
@@ -3710,7 +3710,7 @@
     "offersTitle": "Published beekeeping-equipment offers",
     "loadError": "Beekeeping offers could not be loaded. Please try again.",
     "emptyTitle": "No beekeeping offers match these filters",
-    "emptyBody": "Try another item, region, or availability, or clear the filters. An empty result does not describe every tool a supplier could offer.",
+    "emptyBody": "No offers match the selected filters. Try a different search, region, or availability, or reset the filters. This does not mean that suppliers have no products in this category.",
     "resetFilters": "Reset filters",
     "assortmentTitle": "Beekeeping equipment assortment",
     "assortmentIntro": "This category includes:",
@@ -3722,7 +3722,7 @@
       "5": "Protective equipment",
       "6": "Equipment for processing and packing bee products"
     },
-    "assortmentNote": "These examples describe the category. They do not mean that a hive or a supplier is listed now, and this page does not list honey.",
+    "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
     "buyersIntro": "A buyer of beekeeping equipment needs the item and whether it is a single piece or a set.",
     "buyers": {
