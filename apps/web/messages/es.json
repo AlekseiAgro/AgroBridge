@@ -2795,7 +2795,7 @@
     "buyersTitle": "Qué debe revisar el comprador",
     "buyersIntro": "Al revisar ofertas de zumos y bebidas, el comprador debería comprobar:",
     "buyers": {
-      "1": "La bebida exacta y la fruta, frutos rojos o verduras, si se indican.",
+      "1": "La bebida exacta y la fruta, los frutos rojos o las verduras, si se indican.",
       "2": "Si el producto es zumo, néctar, bebida sin alcohol, sirope o concentrado.",
       "3": "Botella, cartón u otro envase, si se indica.",
       "4": "Volumen, si se indica.",
@@ -2807,7 +2807,7 @@
     "producersLead": "El vendedor debe describir la bebida real e indicar:",
     "producers": {
       "1": "La bebida exacta.",
-      "2": "Fruta, baya u hortaliza, si se conoce.",
+      "2": "Fruta, frutos rojos o verduras, si se conocen.",
       "3": "Zumo, néctar, bebida sin alcohol, sirope o concentrado.",
       "4": "Botella, cartón u otro envase.",
       "5": "Volumen.",
