@@ -12,7 +12,7 @@ type LocaleCopy = Record<SelectableProductCategory, CategoryLandingCopy>;
 
 const en: LocaleCopy = {
   fruits: {
-    title: 'Georgian Fresh Fruits — Producers & Suppliers | AgroBridge',
+    title: 'Fresh Fruit from Georgia — Producers & Suppliers | AgroBridge',
     description: 'Explore fresh fruit offers from Georgian producers. Discover varieties, check availability and connect with suppliers on AgroBridge.',
     intro: 'This page covers fresh fruit from orchards and plantations, including apples, peaches, grapes, citrus, and pomegranates. Dried fruit, juice, and preserves are listed in their own categories.',
     producers: 'Producers can describe variety, harvest window, packing, and the orchard region. A published offer should say whether the fruit is fresh and how it is packed.',

@@ -1886,8 +1886,8 @@
     "emptyTitle": "Nessuna offerta di frutta pubblicata",
     "emptyBody": "In questa categoria non ci sono offerte pubblicate. Se cerchi un frutto o una quantità specifica, puoi pubblicare una richiesta di acquisto su AgroBridge.",
     "resetFilters": "Azzera i filtri",
-    "assortmentTitle": "Quale frutta appartiene a questa categoria",
-    "assortmentIntro": "Questi sono i tipi di frutta fresca che appartengono qui. L’elenco descrive l’assortimento e non significa che uno di essi sia in offerta adesso.",
+    "assortmentTitle": "Quali tipi di frutta rientrano in questa categoria",
+    "assortmentIntro": "Questi sono i tipi di frutta fresca che rientrano in questa categoria. L’elenco descrive l’assortimento e non significa che uno di essi sia in offerta adesso.",
     "assortment": {
       "1": "Mele e pere",
       "2": "Pesche, nettarine e albicocche",
@@ -1898,13 +1898,13 @@
       "7": "Kiwi"
     },
     "assortmentNote": "Frutta essiccata, succhi e conserve hanno ciascuno una categoria propria.",
-    "buyersTitle": "Che cosa controllare come acquirente",
+    "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyers": {
       "1": "Varietà e specifiche scritte nell’offerta",
       "2": "Stato del raccolto e disponibilità attuale",
       "3": "Quantità e requisiti d’ordine indicati dal venditore",
       "4": "Imballaggio",
-      "5": "Origine e come è organizzata la consegna"
+      "5": "Origine e condizioni di consegna"
     },
     "producersTitle": "Come presentare un’offerta di frutta",
     "producersIntro": "Un’offerta utile indica il frutto e i dati di cui l’acquirente ha bisogno per confrontarla.",
@@ -1915,7 +1915,7 @@
       "4": "Una quantità realistica",
       "5": "Prezzo e unità",
       "6": "Fotografie del prodotto reale",
-      "7": "Imballaggio e dettagli di consegna"
+      "7": "Imballaggio e condizioni di consegna"
     },
     "listOffer": "Pubblica un’offerta di frutta",
     "requestTitle": "Cerchi un frutto o una quantità specifica?",

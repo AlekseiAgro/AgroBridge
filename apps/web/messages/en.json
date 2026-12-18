@@ -1903,7 +1903,7 @@
       "1": "Variety and the specification written on the listing",
       "2": "Harvest status and whether the fruit is available now",
       "3": "Quantity and any order requirement the seller states",
-      "4": "Packing",
+      "4": "Packaging",
       "5": "Origin and how delivery is arranged"
     },
     "producersTitle": "How to present a fruit offer",
@@ -1915,7 +1915,7 @@
       "4": "A realistic quantity",
       "5": "Price and unit",
       "6": "Photographs of the actual product",
-      "7": "Packing and delivery details"
+      "7": "Packaging and delivery details"
     },
     "listOffer": "Publish a fruit offer",
     "requestTitle": "Looking for a specific fruit or quantity?",

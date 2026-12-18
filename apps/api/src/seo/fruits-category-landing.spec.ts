@@ -12,7 +12,7 @@ function readWeb(path: string) {
 describe('fruits category landing page', () => {
   it('uses the requested English title, description, and heading', () => {
     const copy = categoryLandingCopy('en', 'fruits');
-    expect(copy.title).toBe('Georgian Fresh Fruits — Producers & Suppliers | AgroBridge');
+    expect(copy.title).toBe('Fresh Fruit from Georgia — Producers & Suppliers | AgroBridge');
     expect(copy.description).toBe(
       'Explore fresh fruit offers from Georgian producers. Discover varieties, check availability and connect with suppliers on AgroBridge.',
     );

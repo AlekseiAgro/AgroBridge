@@ -1901,13 +1901,13 @@
     "buyersTitle": "Ce que l’acheteur doit vérifier",
     "buyers": {
       "1": "La variété et les précisions indiquées dans l’offre",
-      "2": "Le statut de récolte et la disponibilité actuelle",
+      "2": "L’état de la récolte et la disponibilité actuelle",
       "3": "La quantité et les conditions de commande indiquées par le vendeur",
       "4": "L’emballage",
-      "5": "L’origine et l’organisation de la livraison"
+      "5": "L’origine et les modalités de livraison"
     },
     "producersTitle": "Comment présenter une offre de fruits",
-    "producersIntro": "Une offre utile nomme le fruit et les informations dont l’acheteur a besoin pour comparer.",
+    "producersIntro": "Une offre utile indique le fruit et les informations dont l’acheteur a besoin pour la comparer.",
     "producers": {
       "1": "Type de fruit et variété",
       "2": "Région et origine",

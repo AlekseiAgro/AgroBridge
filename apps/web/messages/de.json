@@ -1887,7 +1887,7 @@
     "emptyBody": "In dieser Kategorie gibt es derzeit keine veröffentlichten Angebote. Wenn Sie eine bestimmte Frucht oder Menge suchen, können Sie auf AgroBridge eine Kaufanfrage veröffentlichen.",
     "resetFilters": "Filter zurücksetzen",
     "assortmentTitle": "Welches Obst in diese Kategorie gehört",
-    "assortmentIntro": "Diese Arten von frischem Obst gehören hierher. Die Liste beschreibt das Sortiment. Sie bedeutet nicht, dass etwas davon gerade angeboten wird.",
+    "assortmentIntro": "Diese Arten von frischem Obst gehören in diese Kategorie. Die Liste beschreibt das Sortiment und sagt nicht, dass etwas davon gerade angeboten wird.",
     "assortment": {
       "1": "Äpfel und Birnen",
       "2": "Pfirsiche, Nektarinen und Aprikosen",
@@ -1901,21 +1901,21 @@
     "buyersTitle": "Worauf Käufer achten sollten",
     "buyers": {
       "1": "Sorte und die Angaben im Angebot",
-      "2": "Erntestatus und ob das Obst jetzt verfügbar ist",
+      "2": "Erntezustand und ob das Obst jetzt verfügbar ist",
       "3": "Menge und Bestellanforderungen, die der Verkäufer nennt",
       "4": "Verpackung",
-      "5": "Herkunft und wie die Lieferung geregelt ist"
+      "5": "Herkunft und Lieferbedingungen"
     },
-    "producersTitle": "So stellen Sie ein Obstangebot vor",
-    "producersIntro": "Ein nützliches Angebot nennt die Frucht und die Angaben, die ein Käufer zum Vergleich braucht.",
+    "producersTitle": "So erstellen Sie ein Obstangebot",
+    "producersIntro": "Ein gutes Angebot nennt das Obst und die Angaben, die ein Käufer für den Vergleich braucht.",
     "producers": {
       "1": "Obstart und Sorte",
       "2": "Region und Herkunft",
       "3": "Aktuelle Verfügbarkeit oder erwartete Ernte",
       "4": "Eine realistische Menge",
       "5": "Preis und Einheit",
-      "6": "Fotos des tatsächlichen Produkts",
-      "7": "Verpackung und Lieferdetails"
+      "6": "Fotos der angebotenen Ware",
+      "7": "Verpackung und Lieferangaben"
     },
     "listOffer": "Obstangebot veröffentlichen",
     "requestTitle": "Suchen Sie eine bestimmte Frucht oder Menge?",
