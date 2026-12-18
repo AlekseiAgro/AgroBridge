@@ -2262,10 +2262,10 @@
     "buyers": {
       "1": "Prodotto e varietà.",
       "2": "Tipo di latte, se indicato.",
-      "3": "Forma, contenuto di grasso o altra specifica indicata.",
+      "3": "Formato o contenuto di grasso, se indicato.",
       "4": "Data di produzione o di confezionamento, se disponibile.",
       "5": "Quantità e ordine minimo, se indicati.",
-      "6": "Imballaggio, conservazione, origine e condizioni di consegna."
+      "6": "Confezione, conservazione, origine e condizioni di consegna."
     },
     "producersTitle": "Come presentare la tua offerta di latticini",
     "producersIntro": "Un’offerta chiara aiuta gli acquirenti a capire il prodotto e a valutare se soddisfa le loro esigenze.",
@@ -2273,12 +2273,12 @@
     "producers": {
       "1": "Prodotto e varietà.",
       "2": "Tipo di latte, se noto.",
-      "3": "Forma e condizione.",
+      "3": "Formato e stato di conservazione.",
       "4": "Data di produzione o di confezionamento, se nota.",
       "5": "Quantità disponibile.",
       "6": "Prezzo e unità di vendita.",
-      "7": "Foto del prodotto reale.",
-      "8": "Imballaggio, conservazione, origine e dettagli di consegna."
+      "7": "Foto del prodotto offerto.",
+      "8": "Confezione, conservazione, origine e dettagli di consegna."
     },
     "listOffer": "Pubblica un’offerta di latticini",
     "requestTitle": "Cerchi un latticino o una quantità precisa?",
@@ -2286,8 +2286,8 @@
   },
   "honeyCategory": {
     "title": "Miele e prodotti dell’alveare dalla Georgia",
-    "intro": "Questa categoria comprende miele e altri prodotti delle api, inclusi i mieli floreali indicati dal venditore, i favi, la cera, la propoli e il polline. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
-    "boundary": "Arnie, telaini, smielatori e altri attrezzi rientrano in «Attrezzature & strumenti per apicoltura». Un’offerta indica l’origine floreale o l’origine solo se il venditore la dichiara. Questa pagina non indica né il volume di produzione né la prontezza all’esportazione.",
+    "intro": "Questa categoria comprende miele e altri prodotti delle api, inclusi i mieli floreali di cui il venditore indica la varietà o l’origine, i favi, la cera, la propoli e il polline. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
+    "boundary": "Arnie, telaini, smielatori e altri attrezzi rientrano in «Attrezzature & strumenti per apicoltura». Un’offerta indica l’origine floreale o geografica solo se il venditore la dichiara. Questa pagina non indica né il volume di produzione né la preparazione all’esportazione.",
     "browseOffers": "Vedi le offerte di miele",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di miele e prodotti dell’alveare",
@@ -2311,10 +2311,10 @@
     "buyersIntro": "Quando esaminano le offerte di miele e prodotti dell’alveare, gli acquirenti possono controllare:",
     "buyers": {
       "1": "Tipo di prodotto.",
-      "2": "Per il miele, la descrizione floreale, se indicata.",
+      "2": "Per il miele, varietà o origine floreale, se indicata.",
       "3": "Forma, come miele estratto, favo o cera, se pertinente.",
       "4": "Quantità e ordine minimo, se indicati.",
-      "5": "Imballaggio e condizioni di consegna."
+      "5": "Confezione e condizioni di consegna."
     },
     "producersTitle": "Come presentare la tua offerta di miele",
     "producersIntro": "Un’offerta chiara aiuta gli acquirenti a capire il prodotto dell’alveare e a valutare se soddisfa le loro esigenze.",
@@ -2322,20 +2322,20 @@
     "producers": {
       "1": "Prodotto dell’alveare.",
       "2": "Per il miele, l’origine floreale, se il venditore la dichiara.",
-      "3": "Forma e condizione.",
+      "3": "Formato e stato di conservazione.",
       "4": "Quantità.",
       "5": "Prezzo e unità di vendita.",
-      "6": "Foto del prodotto reale.",
-      "7": "Imballaggio e dettagli di consegna."
+      "6": "Foto del prodotto offerto.",
+      "7": "Confezione e dettagli di consegna."
     },
     "listOffer": "Pubblica un’offerta di miele",
     "requestTitle": "Cerchi un miele o un prodotto dell’alveare preciso?",
     "requestBody": "Descrivi il prodotto dell’alveare di cui hai bisogno, indicando tipo, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   },
   "eggsCategory": {
-    "title": "Uova da consumo dalla Georgia",
-    "intro": "Questa categoria comprende uova da consumo, tra cui uova di gallina, di quaglia e altre uova alimentari che un venditore pubblica. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
-    "boundary": "Il pollame vivo non fa parte di questa categoria. I mangimi rientrano in «Mangimi & additivi per mangimi». I prodotti a base di uova lavorate rientrano nelle rispettive categorie alimentari.",
+    "title": "Uova da consumo di origine georgiana",
+    "intro": "Questa categoria comprende uova da consumo, tra cui uova di gallina, di quaglia e altre uova alimentari proposte da un venditore. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
+    "boundary": "Il pollame vivo non fa parte di questa categoria. I mangimi rientrano in «Mangimi & additivi per mangimi». I derivati dell’uovo rientrano nelle categorie alimentari corrispondenti.",
     "browseOffers": "Vedi le offerte di uova",
     "postRequest": "Pubblica una richiesta di acquisto",
     "offersTitle": "Offerte di uova",
@@ -2356,24 +2356,24 @@
     "buyersIntro": "Quando esaminano le offerte di uova, gli acquirenti possono controllare:",
     "buyers": {
       "1": "Tipo di uovo.",
-      "2": "Confezione, ad esempio pezzi, decine o vassoi, se indicata.",
-      "3": "Categoria o altra specifica indicata.",
+      "2": "Formato di vendita, ad esempio pezzi, dozzine o vassoi, se indicato.",
+      "3": "Categoria o calibro, se indicato.",
       "4": "Data di confezionamento, se disponibile.",
       "5": "Quantità e ordine minimo, se indicati.",
-      "6": "Imballaggio, origine e condizioni di consegna."
+      "6": "Confezione, origine e condizioni di consegna."
     },
     "producersTitle": "Come presentare la tua offerta di uova",
     "producersIntro": "Un’offerta chiara aiuta gli acquirenti a capire il prodotto e a valutare se soddisfa le loro esigenze.",
     "producersLead": "I venditori dovrebbero descrivere il prodotto reale e indicare:",
     "producers": {
       "1": "Tipo di uovo.",
-      "2": "Confezione e condizione.",
-      "3": "Categoria o altra nota, se il venditore la dichiara.",
+      "2": "Formato di vendita e stato di conservazione.",
+      "3": "Categoria o calibro, se il venditore lo indica.",
       "4": "Data di confezionamento, se nota.",
       "5": "Quantità disponibile.",
       "6": "Prezzo e unità di vendita.",
-      "7": "Foto del prodotto reale.",
-      "8": "Imballaggio, origine e dettagli di consegna."
+      "7": "Foto del prodotto offerto.",
+      "8": "Confezione, origine e dettagli di consegna."
     },
     "listOffer": "Pubblica un’offerta di uova",
     "requestTitle": "Cerchi un tipo di uova o una quantità precisa?",

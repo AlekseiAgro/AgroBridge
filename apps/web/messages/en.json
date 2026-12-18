@@ -2262,7 +2262,7 @@
     "buyers": {
       "1": "Product and variety.",
       "2": "Milk type, where stated.",
-      "3": "Form, fat content, or other stated specification, where stated.",
+      "3": "Form or fat content, where stated.",
       "4": "Production or packing date, where available.",
       "5": "Quantity and minimum order, where stated.",
       "6": "Packaging, storage, origin and delivery arrangements."
@@ -2286,7 +2286,7 @@
   },
   "honeyCategory": {
     "title": "Honey and bee products from Georgia",
-    "intro": "This category covers honey and other bee products, including floral honeys a seller chooses to name, honeycomb, beeswax, propolis, and pollen. The assortment describes the category, not what is currently available on the marketplace.",
+    "intro": "This category covers honey and other bee products, including floral varieties identified by the seller, honeycomb, beeswax, propolis, and pollen. The assortment describes the category, not what is currently available on the marketplace.",
     "boundary": "Hives, frames, extractors and other tools belong in Beekeeping Equipment & Tools. A listing states floral source or origin only when the seller includes that information. This page does not state production volume or export readiness.",
     "browseOffers": "Browse honey offers",
     "postRequest": "Post a purchase request",
@@ -2311,7 +2311,7 @@
     "buyersIntro": "When reviewing honey and bee-product offers, buyers may want to check:",
     "buyers": {
       "1": "Product type.",
-      "2": "For honey, the floral description, where stated.",
+      "2": "For honey, floral variety or origin, where stated.",
       "3": "Form, such as extracted honey, comb or wax, where relevant.",
       "4": "Quantity and minimum order, where stated.",
       "5": "Packaging and delivery arrangements."
@@ -2334,7 +2334,7 @@
   },
   "eggsCategory": {
     "title": "Eggs",
-    "intro": "This category covers eggs for food, including chicken eggs, quail eggs, and other edible eggs a seller lists. The assortment describes the category, not what is currently available on the marketplace.",
+    "intro": "This category covers eggs for food, including chicken eggs, quail eggs, and other edible eggs offered by sellers. The assortment describes the category, not what is currently available on the marketplace.",
     "boundary": "Live poultry is not part of this category. Feed belongs in Animal Feed & Feed Additives. Processed egg products belong in their relevant food categories.",
     "browseOffers": "Browse egg offers",
     "postRequest": "Post a purchase request",
@@ -2357,7 +2357,7 @@
     "buyers": {
       "1": "Egg type.",
       "2": "Pack size, such as pieces, dozens or trays, where stated.",
-      "3": "Grade or other stated specification, where stated.",
+      "3": "Grade, where stated.",
       "4": "Packing date, where available.",
       "5": "Quantity and minimum order, where stated.",
       "6": "Packaging, origin and delivery arrangements."
