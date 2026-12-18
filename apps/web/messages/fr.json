@@ -2080,5 +2080,57 @@
     "listOffer": "Publier une offre de champignons",
     "requestTitle": "Vous cherchez un champignon ou une quantité précise ?",
     "requestBody": "Décrivez les champignons recherchés, y compris l’espèce, la forme, la quantité et le lieu de livraison. Les producteurs peuvent consulter les demandes d’achat publiées et y répondre."
+  },
+  "berriesCategory": {
+    "title": "Baies fraîches et surgelées de Géorgie",
+    "intro": "Cette catégorie couvre les baies fraîches et surgelées, notamment les fraises, framboises, mûres, myrtilles, groseilles et groseilles à maquereau. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
+    "boundary": "Les baies séchées relèvent de « Fruits séchés ». Confitures, conserves et jus relèvent de « Confitures, pickles & conserves » et « Jus & boissons ».",
+    "browseOffers": "Voir les offres de baies",
+    "postRequest": "Publier une demande d’achat",
+    "offersTitle": "Offres de baies",
+    "loadError": "Les offres de baies n’ont pas pu être chargées.",
+    "emptyTitle": "Aucune offre de baies publiée pour le moment",
+    "emptyBody": "Aucune offre de baies correspondante n’est disponible pour le moment. Si vous cherchez une baie ou une quantité précise, vous pouvez publier une demande d’achat sur AgroBridge.",
+    "resetFilters": "Effacer les filtres",
+    "assortmentTitle": "Baies de cette catégorie",
+    "assortmentIntro": "La catégorie Baies comprend :",
+    "assortment": {
+      "1": "Fraises",
+      "2": "Framboises",
+      "3": "Mûres",
+      "4": "Myrtilles",
+      "5": "Groseilles",
+      "6": "Groseilles à maquereau",
+      "7": "Autres baies fraîches ou surgelées"
+    },
+    "assortmentNote": "L’assortiment est un guide de la catégorie et n’indique pas la disponibilité actuelle sur la place de marché.",
+    "buyersTitle": "Ce que l’acheteur peut vérifier",
+    "buyersIntro": "Lors de l’examen des offres de baies, l’acheteur peut vérifier :",
+    "buyers": {
+      "1": "Le type et la variété de baie.",
+      "2": "La forme du produit : frais ou surgelé.",
+      "3": "Le calibre, la taille et les spécifications de qualité.",
+      "4": "La période de récolte et la disponibilité actuelle, lorsqu’elles sont indiquées.",
+      "5": "Les conditions de stockage ou de surgélation, lorsqu’elles sont indiquées.",
+      "6": "La quantité disponible et la commande minimale.",
+      "7": "L’emballage, l’origine et les conditions de livraison."
+    },
+    "producersTitle": "Comment présenter une offre de baies",
+    "producersIntro": "Une offre claire aide l’acheteur à comprendre le produit et à juger s’il correspond à ses besoins.",
+    "producersLead": "Le vendeur doit décrire le produit réel et indiquer :",
+    "producers": {
+      "1": "Le type et la variété de baie.",
+      "2": "La forme du produit : frais ou surgelé.",
+      "3": "La période de récolte et la disponibilité actuelle.",
+      "4": "La qualité, la taille et l’état.",
+      "5": "Le mode de surgélation ou la date de conditionnement, si les baies sont surgelées et que l’information est connue.",
+      "6": "La quantité disponible.",
+      "7": "Le prix et l’unité de vente.",
+      "8": "Des photos du produit réel.",
+      "9": "L’emballage, l’origine et les détails de livraison."
+    },
+    "listOffer": "Publier une offre de baies",
+    "requestTitle": "Vous cherchez une baie ou une quantité précise ?",
+    "requestBody": "Décrivez les baies recherchées, y compris le type, la forme, la quantité et le lieu de livraison. Les producteurs peuvent consulter les demandes d’achat publiées et y répondre."
   }
 }

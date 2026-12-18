@@ -2080,5 +2080,57 @@
     "listOffer": "Pubblica un’offerta di funghi",
     "requestTitle": "Cerchi un fungo o una quantità precisa?",
     "requestBody": "Descrivi i funghi di cui hai bisogno, indicando specie, forma, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
+  },
+  "berriesCategory": {
+    "title": "Bacche fresche e surgelate dalla Georgia",
+    "intro": "Questa categoria comprende bacche fresche e surgelate, tra cui fragole, lamponi, more, mirtilli, ribes e uva spina. L’assortimento descrive la categoria, non ciò che è attualmente disponibile sul marketplace.",
+    "boundary": "Le bacche essiccate rientrano in «Frutta essiccata». Confetture, conserve e succhi rientrano in «Confetture, sottaceti & conserve» e «Succhi & bevande».",
+    "browseOffers": "Vedi le offerte di bacche",
+    "postRequest": "Pubblica una richiesta di acquisto",
+    "offersTitle": "Offerte di bacche",
+    "loadError": "Non è stato possibile caricare le offerte di bacche.",
+    "emptyTitle": "Nessuna offerta di bacche pubblicata",
+    "emptyBody": "Al momento non ci sono offerte di bacche corrispondenti. Se cerchi una bacca o una quantità precisa, puoi pubblicare una richiesta di acquisto su AgroBridge.",
+    "resetFilters": "Azzera i filtri",
+    "assortmentTitle": "Bacche in questa categoria",
+    "assortmentIntro": "La categoria Bacche comprende:",
+    "assortment": {
+      "1": "Fragole",
+      "2": "Lamponi",
+      "3": "More",
+      "4": "Mirtilli",
+      "5": "Ribes",
+      "6": "Uva spina",
+      "7": "Altre bacche fresche o surgelate"
+    },
+    "assortmentNote": "L’assortimento è una guida alla categoria e non indica la disponibilità attuale sul marketplace.",
+    "buyersTitle": "Che cosa può verificare l’acquirente",
+    "buyersIntro": "Esaminando le offerte di bacche, l’acquirente può verificare:",
+    "buyers": {
+      "1": "Tipo e varietà della bacca.",
+      "2": "Forma del prodotto: fresco o surgelato.",
+      "3": "Grado, pezzatura e specifiche di qualità.",
+      "4": "Periodo di raccolta e disponibilità attuale, se indicati.",
+      "5": "Dettagli di conservazione o surgelazione, se indicati.",
+      "6": "Quantità disponibile e ordine minimo.",
+      "7": "Imballaggio, origine e condizioni di consegna."
+    },
+    "producersTitle": "Come presentare un’offerta di bacche",
+    "producersIntro": "Un’offerta chiara aiuta l’acquirente a capire il prodotto e a valutare se risponde alle sue esigenze.",
+    "producersLead": "Il venditore deve descrivere il prodotto reale e indicare:",
+    "producers": {
+      "1": "Tipo e varietà della bacca.",
+      "2": "Forma del prodotto: fresco o surgelato.",
+      "3": "Periodo di raccolta e disponibilità attuale.",
+      "4": "Qualità, pezzatura e condizione.",
+      "5": "Metodo di surgelazione o data di confezionamento, se le bacche sono surgelate e l’informazione è nota.",
+      "6": "Quantità disponibile.",
+      "7": "Prezzo e unità di vendita.",
+      "8": "Foto del prodotto reale.",
+      "9": "Imballaggio, origine e dettagli di consegna."
+    },
+    "listOffer": "Pubblica un’offerta di bacche",
+    "requestTitle": "Cerchi una bacca o una quantità precisa?",
+    "requestBody": "Descrivi le bacche di cui hai bisogno, indicando tipo, forma, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   }
 }

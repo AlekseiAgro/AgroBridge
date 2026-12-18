@@ -2080,5 +2080,57 @@
     "listOffer": "Publish a mushroom offer",
     "requestTitle": "Looking for a specific mushroom or quantity?",
     "requestBody": "Describe the mushrooms you need, including species, form, quantity and delivery destination. Producers can review published purchase requests and respond."
+  },
+  "berriesCategory": {
+    "title": "Fresh and frozen berries from Georgia",
+    "intro": "This category covers fresh and frozen berries, including strawberries, raspberries, blackberries, blueberries, currants, and gooseberries. The assortment describes the category, not what is currently available on the marketplace.",
+    "boundary": "Dried berries belong in Dried Fruits. Jams, preserves, and juices belong in Preserves, Pickles & Canned Goods and Juices & Beverages.",
+    "browseOffers": "Browse berry offers",
+    "postRequest": "Post a purchase request",
+    "offersTitle": "Berry offers",
+    "loadError": "Berry offers could not be loaded.",
+    "emptyTitle": "No berry offers published yet",
+    "emptyBody": "No matching berry offers are currently available. If you are looking for a specific berry or quantity, you can publish a purchase request on AgroBridge.",
+    "resetFilters": "Clear filters",
+    "assortmentTitle": "Berries in this category",
+    "assortmentIntro": "The Berries category includes:",
+    "assortment": {
+      "1": "Strawberries",
+      "2": "Raspberries",
+      "3": "Blackberries",
+      "4": "Blueberries",
+      "5": "Currants",
+      "6": "Gooseberries",
+      "7": "Other fresh or frozen berries"
+    },
+    "assortmentNote": "The assortment is a category guide and does not indicate current marketplace availability.",
+    "buyersTitle": "What buyers should look for",
+    "buyersIntro": "When reviewing berry offers, buyers may want to check:",
+    "buyers": {
+      "1": "Berry type and variety.",
+      "2": "Product form: fresh or frozen.",
+      "3": "Grade, size and quality specifications.",
+      "4": "Harvest period and current availability, where stated.",
+      "5": "Storage or freezing details, where stated.",
+      "6": "Available quantity and minimum order.",
+      "7": "Packaging, origin and delivery arrangements."
+    },
+    "producersTitle": "How to present your berry offer",
+    "producersIntro": "A clear berry listing helps buyers understand the product and assess whether it meets their requirements.",
+    "producersLead": "Sellers should describe the actual product and include:",
+    "producers": {
+      "1": "Berry type and variety.",
+      "2": "Product form: fresh or frozen.",
+      "3": "Harvest period and current availability.",
+      "4": "Grade, size and condition.",
+      "5": "Freezing method or pack date, if the berries are frozen and the information is available.",
+      "6": "Available quantity.",
+      "7": "Price and selling unit.",
+      "8": "Photos of the actual product.",
+      "9": "Packaging, origin and delivery details."
+    },
+    "listOffer": "Publish a berry offer",
+    "requestTitle": "Looking for a specific berry or quantity?",
+    "requestBody": "Describe the berries you need, including type, form, quantity and delivery destination. Producers can review published purchase requests and respond."
   }
 }
