@@ -2748,7 +2748,7 @@
     "buyers": {
       "1": "Genaue Süßware und Hauptzutaten, falls angegeben.",
       "2": "Ob es Churchkhela, Tklapi, Gozinaki, Pelamushi oder eine andere fertige Süßware ist.",
-      "3": "Stück, Packung oder lose Form, falls angegeben.",
+      "3": "Stückverkauf, abgepackte Ware oder lose Ware, falls angegeben.",
       "4": "Nettogewicht, falls angegeben.",
       "5": "Menge und Mindestbestellung, falls angegeben.",
       "6": "Verpackung und Lieferbedingungen, falls angegeben."
@@ -2759,7 +2759,7 @@
     "producers": {
       "1": "Genaue Süßware.",
       "2": "Hauptzutaten, falls bekannt.",
-      "3": "Stück, Packung oder lose Form.",
+      "3": "Stückverkauf, abgepackte Ware oder lose Ware.",
       "4": "Nettogewicht.",
       "5": "Verfügbare Menge.",
       "6": "Preis und Verkaufseinheit.",
@@ -2772,7 +2772,7 @@
   },
   "juicesCategory": {
     "title": "Obst- und Gemüsesäfte, Nektare und alkoholfreie Getränke",
-    "intro": "Diese Kategorie umfasst Obstsaft, Beerensaft, Gemüsesaft, Saftmischungen, Nektare, alkoholfreie Getränke, Sirupe und Saftkonzentrate zum Verkauf. Das Angebot sollte das Getränk und das Obst oder Gemüse nennen. Die Übersicht beschreibt die Kategorie, nicht das aktuelle Angebot. Diese Seite sagt nichts über Zusatzstoffe, Pressverfahren, Wärmebehandlung oder ökologischen Status aus.",
+    "intro": "Diese Kategorie umfasst Obstsaft, Beerensaft, Gemüsesaft, Saftmischungen, Nektare, alkoholfreie Getränke, Sirupe und Saftkonzentrate zum Verkauf. Das Angebot sollte das Getränk und das Obst oder Gemüse nennen. Die Übersicht beschreibt die Kategorie, nicht das aktuelle Angebot. Diese Seite macht keine Angaben zu Zusatzstoffen, Pressverfahren, Wärmebehandlung oder einer Bio-Zertifizierung.",
     "boundary": "Wein gehört zu Wein. Spirituosen und Destillate gehören zu Spirituosen & Destillate. Mineralwasser gehört zu Mineralwasser. Frisches Obst und Gemüse bleiben in Obst und Gemüse. Kompott und eingemachtes Obst gehören zu Konfitüren, Eingelegtes & Konserven. Ätherische Öle und Pflanzenöle haben eigene Kategorien.",
     "browseOffers": "Saft- und Getränkeangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
