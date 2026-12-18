@@ -2772,7 +2772,7 @@
   },
   "juicesCategory": {
     "title": "Jus de fruits et de légumes, nectars et boissons sans alcool",
-    "intro": "Cette catégorie couvre le jus de fruits, le jus de baies, le jus de légumes, les mélanges de jus, les nectars, les boissons sans alcool, les sirops et les concentrés de jus proposés à la vente. L’offre doit nommer la boisson et le fruit ou le légume. L’assortiment décrit la catégorie, et non ce qui est disponible en ce moment. Cette page n’indique ni l’absence d’additifs, ni le pressage, ni le traitement thermique, ni un statut biologique.",
+    "intro": "Cette catégorie couvre le jus de fruits, le jus de baies, le jus de légumes, les mélanges de jus, les nectars, les boissons sans alcool, les sirops et les concentrés de jus proposés à la vente. L’offre doit nommer la boisson et le fruit ou le légume. L’assortiment décrit la catégorie, et non ce qui est disponible en ce moment. Cette page ne fait aucune déclaration sur les additifs, le mode de pressage, le traitement thermique ou une éventuelle certification biologique.",
     "boundary": "Le vin relève de Vin. Les spiritueux et distillats relèvent de Spiritueux & eaux-de-vie. L’eau minérale relève de Eau minérale. Les fruits et légumes frais restent dans Fruits et Légumes. Les compotes et les fruits en conserve relèvent de la catégorie des conserves. Les huiles essentielles et les huiles végétales ont leurs propres catégories.",
     "browseOffers": "Voir les offres de jus et de boissons",
     "postRequest": "Publier une demande d’achat",
