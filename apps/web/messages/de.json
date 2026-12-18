@@ -3654,7 +3654,7 @@
   },
   "storageEquipmentCategory": {
     "title": "Kühlräume, Silos und Lüftung von Lagerräumen",
-    "intro": "Hier finden Sie Angebote für Geräte zur Lagerung von Ernte und Lebensmitteln, einschließlich Kühl- und Gefrierräumen, Kälteaggregaten, Getreidelagern, Silos, Lüftung von Lagerräumen, Feuchteregelung und besonderen Lagersystemen. Ein Angebot nennt weder eine Kapazität noch einen Temperaturbereich oder den Energieverbrauch, sofern der Verkäufer das nicht angibt.",
+    "intro": "Hier finden Sie Angebote für Geräte zur Lagerung von Ernte und Lebensmitteln, einschließlich Kühl- und Gefrierräumen, Kälteaggregaten, Getreidelagersystemen, Silos, Lüftung von Lagerräumen, Feuchteregelung und besonderen Lagersystemen. Ein Angebot nennt weder eine Kapazität noch einen Temperaturbereich oder den Energieverbrauch, sofern der Verkäufer das nicht angibt.",
     "boundary": "Verarbeitungsmaschinen gehören zu Anlagen zur Verarbeitung von Agrarprodukten. Verpackungsmaterial gehört zu Verpackungen & Behälter. Gebäude, die keine Lagertechnik sind, gehören nicht zu dieser Kategorie.",
     "browseOffers": "Lagerangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
@@ -3668,7 +3668,7 @@
     "assortment": {
       "1": "Kühl- und Gefrierräume",
       "2": "Kälteaggregate",
-      "3": "Getreidelager",
+      "3": "Getreidelagersysteme",
       "4": "Silos",
       "5": "Lüftung von Lagerräumen",
       "6": "Feuchteregelung und besondere Lager"
