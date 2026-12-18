@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
-import { DEFAULT_LOCALE, LEGAL_LOCALES, LOCALES } from '@agrobridge/shared';
+import { DEFAULT_LOCALE, LEGAL_LOCALES, LOCALES, SELECTABLE_PRODUCT_CATEGORIES } from '@agrobridge/shared';
 import { PRODUCTION_SITEMAP_URL, PRODUCTION_WEB_ORIGIN } from '../../../web/src/lib/seo-robots';
 import {
   LEGAL_PUBLIC_PATHS,
@@ -20,9 +20,11 @@ const ENGLISH_FALLBACK_LOCALES = LOCALES.filter(
 const LOCALIZED_STATIC_PATHS = STATIC_PUBLIC_PATHS.filter(
   (path) => !(LEGAL_PUBLIC_PATHS as readonly string[]).includes(path),
 );
-/** 7 static pages in 7 locales plus 3 legal documents in Georgian and English. */
+/** Static pages, category landings, and legal documents. */
 const STATIC_ENTRY_COUNT =
-  LOCALES.length * LOCALIZED_STATIC_PATHS.length + LEGAL_LOCALES.length * LEGAL_PUBLIC_PATHS.length;
+  LOCALES.length * LOCALIZED_STATIC_PATHS.length +
+  LEGAL_LOCALES.length * LEGAL_PUBLIC_PATHS.length +
+  LOCALES.length * SELECTABLE_PRODUCT_CATEGORIES.length;
 
 const WEB_SRC = join(__dirname, '../../../web/src');
 
@@ -111,8 +113,15 @@ describe('localized public sitemap URLs', () => {
       expect(urls).toContain(`${PRODUCTION_WEB_ORIGIN}/${locale}/legal`);
     }
 
-    expect(STATIC_ENTRY_COUNT).toBe(62);
+    expect(STATIC_ENTRY_COUNT).toBe(328);
     expect(urls).toHaveLength(STATIC_ENTRY_COUNT);
+    for (const locale of LOCALES) {
+      expect(urls).toContain(`${PRODUCTION_WEB_ORIGIN}/${locale}/categories/fruits`);
+      expect(urls).toContain(`${PRODUCTION_WEB_ORIGIN}/${locale}/categories/wine`);
+    }
+    expect(urls.join('\n')).not.toContain('/categories/bayLeaf');
+    expect(urls.join('\n')).not.toContain('/categories/other');
+    expect(urls.join('\n')).not.toContain('/categories/organic');
 
     const blob = urls.join('\n');
     for (const snippet of PRIVATE_PATH_SNIPPETS) {
@@ -343,8 +352,12 @@ describe('sitemap lastmod and farm eligibility', () => {
     });
 
     const staticEntries = entries.filter((entry) =>
-      LOCALES.some((locale) =>
-        STATIC_PUBLIC_PATHS.some((path) => entry.url === localizedPublicUrl(locale, path)),
+      LOCALES.some(
+        (locale) =>
+          STATIC_PUBLIC_PATHS.some((path) => entry.url === localizedPublicUrl(locale, path)) ||
+          SELECTABLE_PRODUCT_CATEGORIES.some(
+            (category) => entry.url === localizedPublicUrl(locale, `/categories/${category}`),
+          ),
       ),
     );
     expect(staticEntries.length).toBe(STATIC_ENTRY_COUNT);
@@ -418,8 +431,11 @@ describe('legal documents in the sitemap', () => {
     const entries = buildPublicSitemapEntries(records);
 
     expect(ENGLISH_FALLBACK_LOCALES.length * LEGAL_PUBLIC_PATHS.length).toBe(15);
-    expect(LOCALES.length * (STATIC_PUBLIC_PATHS.length + recordCount)).toBe(672);
-    expect(entries).toHaveLength(657);
+    expect(
+      LOCALES.length *
+        (STATIC_PUBLIC_PATHS.length + SELECTABLE_PRODUCT_CATEGORIES.length + recordCount),
+    ).toBe(938);
+    expect(entries).toHaveLength(923);
     expect(entries.filter((entry) => /\/(products|farms|requests)\//.test(entry.url))).toHaveLength(
       LOCALES.length * recordCount,
     );

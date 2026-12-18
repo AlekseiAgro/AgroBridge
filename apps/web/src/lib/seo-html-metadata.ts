@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { isLocale, type Locale } from '@agrobridge/shared';
+import { isLocale, SELECTABLE_PRODUCT_CATEGORIES, type Locale } from '@agrobridge/shared';
 import { localeSwitchPathname } from './locale-switch-href';
 import { AUTH_CRAWLABLE_NOINDEX_SUFFIXES, ROBOTS_DISALLOW_SUFFIXES } from './seo-robots';
 import {
@@ -36,6 +36,10 @@ export function isPrivateOrNoindexSuffix(suffix: string): boolean {
 export function isPublicIndexableSuffix(suffix: string): boolean {
   if (isPrivateOrNoindexSuffix(suffix)) return false;
   if ((STATIC_PUBLIC_PATHS as readonly string[]).includes(suffix)) return true;
+  const categoryMatch = suffix.match(/^\/categories\/([^/]+)$/);
+  if (categoryMatch) {
+    return (SELECTABLE_PRODUCT_CATEGORIES as readonly string[]).includes(categoryMatch[1]);
+  }
 
   const match = suffix.match(PUBLIC_RECORD_PATH);
   if (!match) return false;

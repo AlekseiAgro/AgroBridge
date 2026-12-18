@@ -4,6 +4,7 @@ import {
   isGenuineCatalogSupply,
   LEGAL_LOCALES,
   LOCALES,
+  SELECTABLE_PRODUCT_CATEGORIES,
   legalLocaleFor,
   type Locale,
 } from '@agrobridge/shared';
@@ -203,6 +204,10 @@ export function buildPublicSitemapEntries(
 
   for (const path of STATIC_PUBLIC_PATHS) {
     entries.push(...entriesForPath(path));
+  }
+
+  for (const category of SELECTABLE_PRODUCT_CATEGORIES) {
+    entries.push(...entriesForPath(`/categories/${category}`));
   }
 
   for (const product of records.products) {

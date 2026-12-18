@@ -1,0 +1,128 @@
+import {
+  isLocale,
+  LEGACY_CATEGORY_ALIASES,
+  SELECTABLE_PRODUCT_CATEGORIES,
+  type ProductSummary,
+} from '@agrobridge/shared';
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { DemoListingNotice } from '@/components/DemoListingNotice';
+import { EmptyState } from '@/components/EmptyState';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
+import { Link, redirect } from '@/i18n/navigation';
+import { apiRequest } from '@/lib/api';
+import {
+  categoryLandingCopy,
+  isCategoryLandingId,
+} from '@/lib/category-landing-copy';
+import { getCategoryMediaUrl } from '@/lib/category-media';
+
+type Props = {
+  params: Promise<{ locale: string; category: string }>;
+};
+
+export function generateStaticParams() {
+  return SELECTABLE_PRODUCT_CATEGORIES.map((category) => ({ category }));
+}
+
+function aliasedCategory(category: string) {
+  return LEGACY_CATEGORY_ALIASES[category as keyof typeof LEGACY_CATEGORY_ALIASES];
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, category } = await params;
+  const resolved = isCategoryLandingId(category) ? category : aliasedCategory(category);
+  if (!resolved || !isLocale(locale)) return {};
+  const copy = categoryLandingCopy(locale, resolved);
+  return {
+    title: copy.title,
+    description: copy.description,
+    openGraph: {
+      title: copy.title,
+      description: copy.description,
+    },
+  };
+}
+
+export default async function CategoryLandingPage({ params }: Props) {
+  const { locale, category } = await params;
+  setRequestLocale(locale);
+  const alias = aliasedCategory(category);
+  if (alias) redirect({ href: `/categories/${alias}`, locale });
+  if (!isCategoryLandingId(category)) notFound();
+
+  const t = await getTranslations('categoryPage');
+  const tc = await getTranslations('catalog');
+  const copy = categoryLandingCopy(isLocale(locale) ? locale : 'en', category);
+  const name = tc(`categories.${category}`);
+
+  let products: ProductSummary[] = [];
+  let loadError = false;
+  try {
+    const query = new URLSearchParams({ category, locale });
+    products = await apiRequest<ProductSummary[]>(`/products?${query.toString()}`);
+  } catch {
+    loadError = true;
+  }
+
+  return (
+    <div className="page">
+      <SiteHeader />
+      <main className="page__main category-landing">
+        <p className="products-landing__eyebrow">
+          <Link href="/products">{t('back')}</Link>
+        </p>
+        <h1>{name}</h1>
+        <img
+          src={getCategoryMediaUrl(category)}
+          alt=""
+          className="category-landing__image"
+        />
+        <p className="page__subtitle">{copy.intro}</p>
+
+        <section className="category-landing__section">
+          <h2>{t('producers')}</h2>
+          <p>{copy.producers}</p>
+        </section>
+        <section className="category-landing__section">
+          <h2>{t('buyers')}</h2>
+          <p>{copy.buyers}</p>
+        </section>
+        <section className="category-landing__section">
+          <h2>{t('examples')}</h2>
+          <p>{tc(`categoryGuide.${category}.examples`)}</p>
+        </section>
+
+        <section className="category-landing__section">
+          <h2>{t('listings')}</h2>
+          {loadError ? <p className="form-error">{t('loadError')}</p> : null}
+          {!loadError && products.length === 0 ? (
+            <EmptyState title={t('emptyTitle')} body={t('emptyBody')} />
+          ) : null}
+          {!loadError && products.length > 0 ? (
+            <ul className="category-landing__listings">
+              {products.map((product) => (
+                <li key={product.id}>
+                  <Link href={`/products/${product.id}`} className="product-list__title">
+                    {product.display?.title?.trim() || product.title}
+                  </Link>
+                  {product.isDemo ? (
+                    <DemoListingNotice badge={tc('demoBadge')} explanation={tc('demoExplanation')} />
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+
+        <p className="products-landing__links">
+          <Link href={`/catalog?category=${category}`}>{t('catalogLink')}</Link>
+          <Link href="/requests">{t('requestsLink')}</Link>
+        </p>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
