@@ -2691,7 +2691,7 @@
       "3": "Roséwein",
       "4": "Schaumwein",
       "5": "Qvevri-Wein, wenn der Verkäufer ihn einstellt",
-      "6": "Flaschenwein und Wein in loser Menge"
+      "6": "Wein in Flaschen oder als Fassware"
     },
     "assortmentNote": "Die Liste ist ein Leitfaden zur Kategorie und bedeutet nicht, dass diese Weine derzeit verfügbar sind.",
     "buyersTitle": "Was Käufer prüfen sollten",
@@ -2700,7 +2700,7 @@
       "1": "Weinname und Rebsorte, falls angegeben.",
       "2": "Farbe und Süße, falls angegeben.",
       "3": "Stillwein, Schaumwein oder Qvevri-Wein, nur falls angegeben.",
-      "4": "Flaschengröße oder lose Menge, falls angegeben.",
+      "4": "Flaschengröße oder Liefermenge bei loser Ware, falls angegeben.",
       "5": "Menge, Mindestbestellung und Jahrgang, falls angegeben.",
       "6": "Region und Lieferbedingungen, nur wenn das Angebot sie nennt."
     },
@@ -2712,7 +2712,7 @@
       "2": "Rebsorte, falls bekannt.",
       "3": "Farbe und Süße.",
       "4": "Stillwein, Schaumwein oder Qvevri-Wein, nur wenn genau dieser Wein angeboten wird.",
-      "5": "Flasche oder lose Lieferung.",
+      "5": "Flaschenabfüllung oder lose Lieferung.",
       "6": "Verfügbare Menge.",
       "7": "Preis und Verkaufseinheit.",
       "8": "Fotos, Region, Jahrgang und Lieferdetails, nur wenn Sie sie angeben."
