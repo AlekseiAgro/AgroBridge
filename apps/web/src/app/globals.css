@@ -508,13 +508,13 @@ body {
 
 .home-audience {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.1fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .home-audience__intro {
-  padding-top: 0.25rem;
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .home-audience__grid {
