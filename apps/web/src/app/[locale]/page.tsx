@@ -63,7 +63,7 @@ export default async function HomePage({ params }: Props) {
             <div className="home-hero__media" aria-hidden>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/hero/hazelnut-sample-handover.jpg"
+                src="/images/hero/agricultural-trade-hub.jpg"
                 alt=""
                 className="home-hero__image"
                 fetchPriority="high"
