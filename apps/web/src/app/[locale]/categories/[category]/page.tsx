@@ -24,6 +24,9 @@ import { PreservesCategoryPage } from '@/components/PreservesCategoryPage';
 import { TeaCategoryPage } from '@/components/TeaCategoryPage';
 import { VegetablesCategoryPage } from '@/components/VegetablesCategoryPage';
 import { VegetableOilsCategoryPage } from '@/components/VegetableOilsCategoryPage';
+import { WineCategoryPage } from '@/components/WineCategoryPage';
+import { TraditionalSweetsCategoryPage } from '@/components/TraditionalSweetsCategoryPage';
+import { JuicesCategoryPage } from '@/components/JuicesCategoryPage';
 import { SpicesCategoryPage } from '@/components/SpicesCategoryPage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -123,6 +126,15 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
   }
   if (category === 'vegetableOils') {
     return <VegetableOilsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'wine') {
+    return <WineCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'traditionalSweets') {
+    return <TraditionalSweetsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'juices') {
+    return <JuicesCategoryPage locale={locale} filters={await searchParams} />;
   }
 
   const t = await getTranslations('categoryPage');
