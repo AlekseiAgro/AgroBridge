@@ -2771,8 +2771,8 @@
     "requestBody": "Descrivi il dolce di cui hai bisogno, indicando prodotto, confezione, quantità e luogo di consegna. I produttori possono consultare le richieste di acquisto pubblicate e rispondere."
   },
   "juicesCategory": {
-    "title": "Succhi di frutta e di ortaggi, nettari e bevande analcoliche",
-    "intro": "Questa categoria comprende succo di frutta, succo di bacche, succo di ortaggi, miscele di succhi, nettari, bevande analcoliche, sciroppi e concentrati di succo offerti in vendita. L’offerta deve nominare la bevanda e il frutto o l’ortaggio. L’assortimento descrive la categoria, non ciò che è disponibile ora. Questa pagina non dichiara assenza di additivi, spremitura, trattamento termico o stato biologico.",
+    "title": "Succhi di frutta e verdura, nettari e bevande analcoliche",
+    "intro": "Questa categoria comprende succo di frutta, succo di frutti di bosco, succo di verdura, miscele di succhi, nettari, bevande analcoliche, sciroppi e concentrati di succo offerti in vendita. L’offerta deve nominare la bevanda e il frutto o l’ortaggio. L’assortimento descrive la categoria, non ciò che è disponibile ora. Questa pagina non dichiara assenza di additivi, spremitura, trattamento termico o stato biologico.",
     "boundary": "Il vino appartiene a Vino. Superalcolici e distillati appartengono a Superalcolici & distillati. L’acqua minerale appartiene ad Acqua minerale. Frutta e ortaggi freschi restano in Frutta e Verdura. Composte e frutta in conserva appartengono a Confetture, sottaceti & conserve. Oli essenziali e oli vegetali hanno categorie proprie.",
     "browseOffers": "Vedi le offerte di succhi e bevande",
     "postRequest": "Pubblica una richiesta di acquisto",
@@ -2785,8 +2785,8 @@
     "assortmentIntro": "Questa categoria comprende:",
     "assortment": {
       "1": "Succo di frutta",
-      "2": "Succo di bacche",
-      "3": "Succo di ortaggi",
+      "2": "Succo di frutti di bosco",
+      "3": "Succo di verdura",
       "4": "Miscele di succhi e nettari",
       "5": "Bevande analcoliche",
       "6": "Sciroppi e concentrati di succo"
@@ -2795,7 +2795,7 @@
     "buyersTitle": "Cosa deve verificare l’acquirente",
     "buyersIntro": "Nel consultare le offerte di succhi e bevande, l’acquirente dovrebbe verificare:",
     "buyers": {
-      "1": "La bevanda esatta e il frutto, la bacca o l’ortaggio, se indicati.",
+      "1": "La bevanda esatta e il frutto, i frutti di bosco o l’ortaggio, se indicati.",
       "2": "Se il prodotto è succo, nettare, bevanda analcolica, sciroppo o concentrato.",
       "3": "Bottiglia, cartone o altro imballaggio, se indicato.",
       "4": "Volume, se indicato.",
