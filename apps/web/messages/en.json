@@ -3136,7 +3136,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of fertilizer usually needs the product, its form, and the quantity before comparing offers.",
+    "buyersIntro": "To compare fertilizer offers, buyers need the product name, formulation, and quantity.",
     "buyers": {
       "1": "The fertilizer name",
       "2": "Whether it is organic, mineral, or a compound product",
@@ -3146,7 +3146,7 @@
       "6": "Nutrient composition only when the listing states it"
     },
     "producersTitle": "What fertilizer sellers should include",
-    "producersIntro": "A clear offer names the product and the pack, without a crop recommendation the listing does not support.",
+    "producersIntro": "A good listing identifies the fertilizer and its packaging. Include crop-specific recommendations only when they are supported by product information.",
     "producersLead": "A useful fertilizer listing usually states:",
     "producers": {
       "1": "The product name",
@@ -3185,7 +3185,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of planting material needs the crop, the form, and the quantity.",
+    "buyersIntro": "Buyers need to know which crop and type of planting material are offered, and in what quantity.",
     "buyers": {
       "1": "The crop or variety name, when stated",
       "2": "Whether the offer is seed, a seedling, a sapling, or a bulb",
@@ -3195,7 +3195,7 @@
       "6": "Germination or treatment only when the listing states it"
     },
     "producersTitle": "What planting-material sellers should include",
-    "producersIntro": "A useful listing names the crop and the form a buyer would plant, and it keeps food crops out of this category.",
+    "producersIntro": "A good listing identifies the crop and the planting material being offered. Keep harvested crops for food or processing in their own product categories.",
     "producersLead": "A useful seed or planting listing usually states:",
     "producers": {
       "1": "The crop name",
@@ -3234,7 +3234,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of substrate needs the material, the pack, and the quantity.",
+    "buyersIntro": "Buyers should check the substrate type, package volume, and available quantity.",
     "buyers": {
       "1": "The material or mix name",
       "2": "Whether it is a single material or a ready mix",
@@ -3244,7 +3244,7 @@
       "6": "pH or composition only when the listing states it"
     },
     "producersTitle": "What substrate sellers should include",
-    "producersIntro": "A useful listing names the material and the pack a buyer would receive.",
+    "producersIntro": "A good listing identifies the substrate material or mix and the package volume buyers will receive.",
     "producersLead": "A useful substrate listing usually states:",
     "producers": {
       "1": "The material or mix name",
@@ -3283,7 +3283,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of feed needs the product, the animal it is for when stated, and the quantity.",
+    "buyersIntro": "Buyers should check the feed type, intended animal when stated, and available quantity.",
     "buyers": {
       "1": "The feed name",
       "2": "The animal or poultry it is offered for, when stated",
@@ -3293,7 +3293,7 @@
       "6": "Nutritional values only when the listing states them"
     },
     "producersTitle": "What feed sellers should include",
-    "producersIntro": "A useful listing names the feed and the pack, without a nutritional claim the listing does not support.",
+    "producersIntro": "A good listing identifies the feed and its packaging. Include nutritional claims only when they are supported by the listing.",
     "producersLead": "A useful feed listing usually states:",
     "producers": {
       "1": "The feed name",
@@ -3332,7 +3332,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of packaging needs the item, the material, and the quantity.",
+    "buyersIntro": "Buyers should check the packaging type, material, and quantity.",
     "buyers": {
       "1": "The packaging item",
       "2": "The material",
@@ -3342,7 +3342,7 @@
       "6": "Food-contact use only when the listing states it"
     },
     "producersTitle": "What packaging sellers should include",
-    "producersIntro": "A useful listing names the empty pack, not the product that might go inside it.",
+    "producersIntro": "List the empty packaging itself, not the food or crop that may be packed inside it.",
     "producersLead": "A useful packaging listing usually states:",
     "producers": {
       "1": "The item name",
@@ -3381,7 +3381,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of growing consumables needs the material and the quantity.",
+    "buyersIntro": "Buyers should check the material type, its dimensions or roll length, and quantity.",
     "buyers": {
       "1": "The material name",
       "2": "The width or size, when stated",
@@ -3391,7 +3391,7 @@
       "6": "Thickness or service life only when the listing states it"
     },
     "producersTitle": "What growing-supply sellers should include",
-    "producersIntro": "A useful listing names the consumable and keeps structures and irrigation equipment in their own categories.",
+    "producersIntro": "Identify the consumable and keep greenhouse structures and irrigation equipment in their respective categories.",
     "producersLead": "A useful growing-supply listing usually states:",
     "producers": {
       "1": "The material name",
@@ -3430,7 +3430,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of irrigation equipment needs the component and the quantity.",
+    "buyersIntro": "Buyers should identify the irrigation component and check its size and quantity.",
     "buyers": {
       "1": "The component name",
       "2": "The size or diameter, when stated",
@@ -3440,7 +3440,7 @@
       "6": "Flow or pressure only when the listing states it"
     },
     "producersTitle": "What irrigation sellers should include",
-    "producersIntro": "A useful listing names the component a buyer would install, without a performance figure the listing does not state.",
+    "producersIntro": "Identify the irrigation component and include technical specifications only when they are stated in the listing.",
     "producersLead": "A useful irrigation listing usually states:",
     "producers": {
       "1": "The component name",
@@ -3479,7 +3479,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of a greenhouse or climate device needs the product and the size when it is stated.",
+    "buyersIntro": "Buyers should identify the greenhouse structure or equipment and check its dimensions and included components.",
     "buyers": {
       "1": "Whether the offer is a structure, a frame, or a climate device",
       "2": "The size, when stated",
@@ -3489,7 +3489,7 @@
       "6": "Installation only when the listing offers it"
     },
     "producersTitle": "What greenhouse sellers should include",
-    "producersIntro": "A useful listing names the structure or device and what the buyer would receive.",
+    "producersIntro": "Describe the greenhouse structure or equipment and specify exactly what is included.",
     "producersLead": "A useful greenhouse listing usually states:",
     "producers": {
       "1": "The structure or device name",
@@ -3528,7 +3528,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of machinery needs the machine type and what the listing actually includes.",
+    "buyersIntro": "Buyers should identify the machine type and check exactly what is included in the offer.",
     "buyers": {
       "1": "The machine or implement name",
       "2": "Whether it is a tractor, an implement, or a harvester",
@@ -3538,7 +3538,7 @@
       "6": "Power, width, or spare parts only when the listing states them"
     },
     "producersTitle": "What machinery sellers should include",
-    "producersIntro": "A useful listing names the machine and leaves condition and technical figures to the seller’s own text.",
+    "producersIntro": "Identify the machine and state its condition and technical specifications only when they are known and included in the listing.",
     "producersLead": "A useful machinery listing usually states:",
     "producers": {
       "1": "The machine name",
@@ -3577,7 +3577,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of garden tools needs the tool and whether it is sold singly or as a set.",
+    "buyersIntro": "Buyers should check the tool type and whether it is sold individually or as a set.",
     "buyers": {
       "1": "The tool name",
       "2": "Whether it is sold singly or as a set",
@@ -3587,7 +3587,7 @@
       "6": "Power or material only when the listing states it"
     },
     "producersTitle": "What garden-tool sellers should include",
-    "producersIntro": "A useful listing names the tool a buyer would use by hand or as small garden equipment.",
+    "producersIntro": "Identify the tool and its intended use in garden or plant care.",
     "producersLead": "A useful garden-tool listing usually states:",
     "producers": {
       "1": "The tool name",
@@ -3626,7 +3626,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of processing equipment needs the process and the machine.",
+    "buyersIntro": "Buyers should identify the processing operation and the machine offered to perform it.",
     "buyers": {
       "1": "The machine name",
       "2": "The process it performs",
@@ -3636,7 +3636,7 @@
       "6": "Throughput or automation only when the listing states it"
     },
     "producersTitle": "What processing-equipment sellers should include",
-    "producersIntro": "A useful listing names the machine and the process, without a capacity the listing does not state.",
+    "producersIntro": "Identify the machine and the processing operation it performs. Include throughput or automation details only when stated.",
     "producersLead": "A useful processing listing usually states:",
     "producers": {
       "1": "The machine name",
@@ -3675,7 +3675,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of storage equipment needs the type of store and what the offer includes.",
+    "buyersIntro": "Buyers should identify the type of storage system and check what the offer includes.",
     "buyers": {
       "1": "The equipment name",
       "2": "Whether it is a room, a silo, or a control device",
@@ -3685,7 +3685,7 @@
       "6": "Temperature range or capacity only when the listing states it"
     },
     "producersTitle": "What storage sellers should include",
-    "producersIntro": "A useful listing names the storage equipment and leaves capacity to the seller’s own text.",
+    "producersIntro": "Identify the storage equipment and include capacity or temperature details only when stated.",
     "producersLead": "A useful storage listing usually states:",
     "producers": {
       "1": "The equipment name",
@@ -3724,7 +3724,7 @@
     },
     "assortmentNote": "These are examples of products that belong in this category; they do not mean that these products or suppliers are currently listed.",
     "buyersTitle": "What buyers should check",
-    "buyersIntro": "A buyer of beekeeping equipment needs the item and whether it is a single piece or a set.",
+    "buyersIntro": "Buyers should identify the beekeeping item and check whether it is sold individually or as a set.",
     "buyers": {
       "1": "The item name",
       "2": "Whether it is a hive, a tool, or packing equipment",
@@ -3734,7 +3734,7 @@
       "6": "Capacity or material only when the listing states it"
     },
     "producersTitle": "What beekeeping sellers should include",
-    "producersIntro": "A useful listing names the equipment and keeps honey and other bee products in Honey & Bee Products.",
+    "producersIntro": "Identify the beekeeping equipment and keep honey and other bee products in their own product category.",
     "producersLead": "A useful beekeeping listing usually states:",
     "producers": {
       "1": "The item name",
