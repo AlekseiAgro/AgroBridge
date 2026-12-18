@@ -2262,7 +2262,7 @@
     "buyers": {
       "1": "Producto y variedad.",
       "2": "Tipo de leche, cuando conste.",
-      "3": "Forma, contenido graso u otra especificación indicada.",
+      "3": "Forma o contenido graso, si consta.",
       "4": "Fecha de elaboración o envasado, cuando esté disponible.",
       "5": "Cantidad y pedido mínimo, cuando consten.",
       "6": "Envase, conservación, origen y condiciones de entrega."
@@ -2277,7 +2277,7 @@
       "4": "Fecha de elaboración o envasado, si se conoce.",
       "5": "Cantidad disponible.",
       "6": "Precio y unidad de venta.",
-      "7": "Fotos del producto real.",
+      "7": "Fotos del producto ofrecido.",
       "8": "Envase, conservación, origen y detalles de entrega."
     },
     "listOffer": "Publicar una oferta de lácteos",
@@ -2286,8 +2286,8 @@
   },
   "honeyCategory": {
     "title": "Miel y productos apícolas de Georgia",
-    "intro": "Esta categoría cubre la miel y otros productos de las abejas, incluidas las mieles florales que nombra el vendedor, los panales, la cera, el propóleo y el polen. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
-    "boundary": "Las colmenas, los cuadros, los extractores y otras herramientas corresponden a «Equipos y herramientas apícolas». Una oferta indica el origen floral o el origen solo cuando el vendedor lo incluye. Esta página no indica volumen de producción ni disposición para exportar.",
+    "intro": "Esta categoría cubre la miel y otros productos de las abejas, incluidas las mieles florales cuya variedad u origen indica el vendedor, los panales, la cera, el propóleo y el polen. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "boundary": "Las colmenas, los cuadros, los extractores y otras herramientas corresponden a «Equipos y herramientas apícolas». Una oferta indica el origen floral o geográfico solo cuando el vendedor lo incluye. Esta página no indica volumen de producción ni preparación para la exportación.",
     "browseOffers": "Ver ofertas de miel",
     "postRequest": "Publicar una solicitud de compra",
     "offersTitle": "Ofertas de miel y productos apícolas",
@@ -2311,7 +2311,7 @@
     "buyersIntro": "Al revisar ofertas de miel y productos apícolas, los compradores pueden comprobar:",
     "buyers": {
       "1": "Tipo de producto.",
-      "2": "Para la miel, la descripción floral, cuando conste.",
+      "2": "Para la miel, la variedad o el origen floral, cuando conste.",
       "3": "Forma, como miel extraída, panal o cera, cuando proceda.",
       "4": "Cantidad y pedido mínimo, cuando consten.",
       "5": "Envase y condiciones de entrega."
@@ -2325,7 +2325,7 @@
       "3": "Forma y estado.",
       "4": "Cantidad.",
       "5": "Precio y unidad de venta.",
-      "6": "Fotos del producto real.",
+      "6": "Fotos del producto ofrecido.",
       "7": "Envase y detalles de entrega."
     },
     "listOffer": "Publicar una oferta de miel",
@@ -2333,8 +2333,8 @@
     "requestBody": "Describa el producto apícola que necesita, incluido el tipo, la cantidad y el lugar de entrega. Los productores pueden revisar las solicitudes de compra publicadas y responder."
   },
   "eggsCategory": {
-    "title": "Huevos para consumo de Georgia",
-    "intro": "Esta categoría cubre huevos para consumo, incluidos huevos de gallina, de codorniz y otros huevos comestibles que publique un vendedor. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
+    "title": "Huevos de consumo de Georgia",
+    "intro": "Esta categoría cubre huevos de consumo, incluidos huevos de gallina, de codorniz y otros huevos comestibles que ofrezca un vendedor. El surtido describe la categoría, no lo que está disponible ahora en el mercado.",
     "boundary": "Las aves vivas no forman parte de esta categoría. Los piensos corresponden a «Piensos y aditivos para piensos». Los ovoproductos elaborados corresponden a sus categorías de alimentos.",
     "browseOffers": "Ver ofertas de huevos",
     "postRequest": "Publicar una solicitud de compra",
@@ -2357,7 +2357,7 @@
     "buyers": {
       "1": "Tipo de huevo.",
       "2": "Formato de envase, como unidades, docenas o bandejas, cuando conste.",
-      "3": "Categoría u otra especificación indicada.",
+      "3": "Clase o calibre, si consta.",
       "4": "Fecha de envasado, cuando esté disponible.",
       "5": "Cantidad y pedido mínimo, cuando consten.",
       "6": "Envase, origen y condiciones de entrega."
@@ -2368,11 +2368,11 @@
     "producers": {
       "1": "Tipo de huevo.",
       "2": "Formato de envase y estado.",
-      "3": "Categoría u otra nota, si el vendedor la indica.",
+      "3": "Clase o calibre, si el vendedor lo indica.",
       "4": "Fecha de envasado, si se conoce.",
       "5": "Cantidad disponible.",
       "6": "Precio y unidad de venta.",
-      "7": "Fotos del producto real.",
+      "7": "Fotos del producto ofrecido.",
       "8": "Envase, origen y detalles de entrega."
     },
     "listOffer": "Publicar una oferta de huevos",

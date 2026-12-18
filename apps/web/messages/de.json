@@ -2251,7 +2251,7 @@
     "assortment": {
       "1": "Milch",
       "2": "Käse",
-      "3": "Traditionelle georgische Käse",
+      "3": "Traditionelle georgische Käsesorten",
       "4": "Joghurt und fermentierte Milchprodukte",
       "5": "Butter und Sahne",
       "6": "Andere Milchprodukte"
@@ -2262,7 +2262,7 @@
     "buyers": {
       "1": "Produkt und Art.",
       "2": "Milchart, soweit angegeben.",
-      "3": "Form, Fettgehalt oder eine andere angegebene Spezifikation, soweit angegeben.",
+      "3": "Form oder Fettgehalt, soweit angegeben.",
       "4": "Herstellungs- oder Packdatum, soweit verfügbar.",
       "5": "Menge und Mindestbestellung, soweit angegeben.",
       "6": "Verpackung, Lagerung, Herkunft und Lieferbedingungen."
@@ -2286,8 +2286,8 @@
   },
   "honeyCategory": {
     "title": "Honig und Bienenprodukte aus Georgien",
-    "intro": "Diese Kategorie umfasst Honig und andere Bienenprodukte, darunter Blütenhonig, den der Verkäufer nennt, Waben, Wachs, Propolis und Pollen. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
-    "boundary": "Beuten, Rähmchen, Schleudern und andere Werkzeuge gehören zu „Imkereibedarf & Werkzeuge“. Tracht oder Herkunft nennt ein Angebot nur, wenn der Verkäufer diese Angabe selbst macht. Diese Seite nennt weder Produktionsmenge noch Exportbereitschaft.",
+    "intro": "Diese Kategorie umfasst Honig und andere Bienenprodukte, darunter Blütenhonig, dessen Sorte oder Herkunft der Verkäufer angibt, Waben, Wachs, Propolis und Pollen. Die Übersicht beschreibt die Kategorie, nicht das aktuell auf dem Marktplatz verfügbare Angebot.",
+    "boundary": "Beuten, Rähmchen, Schleudern und andere Werkzeuge gehören zu „Imkereibedarf & Werkzeuge“. Ein Angebot nennt die Blütenherkunft oder die Herkunft nur, wenn der Verkäufer diese Angabe selbst macht. Diese Seite nennt weder Produktionsmenge noch Exportbereitschaft.",
     "browseOffers": "Honigangebote ansehen",
     "postRequest": "Kaufanfrage veröffentlichen",
     "offersTitle": "Angebote für Honig und Bienenprodukte",
@@ -2311,7 +2311,7 @@
     "buyersIntro": "Beim Prüfen von Angeboten für Honig und Bienenprodukte können Käufer Folgendes beachten:",
     "buyers": {
       "1": "Produktart.",
-      "2": "Beim Honig die Trachtbeschreibung, soweit angegeben.",
+      "2": "Beim Honig die Blütenherkunft, soweit angegeben.",
       "3": "Form, etwa geschleuderter Honig, Wabe oder Wachs, soweit relevant.",
       "4": "Menge und Mindestbestellung, soweit angegeben.",
       "5": "Verpackung und Lieferbedingungen."
@@ -2321,7 +2321,7 @@
     "producersLead": "Verkäufer sollten das tatsächliche Produkt beschreiben und Folgendes angeben:",
     "producers": {
       "1": "Bienenprodukt.",
-      "2": "Beim Honig die Tracht, wenn der Verkäufer sie angibt.",
+      "2": "Beim Honig die Blütenherkunft, wenn der Verkäufer sie angibt.",
       "3": "Form und Zustand.",
       "4": "Menge.",
       "5": "Preis und Verkaufseinheit.",
@@ -2357,7 +2357,7 @@
     "buyers": {
       "1": "Eierart.",
       "2": "Packungsgröße, etwa Stück, Dutzend oder Steigen, soweit angegeben.",
-      "3": "Güteklasse oder eine andere angegebene Spezifikation, soweit angegeben.",
+      "3": "Güteklasse, soweit angegeben.",
       "4": "Packdatum, soweit verfügbar.",
       "5": "Menge und Mindestbestellung, soweit angegeben.",
       "6": "Verpackung, Herkunft und Lieferbedingungen."

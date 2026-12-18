@@ -2262,7 +2262,7 @@
     "buyers": {
       "1": "Le produit et sa variété.",
       "2": "Le type de lait, lorsqu’il est indiqué.",
-      "3": "La forme, la teneur en matière grasse ou une autre spécification indiquée.",
+      "3": "La forme ou la teneur en matière grasse, lorsqu’elle est indiquée.",
       "4": "La date de production ou d’emballage, lorsqu’elle est disponible.",
       "5": "La quantité et la commande minimale, lorsqu’elles sont indiquées.",
       "6": "Le conditionnement, la conservation, l’origine et les conditions de livraison."
@@ -2277,7 +2277,7 @@
       "4": "La date de production ou d’emballage, si elle est connue.",
       "5": "La quantité disponible.",
       "6": "Le prix et l’unité de vente.",
-      "7": "Des photos du produit réel.",
+      "7": "Des photos du produit proposé.",
       "8": "Le conditionnement, la conservation, l’origine et les détails de livraison."
     },
     "listOffer": "Publier une offre de produits laitiers",
@@ -2286,8 +2286,8 @@
   },
   "honeyCategory": {
     "title": "Miel et produits de la ruche de Géorgie",
-    "intro": "Cette catégorie couvre le miel et les autres produits des abeilles, y compris les miels floraux que le vendeur nomme, les rayons, la cire, la propolis et le pollen. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
-    "boundary": "Les ruches, les cadres, les extracteurs et les autres outils relèvent de « Matériel & outils apicoles ». Une offre n’indique l’origine florale ou l’origine que si le vendeur la précise. Cette page n’indique ni volume de production ni aptitude à l’exportation.",
+    "intro": "Cette catégorie couvre le miel et les autres produits des abeilles, y compris les miels floraux dont le vendeur indique la variété ou l’origine, les rayons, la cire, la propolis et le pollen. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
+    "boundary": "Les ruches, les cadres, les extracteurs et les autres outils relèvent de « Matériel & outils apicoles ». Une offre n’indique l’origine florale ou géographique que si le vendeur la précise. Cette page n’indique ni volume de production ni préparation à l’exportation.",
     "browseOffers": "Voir les offres de miel",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres de miel et de produits de la ruche",
@@ -2325,7 +2325,7 @@
       "3": "La forme et l’état.",
       "4": "La quantité.",
       "5": "Le prix et l’unité de vente.",
-      "6": "Des photos du produit réel.",
+      "6": "Des photos du produit proposé.",
       "7": "Le conditionnement et les détails de livraison."
     },
     "listOffer": "Publier une offre de miel",
@@ -2334,8 +2334,8 @@
   },
   "eggsCategory": {
     "title": "Œufs de consommation de Géorgie",
-    "intro": "Cette catégorie couvre les œufs de consommation, notamment les œufs de poule, de caille et les autres œufs alimentaires qu’un vendeur publie. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
-    "boundary": "La volaille vivante ne fait pas partie de cette catégorie. Les aliments pour animaux relèvent de « Aliments pour animaux & additifs ». Les produits à base d’œufs transformés relèvent de leurs catégories alimentaires.",
+    "intro": "Cette catégorie couvre les œufs de consommation, notamment les œufs de poule, de caille et d’autres œufs alimentaires proposés par un vendeur. L’assortiment décrit la catégorie, et non ce qui est actuellement disponible sur la place de marché.",
+    "boundary": "La volaille vivante ne fait pas partie de cette catégorie. Les aliments pour animaux relèvent de « Aliments pour animaux & additifs ». Les produits transformés à base d’œuf relèvent des catégories alimentaires correspondantes.",
     "browseOffers": "Voir les offres d’œufs",
     "postRequest": "Publier une demande d’achat",
     "offersTitle": "Offres d’œufs",
@@ -2356,11 +2356,11 @@
     "buyersIntro": "Lors de l’examen d’offres d’œufs, les acheteurs peuvent vérifier :",
     "buyers": {
       "1": "Le type d’œuf.",
-      "2": "Le conditionnement, par exemple à la pièce, par dizaine ou en alvéoles, lorsqu’il est indiqué.",
-      "3": "Le calibre ou une autre spécification indiquée.",
+      "2": "Le conditionnement, par exemple à l’unité, par douzaine ou en plateaux, lorsqu’il est indiqué.",
+      "3": "Le calibre, lorsqu’il est indiqué.",
       "4": "La date d’emballage, lorsqu’elle est disponible.",
       "5": "La quantité et la commande minimale, lorsqu’elles sont indiquées.",
-      "6": "L’emballage, l’origine et les conditions de livraison."
+      "6": "Le conditionnement, l’origine et les conditions de livraison."
     },
     "producersTitle": "Comment présenter votre offre d’œufs",
     "producersIntro": "Une offre claire aide les acheteurs à comprendre le produit et à juger s’il répond à leurs besoins.",
@@ -2372,8 +2372,8 @@
       "4": "La date d’emballage, si elle est connue.",
       "5": "La quantité disponible.",
       "6": "Le prix et l’unité de vente.",
-      "7": "Des photos du produit réel.",
-      "8": "L’emballage, l’origine et les détails de livraison."
+      "7": "Des photos du produit proposé.",
+      "8": "Le conditionnement, l’origine et les détails de livraison."
     },
     "listOffer": "Publier une offre d’œufs",
     "requestTitle": "Vous cherchez un œuf ou une quantité précise ?",
