@@ -10,6 +10,7 @@ import { notFound } from 'next/navigation';
 import { DemoListingNotice } from '@/components/DemoListingNotice';
 import { EmptyState } from '@/components/EmptyState';
 import { FruitsCategoryPage } from '@/components/FruitsCategoryPage';
+import { NutsCategoryPage } from '@/components/NutsCategoryPage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link, redirect } from '@/i18n/navigation';
@@ -63,6 +64,9 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
   if (!isCategoryLandingId(category)) notFound();
   if (category === 'fruits') {
     return <FruitsCategoryPage locale={locale} filters={await searchParams} />;
+  }
+  if (category === 'nuts') {
+    return <NutsCategoryPage locale={locale} filters={await searchParams} />;
   }
 
   const t = await getTranslations('categoryPage');

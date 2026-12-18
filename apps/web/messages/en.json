@@ -1920,5 +1920,52 @@
     "listOffer": "Publish a fruit offer",
     "requestTitle": "Looking for a specific fruit or quantity?",
     "requestBody": "Describe the fruit you need, the required quantity and delivery destination. Producers can review published purchase requests and respond."
+  },
+  "nutsCategory": {
+    "title": "Nuts from Georgia",
+    "intro": "Explore nut offers from Georgian producers. Compare in-shell, shelled, dried and roasted nuts, and find suppliers for your business.",
+    "browseOffers": "Browse nut offers",
+    "postRequest": "Post a purchase request",
+    "offersTitle": "Nut offers",
+    "loadError": "Nut offers could not be loaded.",
+    "emptyTitle": "No nut offers published yet",
+    "emptyBody": "There are currently no published offers in this category. If you are looking for a specific nut or quantity, you can publish a purchase request on AgroBridge.",
+    "resetFilters": "Clear filters",
+    "assortmentTitle": "Nuts in this category",
+    "assortmentIntro": "This category covers edible nuts offered in-shell, shelled, dried or roasted. The list describes the category, not what is currently available.",
+    "assortment": {
+      "1": "Hazelnuts",
+      "2": "Walnuts",
+      "3": "Almonds",
+      "4": "Chestnuts",
+      "5": "Pistachios",
+      "6": "Other edible nuts"
+    },
+    "assortmentNote": "Nut pastes, oils, flours and other processed nut products belong in the relevant processed-product categories. Churchkhela and other ready-made nut sweets belong in Traditional Sweets.",
+    "buyersTitle": "What buyers should check",
+    "buyers": {
+      "1": "Nut type and variety, where relevant",
+      "2": "Whether the nuts are offered in-shell or shelled",
+      "3": "Grade and other specifications stated by the seller",
+      "4": "Moisture content, if provided",
+      "5": "Crop year and current availability",
+      "6": "Quantity and minimum order, if applicable",
+      "7": "Packaging, origin and delivery arrangements"
+    },
+    "producersTitle": "How to present a nut offer",
+    "producersIntro": "A clear offer gives buyers the details they need to assess and compare the product.",
+    "producers": {
+      "1": "Nut type and variety",
+      "2": "Form: in-shell or shelled; dried or roasted, where applicable",
+      "3": "Grade and relevant quality specifications",
+      "4": "Moisture content, if measured",
+      "5": "Crop year and available quantity",
+      "6": "Price and unit",
+      "7": "Photos of the actual product",
+      "8": "Packaging and delivery details"
+    },
+    "listOffer": "Publish a nut offer",
+    "requestTitle": "Looking for a specific nut or quantity?",
+    "requestBody": "Describe the nut you need, the required quantity and delivery destination. Producers can review published purchase requests and respond."
   }
 }
