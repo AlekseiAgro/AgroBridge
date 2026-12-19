@@ -1,4 +1,4 @@
-import { formatListedPrice, type ProductSummary } from '@agrobridge/shared';
+import { formatListedPrice, LOCALE_ENDONYM, type ProductSummary } from '@agrobridge/shared';
 import type { getTranslations } from 'next-intl/server';
 import { CertificateBadges } from '@/components/CertificateBadges';
 import { DemoListingNotice } from '@/components/DemoListingNotice';
@@ -55,6 +55,14 @@ export function CatalogProductCard({ product, t, tr }: Props) {
         <Link href={`/products/${product.id}`} className="product-list__title">
           {catalogDisplayTitle(product)}
         </Link>
+        {product.display &&
+        product.source &&
+        product.display.translationStatus !== 'completed' &&
+        product.display.locale !== product.source.locale ? (
+          <p className="product-list__meta">
+            {t('showingOriginal', { language: LOCALE_ENDONYM[product.source.locale] })}
+          </p>
+        ) : null}
         {product.isDemo ? (
           <DemoListingNotice badge={t('demoBadge')} explanation={t('demoExplanation')} />
         ) : null}
