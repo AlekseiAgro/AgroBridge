@@ -454,8 +454,8 @@ describe('server metadata wiring', () => {
     expect(helper).toContain('if (!isPubliclyListedProduct(product)) return {};');
     expect(helper).toContain("if (request.status !== 'open') return {};");
     expect(helper).toContain('distinctPublicOrigin');
-    expect(helper).toContain('product.display?.title');
-    expect(helper).toContain('product.display?.description');
+    expect(helper).toContain('seoListingTitle(product.title, product.display)');
+    expect(helper).toContain('seoListingDescription(product.description, product.display)');
     expect(helper).toContain('openGraph');
     expect(helper).not.toContain('twitter');
     expect(helper).toContain('alternates: { canonical:');
@@ -725,6 +725,58 @@ describe('public Open Graph metadata', () => {
     expect(stored.description).toContain('A farm in Kakheti.');
   });
 
+  it('builds metadata from a new listing and keeps a copied source description out of a translation', async () => {
+    const created = await productPageMetadata(
+      product({
+        title: 'New hazelnut lot',
+        description: 'In-shell hazelnuts from Guria.',
+        category: 'nuts',
+        images: [image('/api/uploads/products/prod12345/hazelnut.jpg', 'hazelnut')],
+      }),
+      'en',
+    );
+    expect(created.title).toContain('New hazelnut lot');
+    expect(created.description).toContain('In-shell hazelnuts from Guria.');
+
+    const mixed = await productPageMetadata(
+      product({
+        title: 'Fresh Kakheti peaches',
+        description: 'Seasonal peaches.',
+        images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')],
+        display: {
+          locale: 'ru',
+          title: 'Свежие персики',
+          description: 'Seasonal peaches.',
+          variety: null,
+          originPlace: null,
+          translationStatus: 'completed',
+        },
+      }),
+      'ru',
+    );
+    expect(mixed.title).toContain('Свежие персики');
+    expect(mixed.description).not.toContain('Seasonal peaches.');
+    expect(mixed.description).not.toContain('Fresh Kakheti peaches');
+
+    const translated = await productPageMetadata(
+      product({
+        description: 'Seasonal peaches.',
+        images: [image('/api/uploads/products/prod12345/peach.jpg', 'peach')],
+        display: {
+          locale: 'ru',
+          title: 'Свежие персики',
+          description: 'Сезонные персики.',
+          variety: null,
+          originPlace: null,
+          translationStatus: 'completed',
+        },
+      }),
+      'ru',
+    );
+    expect(translated.description).toContain('Сезонные персики.');
+    expect(translated.description).not.toContain('Seasonal peaches.');
+  });
+
   it('uses the logo for an open request and omits closed requests', async () => {
     const en = await purchaseRequestPageMetadata(request(), 'en');
     const ru = await purchaseRequestPageMetadata(request(), 'ru');
@@ -875,6 +927,44 @@ describe('Open Graph site name and locale', () => {
     expect(farmMetadata.robots).toEqual({ index: false, follow: true });
     expect(farmMetadata.alternates?.canonical).toBe('https://agrobridge.ge/de/farms/farm12345');
     expect(farmMetadata.alternates?.languages).toBeUndefined();
+  });
+
+  it('indexes a Georgian source product from its own title when no translation exists', async () => {
+    const listed = product({
+      title: 'გურიის მანდარინი',
+      description: 'ტკბილი მანდარინი.',
+      images: [image('/api/uploads/products/prod12345/mandarin.jpg', 'mandarin')],
+      source: {
+        locale: 'ka',
+        title: 'გურიის მანდარინი',
+        description: 'ტკბილი მანდარინი.',
+        variety: null,
+        originPlace: null,
+      },
+      display: {
+        locale: 'ka',
+        title: 'გურიის მანდარინი',
+        description: 'ტკბილი მანდარინი.',
+        variety: null,
+        originPlace: null,
+        translationStatus: 'source',
+      },
+      indexableLocales: ['ka'],
+    });
+    const georgian = await productPageMetadata(listed, 'ka');
+    expect(georgian.robots).toBeUndefined();
+    expect(georgian.title).toContain('გურიის მანდარინი');
+    expect(georgian.description).toContain('ტკბილი მანდარინი.');
+    expect(georgian.alternates?.canonical).toBe('https://agrobridge.ge/ka/products/prod12345');
+    expect(georgian.alternates?.languages).toEqual({
+      ka: 'https://agrobridge.ge/ka/products/prod12345',
+      'x-default': 'https://agrobridge.ge/ka/products/prod12345',
+    });
+
+    const english = await productPageMetadata(listed, 'en');
+    expect(english.robots).toEqual({ index: false, follow: true });
+    expect(english.alternates?.canonical).toBe('https://agrobridge.ge/ka/products/prod12345');
+    expect(english.alternates?.languages).toBeUndefined();
   });
 
   it('indexes a complete product translation and points an incomplete locale at the source', async () => {

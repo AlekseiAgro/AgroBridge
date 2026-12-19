@@ -25,6 +25,8 @@ import {
   distinctPublicOrigin,
   productMetadataCopy,
   requestMetadataCopy,
+  seoListingDescription,
+  seoListingTitle,
 } from './seo-page-metadata';
 import { noindexFollowRobots, PRODUCTION_WEB_ORIGIN } from './seo-robots';
 import {
@@ -266,7 +268,7 @@ export async function productPageMetadata(
   const th = await getTranslations({ locale, namespace: 'harvest' });
   const tRoot = await getTranslations({ locale });
 
-  const title = product.display?.title?.trim() || product.title;
+  const title = seoListingTitle(product.title, product.display);
   const category =
     product.category && isProductCategory(product.category)
       ? tc(`categories.${product.category}`)
@@ -286,7 +288,7 @@ export async function productPageMetadata(
     title,
     category,
     place,
-    description: product.display?.description?.trim() || product.description?.trim() || null,
+    description: seoListingDescription(product.description, product.display),
     price: price ? t('product.price', { price }) : null,
     availability: availability ? t('product.availability', { status: availability }) : null,
     quantity: quantity ? t('product.quantity', { quantity }) : null,
@@ -343,7 +345,7 @@ export async function farmPageMetadata(farm: FarmDetail, locale: string): Promis
   const copy = farmMetadataCopy({
     name,
     region,
-    description: farm.display?.description?.trim() || farm.description?.trim() || null,
+    description: seoListingDescription(farm.description, farm.display),
     fallback: t('farm.fallback', { name }),
     categories: categories.length
       ? t('farm.categories', { categories: categories.join(', ') })

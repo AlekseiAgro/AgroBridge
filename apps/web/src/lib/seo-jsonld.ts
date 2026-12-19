@@ -16,7 +16,7 @@ import {
 } from './brand-identity';
 import { getRenderableProductImages, resolveProductImageUrl } from './product-image';
 import { toPublicMediaUrl } from './public-media-url';
-import { SEO_BRAND, redactPhoneLikeNumbers } from './seo-page-metadata';
+import { SEO_BRAND, redactPhoneLikeNumbers, seoListingDescription, seoListingTitle } from './seo-page-metadata';
 import { PRODUCTION_WEB_ORIGIN } from './seo-robots';
 import { localizedPublicUrl } from './seo-sitemap';
 
@@ -73,7 +73,11 @@ export type ProductJsonLdSource = {
   id: string;
   title?: string | null;
   description?: string | null;
-  display?: { title?: string | null; description?: string | null } | null;
+  display?: {
+    title?: string | null;
+    description?: string | null;
+    translationStatus?: string;
+  } | null;
   category?: string | null;
   country?: string | null;
   images?: ProductImage[] | null;
@@ -94,7 +98,7 @@ export type FarmJsonLdSource = {
   id: string;
   name?: string | null;
   description?: string | null;
-  display?: { description?: string | null } | null;
+  display?: { description?: string | null; translationStatus?: string } | null;
   region?: string | null;
   foundedYear?: number | null;
   companyRegistryName?: string | null;
@@ -291,7 +295,7 @@ export function buildProductJsonLd(
   if (!isPubliclyListedProduct(product)) return null;
   if (product.indexableLocales && !product.indexableLocales.includes(locale)) return null;
 
-  const name = redactPhoneLikeNumbers((product.display?.title?.trim() || product.title || '').trim());
+  const name = redactPhoneLikeNumbers(seoListingTitle(product.title || '', product.display));
   const id = product.id.trim();
   if (!name || !id) return null;
 
@@ -301,10 +305,11 @@ export function buildProductJsonLd(
     '@id': `${localizedPublicUrl(DEFAULT_LOCALE, `/products/${id}`)}#product`,
     url: localizedPublicUrl(locale, `/products/${id}`),
     name,
+    inLanguage: locale,
   };
 
   const description = redactPhoneLikeNumbers(
-    (product.display?.description?.trim() || product.description || '').trim(),
+    seoListingDescription(product.description, product.display) ?? '',
   );
   if (description) data.description = description;
 
@@ -342,10 +347,11 @@ export function buildFarmJsonLd(farm: FarmJsonLdSource, locale: string): JsonLdN
     '@id': farmOrganizationId(id),
     url: localizedPublicUrl(locale, `/farms/${id}`),
     name,
+    inLanguage: locale,
   };
 
   const description = redactPhoneLikeNumbers(
-    (farm.display?.description?.trim() || farm.description || '').trim(),
+    seoListingDescription(farm.description, farm.display) ?? '',
   );
   if (description) data.description = description;
 
