@@ -199,6 +199,28 @@ describe('catalog search terms', () => {
     expect(matches('products', { category: 'fruits', title: 'apples' })).toBe(false);
   });
 
+  it('finds an untranslated Georgian listing from a localized category or mandarin query', () => {
+    const mandarin = {
+      category: 'fruits',
+      title: 'გურიის მანდარინი',
+      description: 'ტკბილი უთესლო მანდარინი გურიის გორაკებიდან.',
+    };
+    for (const locale of LOCALES) {
+      expect(matches(categoryLabel(locale, 'fruits'), mandarin, locale)).toBe(true);
+    }
+    expect(matches('mandarins', mandarin, 'en')).toBe(true);
+    expect(matches('Mandarinen', mandarin, 'de')).toBe(true);
+    expect(matches('мандарины', mandarin, 'ru')).toBe(true);
+    expect(matches('mandarines', mandarin, 'fr')).toBe(true);
+    expect(matches('mandarini', mandarin, 'it')).toBe(true);
+    expect(matches('mandarinas', mandarin, 'es')).toBe(true);
+    expect(matches('მანდარინი', mandarin, 'ka')).toBe(true);
+    expect(matches('mandarins Georgia', mandarin, 'en')).toBe(true);
+    expect(matches('Obst Georgia', mandarin, 'de')).toBe(true);
+    expect(matches('mandarins', { category: 'fruits', title: 'ყურძენი' }, 'en')).toBe(false);
+    expect(matches('Georgia', mandarin, 'en')).toBe(false);
+  });
+
   it('keeps substring matching for queries that are not category names or product terms', () => {
     expect(matches('peach', { category: 'fruits', title: 'Fresh Kakheti peaches' })).toBe(true);
     expect(matches('виноград', { category: 'fruits', title: 'ყურძენი' })).toBe(false);
