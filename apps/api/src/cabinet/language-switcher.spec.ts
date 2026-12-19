@@ -66,7 +66,12 @@ describe('route-preserving language switcher', () => {
     expect(top).toContain('<LanguageSwitcher />');
     expect(top).toContain('NotificationBell');
     expect(foot).toContain('LogoutButton');
+    expect(foot).toContain('CookieSettingsButton');
     expect(foot).not.toContain('LanguageSwitcher');
+    expect(cabinet.indexOf('navGroups.account')).toBeLessThan(cabinet.indexOf('cabinet__sidebar-foot'));
+    expect(cabinet.indexOf("href=\"/account/settings\"")).toBeLessThan(
+      cabinet.indexOf('cabinet__sidebar-foot'),
+    );
     expect(cabinet).not.toContain("href=\"/buyers\"");
     expect(cabinet.split('<LanguageSwitcher />').length).toBe(2);
   });

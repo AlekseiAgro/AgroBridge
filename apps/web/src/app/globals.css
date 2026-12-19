@@ -5424,7 +5424,6 @@ body {
 }
 
 .cabinet__sidebar-foot {
-  margin-top: auto;
   display: grid;
   gap: 0.65rem;
 }
@@ -5755,10 +5754,6 @@ body {
   .cabinet__drawer .cabinet__nav {
     display: grid;
     gap: 0.35rem;
-  }
-
-  .cabinet__drawer .cabinet__sidebar-foot {
-    margin-top: auto;
   }
 
   .cabinet__main,

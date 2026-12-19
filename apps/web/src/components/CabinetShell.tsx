@@ -86,13 +86,13 @@ export async function CabinetShell({ children, title, subtitle }: Props) {
             <p className="cabinet__nav-label">{tc('navGroups.account')}</p>
             <Link href="/account/settings">{t('settings')}</Link>
             {user.role === 'admin' ? <Link href="/dashboard/admin">{t('admin')}</Link> : null}
+            <div className="cabinet__sidebar-foot">
+              <CookieSettingsButton className="cabinet__cookie-settings" />
+              <LogoutButton />
+            </div>
           </div>
         ) : null}
       </nav>
-      <div className="cabinet__sidebar-foot">
-        <CookieSettingsButton className="cabinet__cookie-settings" />
-        <LogoutButton />
-      </div>
     </>
   );
 
