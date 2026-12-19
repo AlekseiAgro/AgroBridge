@@ -113,6 +113,11 @@ export default async function ProductDetailPage({ params }: Props) {
   const varietyValue = product.source?.variety ?? product.variety;
   const sourceLocale = product.source?.locale;
   const originalLanguage = sourceLocale ? LOCALE_ENDONYM[sourceLocale] : sourceLocale;
+  const showingSourceLanguage = Boolean(
+    product.display &&
+      product.display.translationStatus !== 'completed' &&
+      product.display.locale !== sourceLocale,
+  );
   const breadcrumbJsonLd = isPubliclyListedProduct(product)
     ? buildBreadcrumbJsonLd({
         locale,
@@ -201,12 +206,18 @@ export default async function ProductDetailPage({ params }: Props) {
               translatedLabel={tc('translatedMark')}
               originalLabel={tc('originalMark')}
             />
-            <OriginalToggleButton
-              presentation="single"
-              showOriginalLabel={tc('translatedAutomatically')}
-              showTranslationLabel={tc('showingOriginal', { language: originalLanguage ?? '' })}
-              originalLanguageLabel={tc('originalLanguage', { language: originalLanguage ?? '' })}
-            />
+            {showingSourceLanguage ? (
+              <p className="product-list__meta">
+                {tc('showingOriginal', { language: originalLanguage ?? '' })}
+              </p>
+            ) : (
+              <OriginalToggleButton
+                presentation="single"
+                showOriginalLabel={tc('translatedAutomatically')}
+                showTranslationLabel={tc('showingOriginal', { language: originalLanguage ?? '' })}
+                originalLanguageLabel={tc('originalLanguage', { language: originalLanguage ?? '' })}
+              />
+            )}
             {product.isOwner && product.opportunity ? (
               <div className="product-opportunity-row">
                 <MarketOpportunityBadge opportunity={product.opportunity} />
