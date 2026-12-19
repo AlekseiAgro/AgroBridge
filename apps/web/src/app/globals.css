@@ -7941,3 +7941,1003 @@ body {
     flex: 1 1 100%;
   }
 }
+
+.products-landing__intro {
+  max-width: 42rem;
+  margin-bottom: 2rem;
+}
+
+.products-landing__eyebrow {
+  margin: 0 0 0.55rem;
+  color: var(--brand);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.products-landing__group {
+  margin-top: 2rem;
+}
+
+.products-landing__group h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.products-landing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.products-landing__card {
+  display: grid;
+  grid-template-rows: 9rem auto;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--surface-strong);
+  color: inherit;
+  text-decoration: none;
+}
+
+.products-landing__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.products-landing__card-body {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 1rem 1.05rem 1.15rem;
+}
+
+.products-landing__card-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+
+.products-landing__card-text {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.products-landing__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.products-landing__links a {
+  color: var(--brand-deep);
+  font-weight: 700;
+}
+
+.category-landing__image {
+  display: block;
+  width: min(100%, 28rem);
+  height: 12rem;
+  object-fit: cover;
+  border-radius: 1.15rem;
+  margin: 0 0 1rem;
+}
+
+.category-landing__section {
+  margin-top: 1.5rem;
+}
+
+.category-landing h1,
+.products-landing__intro h1 {
+  font-weight: 600;
+  color: var(--brand-deep);
+}
+
+.category-landing__section h2 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--brand-deep);
+}
+
+.category-landing__section p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.category-landing__listings {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fruit-category__hero,
+.nut-category__hero,
+.vegetable-category__hero,
+.mushroom-category__hero,
+.berry-category__hero,
+.grain-category__hero,
+.legume-category__hero,
+.dairy-category__hero,
+.honey-category__hero,
+.egg-category__hero,
+.dried-fruit-category__hero,
+.spice-category__hero,
+.tea-category__hero,
+.milled-product-category__hero,
+.preserve-category__hero,
+.vegetable-oil-category__hero,
+.wine-category__hero,
+.traditional-sweet-category__hero,
+.juice-category__hero,
+.mineral-water-category__hero,
+.medicinal-plant-category__hero,
+.essential-oil-category__hero,
+.flower-category__hero,
+.oilseed-category__hero,
+.spirit-category__hero,
+.fertilizer-category__hero,
+.seed-category__hero,
+.growing-substrate-category__hero,
+.animal-feed-category__hero,
+.packaging-category__hero,
+.agricultural-supply-category__hero,
+.irrigation-category__hero,
+.greenhouse-category__hero,
+.agricultural-machinery-category__hero,
+.garden-tool-category__hero,
+.processing-equipment-category__hero,
+.storage-equipment-category__hero,
+.beekeeping-equipment-category__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.fruit-category__image,
+.nut-category__image,
+.vegetable-category__image,
+.mushroom-category__image,
+.berry-category__image,
+.grain-category__image,
+.legume-category__image,
+.dairy-category__image,
+.honey-category__image,
+.egg-category__image,
+.dried-fruit-category__image,
+.spice-category__image,
+.tea-category__image,
+.milled-product-category__image,
+.preserve-category__image,
+.vegetable-oil-category__image,
+.wine-category__image,
+.traditional-sweet-category__image,
+.juice-category__image,
+.mineral-water-category__image,
+.medicinal-plant-category__image,
+.essential-oil-category__image,
+.flower-category__image,
+.oilseed-category__image,
+.spirit-category__image,
+.fertilizer-category__image,
+.seed-category__image,
+.growing-substrate-category__image,
+.animal-feed-category__image,
+.packaging-category__image,
+.agricultural-supply-category__image,
+.irrigation-category__image,
+.greenhouse-category__image,
+.agricultural-machinery-category__image,
+.garden-tool-category__image,
+.processing-equipment-category__image,
+.storage-equipment-category__image,
+.beekeeping-equipment-category__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 12rem;
+  object-fit: cover;
+  border-radius: 1.15rem;
+}
+
+.fruit-category h1,
+.nut-category h1,
+.vegetable-category h1,
+.mushroom-category h1,
+.berry-category h1,
+.grain-category h1,
+.legume-category h1,
+.dairy-category h1,
+.honey-category h1,
+.egg-category h1,
+.dried-fruit-category h1,
+.spice-category h1,
+.tea-category h1 ,
+.milled-product-category h1 ,
+.preserve-category h1 ,
+.vegetable-oil-category h1,
+.wine-category h1,
+.traditional-sweet-category h1,
+.juice-category h1,
+.mineral-water-category h1,
+.medicinal-plant-category h1,
+.essential-oil-category h1,
+.flower-category h1,
+.oilseed-category h1,
+.spirit-category h1,
+.fertilizer-category h1,
+.seed-category h1,
+.growing-substrate-category h1,
+.animal-feed-category h1,
+.packaging-category h1,
+.agricultural-supply-category h1,
+.irrigation-category h1,
+.greenhouse-category h1,
+.agricultural-machinery-category h1,
+.garden-tool-category h1,
+.processing-equipment-category h1,
+.storage-equipment-category h1,
+.beekeeping-equipment-category h1 {
+  margin: 0.2rem 0 0.45rem;
+}
+
+.fruit-category__hero .page__subtitle,
+.nut-category__hero .page__subtitle,
+.vegetable-category__hero .page__subtitle,
+.mushroom-category__hero .page__subtitle,
+.berry-category__hero .page__subtitle,
+.grain-category__hero .page__subtitle,
+.legume-category__hero .page__subtitle,
+.dairy-category__hero .page__subtitle,
+.honey-category__hero .page__subtitle,
+.egg-category__hero .page__subtitle,
+.dried-fruit-category__hero .page__subtitle,
+.spice-category__hero .page__subtitle,
+.tea-category__hero .page__subtitle ,
+.milled-product-category__hero .page__subtitle ,
+.preserve-category__hero .page__subtitle ,
+.vegetable-oil-category__hero .page__subtitle,
+.wine-category__hero .page__subtitle,
+.traditional-sweet-category__hero .page__subtitle,
+.juice-category__hero .page__subtitle,
+.mineral-water-category__hero .page__subtitle,
+.medicinal-plant-category__hero .page__subtitle,
+.essential-oil-category__hero .page__subtitle,
+.flower-category__hero .page__subtitle,
+.oilseed-category__hero .page__subtitle,
+.spirit-category__hero .page__subtitle,
+.fertilizer-category__hero .page__subtitle,
+.seed-category__hero .page__subtitle,
+.growing-substrate-category__hero .page__subtitle,
+.animal-feed-category__hero .page__subtitle,
+.packaging-category__hero .page__subtitle,
+.agricultural-supply-category__hero .page__subtitle,
+.irrigation-category__hero .page__subtitle,
+.greenhouse-category__hero .page__subtitle,
+.agricultural-machinery-category__hero .page__subtitle,
+.garden-tool-category__hero .page__subtitle,
+.processing-equipment-category__hero .page__subtitle,
+.storage-equipment-category__hero .page__subtitle,
+.beekeeping-equipment-category__hero .page__subtitle {
+  margin-bottom: 0;
+}
+
+.vegetable-category__boundary,
+.mushroom-category__boundary,
+.berry-category__boundary,
+.grain-category__boundary,
+.legume-category__boundary,
+.dairy-category__boundary,
+.honey-category__boundary,
+.egg-category__boundary,
+.dried-fruit-category__boundary,
+.spice-category__boundary,
+.tea-category__boundary,
+.milled-product-category__boundary,
+.preserve-category__boundary,
+.vegetable-oil-category__boundary,
+.wine-category__boundary,
+.traditional-sweet-category__boundary,
+.juice-category__boundary,
+.mineral-water-category__boundary,
+.medicinal-plant-category__boundary,
+.essential-oil-category__boundary,
+.flower-category__boundary,
+.oilseed-category__boundary,
+.spirit-category__boundary,
+.fertilizer-category__boundary,
+.seed-category__boundary,
+.growing-substrate-category__boundary,
+.animal-feed-category__boundary,
+.packaging-category__boundary,
+.agricultural-supply-category__boundary,
+.irrigation-category__boundary,
+.greenhouse-category__boundary,
+.agricultural-machinery-category__boundary,
+.garden-tool-category__boundary,
+.processing-equipment-category__boundary,
+.storage-equipment-category__boundary,
+.beekeeping-equipment-category__boundary {
+  margin: 0.75rem 0 0;
+  max-width: 42rem;
+  line-height: 1.55;
+}
+
+.fruit-category__actions,
+.fruit-category__request p:last-child,
+.fruit-category__notes p:last-child,
+.nut-category__actions,
+.vegetable-category__actions,
+.mushroom-category__actions,
+.berry-category__actions,
+.grain-category__actions,
+.legume-category__actions,
+.dairy-category__actions,
+.honey-category__actions,
+.egg-category__actions,
+.dried-fruit-category__actions,
+.spice-category__actions,
+.tea-category__actions,
+.milled-product-category__actions,
+.preserve-category__actions,
+.vegetable-oil-category__actions,
+.wine-category__actions,
+.traditional-sweet-category__actions,
+.juice-category__actions,
+.mineral-water-category__actions,
+.medicinal-plant-category__actions,
+.essential-oil-category__actions,
+.flower-category__actions,
+.oilseed-category__actions,
+.spirit-category__actions,
+.fertilizer-category__actions,
+.seed-category__actions,
+.growing-substrate-category__actions,
+.animal-feed-category__actions,
+.packaging-category__actions,
+.agricultural-supply-category__actions,
+.irrigation-category__actions,
+.greenhouse-category__actions,
+.agricultural-machinery-category__actions,
+.garden-tool-category__actions,
+.processing-equipment-category__actions,
+.storage-equipment-category__actions,
+.beekeeping-equipment-category__actions,
+.nut-category__request p:last-child,
+.vegetable-category__request p:last-child,
+.mushroom-category__request p:last-child,
+.berry-category__request p:last-child,
+.grain-category__request p:last-child,
+.legume-category__request p:last-child,
+.dairy-category__request p:last-child,
+.honey-category__request p:last-child,
+.egg-category__request p:last-child,
+.dried-fruit-category__request p:last-child,
+.spice-category__request p:last-child,
+.tea-category__request p:last-child,
+.milled-product-category__request p:last-child,
+.preserve-category__request p:last-child,
+.vegetable-oil-category__request p:last-child,
+.wine-category__request p:last-child,
+.traditional-sweet-category__request p:last-child,
+.juice-category__request p:last-child,
+.mineral-water-category__request p:last-child,
+.medicinal-plant-category__request p:last-child,
+.essential-oil-category__request p:last-child,
+.flower-category__request p:last-child,
+.oilseed-category__request p:last-child,
+.spirit-category__request p:last-child,
+.fertilizer-category__request p:last-child,
+.seed-category__request p:last-child,
+.growing-substrate-category__request p:last-child,
+.animal-feed-category__request p:last-child,
+.packaging-category__request p:last-child,
+.agricultural-supply-category__request p:last-child,
+.irrigation-category__request p:last-child,
+.greenhouse-category__request p:last-child,
+.agricultural-machinery-category__request p:last-child,
+.garden-tool-category__request p:last-child,
+.processing-equipment-category__request p:last-child,
+.storage-equipment-category__request p:last-child,
+.beekeeping-equipment-category__request p:last-child,
+.nut-category__notes p:last-child,
+.vegetable-category__notes p:last-child,
+.mushroom-category__notes p:last-child,
+.berry-category__notes p:last-child,
+.grain-category__notes p:last-child,
+.legume-category__notes p:last-child,
+.dairy-category__notes p:last-child,
+.honey-category__notes p:last-child,
+.egg-category__notes p:last-child,
+.dried-fruit-category__notes p:last-child,
+.spice-category__notes p:last-child,
+.tea-category__notes p:last-child ,
+.milled-product-category__notes p:last-child ,
+.preserve-category__notes p:last-child ,
+.vegetable-oil-category__notes p:last-child,
+.wine-category__notes p:last-child,
+.traditional-sweet-category__notes p:last-child,
+.juice-category__notes p:last-child,
+.mineral-water-category__notes p:last-child,
+.medicinal-plant-category__notes p:last-child,
+.essential-oil-category__notes p:last-child,
+.flower-category__notes p:last-child,
+.oilseed-category__notes p:last-child,
+.spirit-category__notes p:last-child,
+.fertilizer-category__notes p:last-child,
+.seed-category__notes p:last-child,
+.growing-substrate-category__notes p:last-child,
+.animal-feed-category__notes p:last-child,
+.packaging-category__notes p:last-child,
+.agricultural-supply-category__notes p:last-child,
+.irrigation-category__notes p:last-child,
+.greenhouse-category__notes p:last-child,
+.agricultural-machinery-category__notes p:last-child,
+.garden-tool-category__notes p:last-child,
+.processing-equipment-category__notes p:last-child,
+.storage-equipment-category__notes p:last-child,
+.beekeeping-equipment-category__notes p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.fruit-category__offers,
+.nut-category__offers,
+.vegetable-category__offers,
+.mushroom-category__offers,
+.berry-category__offers,
+.grain-category__offers,
+.legume-category__offers,
+.dairy-category__offers,
+.honey-category__offers,
+.egg-category__offers,
+.dried-fruit-category__offers,
+.spice-category__offers,
+.tea-category__offers,
+.milled-product-category__offers,
+.preserve-category__offers,
+.vegetable-oil-category__offers,
+.wine-category__offers,
+.traditional-sweet-category__offers,
+.juice-category__offers,
+.mineral-water-category__offers,
+.medicinal-plant-category__offers,
+.essential-oil-category__offers,
+.flower-category__offers,
+.oilseed-category__offers,
+.spirit-category__offers,
+.fertilizer-category__offers,
+.seed-category__offers,
+.growing-substrate-category__offers,
+.animal-feed-category__offers,
+.packaging-category__offers,
+.agricultural-supply-category__offers,
+.irrigation-category__offers,
+.greenhouse-category__offers,
+.agricultural-machinery-category__offers,
+.garden-tool-category__offers,
+.processing-equipment-category__offers,
+.storage-equipment-category__offers,
+.beekeeping-equipment-category__offers {
+  scroll-margin-top: 1rem;
+}
+
+.fruit-category__offers h2,
+.fruit-category__notes h2,
+.fruit-category__request h2,
+.nut-category__offers h2,
+.vegetable-category__offers h2,
+.mushroom-category__offers h2,
+.berry-category__offers h2,
+.grain-category__offers h2,
+.legume-category__offers h2,
+.dairy-category__offers h2,
+.honey-category__offers h2,
+.egg-category__offers h2,
+.dried-fruit-category__offers h2,
+.spice-category__offers h2,
+.tea-category__offers h2,
+.milled-product-category__offers h2,
+.preserve-category__offers h2,
+.vegetable-oil-category__offers h2,
+.wine-category__offers h2,
+.traditional-sweet-category__offers h2,
+.juice-category__offers h2,
+.mineral-water-category__offers h2,
+.medicinal-plant-category__offers h2,
+.essential-oil-category__offers h2,
+.flower-category__offers h2,
+.oilseed-category__offers h2,
+.spirit-category__offers h2,
+.fertilizer-category__offers h2,
+.seed-category__offers h2,
+.growing-substrate-category__offers h2,
+.animal-feed-category__offers h2,
+.packaging-category__offers h2,
+.agricultural-supply-category__offers h2,
+.irrigation-category__offers h2,
+.greenhouse-category__offers h2,
+.agricultural-machinery-category__offers h2,
+.garden-tool-category__offers h2,
+.processing-equipment-category__offers h2,
+.storage-equipment-category__offers h2,
+.beekeeping-equipment-category__offers h2,
+.nut-category__notes h2,
+.vegetable-category__notes h2,
+.mushroom-category__notes h2,
+.berry-category__notes h2,
+.grain-category__notes h2,
+.legume-category__notes h2,
+.dairy-category__notes h2,
+.honey-category__notes h2,
+.egg-category__notes h2,
+.dried-fruit-category__notes h2,
+.spice-category__notes h2,
+.tea-category__notes h2,
+.milled-product-category__notes h2,
+.preserve-category__notes h2,
+.vegetable-oil-category__notes h2,
+.wine-category__notes h2,
+.traditional-sweet-category__notes h2,
+.juice-category__notes h2,
+.mineral-water-category__notes h2,
+.medicinal-plant-category__notes h2,
+.essential-oil-category__notes h2,
+.flower-category__notes h2,
+.oilseed-category__notes h2,
+.spirit-category__notes h2,
+.fertilizer-category__notes h2,
+.seed-category__notes h2,
+.growing-substrate-category__notes h2,
+.animal-feed-category__notes h2,
+.packaging-category__notes h2,
+.agricultural-supply-category__notes h2,
+.irrigation-category__notes h2,
+.greenhouse-category__notes h2,
+.agricultural-machinery-category__notes h2,
+.garden-tool-category__notes h2,
+.processing-equipment-category__notes h2,
+.storage-equipment-category__notes h2,
+.beekeeping-equipment-category__notes h2,
+.nut-category__request h2,
+.vegetable-category__request h2,
+.mushroom-category__request h2,
+.berry-category__request h2,
+.grain-category__request h2,
+.legume-category__request h2,
+.dairy-category__request h2,
+.honey-category__request h2,
+.egg-category__request h2,
+.dried-fruit-category__request h2,
+.spice-category__request h2,
+.tea-category__request h2 ,
+.milled-product-category__request h2 ,
+.preserve-category__request h2 ,
+.vegetable-oil-category__request h2,
+.wine-category__request h2,
+.traditional-sweet-category__request h2,
+.juice-category__request h2,
+.mineral-water-category__request h2,
+.medicinal-plant-category__request h2,
+.essential-oil-category__request h2,
+.flower-category__request h2,
+.oilseed-category__request h2,
+.spirit-category__request h2,
+.fertilizer-category__request h2,
+.seed-category__request h2,
+.growing-substrate-category__request h2,
+.animal-feed-category__request h2,
+.packaging-category__request h2,
+.agricultural-supply-category__request h2,
+.irrigation-category__request h2,
+.greenhouse-category__request h2,
+.agricultural-machinery-category__request h2,
+.garden-tool-category__request h2,
+.processing-equipment-category__request h2,
+.storage-equipment-category__request h2,
+.beekeeping-equipment-category__request h2 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--brand-deep);
+}
+
+.fruit-category__notes,
+.fruit-category__request,
+.nut-category__notes,
+.vegetable-category__notes,
+.mushroom-category__notes,
+.berry-category__notes,
+.grain-category__notes,
+.legume-category__notes,
+.dairy-category__notes,
+.honey-category__notes,
+.egg-category__notes,
+.dried-fruit-category__notes,
+.spice-category__notes,
+.tea-category__notes,
+.milled-product-category__notes,
+.preserve-category__notes,
+.vegetable-oil-category__notes,
+.wine-category__notes,
+.traditional-sweet-category__notes,
+.juice-category__notes,
+.mineral-water-category__notes,
+.medicinal-plant-category__notes,
+.essential-oil-category__notes,
+.flower-category__notes,
+.oilseed-category__notes,
+.spirit-category__notes,
+.fertilizer-category__notes,
+.seed-category__notes,
+.growing-substrate-category__notes,
+.animal-feed-category__notes,
+.packaging-category__notes,
+.agricultural-supply-category__notes,
+.irrigation-category__notes,
+.greenhouse-category__notes,
+.agricultural-machinery-category__notes,
+.garden-tool-category__notes,
+.processing-equipment-category__notes,
+.storage-equipment-category__notes,
+.beekeeping-equipment-category__notes,
+.nut-category__request,
+.vegetable-category__request,
+.mushroom-category__request,
+.berry-category__request,
+.grain-category__request,
+.legume-category__request,
+.dairy-category__request,
+.honey-category__request,
+.egg-category__request,
+.dried-fruit-category__request,
+.spice-category__request,
+.tea-category__request,
+.milled-product-category__request,
+.preserve-category__request,
+.vegetable-oil-category__request,
+.wine-category__request,
+.traditional-sweet-category__request,
+.juice-category__request,
+.mineral-water-category__request,
+.medicinal-plant-category__request,
+.essential-oil-category__request,
+.flower-category__request,
+.oilseed-category__request,
+.spirit-category__request,
+.fertilizer-category__request,
+.seed-category__request,
+.growing-substrate-category__request,
+.animal-feed-category__request,
+.packaging-category__request,
+.agricultural-supply-category__request,
+.irrigation-category__request,
+.greenhouse-category__request,
+.agricultural-machinery-category__request,
+.garden-tool-category__request,
+.processing-equipment-category__request,
+.storage-equipment-category__request,
+.beekeeping-equipment-category__request {
+  margin-top: 2.25rem;
+  max-width: 46rem;
+}
+
+.fruit-category__notes p,
+.fruit-category__request p,
+.nut-category__notes p,
+.vegetable-category__notes p,
+.mushroom-category__notes p,
+.berry-category__notes p,
+.grain-category__notes p,
+.legume-category__notes p,
+.dairy-category__notes p,
+.honey-category__notes p,
+.egg-category__notes p,
+.dried-fruit-category__notes p,
+.spice-category__notes p,
+.tea-category__notes p,
+.milled-product-category__notes p,
+.preserve-category__notes p,
+.vegetable-oil-category__notes p,
+.wine-category__notes p,
+.traditional-sweet-category__notes p,
+.juice-category__notes p,
+.mineral-water-category__notes p,
+.medicinal-plant-category__notes p,
+.essential-oil-category__notes p,
+.flower-category__notes p,
+.oilseed-category__notes p,
+.spirit-category__notes p,
+.fertilizer-category__notes p,
+.seed-category__notes p,
+.growing-substrate-category__notes p,
+.animal-feed-category__notes p,
+.packaging-category__notes p,
+.agricultural-supply-category__notes p,
+.irrigation-category__notes p,
+.greenhouse-category__notes p,
+.agricultural-machinery-category__notes p,
+.garden-tool-category__notes p,
+.processing-equipment-category__notes p,
+.storage-equipment-category__notes p,
+.beekeeping-equipment-category__notes p,
+.nut-category__request p,
+.vegetable-category__request p,
+.mushroom-category__request p,
+.berry-category__request p,
+.grain-category__request p,
+.legume-category__request p,
+.dairy-category__request p,
+.honey-category__request p,
+.egg-category__request p,
+.dried-fruit-category__request p,
+.spice-category__request p,
+.tea-category__request p ,
+.milled-product-category__request p ,
+.preserve-category__request p ,
+.vegetable-oil-category__request p,
+.wine-category__request p,
+.traditional-sweet-category__request p,
+.juice-category__request p,
+.mineral-water-category__request p,
+.medicinal-plant-category__request p,
+.essential-oil-category__request p,
+.flower-category__request p,
+.oilseed-category__request p,
+.spirit-category__request p,
+.fertilizer-category__request p,
+.seed-category__request p,
+.growing-substrate-category__request p,
+.animal-feed-category__request p,
+.packaging-category__request p,
+.agricultural-supply-category__request p,
+.irrigation-category__request p,
+.greenhouse-category__request p,
+.agricultural-machinery-category__request p,
+.garden-tool-category__request p,
+.processing-equipment-category__request p,
+.storage-equipment-category__request p,
+.beekeeping-equipment-category__request p {
+  margin: 0.4rem 0 0;
+  line-height: 1.55;
+}
+
+.fruit-category__notes ul,
+.nut-category__notes ul,
+.vegetable-category__notes ul,
+.mushroom-category__notes ul,
+.berry-category__notes ul,
+.grain-category__notes ul,
+.legume-category__notes ul,
+.dairy-category__notes ul,
+.honey-category__notes ul,
+.egg-category__notes ul,
+.dried-fruit-category__notes ul,
+.spice-category__notes ul,
+.tea-category__notes ul ,
+.milled-product-category__notes ul ,
+.preserve-category__notes ul ,
+.vegetable-oil-category__notes ul,
+.wine-category__notes ul,
+.traditional-sweet-category__notes ul,
+.juice-category__notes ul,
+.mineral-water-category__notes ul,
+.medicinal-plant-category__notes ul,
+.essential-oil-category__notes ul,
+.flower-category__notes ul,
+.oilseed-category__notes ul,
+.spirit-category__notes ul,
+.fertilizer-category__notes ul,
+.seed-category__notes ul,
+.growing-substrate-category__notes ul,
+.animal-feed-category__notes ul,
+.packaging-category__notes ul,
+.agricultural-supply-category__notes ul,
+.irrigation-category__notes ul,
+.greenhouse-category__notes ul,
+.agricultural-machinery-category__notes ul,
+.garden-tool-category__notes ul,
+.processing-equipment-category__notes ul,
+.storage-equipment-category__notes ul,
+.beekeeping-equipment-category__notes ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.fruit-category__notes li + li,
+.nut-category__notes li + li,
+.vegetable-category__notes li + li,
+.mushroom-category__notes li + li,
+.berry-category__notes li + li,
+.grain-category__notes li + li,
+.legume-category__notes li + li,
+.dairy-category__notes li + li,
+.honey-category__notes li + li,
+.egg-category__notes li + li,
+.dried-fruit-category__notes li + li,
+.spice-category__notes li + li,
+.tea-category__notes li + li ,
+.milled-product-category__notes li + li ,
+.preserve-category__notes li + li ,
+.vegetable-oil-category__notes li + li,
+.wine-category__notes li + li,
+.traditional-sweet-category__notes li + li,
+.juice-category__notes li + li,
+.mineral-water-category__notes li + li,
+.medicinal-plant-category__notes li + li,
+.essential-oil-category__notes li + li,
+.flower-category__notes li + li,
+.oilseed-category__notes li + li,
+.spirit-category__notes li + li,
+.fertilizer-category__notes li + li,
+.seed-category__notes li + li,
+.growing-substrate-category__notes li + li,
+.animal-feed-category__notes li + li,
+.packaging-category__notes li + li,
+.agricultural-supply-category__notes li + li,
+.irrigation-category__notes li + li,
+.greenhouse-category__notes li + li,
+.agricultural-machinery-category__notes li + li,
+.garden-tool-category__notes li + li,
+.processing-equipment-category__notes li + li,
+.storage-equipment-category__notes li + li,
+.beekeeping-equipment-category__notes li + li {
+  margin-top: 0.3rem;
+}
+
+.fruit-category .product-list,
+.nut-category .product-list,
+.vegetable-category .product-list,
+.mushroom-category .product-list,
+.berry-category .product-list,
+.grain-category .product-list,
+.legume-category .product-list,
+.dairy-category .product-list,
+.honey-category .product-list,
+.egg-category .product-list,
+.dried-fruit-category .product-list,
+.spice-category .product-list,
+.tea-category .product-list ,
+.milled-product-category .product-list ,
+.preserve-category .product-list ,
+.vegetable-oil-category .product-list,
+.wine-category .product-list,
+.traditional-sweet-category .product-list,
+.juice-category .product-list,
+.mineral-water-category .product-list,
+.medicinal-plant-category .product-list,
+.essential-oil-category .product-list,
+.flower-category .product-list,
+.oilseed-category .product-list,
+.spirit-category .product-list,
+.fertilizer-category .product-list,
+.seed-category .product-list,
+.growing-substrate-category .product-list,
+.animal-feed-category .product-list,
+.packaging-category .product-list,
+.agricultural-supply-category .product-list,
+.irrigation-category .product-list,
+.greenhouse-category .product-list,
+.agricultural-machinery-category .product-list,
+.garden-tool-category .product-list,
+.processing-equipment-category .product-list,
+.storage-equipment-category .product-list,
+.beekeeping-equipment-category .product-list {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 900px) {
+  .products-landing__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .products-landing__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-landing__card-title {
+    min-height: 0;
+  }
+
+  .fruit-category__hero,
+  .nut-category__hero,
+  .vegetable-category__hero,
+  .mushroom-category__hero,
+  .berry-category__hero,
+  .grain-category__hero,
+  .legume-category__hero,
+  .dairy-category__hero,
+  .honey-category__hero,
+  .egg-category__hero,
+  .dried-fruit-category__hero,
+  .spice-category__hero,
+  .tea-category__hero,
+.milled-product-category__hero,
+.preserve-category__hero,
+.vegetable-oil-category__hero,
+.wine-category__hero,
+.traditional-sweet-category__hero,
+.juice-category__hero,
+.mineral-water-category__hero,
+.medicinal-plant-category__hero,
+.essential-oil-category__hero,
+.flower-category__hero,
+.oilseed-category__hero,
+.spirit-category__hero,
+.fertilizer-category__hero,
+.seed-category__hero,
+.growing-substrate-category__hero,
+.animal-feed-category__hero,
+.packaging-category__hero,
+.agricultural-supply-category__hero,
+.irrigation-category__hero,
+.greenhouse-category__hero,
+.agricultural-machinery-category__hero,
+.garden-tool-category__hero,
+.processing-equipment-category__hero,
+.storage-equipment-category__hero,
+.beekeeping-equipment-category__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .fruit-category__image,
+  .nut-category__image,
+  .vegetable-category__image,
+  .mushroom-category__image,
+  .berry-category__image,
+  .grain-category__image,
+  .legume-category__image,
+  .dairy-category__image,
+  .honey-category__image,
+  .egg-category__image,
+  .dried-fruit-category__image,
+  .spice-category__image,
+  .tea-category__image,
+.milled-product-category__image,
+.preserve-category__image,
+.vegetable-oil-category__image,
+.wine-category__image,
+.traditional-sweet-category__image,
+.juice-category__image,
+.mineral-water-category__image,
+.medicinal-plant-category__image,
+.essential-oil-category__image,
+.flower-category__image,
+.oilseed-category__image,
+.spirit-category__image,
+.fertilizer-category__image,
+.seed-category__image,
+.growing-substrate-category__image,
+.animal-feed-category__image,
+.packaging-category__image,
+.agricultural-supply-category__image,
+.irrigation-category__image,
+.greenhouse-category__image,
+.agricultural-machinery-category__image,
+.garden-tool-category__image,
+.processing-equipment-category__image,
+.storage-equipment-category__image,
+.beekeeping-equipment-category__image {
+    max-height: 10rem;
+  }
+}

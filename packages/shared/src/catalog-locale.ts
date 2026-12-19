@@ -45,7 +45,96 @@ export type CatalogTranslationRow = {
   history?: string | null;
   ownershipType?: string | null;
   exportMarkets?: readonly string[] | null;
+  sourceHash?: string | null;
+  provider?: string | null;
 };
+
+const GEORGIAN_SCRIPT = /[\u10A0-\u10FF]/;
+const CYRILLIC_SCRIPT = /[\u0400-\u04FF]/;
+
+/** Georgian or Cyrillic primary text is reliable. Latin script is not a language by itself. */
+export function catalogScriptLocale(text: string): 'ka' | 'ru' | null {
+  const sample = text.normalize('NFC');
+  if (GEORGIAN_SCRIPT.test(sample)) {
+    return 'ka';
+  }
+  if (CYRILLIC_SCRIPT.test(sample)) {
+    return 'ru';
+  }
+  return null;
+}
+
+/** Title and description decide a product's language. Variety and origin do not. */
+export function productLanguageSample(fields: {
+  title?: string | null;
+  description?: string | null;
+}): string {
+  return [fields.title, fields.description]
+    .filter((part): part is string => Boolean(part && part.trim()))
+    .join('\n');
+}
+
+/**
+ * Farm description and history decide the language when either is present.
+ * Ownership and export markets are used only when the primary copy is empty.
+ */
+export function farmLanguageSample(fields: {
+  description?: string | null;
+  history?: string | null;
+  ownershipType?: string | null;
+  exportMarkets?: readonly string[] | null;
+}): string {
+  const primary = [fields.description, fields.history]
+    .filter((part): part is string => Boolean(part && part.trim()))
+    .join('\n');
+  if (primary.trim()) {
+    return primary;
+  }
+  return [fields.ownershipType, ...(fields.exportMarkets ?? [])]
+    .filter((part): part is string => Boolean(part && part.trim()))
+    .join('\n');
+}
+
+/**
+ * Language of an existing listing.
+ * Script evidence can correct Georgian or Russian.
+ * Latin or empty text keeps a valid stored locale and ignores the owner's current UI language.
+ * Returns null when the stored locale is unusable and the text gives no script evidence.
+ */
+export function resolveExistingCatalogSourceLocale(
+  sample: string,
+  storedLocale: string | null | undefined,
+): Locale | null {
+  const script = catalogScriptLocale(sample);
+  if (script) {
+    return script;
+  }
+  if (storedLocale && isLocale(storedLocale)) {
+    return storedLocale;
+  }
+  return null;
+}
+
+/** A translation is current only when it is completed, not mock, and its hash matches. */
+export function catalogTranslationMatchesSource(
+  currentSourceHash: string | null | undefined,
+  row:
+    | {
+        status?: string | null;
+        sourceHash?: string | null;
+        provider?: string | null;
+      }
+    | null
+    | undefined,
+): boolean {
+  if (!row || row.status !== 'completed' || row.provider === 'mock') {
+    return false;
+  }
+  if (!currentSourceHash?.trim() || !row.sourceHash?.trim()) {
+    return false;
+  }
+  return currentSourceHash === row.sourceHash;
+}
 
 /**
  * Shared catalog search key.
@@ -104,19 +193,18 @@ export function completedTranslationSearchParts(
 
 /**
  * Source language of a new listing.
- * Georgian script wins, then Cyrillic. Latin text uses the owner's locale when
- * that locale is itself a Latin catalog language, otherwise English.
+ * Georgian script wins, then Cyrillic. Latin text uses the creator locale once,
+ * when that locale is itself a Latin catalog language, otherwise English.
+ * Later updates and reconciliation must use resolveExistingCatalogSourceLocale()
+ * so a later UI-language change cannot rewrite an established source language.
  */
 export function detectCatalogSourceLocale(
   text: string,
   ownerLocale: string | null | undefined,
 ): Locale {
-  const sample = text.normalize('NFC');
-  if (/[\u10A0-\u10FF]/.test(sample)) {
-    return 'ka';
-  }
-  if (/[\u0400-\u04FF]/.test(sample)) {
-    return 'ru';
+  const script = catalogScriptLocale(text);
+  if (script) {
+    return script;
   }
   if (ownerLocale && isLocale(ownerLocale) && LATIN_CATALOG_LOCALES.has(ownerLocale)) {
     return ownerLocale;
@@ -164,6 +252,7 @@ export function presentCatalogText(
     description?: string | null;
     variety?: string | null;
     originPlace?: string | null;
+    currentSourceHash?: string | null;
     translations?: readonly CatalogTranslationRow[] | null;
   },
   locale: Locale,
@@ -189,7 +278,10 @@ export function presentCatalogText(
     };
   }
   const row = product.translations?.find((item) => item.locale === locale);
-  if (row?.status === 'completed' && row.title?.trim()) {
+  if (
+    row?.title?.trim() &&
+    catalogTranslationMatchesSource(product.currentSourceHash, row)
+  ) {
     return {
       source,
       display: {
@@ -305,6 +397,7 @@ export function presentFarmText(
     history?: string | null;
     ownershipType?: string | null;
     exportMarkets?: readonly string[] | null;
+    currentSourceHash?: string | null;
     translations?: readonly CatalogTranslationRow[] | null;
   },
   locale: Locale,
@@ -330,9 +423,9 @@ export function presentFarmText(
   const row = farm.translations?.find((item) => item.locale === locale);
   const translatedMarkets = marketsOf(row?.exportMarkets);
   const hasTranslation =
-    row?.status === 'completed' &&
+    catalogTranslationMatchesSource(farm.currentSourceHash, row) &&
     Boolean(
-      row.description?.trim() || row.history?.trim() || translatedMarkets.length > 0,
+      row?.description?.trim() || row?.history?.trim() || translatedMarkets.length > 0,
     );
   if (hasTranslation && row) {
     return {
@@ -364,3 +457,84 @@ export const LOCALE_ENDONYM: Record<Locale, string> = {
   it: 'Italiano',
   es: 'Español',
 };
+
+/**
+ * Language name in the grammatical form required by the original-language indicator.
+ * The outer key is the interface language. The inner key is the source language.
+ */
+export const ORIGINAL_LANGUAGE_NAME: Record<Locale, Record<Locale, string>> = {
+  en: {
+    ka: 'Georgian',
+    en: 'English',
+    ru: 'Russian',
+    de: 'German',
+    fr: 'French',
+    it: 'Italian',
+    es: 'Spanish',
+  },
+  ka: {
+    ka: 'ქართულ',
+    en: 'ინგლისურ',
+    ru: 'რუსულ',
+    de: 'გერმანულ',
+    fr: 'ფრანგულ',
+    it: 'იტალიურ',
+    es: 'ესპანურ',
+  },
+  ru: {
+    ka: 'грузинском',
+    en: 'английском',
+    ru: 'русском',
+    de: 'немецком',
+    fr: 'французском',
+    it: 'итальянском',
+    es: 'испанском',
+  },
+  de: {
+    ka: 'Georgisch',
+    en: 'Englisch',
+    ru: 'Russisch',
+    de: 'Deutsch',
+    fr: 'Französisch',
+    it: 'Italienisch',
+    es: 'Spanisch',
+  },
+  fr: {
+    ka: 'géorgien',
+    en: 'anglais',
+    ru: 'russe',
+    de: 'allemand',
+    fr: 'français',
+    it: 'italien',
+    es: 'espagnol',
+  },
+  it: {
+    ka: 'georgiano',
+    en: 'inglese',
+    ru: 'russo',
+    de: 'tedesco',
+    fr: 'francese',
+    it: 'italiano',
+    es: 'spagnolo',
+  },
+  es: {
+    ka: 'georgiano',
+    en: 'inglés',
+    ru: 'ruso',
+    de: 'alemán',
+    fr: 'francés',
+    it: 'italiano',
+    es: 'español',
+  },
+};
+
+/** Grammatical language name for the original-language indicator, or an empty string. */
+export function originalLanguageName(
+  interfaceLocale: string | null | undefined,
+  sourceLocale: string | null | undefined,
+): string {
+  if (!interfaceLocale || !sourceLocale || !isLocale(interfaceLocale) || !isLocale(sourceLocale)) {
+    return '';
+  }
+  return ORIGINAL_LANGUAGE_NAME[interfaceLocale][sourceLocale];
+}

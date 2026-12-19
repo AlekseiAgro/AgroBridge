@@ -1,4 +1,4 @@
-import { formatListedPrice, LOCALE_ENDONYM, type FarmDetail, type RatingSummary } from '@agrobridge/shared';
+import { formatListedPrice, originalLanguageName, type FarmDetail, type RatingSummary } from '@agrobridge/shared';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { CertificateBadges } from '@/components/CertificateBadges';
@@ -74,7 +74,7 @@ export async function FarmProfileView({
     Boolean(description) ||
     Boolean(farm.companyRegistryName);
   const sourceLocale = source?.locale;
-  const originalLanguage = sourceLocale ? LOCALE_ENDONYM[sourceLocale] : '';
+  const originalLanguage = originalLanguageName(locale, sourceLocale);
 
   return (
     <article className="farm-profile">
@@ -159,7 +159,8 @@ export async function FarmProfileView({
               exportMarkets: t('exportMarkets'),
               registeredName: t('registeredName'),
               translatedAutomatically: tc('translatedAutomatically'),
-              showingOriginal: tc('showingOriginal', { language: originalLanguage }),
+              showingOriginalIn: tc('showingOriginalIn', { language: originalLanguage }),
+              showTranslation: tc('showTranslation'),
               translatedMark: tc('translatedMark'),
               originalMark: tc('originalMark'),
             }}
@@ -200,6 +201,16 @@ export async function FarmProfileView({
                   <Link href={`/products/${product.id}`} className="product-list__title">
                     {product.display?.title?.trim() || formatProductTitle(product.title, locale)}
                   </Link>
+                  {product.display &&
+                  product.source &&
+                  product.display.translationStatus !== 'completed' &&
+                  product.display.locale !== product.source.locale ? (
+                    <p className="product-list__meta">
+                      {tc('showingOriginalIn', {
+                        language: originalLanguageName(locale, product.source.locale),
+                      })}
+                    </p>
+                  ) : null}
                   {product.isDemo ? (
                     <DemoListingNotice badge={tc('demoBadge')} explanation={tc('demoExplanation')} />
                   ) : null}

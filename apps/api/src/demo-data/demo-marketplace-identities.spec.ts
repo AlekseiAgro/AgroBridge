@@ -80,7 +80,10 @@ describe('demo marketplace identities', () => {
 
   it('shows the demo notice on catalog cards and detail pages', () => {
     const web = join(__dirname, '../../../web/src');
-    const catalog = readFileSync(join(web, 'app/[locale]/catalog/page.tsx'), 'utf8');
+    const catalog = readFileSync(join(web, 'components/CatalogProductCard.tsx'), 'utf8');
+    expect(readFileSync(join(web, 'app/[locale]/catalog/page.tsx'), 'utf8')).toContain(
+      '<CatalogProductCard',
+    );
     const product = readFileSync(join(web, 'app/[locale]/products/[id]/page.tsx'), 'utf8');
     const farm = readFileSync(join(web, 'components/FarmProfileView.tsx'), 'utf8');
     expect(catalog).toContain('DemoListingNotice');

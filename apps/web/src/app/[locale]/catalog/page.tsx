@@ -1,24 +1,13 @@
-import { formatListedPrice, type ProductSummary } from '@agrobridge/shared';
+import type { ProductSummary } from '@agrobridge/shared';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { staticPublicMetadata } from '@/lib/seo-public-metadata';
-import { CertificateBadges } from '@/components/CertificateBadges';
 import { CatalogFilters } from '@/components/CatalogFilters';
+import { CatalogProductCard } from '@/components/CatalogProductCard';
 import { CatalogPurchaseCta } from '@/components/CatalogPurchaseCta';
-import { HarvestStatusBadge } from '@/components/HarvestStatusBadge';
-import { RatingStars } from '@/components/RatingStars';
-import { DemoListingNotice } from '@/components/DemoListingNotice';
-import { VerifiedBadge } from '@/components/VerifiedBadge';
-import { CardOriginalTitle } from '@/components/OriginalToggle';
-import { FarmLink } from '@/components/FarmLink';
-import { ProductPhotoPlaceholder } from '@/components/ProductPhotoPlaceholder';
 import { EmptyState } from '@/components/EmptyState';
 import { Link } from '@/i18n/navigation';
 import { apiRequest } from '@/lib/api';
-import { getProductCardImage, getProductCardImageAlt } from '@/lib/product-image';
-import { formatProductQuantityRange } from '@/lib/product-quantity';
-import { catalogDisplayTitle, catalogOriginalTitle } from '@/lib/catalog-display';
-import { formatRegionLabel } from '@/lib/region';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -105,106 +94,9 @@ export default async function CatalogPage({ params, searchParams }: Props) {
         />
       ) : (
         <ul className="product-list">
-          {products.map((product) => {
-            const image = getProductCardImage(product);
-            const imageAlt = getProductCardImageAlt({
-              hasProductPhoto: Boolean(image),
-              productTitle: catalogDisplayTitle(product),
-              noPhotoAlt: t('noProductPhotoAlt'),
-            });
-            const quantity = formatProductQuantityRange(
-              product,
-              product.unit ? tr(`product.units.${product.unit as 'kg'}`) : null,
-            );
-            const listedPrice = formatListedPrice(product);
-            const rating = product.sellerRating;
-            const sellerLabel =
-              product.farm?.name ||
-              product.owner.displayName?.trim() ||
-              tr('product.sellerFallback');
-            return (
-              <li key={product.id} className="product-list__item product-list__item--with-media entity-card">
-                {image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={image.url} alt={imageAlt} className="product-list__media" />
-                ) : (
-                  <ProductPhotoPlaceholder
-                    label={t('noProductPhoto')}
-                    alt={imageAlt}
-                    className="product-list__media product-list__media--empty"
-                  />
-                )}
-                <div>
-                  <Link href={`/products/${product.id}`} className="product-list__title">
-                    {catalogDisplayTitle(product)}
-                  </Link>
-                  {product.isDemo ? (
-                    <DemoListingNotice badge={t('demoBadge')} explanation={t('demoExplanation')} />
-                  ) : null}
-                  <CardOriginalTitle
-                    original={catalogOriginalTitle(product)}
-                    showOriginalLabel={t('showOriginal')}
-                    showTranslationLabel={t('showTranslation')}
-                  />
-                  <FarmLink
-                    href={product.farm ? `/farms/${product.farm.id}` : `/users/${product.owner.id}`}
-                    name={product.farm ? product.farm.name : sellerLabel}
-                    place={
-                      [
-                        product.farm?.region
-                          ? formatRegionLabel(product.farm.region, tr) ?? product.farm.region
-                          : null,
-                        product.country,
-                      ]
-                        .filter(Boolean)
-                        .join(', ') || null
-                    }
-                    badge={
-                      product.farm ? (
-                        <VerifiedBadge verified={product.farm.verified && !product.isDemo} />
-                      ) : undefined
-                    }
-                  />
-                  {product.category ? (
-                    <p className="product-list__meta">
-                      {t(`categories.${product.category as 'fruits'}`)}
-                    </p>
-                  ) : null}
-                  <HarvestStatusBadge
-                    status={product.harvestStatus}
-                    preorderEnabled={product.preorderEnabled}
-                    category={product.category}
-                    restockExpected={product.restockExpected}
-                    expectedAvailableAt={product.expectedAvailableAt}
-                  />
-                  <p
-                    className={`product-list__price${listedPrice ? '' : ' product-list__price--request'}`}
-                  >
-                    {listedPrice ?? t('priceOnRequest')}
-                  </p>
-                  {product.certificateBadges.length > 0 ? (
-                    <div className="product-quality-summary">
-                      <CertificateBadges badges={product.certificateBadges} />
-                    </div>
-                  ) : null}
-                  <div className="product-list__rating">
-                    <span className="product-list__rating-label">{t('sellerRating')}</span>
-                    <RatingStars
-                      value={rating?.average ?? null}
-                      count={rating?.count ?? 0}
-                      size="sm"
-                      reviewsHref={`/users/${product.owner.id}/reviews`}
-                    />
-                  </div>
-                  {quantity ? (
-                    <p className="product-list__meta">
-                      {t('availableQuantity')}: {quantity}
-                    </p>
-                  ) : null}
-                </div>
-              </li>
-            );
-          })}
+          {products.map((product) => (
+            <CatalogProductCard key={product.id} product={product} t={t} tr={tr} />
+          ))}
         </ul>
       )}
       <CatalogPurchaseCta />

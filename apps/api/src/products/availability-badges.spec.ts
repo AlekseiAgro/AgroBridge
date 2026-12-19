@@ -226,7 +226,7 @@ describe('status words in notifications', () => {
 
 describe('badge wiring', () => {
   it.each([
-    'src/app/[locale]/catalog/page.tsx',
+    'src/components/CatalogProductCard.tsx',
     'src/app/[locale]/products/[id]/page.tsx',
     'src/app/[locale]/dashboard/products/page.tsx',
     'src/components/ProductModerationPreview.tsx',

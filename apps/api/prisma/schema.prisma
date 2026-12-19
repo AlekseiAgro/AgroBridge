@@ -492,6 +492,8 @@ model Product {
   moderatedById        String?
   /// Language of title, description, variety, and originPlace. Those columns stay the original text.
   sourceLocale         LocaleCode       @default(en)
+  /// Canonical English title of a curated seed-dictionary product. Null for ordinary listings.
+  catalogSeedKey       String?
   /// Supply category the seller turned Pre-order on for. A supply pre-order is public only while this equals `category`.
   supplyPreorderConfirmedCategory String?
   createdAt            DateTime         @default(now())
@@ -875,6 +877,17 @@ model LegalDocument {
   @@unique([type, locale, version])
   @@index([type, locale, status])
   @@map("legal_documents")
+}
+
+/// Single-row lock so only one API instance reconciles catalog source locales.
+model CatalogReconciliationLock {
+  id          String    @id
+  lockedAt    DateTime?
+  lockedBy    String?
+  fence       Int       @default(0)
+  status      String
+  completedAt DateTime?
+  updatedAt   DateTime  @updatedAt
 }
 
 /// One row per user per exact published document (type + locale + version).

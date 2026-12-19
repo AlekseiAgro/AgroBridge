@@ -91,6 +91,7 @@ export type ProductJsonLdSource = {
   preorderEnabled?: boolean | null;
   farm?: { id: string; isDemo?: boolean | null } | null;
   isDemo?: boolean | null;
+  indexableLocales?: readonly string[] | null;
 };
 
 export type FarmJsonLdSource = {
@@ -103,6 +104,7 @@ export type FarmJsonLdSource = {
   companyRegistryName?: string | null;
   photos?: Array<{ url?: string | null; sortOrder?: number | null }> | null;
   isDemo?: boolean | null;
+  indexableLocales?: readonly string[] | null;
 };
 
 type JsonLdNode = Record<string, unknown>;
@@ -291,6 +293,7 @@ export function buildProductJsonLd(
   if (!isLocale(locale)) return null;
   if (!isGenuineCatalogSupply(product)) return null;
   if (!isPubliclyListedProduct(product)) return null;
+  if (product.indexableLocales && !product.indexableLocales.includes(locale)) return null;
 
   const name = redactPhoneLikeNumbers(seoListingTitle(product.title || '', product.display));
   const id = product.id.trim();
@@ -302,6 +305,7 @@ export function buildProductJsonLd(
     '@id': `${localizedPublicUrl(DEFAULT_LOCALE, `/products/${id}`)}#product`,
     url: localizedPublicUrl(locale, `/products/${id}`),
     name,
+    inLanguage: locale,
   };
 
   const description = redactPhoneLikeNumbers(
@@ -332,6 +336,7 @@ export function buildProductJsonLd(
 export function buildFarmJsonLd(farm: FarmJsonLdSource, locale: string): JsonLdNode | null {
   if (!isLocale(locale)) return null;
   if (!isGenuineCatalogSupply(farm)) return null;
+  if (farm.indexableLocales && !farm.indexableLocales.includes(locale)) return null;
   const id = farm.id.trim();
   const name = farm.name?.trim() ?? '';
   if (!id || !name) return null;
@@ -342,6 +347,7 @@ export function buildFarmJsonLd(farm: FarmJsonLdSource, locale: string): JsonLdN
     '@id': farmOrganizationId(id),
     url: localizedPublicUrl(locale, `/farms/${id}`),
     name,
+    inLanguage: locale,
   };
 
   const description = redactPhoneLikeNumbers(

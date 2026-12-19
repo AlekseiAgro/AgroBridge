@@ -337,6 +337,7 @@ describe('public header mobile navigation', () => {
   it('keeps existing public destinations and a compact mobile menu', () => {
     expect(header).toContain('PublicHeaderMenu');
     expect(header).toContain("href=\"/catalog\">{t('catalog')}");
+    expect(header).toContain("href=\"/products\">{t('products')}");
     expect(header).toContain("href=\"/requests\">{t('purchaseRequests')}");
     expect(header).toContain("href=\"/how-it-works\">{t('howItWorks')}");
     expect(header).toContain("href=\"/login\">{t('login')}");

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { isLocale, type Locale } from '@agrobridge/shared';
+import { isLocale, SELECTABLE_PRODUCT_CATEGORIES, type Locale } from '@agrobridge/shared';
 import { localeSwitchPathname } from './locale-switch-href';
 import { AUTH_CRAWLABLE_NOINDEX_SUFFIXES, ROBOTS_DISALLOW_SUFFIXES } from './seo-robots';
 import {
@@ -36,10 +36,20 @@ export function isPrivateOrNoindexSuffix(suffix: string): boolean {
 export function isPublicIndexableSuffix(suffix: string): boolean {
   if (isPrivateOrNoindexSuffix(suffix)) return false;
   if ((STATIC_PUBLIC_PATHS as readonly string[]).includes(suffix)) return true;
+  const categoryMatch = suffix.match(/^\/categories\/([^/]+)$/);
+  if (categoryMatch) {
+    return (SELECTABLE_PRODUCT_CATEGORIES as readonly string[]).includes(categoryMatch[1]);
+  }
 
   const match = suffix.match(PUBLIC_RECORD_PATH);
   if (!match) return false;
   return isPublicRecordId(match[2]);
+}
+
+/** Product and farm pages own canonical and hreflang, because those depend on translation status. */
+export function isTranslationIndexedRecordSuffix(suffix: string): boolean {
+  const match = suffix.match(/^\/(products|farms)\/([^/]+)$/);
+  return Boolean(match && isPublicRecordId(match[2]));
 }
 
 export function publicPageHtmlMetadata(
@@ -49,6 +59,7 @@ export function publicPageHtmlMetadata(
   if (!isLocale(locale)) return null;
   const suffix = publicPathSuffixFromPathname(pathname);
   if (suffix === null || !isPublicIndexableSuffix(suffix)) return null;
+  if (isTranslationIndexedRecordSuffix(suffix)) return null;
 
   const canonicalLocale = publicCanonicalLocale(locale as Locale, suffix);
   // A fallback URL (English legal text under /ru, /de, ...) is not part of the hreflang set.

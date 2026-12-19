@@ -22,6 +22,22 @@ jobs:
     name: API build and catalog tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: agrobridge
+          POSTGRES_PASSWORD: agrobridge
+          POSTGRES_DB: agrobridge
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U agrobridge -d agrobridge"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://agrobridge:agrobridge@localhost:5432/agrobridge?schema=public
 
     steps:
       - name: Check out repository
@@ -48,6 +64,9 @@ jobs:
       - name: Generate Prisma client
         run: pnpm --filter @agrobridge/api db:generate
 
+      - name: Apply database migrations
+        run: pnpm --filter @agrobridge/api db:deploy
+
       - name: Build API
         run: pnpm --filter @agrobridge/api build
 
@@ -60,8 +79,12 @@ jobs:
         run: |
           test_paths=(
             src/catalog/catalog-locale.spec.ts
+            src/catalog/catalog-translation.service.spec.ts
+            src/catalog/catalog-reconciliation.integration.spec.ts
             src/products/catalog-search.spec.ts
             src/products/products.service.spec.ts
+            src/products/product-translation-ui.spec.ts
+            src/users/users.service.spec.ts
           )
 
           if [[ -f apps/api/src/catalog/catalog-category-labels.embed.spec.ts ]]; then
@@ -75,8 +98,8 @@ jobs:
           pnpm --filter @agrobridge/api exec jest --runInBand --runTestsByPath "${test_paths[@]}" \
             --testNamePattern='^(?!.*(?:hides a published draft title from public getById and keeps a real title visible|does not count a repeat view from the same visitor within 24 hours)).*$'
 
-      - name: Run SEO and translation gate tests
-        run: pnpm --filter @agrobridge/api exec jest --runInBand src/seo src/translation/translation.service.spec.ts src/catalog/catalog-translation.service.spec.ts
+      - name: Run SEO tests
+        run: pnpm --filter @agrobridge/api exec jest --runInBand src/seo
 
   web:
     name: Web tests and type-check

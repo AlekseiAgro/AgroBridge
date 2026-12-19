@@ -130,7 +130,8 @@ describe('public product UI localization (S1)', () => {
     expect(detail).not.toContain('OriginalText\n                      display={product.display?.variety');
     expect(detail).toContain('{product.currentStock}');
 
-    const catalog = source('app/[locale]/catalog/page.tsx');
+    const catalog = source('components/CatalogProductCard.tsx');
+    expect(source('app/[locale]/catalog/page.tsx')).toContain('<CatalogProductCard');
     expect(catalog).toContain('<VerifiedBadge');
     expect(catalog).not.toContain('<QualityScoreChip');
     expect(catalog).toContain("t('availableQuantity')");
@@ -153,11 +154,13 @@ describe('public product UI localization (S1)', () => {
   });
 
   it('keeps product-image honesty and marketplace CTA placement from #143/#144', () => {
-    const catalog = source('app/[locale]/catalog/page.tsx');
+    const catalog = source('components/CatalogProductCard.tsx');
+    const catalogPage = source('app/[locale]/catalog/page.tsx');
     expect(catalog).toContain('ProductPhotoPlaceholder');
     expect(catalog).toContain('getProductCardImage');
-    expect(catalog.indexOf('<CatalogFilters')).toBeLessThan(catalog.indexOf('<CatalogPurchaseCta'));
-    expect(catalog.indexOf('<CatalogPurchaseCta')).toBeLessThan(catalog.indexOf('</main>'));
+    expect(catalogPage).toContain('<CatalogProductCard');
+    expect(catalogPage.indexOf('<CatalogFilters')).toBeLessThan(catalogPage.indexOf('<CatalogPurchaseCta'));
+    expect(catalogPage.indexOf('<CatalogPurchaseCta')).toBeLessThan(catalogPage.indexOf('</main>'));
 
     const requests = source('app/[locale]/requests/page.tsx');
     expect(requests.indexOf('<PurchaseRequestFilters')).toBeLessThan(

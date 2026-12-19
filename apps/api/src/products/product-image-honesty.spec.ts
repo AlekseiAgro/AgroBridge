@@ -121,7 +121,8 @@ describe('product image honesty', () => {
 
 describe('product surfaces refuse category-photo fallbacks', () => {
   it('renders the shared placeholder on catalog, farm, dashboard, detail, and harvest watches', () => {
-    const catalog = readWeb('app/[locale]/catalog/page.tsx');
+    const catalog = readWeb('components/CatalogProductCard.tsx');
+    expect(readWeb('app/[locale]/catalog/page.tsx')).toContain('<CatalogProductCard');
     const farm = readWeb('components/FarmProfileView.tsx');
     const dashboard = readWeb('app/[locale]/dashboard/products/page.tsx');
     const detail = readWeb('app/[locale]/products/[id]/page.tsx');

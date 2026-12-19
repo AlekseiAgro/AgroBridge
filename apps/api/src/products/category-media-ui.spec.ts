@@ -72,10 +72,9 @@ describe('category media mapping', () => {
       expect(url.startsWith('/images/')).toBe(true);
       expect(existsSync(publicFileFor(url))).toBe(true);
     }
-    for (const category of [...SHOWCASE_CATEGORIES, ...LEGACY_PRODUCT_CATEGORIES]) {
+    for (const category of [...SELECTABLE_PRODUCT_CATEGORIES, ...LEGACY_PRODUCT_CATEGORIES]) {
       expect(CATEGORY_MEDIA[category]).toBe(`/images/categories/${category}.jpg`);
-    }
-    for (const category of SELECTABLE_PRODUCT_CATEGORIES) {
+      expect(getCategoryMediaUrl(category)).toBe(`/images/categories/${category}.jpg`);
       expect(existsSync(publicFileFor(getCategoryMediaUrl(category)))).toBe(true);
     }
   });
@@ -89,7 +88,7 @@ describe('category media mapping', () => {
     expect(getCategoryMediaUrl('nut')).toBe('/images/categories/other.jpg');
     expect(resolveProductCategory('tea')).toBe('tea');
     expect(resolveProductCategory(null)).toBe('other');
-    expect(getCategoryMediaUrl('fertilizers')).toBe('/images/categories/other.jpg');
+    expect(getCategoryMediaUrl('fertilizers')).toBe('/images/categories/fertilizers.jpg');
     expect(resolveProductCategory('bayLeaf')).toBe('bayLeaf');
     expect(SHOWCASE_CATEGORIES).not.toContain('other');
     for (const category of SHOWCASE_CATEGORIES) {
@@ -97,8 +96,8 @@ describe('category media mapping', () => {
     }
   });
 
-  it('does not share one image file across unrelated showcase categories', () => {
-    const hashes = SHOWCASE_CATEGORIES.map((category) => {
+  it('does not share one image file across unrelated product categories', () => {
+    const hashes = SELECTABLE_PRODUCT_CATEGORIES.map((category) => {
       const file = publicFileFor(getCategoryMediaUrl(category));
       return { category, hash: sha256(file), bytes: statSync(file).size };
     });
@@ -110,7 +109,7 @@ describe('category media mapping', () => {
 
     const duplicates = [...byHash.entries()].filter(([, cats]) => cats.length > 1);
     expect(duplicates).toEqual([]);
-    expect(byHash.size).toBe(SHOWCASE_CATEGORIES.length);
+    expect(byHash.size).toBe(SELECTABLE_PRODUCT_CATEGORIES.length);
     expect(hashes.every((row) => row.bytes > 20_000 && row.bytes < 600_000)).toBe(true);
   });
 
@@ -120,7 +119,7 @@ describe('category media mapping', () => {
     expect(CATEGORY_MEDIA.other).toBe('/images/categories/other.jpg');
     expect(otherHash).not.toBe(heroHash);
 
-    for (const category of SHOWCASE_CATEGORIES) {
+    for (const category of SELECTABLE_PRODUCT_CATEGORIES) {
       expect(sha256(publicFileFor(getCategoryMediaUrl(category)))).not.toBe(otherHash);
       expect(sha256(publicFileFor(getCategoryMediaUrl(category)))).not.toBe(heroHash);
     }
@@ -200,7 +199,8 @@ describe('category localization and catalog surfaces', () => {
 
   it('wires meaningful alts into category tiles and catalog cards', () => {
     const showcase = readWeb('components/CategoryShowcase.tsx');
-    const catalog = readWeb('app/[locale]/catalog/page.tsx');
+    const catalog = readWeb('components/CatalogProductCard.tsx');
+    expect(readWeb('app/[locale]/catalog/page.tsx')).toContain('<CatalogProductCard');
     const farm = readWeb('components/FarmProfileView.tsx');
     const dashboard = readWeb('app/[locale]/dashboard/products/page.tsx');
     const detail = readWeb('app/[locale]/products/[id]/page.tsx');

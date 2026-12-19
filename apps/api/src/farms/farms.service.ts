@@ -22,12 +22,16 @@ import {
   FARM_PHOTO_MAX_COUNT,
   canTrade,
   detectCatalogSourceLocale,
+  farmLanguageSample,
+  resolveExistingCatalogSourceLocale,
   isFarmDocumentKind,
   isFarmDocumentMimeType,
   isFarmPhotoMimeType,
   isPrimaryVerificationDocumentKind,
+  farmIndexableLocales,
   presentCatalogText,
   presentFarmText,
+  productIndexableLocales,
   resolveCatalogLocale,
   type Locale,
 } from '@agrobridge/shared';
@@ -54,7 +58,11 @@ import { UpdateFarmDto } from './dto/update-farm.dto';
 import { farmDocumentFileUrl } from './farm-document-url';
 import { publicProductWhere } from '../products/public-product.where';
 import { isProducerType } from '@agrobridge/shared';
-import { CatalogTranslationService, farmSourceHash } from '../catalog/catalog-translation.service';
+import {
+  CatalogTranslationService,
+  farmSourceHash,
+  productSourceHash,
+} from '../catalog/catalog-translation.service';
 import { IndexNowService } from '../indexnow/indexnow.service';
 
 export type FarmDocumentDownload = {
@@ -97,6 +105,7 @@ export class FarmsService {
   ) {}
 
   async list(): Promise<FarmSummary[]> {
+    await this.catalogTranslations?.whenReady();
     const farms = await this.prisma.farm.findMany({
       orderBy: { updatedAt: 'desc' },
       include: {
@@ -105,6 +114,7 @@ export class FarmsService {
         _count: {
           select: { products: { where: publicProductWhere } },
         },
+        translations: true,
       },
     });
 
@@ -112,6 +122,7 @@ export class FarmsService {
   }
 
   async getById(id: string, localeInput?: string | null): Promise<FarmDetail> {
+    await this.catalogTranslations?.whenReady();
     const farm = await this.prisma.farm.findUnique({
       where: { id },
       include: {
@@ -136,6 +147,8 @@ export class FarmsService {
                 variety: true,
                 originPlace: true,
                 status: true,
+                sourceHash: true,
+                provider: true,
               },
             },
             category: true,
@@ -225,7 +238,18 @@ export class FarmsService {
 
     const sellerRating = await this.ratings.summaryForUser(farm.owner.id);
     const locale = resolveCatalogLocale(localeInput, farm.owner.locale);
-    const copy = presentFarmText(farm, locale);
+    const copy = presentFarmText(
+      {
+        ...farm,
+        currentSourceHash: farmSourceHash({
+          description: farm.description,
+          history: farm.history,
+          ownershipType: farm.ownershipType,
+          exportMarkets: farm.exportMarkets,
+        }),
+      },
+      locale,
+    );
 
     return {
       ...this.toSummary(farm),
@@ -389,7 +413,7 @@ export class FarmsService {
         history,
         verificationStatus: PrismaVerificationStatus.unverified,
         sourceLocale: detectCatalogSourceLocale(
-          [description, history, ownershipType, ...exportMarkets].filter(Boolean).join('\n'),
+          farmLanguageSample({ description, history, ownershipType, exportMarkets }),
           user.locale,
         ),
       },
@@ -830,6 +854,15 @@ export class FarmsService {
       isPrimary: boolean;
     }>;
     _count: { products: number };
+    sourceLocale?: string | null;
+    translations?: Array<{
+      locale: string;
+      status: string;
+      description?: string | null;
+      history?: string | null;
+      exportMarkets?: string[] | null;
+      sourceHash?: string | null;
+    }> | null;
   }): FarmSummary {
     const verificationStatus = farm.verificationStatus as VerificationStatus;
     const isDemo = farm.isDemo === true;
@@ -856,13 +889,35 @@ export class FarmsService {
       productCount: farm._count.products,
       photos: (farm.images ?? []).map((image) => this.toPhoto(image)),
       updatedAt: farm.updatedAt.toISOString(),
+      indexableLocales: farmIndexableLocales({
+        sourceLocale: farm.sourceLocale,
+        description: farm.description,
+        history: farm.history,
+        exportMarkets: farm.exportMarkets,
+        currentSourceHash: farmSourceHash({
+          description: farm.description,
+          history: farm.history,
+          ownershipType: farm.ownershipType,
+          exportMarkets: farm.exportMarkets,
+        }),
+        translations: farm.translations,
+      }),
     };
   }
 
   private toProductSummary(
     product: Omit<ProductRowSlice, 'farm' | 'owner'> & {
       sourceLocale?: string | null;
-      translations?: Parameters<typeof presentCatalogText>[0]['translations'];
+      translations?: Array<{
+        locale: string;
+        status: string;
+        title?: string | null;
+        description?: string | null;
+        variety?: string | null;
+        originPlace?: string | null;
+        sourceHash?: string | null;
+        provider?: string | null;
+      }> | null;
     },
     farm: ProductFarmSlice & { owner: { id: string; displayName: string | null } },
     sellerRating?: RatingSummary | null,
@@ -881,11 +936,35 @@ export class FarmsService {
     if (!locale) {
       return summary;
     }
-    const text = presentCatalogText(product, locale);
+    const text = presentCatalogText(
+      {
+        ...product,
+        title: product.title,
+        currentSourceHash: productSourceHash({
+          title: product.title,
+          description: product.description ?? null,
+          variety: product.variety ?? null,
+          originPlace: product.originPlace ?? null,
+        }),
+      },
+      locale,
+    );
     return {
       ...summary,
       source: text.source,
       display: text.display,
+      indexableLocales: productIndexableLocales({
+        sourceLocale: product.sourceLocale,
+        title: product.title,
+        description: product.description,
+        currentSourceHash: productSourceHash({
+          title: product.title,
+          description: product.description ?? null,
+          variety: product.variety ?? null,
+          originPlace: product.originPlace ?? null,
+        }),
+        translations: product.translations,
+      }),
     };
   }
 }

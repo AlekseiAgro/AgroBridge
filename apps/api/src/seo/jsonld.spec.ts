@@ -619,6 +619,21 @@ describe('farm JSON-LD', () => {
     expect(farm?.url).toBe('https://agrobridge.ge/fr/farms/farm12345');
   });
 
+  it('omits product and farm JSON-LD for a locale that is not indexable', () => {
+    expect(
+      buildProductJsonLd(publicProduct({ indexableLocales: ['ka'] }), 'en'),
+    ).toBeNull();
+    expect(
+      buildFarmJsonLd(publicFarm({ indexableLocales: ['ka'] }), 'en'),
+    ).toBeNull();
+    expect(
+      buildProductJsonLd(publicProduct({ indexableLocales: ['ka', 'en'] }), 'en')?.name,
+    ).toBe('Fresh Kakheti peaches');
+    expect(buildFarmJsonLd(publicFarm({ indexableLocales: ['en'] }), 'en')?.['@type']).toBe(
+      'Organization',
+    );
+  });
+
   it('omits Organization schema for a demo farm', () => {
     expect(buildFarmJsonLd(publicFarm({ isDemo: true }), 'en')).toBeNull();
     expect(buildFarmPageJsonLd(publicFarm({ isDemo: true }), 'en', null)).toBeNull();
@@ -629,6 +644,10 @@ describe('JSON-LD page wiring', () => {
   it('renders homepage JSON-LD and product JSON-LD only for a public listing', () => {
     const home = readWeb('app/[locale]/page.tsx');
     expect(home).toContain('buildHomeJsonLd');
+    expect(home).not.toContain('indexableLocales');
+    expect(home).not.toContain('showingOriginalIn');
+    expect(readWeb('app/[locale]/categories/[category]/page.tsx')).toContain('categoryLandingCopy');
+    expect(readWeb('lib/seo-public-metadata.ts')).toContain('purchaseRequestPageMetadata');
     expect(home).toContain('<JsonLd');
     expect(home).not.toContain('application/ld+json');
 

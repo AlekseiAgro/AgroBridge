@@ -98,11 +98,11 @@ describe('HTML hreflang stays on the English URL', () => {
   it('covers the homepage, product, farm, and purchase request', () => {
     expect(LOCALES).toEqual(['ka', 'en', 'ru', 'de', 'fr', 'it', 'es']);
     expectEnglishDefault('');
-    expectEnglishDefault(PRODUCT);
-    expectEnglishDefault(FARM);
     expectEnglishDefault(REQUEST);
-    expect(languageAlternates(PRODUCT)['x-default']).toBe(
-      'https://agrobridge.ge/en/products/abc12345',
+    expect(publicPageHtmlMetadata('ru', `/ru${PRODUCT}`)).toBeNull();
+    expect(publicPageHtmlMetadata('ru', `/ru${FARM}`)).toBeNull();
+    expect(languageAlternates('/catalog')['x-default']).toBe(
+      'https://agrobridge.ge/en/catalog',
     );
   });
 
@@ -110,9 +110,7 @@ describe('HTML hreflang stays on the English URL', () => {
     expect(publicPageHtmlMetadata('en', '/en')?.alternates?.canonical).toBe(
       'https://agrobridge.ge/en',
     );
-    expect(publicPageHtmlMetadata('ka', `/ka${FARM}`)?.alternates?.canonical).toBe(
-      `https://agrobridge.ge/ka${FARM}`,
-    );
+    expect(publicPageHtmlMetadata('ka', `/ka${FARM}`)).toBeNull();
     expect(readWeb('app/sitemap.ts')).toContain('buildPublicSitemap');
     expect(readWeb('app/robots.ts')).toContain('PRODUCTION_SITEMAP_URL');
     expect(readWeb('lib/seo-sitemap.ts')).toContain("languages['x-default']");

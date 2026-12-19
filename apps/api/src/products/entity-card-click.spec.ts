@@ -240,7 +240,8 @@ async function evaluate<T>(send: (method: string, params?: Record<string, unknow
 }
 
 describe('clickable entity cards', () => {
-  const catalog = source('app/[locale]/catalog/page.tsx');
+  const catalog = source('components/CatalogProductCard.tsx');
+  const catalogPage = source('app/[locale]/catalog/page.tsx');
   const mine = source('app/[locale]/dashboard/products/page.tsx');
   const notifications = source('components/UserNotificationsList.tsx');
   const css = source('app/globals.css');
@@ -257,6 +258,7 @@ describe('clickable entity cards', () => {
   });
 
   it('applies the pattern only where a card already has one destination', () => {
+    expect(catalogPage).toContain('<CatalogProductCard');
     expect(catalog).toContain('product-list__item product-list__item--with-media entity-card');
     expect(catalog).toContain('href={`/products/${product.id}`}');
     expect(catalog).toContain(

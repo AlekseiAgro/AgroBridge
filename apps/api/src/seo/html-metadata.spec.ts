@@ -28,6 +28,9 @@ describe('public HTML path classification', () => {
   it('treats sitemap public surfaces and public record pages as indexable', () => {
     expect(isPublicIndexableSuffix('')).toBe(true);
     expect(isPublicIndexableSuffix('/catalog')).toBe(true);
+    expect(isPublicIndexableSuffix('/products')).toBe(true);
+    expect(isPublicIndexableSuffix('/categories/fruits')).toBe(true);
+    expect(isPublicIndexableSuffix('/categories/wine')).toBe(true);
     expect(isPublicIndexableSuffix('/requests')).toBe(true);
     expect(isPublicIndexableSuffix('/products/cmsdawx9x0089p524j84r6e2i')).toBe(true);
     expect(isPublicIndexableSuffix('/farms/cmu61musi000bs301nxen98ah')).toBe(true);
@@ -48,6 +51,9 @@ describe('public HTML path classification', () => {
     expect(isPublicIndexableSuffix('/login')).toBe(false);
     expect(isPublicIndexableSuffix('/products/../secret')).toBe(false);
     expect(isPublicIndexableSuffix('/products/abc')).toBe(false);
+    expect(isPublicIndexableSuffix('/categories/bayLeaf')).toBe(false);
+    expect(isPublicIndexableSuffix('/categories/other')).toBe(false);
+    expect(isPublicIndexableSuffix('/categories/not-a-category')).toBe(false);
   });
 });
 
@@ -166,12 +172,18 @@ describe('legal document canonical and hreflang', () => {
 
   it('leaves non-legal pages on their own locale with every UI locale as an alternate', () => {
     for (const locale of FALLBACK_LOCALES) {
-      for (const suffix of ['', '/catalog', '/how-it-works', '/products/abc12345']) {
+      for (const suffix of ['', '/catalog', '/how-it-works', '/requests/req123456']) {
         const metadata = publicPageHtmlMetadata(locale, `/${locale}${suffix}`);
         expect(metadata?.alternates?.canonical).toBe(localizedPublicUrl(locale, suffix));
         expect(metadata?.alternates?.languages).toEqual(languageAlternates(suffix));
         expect(Object.keys(metadata?.alternates?.languages ?? {})).toHaveLength(LOCALES.length + 1);
       }
     }
+  });
+
+  it('leaves product and farm canonical tags to the page metadata', () => {
+    expect(publicPageHtmlMetadata('en', '/en/products/abc12345')).toBeNull();
+    expect(publicPageHtmlMetadata('ka', '/ka/farms/farm12345')).toBeNull();
+    expect(publicPageHtmlMetadata('de', '/de/products/abc12345')).toBeNull();
   });
 });
