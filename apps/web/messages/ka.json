@@ -348,9 +348,8 @@
     "emptyReset": "ფილტრების გასუფთავება",
     "showOriginal": "ორიგინალის ჩვენება",
     "showTranslation": "თარგმანის ჩვენება",
-    "originalLanguage": "ორიგინალი · {language}",
     "translatedAutomatically": "ავტომატურად ითარგმნა · ორიგინალის ჩვენება",
-    "showingOriginal": "ორიგინალი · {language} · თარგმანის ჩვენება",
+    "showingOriginal": "ნაჩვენებია ორიგინალი {language} ენაზე",
     "translatedMark": "ნათარგმნი",
     "originalMark": "ორიგინალი",
     "categoryGroups": {
@@ -511,7 +510,8 @@
         "examples": "სკა, ჩარჩოები, ხელოვნური ფიჭა, თაფლსაწური, საბოლებელი, მეფუტკრის კოსტიუმი, ფიჭის გასახსნელი დანა"
       }
     },
-    "legacyCategoryGroup": "აღარ გამოიყენება"
+    "legacyCategoryGroup": "აღარ გამოიყენება",
+    "showingOriginalIn": "ნაჩვენებია ორიგინალი {language} ენაზე"
   },
   "farm": {
     "createTitle": "მეურნეობის პროფილის შექმნა",

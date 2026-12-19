@@ -349,7 +349,7 @@ describe('listing requirement i18n', () => {
     expect(read(messages(locale), 'product.photoRequiredToPublish').trim().length).toBeGreaterThan(0);
     expect(read(messages(locale), 'catalog.showOriginal').trim().length).toBeGreaterThan(0);
     expect(read(messages(locale), 'catalog.showTranslation').trim().length).toBeGreaterThan(0);
-    expect(read(messages(locale), 'catalog.originalLanguage')).toContain('{language}');
+    expect(read(messages(locale), 'catalog.showingOriginalIn')).toContain('{language}');
     expect(read(messages(locale), 'farm.registeredName').trim().length).toBeGreaterThan(0);
   });
 

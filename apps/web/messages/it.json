@@ -348,9 +348,8 @@
     "emptyReset": "Cancella filtri",
     "showOriginal": "Mostra originale",
     "showTranslation": "Mostra traduzione",
-    "originalLanguage": "Originale · {language}",
     "translatedAutomatically": "Tradotto automaticamente · Mostra originale",
-    "showingOriginal": "Originale · {language} · Mostra traduzione",
+    "showingOriginal": "Originale mostrato in {language}",
     "translatedMark": "Tradotto",
     "originalMark": "Originale",
     "categoryGroups": {
@@ -511,7 +510,8 @@
         "examples": "Arnia, telaini, foglio cereo, smielatore, affumicatore, tuta da apicoltore, coltello disopercolatore"
       }
     },
-    "legacyCategoryGroup": "Non più disponibile"
+    "legacyCategoryGroup": "Non più disponibile",
+    "showingOriginalIn": "Originale mostrato in {language}"
   },
   "farm": {
     "createTitle": "Crea profilo azienda",

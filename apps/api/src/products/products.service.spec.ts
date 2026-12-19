@@ -453,7 +453,7 @@ describe('ProductsService', () => {
         notifyHarvestPreorderOpen: jest.fn().mockResolvedValue(undefined),
         notifyProductPendingModeration: jest.fn().mockResolvedValue(undefined),
       } as never,
-      { syncProduct } as never,
+      { syncProduct, whenReady: jest.fn().mockResolvedValue(undefined) } as never,
     );
     const farmer = {
       id: 'u1',

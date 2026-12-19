@@ -348,9 +348,8 @@
     "emptyReset": "Effacer les filtres",
     "showOriginal": "Afficher l’original",
     "showTranslation": "Afficher la traduction",
-    "originalLanguage": "Original · {language}",
     "translatedAutomatically": "Traduit automatiquement · Afficher l’original",
-    "showingOriginal": "Original · {language} · Afficher la traduction",
+    "showingOriginal": "Original affiché en {language}",
     "translatedMark": "Traduit",
     "originalMark": "Original",
     "categoryGroups": {
@@ -511,7 +510,8 @@
         "examples": "Ruche, cadres, cire gaufrée, extracteur de miel, enfumoir, combinaison d'apiculteur, couteau à désoperculer"
       }
     },
-    "legacyCategoryGroup": "Plus proposée"
+    "legacyCategoryGroup": "Plus proposée",
+    "showingOriginalIn": "Original affiché en {language}"
   },
   "farm": {
     "createTitle": "Créer le profil de ferme",
