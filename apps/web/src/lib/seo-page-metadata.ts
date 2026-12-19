@@ -99,6 +99,36 @@ export function composeSeoDescription(
   return clip(pieces.join(' '), maxLength);
 }
 
+type ListingTranslation = {
+  translationStatus?: string;
+  title?: string | null;
+  description?: string | null;
+};
+
+/** Title for a listing page. A completed translation stays separate from the source title. */
+export function seoListingTitle(sourceTitle: string, display?: ListingTranslation | null): string {
+  const source = sourceTitle.trim();
+  if (display?.translationStatus !== 'completed') return source;
+  return display.title?.trim() || source;
+}
+
+/**
+ * Description for a listing page.
+ * Pending and failed translations keep the source text.
+ * A completed translation contributes its own description only. A copy of the
+ * source description is not treated as that translation.
+ */
+export function seoListingDescription(
+  sourceDescription: string | null | undefined,
+  display?: ListingTranslation | null,
+): string | null {
+  const source = sourceDescription?.trim() || null;
+  if (display?.translationStatus !== 'completed') return source;
+  const translated = display.description?.trim() || '';
+  if (!translated || translated === source) return null;
+  return translated;
+}
+
 export type ProductSeoFacts = {
   title: string;
   category: string | null;

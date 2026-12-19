@@ -249,6 +249,7 @@ describe('product JSON-LD', () => {
         display: {
           title: 'Свежие персики из Кахетии',
           description: 'Сезонные персики свободной косточки, собранные вручную на экспорт.',
+          translationStatus: 'completed',
         },
       },
       'ru',
@@ -515,7 +516,10 @@ describe('farm JSON-LD', () => {
     const en = buildFarmJsonLd(publicFarm(), 'en');
     const ru = buildFarmJsonLd(
       publicFarm({
-        display: { description: 'Традиционные вина квеври.' },
+        display: {
+          description: 'Традиционные вина квеври.',
+          translationStatus: 'completed',
+        },
       }),
       'ru',
     );
