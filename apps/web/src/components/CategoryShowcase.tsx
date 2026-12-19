@@ -8,7 +8,6 @@ const SUPPLY_CATEGORIES = selectableCategoriesInGroup('supplies');
 export async function CategoryShowcase() {
   const t = await getTranslations('home');
   const tc = await getTranslations('catalog');
-  const tPage = await getTranslations('categoryPage');
 
   return (
     <section className="category-showcase" aria-labelledby="category-showcase-title">
@@ -62,7 +61,7 @@ export async function CategoryShowcase() {
           ))}
           <li>
             <Link href="/products" className="category-supplies__link">
-              {tPage('back')}
+              {tc('allCategories')}
             </Link>
           </li>
         </ul>
