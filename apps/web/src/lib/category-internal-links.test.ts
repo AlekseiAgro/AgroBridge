@@ -30,9 +30,22 @@ describe('category internal links', () => {
 
     assert.match(catalogLinks, /href=\{`\/categories\/\$\{category\}`\}/);
     assert.match(catalogLinks, /selectableCategoriesInGroup\(group\)/);
+    assert.doesNotMatch(catalogLinks, /nofollow/);
     assert.match(catalogPage, /<CatalogCategoryLinks \/>/);
+    assert.match(catalogPage, /<CatalogPagination/);
+    assert.ok(catalogPage.indexOf('<CatalogPagination') < catalogPage.indexOf('<CatalogCategoryLinks />'));
+    assert.ok(catalogPage.indexOf('product-list') < catalogPage.indexOf('<CatalogCategoryLinks />'));
     assert.match(catalogPage, /filters\.category/);
     assert.match(catalogPage, /query\.set\('category', filters\.category\)/);
+    assert.doesNotMatch(catalogPage, /query\.set\('page'/);
+    assert.match(catalogPage, /staticPublicMetadata\(locale, 'catalog'\)/);
+
+    const categoryPage = read('app/[locale]/categories/[category]/page.tsx');
+    const fruitsPage = read('components/FruitsCategoryPage.tsx');
+    assert.match(categoryPage, /\/products\?\$\{query\.toString\(\)\}/);
+    assert.match(fruitsPage, /\/products\?\$\{params\.toString\(\)\}/);
+    assert.doesNotMatch(categoryPage, /pageSize|CATALOG_PAGE_SIZE/);
+    assert.doesNotMatch(fruitsPage, /pageSize|CATALOG_PAGE_SIZE/);
   });
 
   it('keeps a localized label for every selectable category and the all-categories link', () => {
@@ -41,10 +54,28 @@ describe('category internal links', () => {
 
     for (const locale of locales) {
       const messages = JSON.parse(read(`../messages/${locale}.json`)) as {
-        catalog: { allCategories?: string; categories?: Record<string, string> };
+        catalog: {
+          allCategories?: string;
+          categories?: Record<string, string>;
+          pagination?: string;
+          paginationPrevious?: string;
+          paginationNext?: string;
+          paginationStatus?: string;
+        };
       };
       assert.equal(typeof messages.catalog.allCategories, 'string');
       assert.notEqual(messages.catalog.allCategories?.trim(), '');
+      for (const key of [
+        'pagination',
+        'paginationPrevious',
+        'paginationNext',
+        'paginationStatus',
+      ] as const) {
+        assert.equal(typeof messages.catalog[key], 'string', `${locale} ${key}`);
+        assert.notEqual(messages.catalog[key]?.trim(), '', `${locale} ${key}`);
+      }
+      assert.match(messages.catalog.paginationStatus ?? '', /\{page\}/);
+      assert.match(messages.catalog.paginationStatus ?? '', /\{total\}/);
       for (const category of SELECTABLE_PRODUCT_CATEGORIES) {
         const label = messages.catalog.categories?.[category];
         assert.equal(typeof label, 'string', `${locale} ${category}`);

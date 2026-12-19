@@ -526,6 +526,129 @@ describe('ProductsService', () => {
     expect(syncProduct).toHaveBeenCalledWith('p1');
   });
 
+  it('orders the public catalog by real listings, then DEMO listings, without dropping rows', async () => {
+    const listing = (input: {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+      isDemo?: boolean;
+      farmDemo?: boolean;
+    }) => ({
+      id: input.id,
+      title: input.id,
+      description: null,
+      category: 'fruits',
+      variety: null,
+      country: 'GE',
+      originPlace: null,
+      unit: 'kg',
+      minQuantity: null,
+      maxQuantity: null,
+      currentStock: null,
+      monthlyProduction: null,
+      maxAnnualProduction: null,
+      seasonMonths: [],
+      harvestStartAt: null,
+      harvestEndAt: null,
+      forecastQuantity: null,
+      harvestStatus: null,
+      preorderEnabled: false,
+      restockExpected: false,
+      expectedAvailableAt: null,
+      supplyPreorderConfirmedCategory: null,
+      attributes: {},
+      packagingTypes: [],
+      packagingWeights: [],
+      palletSize: null,
+      incoterms: [],
+      carriers: [],
+      customDelivery: null,
+      nearestPort: null,
+      deliveryAvailable: false,
+      leadTimeDays: null,
+      priceFrom: null,
+      priceCurrency: null,
+      priceNegotiable: false,
+      priceDependsOnVolume: false,
+      isPublished: true,
+      moderationStatus: 'approved',
+      moderationNote: null,
+      isDemo: input.isDemo ?? false,
+      sourceLocale: 'en',
+      ownerUserId: 'seller-1',
+      createdAt: new Date(input.createdAt),
+      updatedAt: new Date(input.updatedAt),
+      owner: { id: 'seller-1', displayName: 'Nino' },
+      farm: {
+        id: 'farm-1',
+        name: 'Test Farm',
+        region: 'kakheti',
+        verificationStatus: 'approved',
+        isDemo: input.farmDemo ?? false,
+        foundedYear: null,
+        farmSizeHectares: null,
+        ownershipType: null,
+        producerType: null,
+        exportMarkets: [],
+        history: null,
+        description: null,
+        sourceLocale: 'en',
+        translations: [],
+      },
+      images: [],
+      videos: [],
+      certificates: [],
+      translations: [],
+    });
+
+    prisma.product.findMany.mockResolvedValue([
+      listing({
+        id: 'demo-updated-today',
+        createdAt: '2026-08-03T14:05:08.000Z',
+        updatedAt: '2026-12-19T09:37:55.000Z',
+        isDemo: true,
+      }),
+      listing({
+        id: 'real-newer',
+        createdAt: '2026-12-15T12:14:53.000Z',
+        updatedAt: '2026-12-15T13:18:29.000Z',
+      }),
+      listing({
+        id: 'farm-demo',
+        createdAt: '2026-12-18T00:00:00.000Z',
+        updatedAt: '2026-12-18T00:00:00.000Z',
+        farmDemo: true,
+      }),
+      listing({
+        id: 'real-older',
+        createdAt: '2026-11-01T00:00:00.000Z',
+        updatedAt: '2026-11-02T00:00:00.000Z',
+      }),
+    ]);
+
+    const results = await service.catalog({});
+
+    expect(prisma.product.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          isPublished: true,
+          moderationStatus: 'approved',
+        }),
+      }),
+    );
+    expect(results.map((product) => product.id)).toEqual([
+      'real-newer',
+      'real-older',
+      'farm-demo',
+      'demo-updated-today',
+    ]);
+    expect(results).toHaveLength(4);
+    expect(results.filter((product) => product.isDemo)).toHaveLength(2);
+
+    const newest = await service.catalog({ newest: 2 });
+    expect(newest.map((product) => product.id)).toEqual(['real-newer', 'real-older']);
+  });
+
   it('keeps draft-title filters when listing the public catalog', async () => {
     prisma.product.findMany.mockResolvedValue([]);
 

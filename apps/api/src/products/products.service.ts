@@ -102,6 +102,7 @@ import {
   PRODUCT_VIEW_SOURCE_ORGANIC,
   productViewVisitorKey,
 } from './product-view';
+import { sortCatalogListings } from './catalog-order';
 import { publicProductWhereAnd } from './public-product.where';
 import { HarvestWatchDeliveryService, rearmedWatchData } from './harvest-watch-delivery.service';
 
@@ -316,7 +317,7 @@ export class ProductsService {
 
     const products = await this.prisma.product.findMany({
       where,
-      orderBy: query.newest ? { createdAt: 'desc' } : { updatedAt: 'desc' },
+      orderBy: { createdAt: 'desc' },
       include: productListInclude,
     });
 
@@ -346,7 +347,9 @@ export class ProductsService {
         )
       : products;
 
-    const visible = query.newest ? matched.slice(0, query.newest) : matched;
+    // Order the full matched set before any newest slice. Pagination stays on the web catalog.
+    const ordered = sortCatalogListings(matched);
+    const visible = query.newest ? ordered.slice(0, query.newest) : ordered;
     return visible.map((product) =>
       this.toSummary(product, ratings.get(product.ownerUserId), locale),
     );

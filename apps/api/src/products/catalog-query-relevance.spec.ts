@@ -375,6 +375,28 @@ describe('catalog query relevance', () => {
     expect(results.map((product) => product.id)).toEqual(['imereti-sulguni']);
   });
 
+  it('keeps demo examples in search results and places them after real matches', async () => {
+    prisma.product.findMany.mockResolvedValue([
+      row({
+        id: 'demo-sulguni',
+        title: 'Fresh sulguni',
+        category: 'dairy',
+        isDemo: true,
+        updatedAt: '2026-12-19T00:00:00.000Z',
+      }),
+      row({
+        id: 'real-sulguni',
+        title: 'Fresh sulguni',
+        category: 'dairy',
+        updatedAt: '2026-06-03T00:00:00.000Z',
+      }),
+    ]);
+
+    const results = await service.catalog({ q: 'sulguni' });
+
+    expect(results.map((product) => product.id)).toEqual(['real-sulguni', 'demo-sulguni']);
+  });
+
   it('does not count demo examples as genuine offers and still returns them', async () => {
     prisma.product.findMany.mockResolvedValue([
       row({
@@ -447,8 +469,8 @@ describe('catalog query relevance', () => {
     expect(fromHomepage.map((product) => product.id)).toEqual([
       'walnut',
       'hazelnut',
-      'demo-hazelnut',
       'almond',
+      'demo-hazelnut',
     ]);
     expect(fromCatalog.map((product) => product.id)).toEqual(
       fromHomepage.map((product) => product.id),
