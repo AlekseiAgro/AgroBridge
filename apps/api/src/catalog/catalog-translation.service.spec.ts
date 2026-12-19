@@ -1,6 +1,7 @@
 import { LocaleCode, MessageTranslationStatus } from '@prisma/client';
 import {
   CatalogTranslationService,
+  farmSourceHash,
   productSourceHash,
 } from './catalog-translation.service';
 
@@ -47,6 +48,7 @@ describe('CatalogTranslationService', () => {
     productTranslation: {
       upsert: jest.fn(),
       update: jest.fn(),
+      updateMany: jest.fn(),
     },
     purchaseRequest: {
       findUnique: jest.fn(),
@@ -59,11 +61,13 @@ describe('CatalogTranslationService', () => {
     },
     farm: {
       findUnique: jest.fn(),
+      findMany: jest.fn(),
       update: jest.fn(),
     },
     farmTranslation: {
       upsert: jest.fn(),
       update: jest.fn(),
+      updateMany: jest.fn(),
     },
   };
   const translation = {
@@ -76,12 +80,141 @@ describe('CatalogTranslationService', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     prisma.product.findUnique.mockResolvedValue(product);
+    prisma.product.findMany.mockResolvedValue([]);
+    prisma.farm.findMany.mockResolvedValue([]);
     prisma.productTranslation.upsert.mockResolvedValue({});
+    prisma.productTranslation.updateMany.mockResolvedValue({ count: 0 });
+    prisma.farmTranslation.updateMany.mockResolvedValue({ count: 0 });
     prisma.productTranslation.update.mockResolvedValue({});
     translation.translateText.mockResolvedValue({
       translatedText: 'виноград',
       provider: 'mock',
     });
+  });
+
+
+  it('reconciles legacy product and farm source locales before the mock-provider gate', async () => {
+    prisma.product.findMany
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([
+        {
+          id: 'legacy-product',
+          title: 'ყურძენი',
+          description: 'ქართული პროდუქტი',
+          variety: null,
+          originPlace: null,
+          sourceLocale: LocaleCode.en,
+          isPublished: false,
+          moderationStatus: 'draft',
+          isDemo: false,
+          owner: { locale: LocaleCode.en },
+        },
+      ]);
+    prisma.farm.findMany.mockResolvedValue([
+      {
+        id: 'legacy-farm',
+        sourceLocale: LocaleCode.en,
+        description: 'Русская семейная ферма',
+        history: null,
+        ownershipType: null,
+        exportMarkets: [],
+        owner: { locale: LocaleCode.en },
+      },
+    ]);
+
+    await service.backfill();
+
+    expect(prisma.product.update).toHaveBeenCalledWith({
+      where: { id: 'legacy-product' },
+      data: { sourceLocale: 'ka' },
+    });
+    expect(prisma.productTranslation.updateMany).toHaveBeenCalledWith({
+      where: { productId: 'legacy-product' },
+      data: {
+        status: MessageTranslationStatus.pending,
+        sourceHash: null,
+        error: null,
+      },
+    });
+    expect(prisma.farm.update).toHaveBeenCalledWith({
+      where: { id: 'legacy-farm' },
+      data: { sourceLocale: 'ru' },
+    });
+    expect(prisma.farmTranslation.updateMany).toHaveBeenCalledWith({
+      where: { farmId: 'legacy-farm' },
+      data: {
+        status: MessageTranslationStatus.pending,
+        sourceHash: null,
+        error: null,
+      },
+    });
+    expect(translation.translateText).not.toHaveBeenCalled();
+  });
+
+  it('rebuilds completed product translations when the detected source locale changes', async () => {
+    prisma.product.findUnique.mockResolvedValue({
+      ...product,
+      sourceLocale: LocaleCode.en,
+      owner: { locale: LocaleCode.en },
+    });
+
+    await service.syncProduct('p1');
+
+    expect(prisma.product.update).toHaveBeenCalledWith({
+      where: { id: 'p1' },
+      data: { sourceLocale: 'ka' },
+    });
+    expect(prisma.productTranslation.updateMany).toHaveBeenCalledWith({
+      where: { productId: 'p1' },
+      data: {
+        status: MessageTranslationStatus.pending,
+        sourceHash: null,
+        error: null,
+      },
+    });
+    expect(translation.translateText).toHaveBeenCalledTimes(6);
+  });
+
+  it('rebuilds completed farm translations when the detected source locale changes', async () => {
+    const fields = {
+      description: 'Русская семейная ферма',
+      history: null,
+      ownershipType: null,
+      exportMarkets: [],
+    };
+    const farmHash = farmSourceHash(fields);
+    prisma.farm.findUnique.mockResolvedValue({
+      id: 'legacy-farm',
+      description: fields.description,
+      history: fields.history,
+      ownershipType: fields.ownershipType,
+      exportMarkets: fields.exportMarkets,
+      sourceLocale: LocaleCode.en,
+      owner: { locale: LocaleCode.en },
+      translations: [
+        LocaleCode.ka, LocaleCode.de, LocaleCode.fr, LocaleCode.it, LocaleCode.es,
+      ].map((locale) => ({
+        locale,
+        status: MessageTranslationStatus.completed,
+        sourceHash: farmHash,
+      })),
+    });
+
+    await service.syncFarm('legacy-farm');
+
+    expect(prisma.farm.update).toHaveBeenCalledWith({
+      where: { id: 'legacy-farm' },
+      data: { sourceLocale: 'ru' },
+    });
+    expect(prisma.farmTranslation.updateMany).toHaveBeenCalledWith({
+      where: { farmId: 'legacy-farm' },
+      data: {
+        status: MessageTranslationStatus.pending,
+        sourceHash: null,
+        error: null,
+      },
+    });
+    expect(translation.translateText).toHaveBeenCalled();
   });
 
   it('does not call the provider when completed translations still match the source', async () => {
