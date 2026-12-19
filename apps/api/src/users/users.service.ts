@@ -1,6 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { presentFarmText, resolveCatalogLocale, type PublicUserProfile } from '@agrobridge/shared';
-import { farmSourceHash } from '../catalog/catalog-translation.service';
+import {
+  CatalogTranslationService,
+  farmSourceHash,
+} from '../catalog/catalog-translation.service';
 import { RfqStatus as PrismaRfqStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { publicProductWhere } from '../products/public-product.where';
@@ -11,6 +14,7 @@ export class UsersService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly ratings: RatingsService,
+    @Optional() private readonly catalogTranslations?: CatalogTranslationService,
   ) {}
 
   async getPublicProfile(
@@ -18,6 +22,7 @@ export class UsersService {
     localeInput?: string | null,
     viewerLocale?: string | null,
   ): Promise<PublicUserProfile> {
+    await this.catalogTranslations?.whenReady();
     const user = await this.prisma.user.findUnique({
       where: { id },
       include: {

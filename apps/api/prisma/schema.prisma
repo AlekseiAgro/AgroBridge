@@ -884,6 +884,7 @@ model CatalogReconciliationLock {
   id          String    @id
   lockedAt    DateTime?
   lockedBy    String?
+  fence       Int       @default(0)
   status      String
   completedAt DateTime?
   updatedAt   DateTime  @updatedAt

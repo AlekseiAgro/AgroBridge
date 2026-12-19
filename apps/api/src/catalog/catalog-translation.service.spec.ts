@@ -77,14 +77,37 @@ describe('CatalogTranslationService', () => {
 
   const service = new CatalogTranslationService(prisma as never, translation as never);
 
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  let lockOwner: string | null = null;
+  let lockFence = 1;
+
+  function sqlText(strings: TemplateStringsArray | string): string {
+    return Array.isArray(strings) ? strings.join(' ') : String(strings);
+  }
+
   beforeEach(() => {
     jest.clearAllMocks();
+    lockOwner = null;
+    lockFence = 1;
     prisma.product.findUnique.mockResolvedValue(product);
     prisma.product.findMany.mockResolvedValue([]);
     prisma.farm.findMany.mockResolvedValue([]);
     prisma.purchaseRequest.findMany.mockResolvedValue([]);
     prisma.$executeRaw = jest.fn().mockResolvedValue(1);
-    prisma.$queryRaw = jest.fn().mockResolvedValue([{ status: 'complete', lockedAt: null }]);
+    prisma.$queryRaw = jest.fn(async (strings: TemplateStringsArray, ...values: unknown[]) => {
+      const sql = sqlText(strings);
+      if (sql.includes('RETURNING')) {
+        lockOwner = values.find((value) => typeof value === 'string' && value.includes('-')) as string;
+        return [{ fence: lockFence }];
+      }
+      if (sql.includes('lockedBy')) {
+        return [{ fence: lockFence, lockedBy: lockOwner }];
+      }
+      return [{ status: 'complete', lockedAt: null, stale: false }];
+    });
     translation.providerName = 'openai';
     prisma.productTranslation.upsert.mockResolvedValue({});
     prisma.productTranslation.updateMany.mockResolvedValue({ count: 0 });
@@ -537,8 +560,11 @@ describe('CatalogTranslationService', () => {
   });
 
   it('waits when another instance holds the reconciliation lock', async () => {
-    prisma.$executeRaw.mockResolvedValueOnce(0).mockResolvedValue(0);
-    prisma.$queryRaw.mockResolvedValue([{ status: 'complete', lockedAt: null }]);
+    prisma.$queryRaw.mockImplementation(async (strings: TemplateStringsArray) => {
+      const sql = sqlText(strings);
+      if (sql.includes('RETURNING')) return [];
+      return [{ status: 'complete', lockedAt: null, stale: false }];
+    });
 
     await service.backfill();
 
@@ -549,14 +575,24 @@ describe('CatalogTranslationService', () => {
   it('reports reconciliation readiness before, during, and after a run', async () => {
     let release: (() => void) | undefined;
     let calls = 0;
-    prisma.$executeRaw.mockImplementation(() => {
-      calls += 1;
-      if (calls === 1) {
-        return new Promise((resolve) => {
-          release = () => resolve(1);
-        });
+    prisma.$queryRaw.mockImplementation((strings: TemplateStringsArray, ...values: unknown[]) => {
+      const sql = sqlText(strings);
+      if (sql.includes('RETURNING')) {
+        calls += 1;
+        if (calls === 1) {
+          return new Promise((resolve) => {
+            release = () => {
+              lockOwner = values.find((value) => typeof value === 'string' && value.includes('-')) as string;
+              resolve([{ fence: lockFence }]);
+            };
+          });
+        }
+        return Promise.resolve([{ fence: lockFence }]);
       }
-      return Promise.resolve(1);
+      if (sql.includes('lockedBy')) {
+        return Promise.resolve([{ fence: lockFence, lockedBy: lockOwner }]);
+      }
+      return Promise.resolve([{ status: 'complete', lockedAt: null, stale: false }]);
     });
     const run = service.backfill();
     await Promise.resolve();
@@ -705,29 +741,98 @@ describe('CatalogTranslationService', () => {
   });
 
   it('retries reconciliation after another instance fails, and takes over a free lock', async () => {
-    prisma.$executeRaw
-      .mockResolvedValueOnce(0)
-      .mockResolvedValueOnce(0)
-      .mockResolvedValue(1);
-    prisma.$queryRaw.mockResolvedValue([{ status: 'failed', lockedAt: null }]);
+    let acquireAttempts = 0;
+    prisma.$queryRaw.mockImplementation(async (strings: TemplateStringsArray, ...values: unknown[]) => {
+      const sql = sqlText(strings);
+      if (sql.includes('RETURNING')) {
+        acquireAttempts += 1;
+        if (acquireAttempts === 1) return [];
+        lockOwner = values.find((value) => typeof value === 'string' && value.includes('-')) as string;
+        return [{ fence: lockFence }];
+      }
+      if (sql.includes('lockedBy')) {
+        return [{ fence: lockFence, lockedBy: lockOwner }];
+      }
+      return [{ status: 'failed', lockedAt: null, stale: false }];
+    });
 
     await service.backfill();
 
     expect(service.reconciliationStatus()).toBe('complete');
-    expect(prisma.$queryRaw).toHaveBeenCalled();
+    expect(acquireAttempts).toBe(2);
   });
 
-  it('does not treat a failed peer reconciliation as complete', async () => {
-    prisma.$executeRaw.mockResolvedValue(0);
-    prisma.$queryRaw.mockResolvedValue([{ status: 'failed', lockedAt: null }]);
+  it('keeps waiting past 60 seconds and becomes ready when the other instance completes', async () => {
+    jest.useFakeTimers();
+    service.configureReconciliationTiming({ lockWaitPollMs: 500 });
+    let polls = 0;
+    prisma.$queryRaw.mockImplementation(async (strings: TemplateStringsArray) => {
+      const sql = sqlText(strings);
+      if (sql.includes('RETURNING')) return [];
+      polls += 1;
+      if (polls < 130) {
+        return [{ status: 'running', lockedAt: new Date(), stale: false }];
+      }
+      return [{ status: 'complete', lockedAt: null, stale: false }];
+    });
 
-    await expect(service.backfill()).rejects.toThrow(
-      'Catalog reconciliation did not complete on another instance',
+    const run = service.backfill();
+    const ready = service.whenReady();
+    await jest.advanceTimersByTimeAsync(70_000);
+    await run;
+    await ready;
+
+    expect(polls).toBeGreaterThan(120);
+    expect(service.reconciliationStatus()).toBe('complete');
+    jest.useRealTimers();
+  });
+
+  it('refreshes the lease during processing that lasts longer than 10 minutes', async () => {
+    jest.useFakeTimers();
+    service.configureReconciliationTiming({ lockHeartbeatMs: 30_000, lockStaleMs: 10 * 60 * 1000 });
+    let releaseFind: (() => void) | undefined;
+    let firstFind = true;
+    prisma.product.findMany.mockImplementation(() => {
+      if (!firstFind) return Promise.resolve([]);
+      firstFind = false;
+      return new Promise((resolve) => {
+        releaseFind = () => resolve([]);
+      });
+    });
+
+    const run = service.backfill();
+    await Promise.resolve();
+    await jest.advanceTimersByTimeAsync(11 * 60 * 1000);
+    const heartbeatCalls = (prisma.$executeRaw as jest.Mock).mock.calls.filter((call) =>
+      sqlText(call[0]).includes('lockedAt'),
     );
-    expect(service.reconciliationStatus()).toBe('failed');
-    await expect(service.whenReady()).rejects.toThrow(
-      'Catalog reconciliation did not complete on another instance',
-    );
+    expect(heartbeatCalls.length).toBeGreaterThan(10);
+
+    releaseFind?.();
+    await run;
+    expect(service.reconciliationStatus()).toBe('complete');
+  });
+
+  it('does not mark the instance failed only because the peer is still reconciling', async () => {
+    jest.useFakeTimers();
+    let polls = 0;
+    prisma.$queryRaw.mockImplementation(async (strings: TemplateStringsArray) => {
+      const sql = sqlText(strings);
+      if (sql.includes('RETURNING')) return [];
+      polls += 1;
+      if (polls < 5) {
+        return [{ status: 'running', lockedAt: new Date(), stale: false }];
+      }
+      return [{ status: 'complete', lockedAt: null, stale: false }];
+    });
+
+    const run = service.backfill();
+    await jest.advanceTimersByTimeAsync(2_000);
+    await run;
+
+    expect(service.reconciliationStatus()).toBe('complete');
+    await expect(service.whenReady()).resolves.toBeUndefined();
+    jest.useRealTimers();
   });
 
   it('generates real translations after the provider leaves mock', async () => {

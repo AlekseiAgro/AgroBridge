@@ -27,6 +27,20 @@ const MOCK_PROVIDER = 'mock';
 const RECONCILE_BATCH = 100;
 const LOCK_ID = 'catalog-source-locale';
 const LOCK_STALE_MS = 10 * 60 * 1000;
+const LOCK_HEARTBEAT_MS = 30 * 1000;
+const LOCK_WAIT_POLL_MS = 500;
+
+export type ReconciliationLease = {
+  owner: string;
+  fence: number;
+};
+
+export class ReconciliationLeaseLostError extends Error {
+  constructor() {
+    super('Catalog reconciliation lease was lost');
+    this.name = 'ReconciliationLeaseLostError';
+  }
+}
 
 export type ProductSourceFields = {
   title: string;
@@ -103,6 +117,12 @@ export class CatalogTranslationService implements OnModuleInit {
     resolve: () => void;
     reject: (error: Error) => void;
   }> = [];
+  private heldLease: ReconciliationLease | null = null;
+  private leaseLost = false;
+  private heartbeatTimer: ReturnType<typeof setInterval> | null = null;
+  private lockStaleMs = LOCK_STALE_MS;
+  private lockHeartbeatMs = LOCK_HEARTBEAT_MS;
+  private lockWaitPollMs = LOCK_WAIT_POLL_MS;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -148,6 +168,22 @@ export class CatalogTranslationService implements OnModuleInit {
     return this.reconciliationState;
   }
 
+  /** Test hook for lease timing. Production keeps the 10-minute stale window. */
+  configureReconciliationTiming(timing: {
+    lockStaleMs?: number;
+    lockHeartbeatMs?: number;
+    lockWaitPollMs?: number;
+  }): void {
+    if (timing.lockStaleMs != null) this.lockStaleMs = timing.lockStaleMs;
+    if (timing.lockHeartbeatMs != null) this.lockHeartbeatMs = timing.lockHeartbeatMs;
+    if (timing.lockWaitPollMs != null) this.lockWaitPollMs = timing.lockWaitPollMs;
+  }
+
+  /** Test hook that stops lease renewal so expiration and takeover can be observed. */
+  pauseReconciliationHeartbeat(): void {
+    this.stopHeartbeat();
+  }
+
   /**
    * Seed-dictionary rows are written on startup without calling the provider.
    * Machine translation of existing rows runs only when a real provider is configured,
@@ -155,10 +191,10 @@ export class CatalogTranslationService implements OnModuleInit {
    */
   async backfill(): Promise<void> {
     this.reconciliationState = 'running';
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+    for (let attempt = 0; ; attempt += 1) {
       const owner = `${process.pid}-${Date.now()}-${attempt}`;
-      const acquired = await this.tryAcquireReconciliationLock(owner);
-      if (!acquired) {
+      const lease = await this.tryAcquireReconciliationLock(owner);
+      if (!lease) {
         this.logger.log('Catalog reconciliation is already running on another instance. Waiting.');
         const outcome = await this.waitForReconciliationLock();
         if (outcome === 'complete') {
@@ -167,9 +203,12 @@ export class CatalogTranslationService implements OnModuleInit {
         }
         continue;
       }
+      this.heldLease = lease;
+      this.leaseLost = false;
+      this.startHeartbeat();
       try {
         await this.applySeedDictionary();
-        await this.reconcileSourceLocales(owner);
+        await this.reconcileSourceLocales();
         if (this.translation.providerName === MOCK_PROVIDER) {
           this.logger.log(
             'Catalog machine translation skipped: TRANSLATION_PROVIDER is mock. Seed-dictionary rows were applied.',
@@ -177,20 +216,25 @@ export class CatalogTranslationService implements OnModuleInit {
         } else {
           await this.syncMissing();
         }
+        await this.assertReconciliationLease();
         this.markReconciliationComplete();
-        await this.releaseReconciliationLock(owner, 'complete');
+        await this.releaseReconciliationLock(lease, 'complete');
         return;
       } catch (error) {
+        if (error instanceof ReconciliationLeaseLostError || this.leaseLost) {
+          this.logger.warn('Catalog reconciliation lease was taken over. Waiting for the new owner.');
+          continue;
+        }
         const message =
           error instanceof Error ? error.message : 'Catalog translation backfill failed';
         this.markReconciliationFailed(message);
-        await this.releaseReconciliationLock(owner, 'failed');
+        await this.releaseReconciliationLock(lease, 'failed');
         throw error;
+      } finally {
+        this.stopHeartbeat();
+        this.heldLease = null;
       }
     }
-    const message = 'Catalog reconciliation did not complete on another instance';
-    this.markReconciliationFailed(message);
-    throw new Error(message);
   }
 
   async syncProduct(productId: string): Promise<void> {
@@ -230,7 +274,7 @@ export class CatalogTranslationService implements OnModuleInit {
    * trusted: clear their hashes and return them to pending. This reconciliation
    * runs before the provider gate, so the mock provider never manufactures copy.
    */
-  private async reconcileSourceLocales(lockOwner: string): Promise<void> {
+  private async reconcileSourceLocales(): Promise<void> {
     let productCursor: string | undefined;
     let productsScanned = 0;
     let productsCorrected = 0;
@@ -265,10 +309,12 @@ export class CatalogTranslationService implements OnModuleInit {
         );
         if (!resolved || product.sourceLocale === resolved) continue;
 
+        await this.assertReconciliationLease();
         await this.prisma.product.update({
           where: { id: product.id },
           data: { sourceLocale: resolved },
         });
+        await this.assertReconciliationLease();
         await this.prisma.productTranslation.updateMany({
           where: { productId: product.id },
           data: {
@@ -283,7 +329,7 @@ export class CatalogTranslationService implements OnModuleInit {
         }
       }
       productCursor = products[products.length - 1]?.id;
-      await this.heartbeatReconciliationLock(lockOwner);
+      await this.refreshReconciliationLease();
       if (products.length < RECONCILE_BATCH) break;
     }
 
@@ -320,10 +366,12 @@ export class CatalogTranslationService implements OnModuleInit {
         const resolved = resolveExistingCatalogSourceLocale(sample, farm.sourceLocale);
         if (!resolved || farm.sourceLocale === resolved) continue;
 
+        await this.assertReconciliationLease();
         await this.prisma.farm.update({
           where: { id: farm.id },
           data: { sourceLocale: resolved },
         });
+        await this.assertReconciliationLease();
         await this.prisma.farmTranslation.updateMany({
           where: { farmId: farm.id },
           data: {
@@ -339,7 +387,7 @@ export class CatalogTranslationService implements OnModuleInit {
         }
       }
       farmCursor = farms[farms.length - 1]?.id;
-      await this.heartbeatReconciliationLock(lockOwner);
+      await this.refreshReconciliationLease();
       if (farms.length < RECONCILE_BATCH) break;
     }
 
@@ -390,10 +438,12 @@ export class CatalogTranslationService implements OnModuleInit {
             .map((row) => row.locale),
         );
         if (sourceLocale !== product.sourceLocale || targets.some((locale) => !ready.has(locale))) {
+          await this.assertReconciliationLease();
           await this.syncProduct(product.id);
         }
       }
       productCursor = products[products.length - 1]?.id;
+      await this.refreshReconciliationLease();
       if (products.length < RECONCILE_BATCH) break;
     }
 
@@ -421,10 +471,12 @@ export class CatalogTranslationService implements OnModuleInit {
             .map((row) => row.locale),
         );
         if (targets.some((locale) => !ready.has(locale))) {
+          await this.assertReconciliationLease();
           await this.syncPurchaseRequest(request.id);
         }
       }
       requestCursor = requests[requests.length - 1]?.id;
+      await this.refreshReconciliationLease();
       if (requests.length < RECONCILE_BATCH) break;
     }
 
@@ -469,10 +521,12 @@ export class CatalogTranslationService implements OnModuleInit {
             .map((row) => row.locale),
         );
         if (sourceLocale !== farm.sourceLocale || targets.some((locale) => !ready.has(locale))) {
+          await this.assertReconciliationLease();
           await this.syncFarm(farm.id);
         }
       }
       farmCursor = farms[farms.length - 1]?.id;
+      await this.refreshReconciliationLease();
       if (farms.length < RECONCILE_BATCH) break;
     }
   }
@@ -507,19 +561,23 @@ export class CatalogTranslationService implements OnModuleInit {
           continue;
         }
         if (product.catalogSeedKey !== seedKey) {
+          await this.assertReconciliationLease();
           await this.prisma.product.update({
             where: { id: product.id },
             data: { catalogSeedKey: seedKey, sourceLocale: LocaleCode.en },
           });
         } else if (product.sourceLocale !== LocaleCode.en) {
+          await this.assertReconciliationLease();
           await this.prisma.product.update({
             where: { id: product.id },
             data: { sourceLocale: LocaleCode.en },
           });
         }
+        await this.assertReconciliationLease();
         await this.writeSeedProduct({ ...product, title: seedKey });
       }
       cursor = products[products.length - 1]?.id;
+      await this.refreshReconciliationLease();
       if (products.length < RECONCILE_BATCH) break;
     }
   }
@@ -552,10 +610,12 @@ export class CatalogTranslationService implements OnModuleInit {
         ) ?? product.sourceLocale);
     const sourceLocaleChanged = product.sourceLocale !== sourceLocale;
     if (sourceLocaleChanged) {
+      await this.assertReconciliationLease();
       await this.prisma.product.update({
         where: { id: product.id },
         data: { sourceLocale },
       });
+      await this.assertReconciliationLease();
       await this.prisma.productTranslation.updateMany({
         where: { productId: product.id },
         data: {
@@ -633,6 +693,7 @@ export class CatalogTranslationService implements OnModuleInit {
       if (alreadyWritten) {
         continue;
       }
+      await this.assertReconciliationLease();
       await this.prisma.productTranslation.upsert({
         where: { productId_locale: { productId: product.id, locale: locale } },
         create: {
@@ -725,6 +786,7 @@ export class CatalogTranslationService implements OnModuleInit {
         ) {
           continue;
         }
+        await this.assertReconciliationLease();
         await this.prisma.productTranslation.upsert({
           where: { productId_locale: { productId, locale } },
           create: {
@@ -746,6 +808,7 @@ export class CatalogTranslationService implements OnModuleInit {
       }
       const localeCode = locale;
       const where = { productId_locale: { productId, locale: localeCode } };
+      await this.assertReconciliationLease();
       await this.prisma.productTranslation.upsert({
         where,
         create: {
@@ -765,6 +828,7 @@ export class CatalogTranslationService implements OnModuleInit {
       });
       try {
         const translated = await this.translateFields(sourceLocale, locale, fields);
+        await this.assertReconciliationLease();
         await this.prisma.productTranslation.update({
           where,
           data: {
@@ -782,6 +846,7 @@ export class CatalogTranslationService implements OnModuleInit {
       } catch (error) {
         const message = error instanceof Error ? error.message : 'Translation failed';
         this.logger.warn(`Translation to ${locale} failed: ${message}`);
+        await this.assertReconciliationLease();
         await this.prisma.productTranslation.update({
           where,
           data: {
@@ -828,6 +893,7 @@ export class CatalogTranslationService implements OnModuleInit {
         ) {
           continue;
         }
+        await this.assertReconciliationLease();
         await this.prisma.purchaseRequestTranslation.upsert({
           where: { requestId_locale: { requestId, locale } },
           create: {
@@ -849,6 +915,7 @@ export class CatalogTranslationService implements OnModuleInit {
       }
       const localeCode = locale;
       const where = { requestId_locale: { requestId, locale: localeCode } };
+      await this.assertReconciliationLease();
       await this.prisma.purchaseRequestTranslation.upsert({
         where,
         create: {
@@ -868,6 +935,7 @@ export class CatalogTranslationService implements OnModuleInit {
       });
       try {
         const translated = await this.translateFields(sourceLocale, locale, fields);
+        await this.assertReconciliationLease();
         await this.prisma.purchaseRequestTranslation.update({
           where,
           data: {
@@ -886,6 +954,7 @@ export class CatalogTranslationService implements OnModuleInit {
       } catch (error) {
         const message = error instanceof Error ? error.message : 'Translation failed';
         this.logger.warn(`Translation to ${locale} failed: ${message}`);
+        await this.assertReconciliationLease();
         await this.prisma.purchaseRequestTranslation.update({
           where,
           data: {
@@ -921,10 +990,12 @@ export class CatalogTranslationService implements OnModuleInit {
       farm.sourceLocale;
     const sourceLocaleChanged = farm.sourceLocale !== sourceLocale;
     if (sourceLocaleChanged) {
+      await this.assertReconciliationLease();
       await this.prisma.farm.update({
         where: { id: farm.id },
         data: { sourceLocale },
       });
+      await this.assertReconciliationLease();
       await this.prisma.farmTranslation.updateMany({
         where: { farmId: farm.id },
         data: {
@@ -996,6 +1067,7 @@ export class CatalogTranslationService implements OnModuleInit {
         ) {
           continue;
         }
+        await this.assertReconciliationLease();
         await this.prisma.farmTranslation.upsert({
           where: { farmId_locale: { farmId, locale } },
           create: {
@@ -1017,6 +1089,7 @@ export class CatalogTranslationService implements OnModuleInit {
         continue;
       }
       const where = { farmId_locale: { farmId, locale } };
+      await this.assertReconciliationLease();
       await this.prisma.farmTranslation.upsert({
         where,
         create: {
@@ -1045,6 +1118,7 @@ export class CatalogTranslationService implements OnModuleInit {
             exportMarkets.push(translated);
           }
         }
+        await this.assertReconciliationLease();
         await this.prisma.farmTranslation.update({
           where,
           data: {
@@ -1063,6 +1137,7 @@ export class CatalogTranslationService implements OnModuleInit {
       } catch (error) {
         const message = error instanceof Error ? error.message : 'Translation failed';
         this.logger.warn(`Translation to ${locale} failed: ${message}`);
+        await this.assertReconciliationLease();
         await this.prisma.farmTranslation.update({
           where,
           data: {
@@ -1120,60 +1195,115 @@ export class CatalogTranslationService implements OnModuleInit {
     for (const waiter of waiters) waiter.reject(error);
   }
 
-  private async tryAcquireReconciliationLock(owner: string): Promise<boolean> {
+  private async tryAcquireReconciliationLock(owner: string): Promise<ReconciliationLease | null> {
     await this.prisma.$executeRaw`
-      INSERT INTO "CatalogReconciliationLock" ("id", "status", "updatedAt")
-      VALUES (${LOCK_ID}, 'idle', NOW())
+      INSERT INTO "CatalogReconciliationLock" ("id", "status", "fence", "updatedAt")
+      VALUES (${LOCK_ID}, 'idle', 0, NOW())
       ON CONFLICT ("id") DO NOTHING
     `;
-    const updated = await this.prisma.$executeRaw`
+    const rows = await this.prisma.$queryRaw<Array<{ fence: number }>>`
       UPDATE "CatalogReconciliationLock"
-      SET "lockedAt" = NOW(), "lockedBy" = ${owner}, "status" = 'running', "updatedAt" = NOW()
+      SET "lockedAt" = NOW(),
+          "lockedBy" = ${owner},
+          "fence" = "fence" + 1,
+          "status" = 'running',
+          "updatedAt" = NOW()
       WHERE "id" = ${LOCK_ID}
         AND (
           "lockedAt" IS NULL
-          OR "lockedAt" < NOW() - (${LOCK_STALE_MS} * INTERVAL '1 millisecond')
+          OR "lockedAt" < NOW() - (${this.lockStaleMs} * INTERVAL '1 millisecond')
         )
+      RETURNING "fence"
     `;
-    return updated > 0;
+    const fence = rows[0]?.fence;
+    return fence == null ? null : { owner, fence };
   }
 
-  private async heartbeatReconciliationLock(owner: string): Promise<void> {
-    await this.prisma.$executeRaw`
+  private startHeartbeat(): void {
+    this.stopHeartbeat();
+    this.heartbeatTimer = setInterval(() => {
+      void this.refreshReconciliationLease().catch(() => {
+        this.leaseLost = true;
+      });
+    }, this.lockHeartbeatMs);
+    this.heartbeatTimer.unref?.();
+  }
+
+  private stopHeartbeat(): void {
+    if (this.heartbeatTimer) {
+      clearInterval(this.heartbeatTimer);
+      this.heartbeatTimer = null;
+    }
+  }
+
+  private async refreshReconciliationLease(): Promise<void> {
+    const lease = this.heldLease;
+    if (!lease) return;
+    const updated = await this.prisma.$executeRaw`
       UPDATE "CatalogReconciliationLock"
       SET "lockedAt" = NOW(), "updatedAt" = NOW()
-      WHERE "id" = ${LOCK_ID} AND "lockedBy" = ${owner}
+      WHERE "id" = ${LOCK_ID}
+        AND "lockedBy" = ${lease.owner}
+        AND "fence" = ${lease.fence}
     `;
+    if (updated === 0) {
+      this.leaseLost = true;
+      throw new ReconciliationLeaseLostError();
+    }
+  }
+
+  private async assertReconciliationLease(): Promise<void> {
+    const lease = this.heldLease;
+    if (!lease) return;
+    if (this.leaseLost) {
+      throw new ReconciliationLeaseLostError();
+    }
+    const rows = await this.prisma.$queryRaw<Array<{ fence: number; lockedBy: string | null }>>`
+      SELECT "fence", "lockedBy" FROM "CatalogReconciliationLock" WHERE "id" = ${LOCK_ID}
+    `;
+    const row = rows[0];
+    if (!row || row.fence !== lease.fence || row.lockedBy !== lease.owner) {
+      this.leaseLost = true;
+      throw new ReconciliationLeaseLostError();
+    }
   }
 
   private async releaseReconciliationLock(
-    owner: string,
+    lease: ReconciliationLease,
     status: 'complete' | 'failed',
   ): Promise<void> {
     await this.prisma.$executeRaw`
       UPDATE "CatalogReconciliationLock"
       SET "lockedAt" = NULL, "lockedBy" = NULL, "status" = ${status}, "completedAt" = NOW(), "updatedAt" = NOW()
-      WHERE "id" = ${LOCK_ID} AND "lockedBy" = ${owner}
+      WHERE "id" = ${LOCK_ID}
+        AND "lockedBy" = ${lease.owner}
+        AND "fence" = ${lease.fence}
     `;
   }
 
   private async waitForReconciliationLock(): Promise<'complete' | 'retry'> {
-    for (let attempt = 0; attempt < 120; attempt += 1) {
-      const rows = await this.prisma.$queryRaw<Array<{ status: string; lockedAt: Date | null }>>`
-        SELECT "status", "lockedAt" FROM "CatalogReconciliationLock" WHERE "id" = ${LOCK_ID}
+    for (;;) {
+      const rows = await this.prisma.$queryRaw<
+        Array<{ status: string; lockedAt: Date | null; stale: boolean }>
+      >`
+        SELECT "status",
+               "lockedAt",
+               (
+                 "lockedAt" IS NOT NULL
+                 AND "lockedAt" < NOW() - (${this.lockStaleMs} * INTERVAL '1 millisecond')
+               ) AS "stale"
+        FROM "CatalogReconciliationLock"
+        WHERE "id" = ${LOCK_ID}
       `;
       const row = rows[0];
-      const stale =
-        row?.lockedAt != null && Date.now() - new Date(row.lockedAt).getTime() > LOCK_STALE_MS;
       if (row?.status === 'complete' && row.lockedAt == null) {
         return 'complete';
       }
-      if (!row || row.lockedAt == null || stale) {
+      if (!row || row.lockedAt == null || row.stale) {
         return 'retry';
       }
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, this.lockWaitPollMs));
     }
-    throw new Error('Timed out waiting for catalog reconciliation lock');
   }
 
   private notifyIndexNowProduct(id: string): void {

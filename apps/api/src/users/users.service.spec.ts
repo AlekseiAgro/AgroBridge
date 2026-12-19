@@ -175,6 +175,46 @@ describe('UsersService', () => {
     expect(prisma.farm.update).not.toHaveBeenCalled();
   });
 
+  it('waits for catalog reconciliation before returning a public profile', async () => {
+    let release: (() => void) | undefined;
+    const catalogTranslations = {
+      whenReady: jest.fn(
+        () =>
+          new Promise<void>((resolve) => {
+            release = resolve;
+          }),
+      ),
+    };
+    const gated = new UsersService(prisma as never, ratings as never, catalogTranslations as never);
+    prisma.user.findUnique.mockResolvedValue({
+      id: 'u1',
+      email: 'secret@example.com',
+      displayName: 'Elena',
+      avatarUrl: null,
+      role: 'buyer',
+      sellerType: null,
+      buyerType: 'individual',
+      createdAt: new Date('2026-03-15T10:00:00.000Z'),
+      farm: null,
+    });
+    ratings.summaryForUser.mockResolvedValue({ average: null, count: 0 });
+    prisma.rfq.count.mockResolvedValue(0);
+
+    let settled = false;
+    const pending = gated.getPublicProfile('u1').then((profile) => {
+      settled = true;
+      return profile;
+    });
+    await Promise.resolve();
+    expect(settled).toBe(false);
+    expect(prisma.user.findUnique).not.toHaveBeenCalled();
+
+    release?.();
+    await pending;
+    expect(catalogTranslations.whenReady).toHaveBeenCalledTimes(1);
+    expect(prisma.user.findUnique).toHaveBeenCalledTimes(1);
+  });
+
   it('uses the signed-in viewer locale when the request does not pass one', async () => {
     prisma.user.findUnique.mockResolvedValue(
       sellerWithFarm({
