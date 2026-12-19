@@ -226,11 +226,15 @@ describe('catalog reconciliation concurrency', () => {
     first.configureReconciliationTiming({ lockStaleMs: 800, lockHeartbeatMs: 60_000 });
     second.configureReconciliationTiming({ lockStaleMs: 800, lockWaitPollMs: 100 });
 
-    const productId = `lease-fence-${Date.now()}`;
-    const owner = await prismaA.user.findFirst({ select: { id: true } });
-    if (!owner) {
-      throw new Error('A user row is required to insert the lease test product');
-    }
+    const suffix = `${Date.now()}`;
+    const productId = `lease-fence-${suffix}`;
+    const owner = await prismaA.user.create({
+      data: {
+        email: `lease-fence-${suffix}@example.test`,
+        role: 'farmer',
+        locale: 'en',
+      },
+    });
     await prismaA.product.create({
       data: {
         id: productId,
@@ -280,6 +284,7 @@ describe('catalog reconciliation concurrency', () => {
     } finally {
       updateSpy.mockRestore();
       await prismaA.product.delete({ where: { id: productId } }).catch(() => undefined);
+      await prismaA.user.delete({ where: { id: owner.id } }).catch(() => undefined);
     }
   });
 
