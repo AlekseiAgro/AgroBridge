@@ -200,6 +200,14 @@ export async function FarmProfileView({
                   <Link href={`/products/${product.id}`} className="product-list__title">
                     {product.display?.title?.trim() || formatProductTitle(product.title, locale)}
                   </Link>
+                  {product.display &&
+                  product.source &&
+                  product.display.translationStatus !== 'completed' &&
+                  product.display.locale !== product.source.locale ? (
+                    <p className="product-list__meta">
+                      {tc('showingOriginal', { language: LOCALE_ENDONYM[product.source.locale] })}
+                    </p>
+                  ) : null}
                   {product.isDemo ? (
                     <DemoListingNotice badge={tc('demoBadge')} explanation={tc('demoExplanation')} />
                   ) : null}
