@@ -6,7 +6,7 @@
  * - Default mode is a read-only dry run. `--apply`, `--verify` and `--rollback`
  *   are explicit and never run on startup or from `db:seed`.
  * - Only the listing IDs in APPROVED_LISTING_RECLASSIFICATIONS are touched, and
- *   only `Product.category` (plus `attributes.organic = true` where approved).
+ *   only `Product.category`. Attributes and every other field stay as they are.
  * - Writes use parameterised SQL, not Prisma model updates, so `updatedAt`
  *   is not bumped and no application service (emails, watchers, IndexNow) runs.
  * - Every UPDATE is guarded by the expected current category, so a re-run is a
@@ -17,20 +17,22 @@
  *   only restores rows still in the migrated state.
  * - Every mode prints the database the server reports. `--apply` and
  *   `--rollback` also need `--confirm-database <name>` matching it.
+ * - Pre-flight: `--apply` refuses to run while it would hide the pre-order of
+ *   a listing it moves. A pre-order moved into a supply category stays hidden
+ *   until the seller turns it on again for that category.
  */
 
 import {
   PRODUCT_CATEGORIES,
   isHarvestStatusAllowedForCategory,
   isProductCategory,
+  isSupplyCategory,
 } from '@agrobridge/shared';
 
 export type ApprovedReclassification = {
   id: string;
   from: string;
   to: string;
-  /** Attribute keys to set; all other attributes are kept. */
-  setAttributes?: Record<string, boolean>;
 };
 
 export const APPROVED_LISTING_RECLASSIFICATIONS: readonly ApprovedReclassification[] = [
@@ -40,12 +42,7 @@ export const APPROVED_LISTING_RECLASSIFICATIONS: readonly ApprovedReclassificati
   { id: 'cmwpd4c9m00n1qr01o79wq1ae', from: 'other', to: 'preserves' },
   { id: 'cmwk9z8z700i2qr015aralfxr', from: 'other', to: 'growingSubstrates' },
   { id: 'cmsdawx9x0089p524j84r6e2i', from: 'organic', to: 'honey' },
-  {
-    id: 'cmsdawx8y007zp5249lcpyxqn',
-    from: 'organic',
-    to: 'vegetables',
-    setAttributes: { organic: true },
-  },
+  { id: 'cmsdawx8y007zp5249lcpyxqn', from: 'organic', to: 'vegetables' },
 ];
 
 /** Listings explicitly held back (pending approval or manual review). Never written. */
@@ -57,7 +54,7 @@ export const EXCLUDED_LISTING_IDS: readonly string[] = [
 ];
 
 export const DRY_RUN_FOOTER = 'DRY RUN ONLY — NO DATABASE CHANGES WERE MADE';
-export const AUDIT_FORMAT = 'agrobridge.catalog-reclassification.v1';
+export const AUDIT_FORMAT = 'agrobridge.catalog-reclassification.v2';
 
 export const NOTHING_COMMITTED = 'No database changes were committed.';
 export const CHANGES_COMMITTED =
@@ -139,6 +136,7 @@ export type PreservedFields = {
   maxQuantity: string | null;
   currentStock: string | null;
   harvestStatus: string | null;
+  preorderEnabled: boolean;
   isPublished: boolean;
   moderationStatus: string;
   updatedAt: string;
@@ -158,9 +156,6 @@ export type PlannedChange = {
   from: string;
   to: string;
   before: ListingSnapshot;
-  afterAttributes: Record<string, unknown>;
-  changesCategory: boolean;
-  changesAttributes: boolean;
 };
 
 export type ReclassificationPlan = {
@@ -177,7 +172,7 @@ export type ReclassificationAudit = {
   listings: Array<{
     id: string;
     before: ListingSnapshot;
-    after: { category: string; attributes: Record<string, unknown> };
+    after: { category: string };
   }>;
 };
 
@@ -207,6 +202,7 @@ SELECT p.id,
        p."maxQuantity"::text      AS "maxQuantity",
        p."currentStock"::text     AS "currentStock",
        p."harvestStatus"::text    AS "harvestStatus",
+       p."preorderEnabled",
        p."isPublished",
        p."moderationStatus"::text AS "moderationStatus",
        p."updatedAt",
@@ -251,13 +247,6 @@ async function loadCategoryConfigIds(sql: SqlClient): Promise<Set<string>> {
   return new Set(rows.map((row) => row.id));
 }
 
-function attributesSatisfied(
-  attributes: Record<string, unknown>,
-  required: Record<string, boolean> | undefined,
-): boolean {
-  return Object.entries(required ?? {}).every(([key, value]) => attributes[key] === value);
-}
-
 export function validateApprovedList(
   approved: readonly ApprovedReclassification[] = APPROVED_LISTING_RECLASSIFICATIONS,
 ): void {
@@ -292,26 +281,17 @@ export function buildReclassificationPlan(args: {
       issues.push(`listing ${row.id} not found`);
       continue;
     }
-    const attributesDone = attributesSatisfied(before.attributes, row.setAttributes);
-    if (before.category === row.to && attributesDone) {
+    if (before.category === row.to) {
       alreadyMigrated.push(row.id);
       continue;
     }
-    if (before.category !== row.from && before.category !== row.to) {
+    if (before.category !== row.from) {
       issues.push(
         `listing ${row.id} has category ${before.category ?? 'null'}, expected ${row.from} (or ${row.to} if already migrated)`,
       );
       continue;
     }
-    changes.push({
-      id: row.id,
-      from: row.from,
-      to: row.to,
-      before,
-      afterAttributes: { ...before.attributes, ...(row.setAttributes ?? {}) },
-      changesCategory: before.category !== row.to,
-      changesAttributes: !attributesDone,
-    });
+    changes.push({ id: row.id, from: row.from, to: row.to, before });
   }
 
   if (issues.length > 0) throw new CatalogReclassificationAbortError(issues);
@@ -339,7 +319,7 @@ export function buildAudit(plan: ReclassificationPlan, now = new Date()): Reclas
     listings: plan.changes.map((change) => ({
       id: change.id,
       before: change.before,
-      after: { category: change.to, attributes: change.afterAttributes },
+      after: { category: change.to },
     })),
   };
 }
@@ -362,22 +342,13 @@ export async function applyReclassification(
     }
 
     for (const change of plan.changes) {
-      const patch = JSON.stringify(
-        Object.fromEntries(
-          Object.entries(change.afterAttributes).filter(
-            ([key]) => change.before.attributes[key] !== change.afterAttributes[key],
-          ),
-        ),
-      );
       const updated = await tx.$executeRawUnsafe(
         `UPDATE "Product"
-         SET category = $2,
-             attributes = COALESCE(attributes, '{}'::jsonb) || $4::jsonb
+         SET category = $2
          WHERE id = $1 AND category IS NOT DISTINCT FROM $3`,
         change.id,
         change.to,
         change.before.category,
-        patch,
       );
       if (updated !== 1) {
         throw new CatalogReclassificationAbortError([
@@ -399,6 +370,7 @@ const PRESERVED_KEYS: Array<keyof PreservedFields> = [
   'maxQuantity',
   'currentStock',
   'harvestStatus',
+  'preorderEnabled',
   'isPublished',
   'moderationStatus',
   'updatedAt',
@@ -408,9 +380,9 @@ const PRESERVED_KEYS: Array<keyof PreservedFields> = [
 ];
 
 /**
- * Read-only. Checks the approved listings are in their target category with the
- * required attributes, category configs exist, and — when an audit is given —
- * that no preserved field or other attribute changed.
+ * Read-only. Checks the approved listings are in their target category, category
+ * configs exist, and — when an audit is given — that no preserved field or
+ * attribute changed.
  */
 export async function verifyReclassification(
   sql: SqlClient,
@@ -432,9 +404,6 @@ export async function verifyReclassification(
         `listing ${row.id} category is ${current.category ?? 'null'}, expected ${row.to}`,
       );
     }
-    if (!attributesSatisfied(current.attributes, row.setAttributes)) {
-      problems.push(`listing ${row.id} is missing attributes ${JSON.stringify(row.setAttributes)}`);
-    }
   }
 
   const configIds = await loadCategoryConfigIds(sql);
@@ -453,9 +422,9 @@ export async function verifyReclassification(
     }
     if (
       JSON.stringify(sortKeys(current.attributes)) !==
-      JSON.stringify(sortKeys(entry.after.attributes))
+      JSON.stringify(sortKeys(entry.before.attributes))
     ) {
-      problems.push(`listing ${entry.id} attributes differ from the migrated value`);
+      problems.push(`listing ${entry.id} attributes changed`);
     }
   }
 
@@ -478,10 +447,10 @@ export type RollbackResult = {
 };
 
 /**
- * Restores category and attributes from an audit snapshot. A listing is only
- * restored while it still holds exactly the migrated values; anything a seller
- * changed since is reported and left alone. Config rows created by the
- * migration are removed only if still unchanged.
+ * Restores the category from an audit snapshot. A listing is only restored
+ * while it still holds the migrated category; anything a seller changed since
+ * is reported and left alone. Config rows created by the migration are removed
+ * only if still unchanged.
  */
 export async function rollbackReclassification(
   prisma: ReclassificationPrisma,
@@ -510,23 +479,20 @@ export async function rollbackReclassification(
     for (const entry of audit.listings) {
       const updated = await tx.$executeRawUnsafe(
         `UPDATE "Product"
-         SET category = $2, attributes = $3::jsonb
-         WHERE id = $1 AND category = $4 AND attributes = $5::jsonb`,
+         SET category = $2
+         WHERE id = $1 AND category = $3`,
         entry.id,
         entry.before.category,
-        JSON.stringify(entry.before.attributes),
         entry.after.category,
-        JSON.stringify(entry.after.attributes),
       );
       if (updated === 1) {
         result.restored.push(entry.id);
         continue;
       }
       const unchanged = await tx.$queryRawUnsafe<Array<{ id: string }>>(
-        `SELECT id FROM "Product" WHERE id = $1 AND category IS NOT DISTINCT FROM $2 AND attributes = $3::jsonb`,
+        `SELECT id FROM "Product" WHERE id = $1 AND category IS NOT DISTINCT FROM $2`,
         entry.id,
         entry.before.category,
-        JSON.stringify(entry.before.attributes),
       );
       (unchanged.length === 1 ? result.alreadyRestored : result.skipped).push(entry.id);
     }
@@ -549,11 +515,36 @@ function describeSnapshot(snapshot: ListingSnapshot): string {
     `attributes=${JSON.stringify(snapshot.attributes)}`,
     `unit=${snapshot.unit ?? 'null'}`,
     `harvestStatus=${snapshot.harvestStatus ?? 'null'}`,
+    `preorder=${snapshot.preorderEnabled}`,
     `published=${snapshot.isPublished}`,
     `moderation=${snapshot.moderationStatus}`,
     `updatedAt=${snapshot.updatedAt}`,
     `media=${snapshot.imageCount} photos/${snapshot.videoCount} videos/${snapshot.certificateCount} certificates`,
   ].join(', ');
+}
+
+/**
+ * Whether a stored pre-order stays shown after this script moves a listing
+ * into `category`. A supply pre-order is shown only once the seller has turned
+ * it on for that exact category, and a category change never carries that
+ * confirmation over, so a moved pre-order stays shown only outside supplies.
+ * The same holds before supply pre-orders exist, when supplies hide them all.
+ */
+export function preorderShownInCategory(category: string): boolean {
+  return !isSupplyCategory(category);
+}
+
+/** Moved listings whose pre-order the target category would hide. */
+export function preorderPreflightIssues(
+  plan: ReclassificationPlan,
+  preorderShown: (category: string) => boolean = preorderShownInCategory,
+): string[] {
+  return plan.changes
+    .filter((change) => change.before.preorderEnabled && !preorderShown(change.to))
+    .map(
+      (change) =>
+        `listing ${change.id} has pre-order enabled, but this build hides pre-order in ${change.to}; deploy pre-order support for every category first`,
+    );
 }
 
 export function formatPlan(plan: ReclassificationPlan): string {
@@ -571,9 +562,6 @@ export function formatPlan(plan: ReclassificationPlan): string {
       `- ${change.id}: ${change.before.category ?? 'null'} → ${change.to}`,
       `  before: ${describeSnapshot(change.before)}`,
     );
-    if (change.changesAttributes) {
-      lines.push(`  attributes after: ${JSON.stringify(change.afterAttributes)}`);
-    }
     if (
       change.before.harvestStatus &&
       !isHarvestStatusAllowedForCategory(change.before.harvestStatus, change.to)
@@ -598,6 +586,8 @@ export async function runCatalogReclassification(options: {
   mode: 'dry-run' | 'apply' | 'verify' | 'rollback';
   audit?: ReclassificationAudit | null;
   saveAudit?: (audit: ReclassificationAudit) => void;
+  /** Overrides the pre-order support check (tests). */
+  preorderShown?: (category: string) => boolean;
   /** Must equal the connected database name for `apply` and `rollback`. */
   confirmDatabase?: string | null;
   log?: (line: string) => void;
@@ -643,11 +633,19 @@ export async function runCatalogReclassification(options: {
   ]);
   const plan = buildReclassificationPlan({ snapshots, configIds, excluded });
   log(formatPlan(plan));
+  const preflight = preorderPreflightIssues(plan, options.preorderShown);
+  log(
+    preflight.length === 0
+      ? '\nPre-flight: every moved listing keeps its pre-order.'
+      : `\nPRE-FLIGHT FAILED (--apply will refuse to run):\n- ${preflight.join('\n- ')}`,
+  );
 
   if (mode === 'dry-run') {
     log(`\n${DRY_RUN_FOOTER}`);
     return plan;
   }
+
+  if (preflight.length > 0) throw new CatalogReclassificationAbortError(preflight);
 
   if (plan.changes.length === 0 && plan.missingCategoryConfigs.length === 0) {
     log('\nNothing to apply; already migrated.');
