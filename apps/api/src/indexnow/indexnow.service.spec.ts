@@ -157,4 +157,30 @@ describe('IndexNowService', () => {
     await expect(service.submitProduct(PRODUCT_ID)).resolves.toBeUndefined();
     expect(fetchImpl).not.toHaveBeenCalled();
   });
+
+  it('does not notify IndexNow about a demo purchase request', async () => {
+    process.env.NODE_ENV = 'production';
+    const fetchImpl = jest.fn().mockResolvedValue({ ok: true, status: 200 });
+    const prisma = {
+      purchaseRequest: { findUnique: jest.fn().mockResolvedValue({ isDemo: true }) },
+    };
+    const service = new IndexNowService(enabledConfig(), prisma as never);
+    service.setFetchForTests(fetchImpl);
+
+    await expect(service.submitPurchaseRequest(REQUEST_ID)).resolves.toBeUndefined();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('still notifies IndexNow about a genuine purchase request', async () => {
+    process.env.NODE_ENV = 'production';
+    const fetchImpl = jest.fn().mockResolvedValue({ ok: true, status: 200 });
+    const prisma = {
+      purchaseRequest: { findUnique: jest.fn().mockResolvedValue({ isDemo: false }) },
+    };
+    const service = new IndexNowService(enabledConfig(), prisma as never);
+    service.setFetchForTests(fetchImpl);
+
+    await service.submitPurchaseRequest(REQUEST_ID);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
 });

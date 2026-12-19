@@ -85,6 +85,8 @@ jobs:
             src/products/products.service.spec.ts
             src/products/product-translation-ui.spec.ts
             src/users/users.service.spec.ts
+            src/purchase-requests/purchase-requests.service.spec.ts
+            src/indexnow/indexnow.service.spec.ts
           )
 
           if [[ -f apps/api/src/catalog/catalog-category-labels.embed.spec.ts ]]; then

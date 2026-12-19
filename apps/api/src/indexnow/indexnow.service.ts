@@ -85,7 +85,14 @@ export class IndexNowService {
   }
 
   private async isDemoRecord(path: PublicPath, id: string): Promise<boolean> {
-    if (!this.prisma || path === 'requests') return false;
+    if (!this.prisma) return false;
+    if (path === 'requests') {
+      const request = await this.prisma.purchaseRequest.findUnique({
+        where: { id },
+        select: { isDemo: true },
+      });
+      return request?.isDemo === true;
+    }
     if (path === 'products') {
       const product = await this.prisma.product.findUnique({
         where: { id },
