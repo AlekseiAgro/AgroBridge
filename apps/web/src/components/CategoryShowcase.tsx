@@ -1,22 +1,9 @@
+import { selectableCategoriesInGroup } from '@agrobridge/shared';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { CATEGORY_MEDIA, SHOWCASE_CATEGORIES } from '@/lib/category-media';
 
-const SUPPLY_CATEGORIES = [
-  'fertilizers',
-  'seeds',
-  'growingSubstrates',
-  'animalFeed',
-  'packaging',
-  'agriculturalSupplies',
-  'irrigation',
-  'greenhouses',
-  'agriculturalMachinery',
-  'gardenTools',
-  'processingEquipment',
-  'storageEquipment',
-  'beekeepingEquipment',
-] as const;
+const SUPPLY_CATEGORIES = selectableCategoriesInGroup('supplies');
 
 export async function CategoryShowcase() {
   const t = await getTranslations('home');
