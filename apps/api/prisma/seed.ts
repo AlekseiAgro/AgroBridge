@@ -1494,6 +1494,10 @@ async function seedPurchaseRequests() {
       },
     });
     if (existing) {
+      await prisma.purchaseRequest.update({
+        where: { id: existing.id },
+        data: { isDemo: true },
+      });
       created += 1;
       continue;
     }
@@ -1510,6 +1514,7 @@ async function seedPurchaseRequests() {
         destinationCountry: sample.destinationCountry,
         message: sample.message,
         status: PurchaseRequestStatus.open,
+        isDemo: true,
       },
     });
 
