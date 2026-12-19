@@ -5,7 +5,7 @@ ADD COLUMN "isDemo" BOOLEAN NOT NULL DEFAULT false;
 -- existing sample requests so they cannot be exposed as genuine marketplace demand.
 UPDATE "purchase_requests" AS request
 SET "isDemo" = true
-FROM "users" AS buyer
+FROM "User" AS buyer
 WHERE buyer."id" = request."buyerId"
   AND buyer."email" IN (
     'buyer-1@agrobridge.local',

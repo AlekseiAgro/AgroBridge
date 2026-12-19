@@ -330,6 +330,11 @@ export class PurchaseRequestsService {
     if (!request) {
       throw new NotFoundException('Purchase request not found');
     }
+    // Demo requests are hidden from the public board, so a direct quote must not
+    // reopen them to an unrelated seller.
+    if (request.isDemo && user.role !== 'admin') {
+      throw new NotFoundException('Purchase request not found');
+    }
     if (request.status !== PurchaseRequestStatus.open) {
       throw new BadRequestException('This purchase request is no longer open');
     }

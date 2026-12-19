@@ -158,6 +158,23 @@ describe('PurchaseRequestsService', () => {
         service.getById({ id: 'admin1', email: 'admin@example.com', role: 'admin', locale: 'en' } as never, 'r1'),
       ).resolves.toMatchObject({ id: 'r1' });
     });
+
+    it('hides a demo request from an unrelated signed-in user', async () => {
+      prisma.purchaseRequest.findUnique.mockResolvedValue(requestRow({ isDemo: true }));
+
+      await expect(
+        service.getById(
+          { id: 'other-buyer', email: 'other@example.com', role: 'buyer', locale: 'en' } as never,
+          'r1',
+        ),
+      ).rejects.toBeInstanceOf(NotFoundException);
+    });
+
+    it('keeps a genuine request visible to anonymous visitors', async () => {
+      prisma.purchaseRequest.findUnique.mockResolvedValue(requestRow({ isDemo: false }));
+
+      await expect(service.getById(null, 'r1')).resolves.toMatchObject({ id: 'r1' });
+    });
   });
 
   // Commit 23e31b6 opened buying and selling to every marketplace account. The role is no
@@ -491,6 +508,15 @@ describe('PurchaseRequestsService', () => {
       await expect(
         service.createQuote(farmer, 'r1', { priceAmount: '12.5', currency: 'USD' } as never),
       ).rejects.toBeInstanceOf(ForbiddenException);
+      expect(prisma.$transaction).not.toHaveBeenCalled();
+    });
+
+    it('rejects a quote on a seeded demo request', async () => {
+      prisma.purchaseRequest.findUnique.mockResolvedValue(requestRow({ isDemo: true, quotes: [] }));
+
+      await expect(
+        service.createQuote(farmer, 'r1', { priceAmount: '12.5', currency: 'USD' } as never),
+      ).rejects.toBeInstanceOf(NotFoundException);
       expect(prisma.$transaction).not.toHaveBeenCalled();
     });
 
