@@ -82,6 +82,7 @@ jobs:
             src/catalog/catalog-translation.service.spec.ts
             src/catalog/catalog-reconciliation.integration.spec.ts
             src/products/catalog-search.spec.ts
+            src/products/catalog-order.spec.ts
             src/products/products.service.spec.ts
             src/products/product-translation-ui.spec.ts
             src/users/users.service.spec.ts
