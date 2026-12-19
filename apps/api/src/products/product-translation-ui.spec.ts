@@ -244,5 +244,104 @@ describe('product detail translation UX', () => {
     expect(detail).toContain('showingOriginalIn');
     expect(detail).toContain('originalLanguageName');
     expect(detail).not.toContain('LOCALE_ENDONYM');
+    expect(detail).not.toContain("tc('originalLanguage'");
+  });
+
+  it('renders a complete original-language sentence on the purchase-request page', () => {
+    const requestPage = readFileSync(join(WEB, 'src/app/[locale]/requests/[id]/page.tsx'), 'utf8');
+    const toggle = readFileSync(join(WEB, 'src/components/OriginalToggle.tsx'), 'utf8');
+    expect(requestPage).toContain("tc('showingOriginalIn'");
+    expect(requestPage).toContain('originalLanguageName(locale, request.source?.locale)');
+    expect(requestPage).not.toContain("tc('originalLanguage'");
+    expect(toggle).toContain('<p className="product-list__meta">{originalLanguageLabel}</p>');
+    expect(toggle).not.toContain('Original ·');
+
+    const expected: Record<(typeof LOCALES)[number], Record<(typeof LOCALES)[number], string>> = {
+      en: {
+        ka: 'Showing original in Georgian',
+        en: 'Showing original in English',
+        ru: 'Showing original in Russian',
+        de: 'Showing original in German',
+        fr: 'Showing original in French',
+        it: 'Showing original in Italian',
+        es: 'Showing original in Spanish',
+      },
+      ka: {
+        ka: 'ნაჩვენებია ორიგინალი ქართულ ენაზე',
+        en: 'ნაჩვენებია ორიგინალი ინგლისურ ენაზე',
+        ru: 'ნაჩვენებია ორიგინალი რუსულ ენაზე',
+        de: 'ნაჩვენებია ორიგინალი გერმანულ ენაზე',
+        fr: 'ნაჩვენებია ორიგინალი ფრანგულ ენაზე',
+        it: 'ნაჩვენებია ორიგინალი იტალიურ ენაზე',
+        es: 'ნაჩვენებია ორიგინალი ესპანურ ენაზე',
+      },
+      ru: {
+        ka: 'Показан оригинал на грузинском языке',
+        en: 'Показан оригинал на английском языке',
+        ru: 'Показан оригинал на русском языке',
+        de: 'Показан оригинал на немецком языке',
+        fr: 'Показан оригинал на французском языке',
+        it: 'Показан оригинал на итальянском языке',
+        es: 'Показан оригинал на испанском языке',
+      },
+      de: {
+        ka: 'Original auf Georgisch',
+        en: 'Original auf Englisch',
+        ru: 'Original auf Russisch',
+        de: 'Original auf Deutsch',
+        fr: 'Original auf Französisch',
+        it: 'Original auf Italienisch',
+        es: 'Original auf Spanisch',
+      },
+      fr: {
+        ka: 'Original affiché en géorgien',
+        en: 'Original affiché en anglais',
+        ru: 'Original affiché en russe',
+        de: 'Original affiché en allemand',
+        fr: 'Original affiché en français',
+        it: 'Original affiché en italien',
+        es: 'Original affiché en espagnol',
+      },
+      it: {
+        ka: 'Originale mostrato in georgiano',
+        en: 'Originale mostrato in inglese',
+        ru: 'Originale mostrato in russo',
+        de: 'Originale mostrato in tedesco',
+        fr: 'Originale mostrato in francese',
+        it: 'Originale mostrato in italiano',
+        es: 'Originale mostrato in spagnolo',
+      },
+      es: {
+        ka: 'Se muestra el original en georgiano',
+        en: 'Se muestra el original en inglés',
+        ru: 'Se muestra el original en ruso',
+        de: 'Se muestra el original en alemán',
+        fr: 'Se muestra el original en francés',
+        it: 'Se muestra el original en italiano',
+        es: 'Se muestra el original en español',
+      },
+    };
+
+    const rendered: string[] = [];
+    for (const interfaceLocale of LOCALES) {
+      const data = messages(interfaceLocale);
+      expect(data.catalog && typeof data.catalog === 'object' && 'originalLanguage' in data.catalog).toBe(
+        false,
+      );
+      const template = read(data, 'catalog.showingOriginalIn');
+      for (const sourceLocale of LOCALES) {
+        const label = template.replace(
+          '{language}',
+          originalLanguageName(interfaceLocale, sourceLocale),
+        );
+        expect(label).toBe(expected[interfaceLocale][sourceLocale]);
+        expect(label).not.toContain('{language}');
+        expect(label).not.toContain(' · ');
+        rendered.push(label);
+      }
+    }
+    expect(rendered).toHaveLength(49);
+    expect(rendered).not.toContain('Оригинал · английском');
+    expect(rendered).not.toContain('ორიგინალი · ინგლისურ');
   });
 });

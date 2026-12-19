@@ -348,7 +348,6 @@
     "emptyReset": "ფილტრების გასუფთავება",
     "showOriginal": "ორიგინალის ჩვენება",
     "showTranslation": "თარგმანის ჩვენება",
-    "originalLanguage": "ორიგინალი · {language}",
     "translatedAutomatically": "ავტომატურად ითარგმნა · ორიგინალის ჩვენება",
     "showingOriginal": "ნაჩვენებია ორიგინალი {language} ენაზე",
     "translatedMark": "ნათარგმნი",

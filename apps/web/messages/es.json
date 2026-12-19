@@ -348,7 +348,6 @@
     "emptyReset": "Borrar filtros",
     "showOriginal": "Mostrar original",
     "showTranslation": "Mostrar traducción",
-    "originalLanguage": "Original · {language}",
     "translatedAutomatically": "Traducido automáticamente · Mostrar original",
     "showingOriginal": "Se muestra el original en {language}",
     "translatedMark": "Traducido",

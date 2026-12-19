@@ -105,7 +105,7 @@ export default async function PurchaseRequestDetailPage({ params }: Props) {
             <OriginalToggleButton
               showOriginalLabel={tc('showOriginal')}
               showTranslationLabel={tc('showTranslation')}
-              originalLanguageLabel={tc('originalLanguage', {
+              originalLanguageLabel={tc('showingOriginalIn', {
                 language: originalLanguageName(locale, request.source?.locale),
               })}
             />

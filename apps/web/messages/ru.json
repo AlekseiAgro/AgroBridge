@@ -348,7 +348,6 @@
     "emptyReset": "Сбросить фильтры",
     "showOriginal": "Показать оригинал",
     "showTranslation": "Показать перевод",
-    "originalLanguage": "Оригинал · {language}",
     "translatedAutomatically": "Переведено автоматически · Показать оригинал",
     "showingOriginal": "Показан оригинал на {language} языке",
     "translatedMark": "Переведено",

@@ -215,7 +215,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 presentation="single"
                 showOriginalLabel={tc('translatedAutomatically')}
                 showTranslationLabel={tc('showTranslation')}
-                originalLanguageLabel={tc('originalLanguage', { language: originalLanguage ?? '' })}
+                originalLanguageLabel={tc('showingOriginalIn', { language: originalLanguage ?? '' })}
               />
             )}
             {product.isOwner && product.opportunity ? (
