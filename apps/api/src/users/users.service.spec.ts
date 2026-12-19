@@ -1,4 +1,5 @@
 import { NotFoundException } from '@nestjs/common';
+import { farmSourceHash } from '../catalog/catalog-translation.service';
 import { UsersService } from './users.service';
 
 describe('UsersService', () => {
@@ -98,6 +99,13 @@ describe('UsersService', () => {
             ownershipType: null,
             exportMarkets: [],
             status: 'completed',
+            sourceHash: farmSourceHash({
+              description: 'Original hazelnut orchard',
+              history: null,
+              ownershipType: null,
+              exportMarkets: [],
+            }),
+            provider: 'openai',
           },
         ],
       }),
@@ -178,6 +186,13 @@ describe('UsersService', () => {
             ownershipType: null,
             exportMarkets: [],
             status: 'completed',
+            sourceHash: farmSourceHash({
+              description: 'Original hazelnut orchard',
+              history: null,
+              ownershipType: null,
+              exportMarkets: [],
+            }),
+            provider: 'openai',
           },
         ],
       }),

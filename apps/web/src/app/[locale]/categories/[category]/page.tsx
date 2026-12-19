@@ -1,6 +1,7 @@
 import {
   isLocale,
   LEGACY_CATEGORY_ALIASES,
+  LOCALE_ENDONYM,
   SELECTABLE_PRODUCT_CATEGORIES,
   type ProductSummary,
   type SelectableProductCategory,
@@ -272,6 +273,16 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
                   <Link href={`/products/${product.id}`} className="product-list__title">
                     {product.display?.title?.trim() || product.title}
                   </Link>
+                  {product.display &&
+                  product.source &&
+                  product.display.translationStatus !== 'completed' &&
+                  product.display.locale !== product.source.locale ? (
+                    <p className="product-list__meta">
+                      {tc('showingOriginalIn', {
+                        language: LOCALE_ENDONYM[product.source.locale],
+                      })}
+                    </p>
+                  ) : null}
                   {product.isDemo ? (
                     <DemoListingNotice badge={tc('demoBadge')} explanation={tc('demoExplanation')} />
                   ) : null}

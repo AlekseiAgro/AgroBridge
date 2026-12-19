@@ -1,4 +1,4 @@
-import type { PublicUserProfile } from '@agrobridge/shared';
+import { isLocale, LOCALE_ENDONYM, type PublicUserProfile } from '@agrobridge/shared';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -26,6 +26,7 @@ export default async function PublicUserProfilePage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations('profile');
+  const tc = await getTranslations('catalog');
   const ta = await getTranslations('auth');
   const tr = await getTranslations();
   const currentUser = await getCurrentUser();
@@ -133,6 +134,17 @@ export default async function PublicUserProfilePage({ params }: Props) {
               {profile.farm.display?.description || profile.farm.description ? (
                 <p className="product-list__desc">
                   {profile.farm.display?.description ?? profile.farm.description}
+                </p>
+              ) : null}
+              {profile.farm.display &&
+              profile.farm.source &&
+              profile.farm.display.translationStatus !== 'completed' &&
+              profile.farm.display.locale !== profile.farm.source.locale &&
+              isLocale(profile.farm.source.locale) ? (
+                <p className="product-list__meta">
+                  {tc('showingOriginalIn', {
+                    language: LOCALE_ENDONYM[profile.farm.source.locale],
+                  })}
                 </p>
               ) : null}
             </div>

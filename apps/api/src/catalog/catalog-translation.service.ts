@@ -1,11 +1,19 @@
 import { createHash } from 'crypto';
-import { Injectable, Logger, Optional, type OnModuleInit } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  Optional,
+  ServiceUnavailableException,
+  type OnModuleInit,
+} from '@nestjs/common';
 import {
   CATALOG_LOCALES,
-  detectCatalogSourceLocale,
+  farmLanguageSample,
   isPubliclyListedProduct,
   PRODUCT_DESCRIPTION_I18N,
   PRODUCT_TITLE_I18N,
+  productLanguageSample,
+  resolveExistingCatalogSourceLocale,
   type Locale,
 } from '@agrobridge/shared';
 import { LocaleCode, MessageTranslationStatus, PurchaseRequestStatus } from '@prisma/client';
@@ -15,6 +23,10 @@ import { publicProductWhere } from '../products/public-product.where';
 import { TranslationService } from '../translation/translation.service';
 
 const SEED_PROVIDER = 'seed-dictionary';
+const MOCK_PROVIDER = 'mock';
+const RECONCILE_BATCH = 100;
+const LOCK_ID = 'catalog-source-locale';
+const LOCK_STALE_MS = 10 * 60 * 1000;
 
 export type ProductSourceFields = {
   title: string;
@@ -84,6 +96,13 @@ type FieldMap = Record<string, string | null>;
 @Injectable()
 export class CatalogTranslationService implements OnModuleInit {
   private readonly logger = new Logger(CatalogTranslationService.name);
+  private reconciliationState: 'idle' | 'running' | 'complete' | 'failed' =
+    process.env.NODE_ENV === 'test' ? 'complete' : 'idle';
+  private reconciliationError: string | null = null;
+  private reconciliationWaiters: Array<{
+    resolve: () => void;
+    reject: (error: Error) => void;
+  }> = [];
 
   constructor(
     private readonly prisma: PrismaService,
@@ -93,13 +112,40 @@ export class CatalogTranslationService implements OnModuleInit {
 
   onModuleInit(): void {
     if (process.env.NODE_ENV === 'test') {
+      this.markReconciliationComplete();
       return;
     }
-    void this.backfill().catch((error: unknown) => {
-      const message =
-        error instanceof Error ? error.message : 'Catalog translation backfill failed';
-      this.logger.warn(message);
+    this.reconciliationState = 'running';
+    void this.backfill()
+      .then(() => this.markReconciliationComplete())
+      .catch((error: unknown) => {
+        const message =
+          error instanceof Error ? error.message : 'Catalog translation backfill failed';
+        this.markReconciliationFailed(message);
+        this.logger.error(message);
+      });
+  }
+
+  /**
+   * Public catalog reads wait here so unreconciled source locales are not served
+   * as indexable. A failed reconciliation stays failed until a later successful run.
+   */
+  async whenReady(): Promise<void> {
+    if (this.reconciliationState === 'complete') {
+      return;
+    }
+    if (this.reconciliationState === 'failed') {
+      throw new ServiceUnavailableException(
+        this.reconciliationError ?? 'Catalog source-locale reconciliation failed',
+      );
+    }
+    await new Promise<void>((resolve, reject) => {
+      this.reconciliationWaiters.push({ resolve, reject });
     });
+  }
+
+  reconciliationStatus(): 'idle' | 'running' | 'complete' | 'failed' {
+    return this.reconciliationState;
   }
 
   /**
@@ -108,15 +154,43 @@ export class CatalogTranslationService implements OnModuleInit {
    * so a mock provider cannot mark junk translations as completed.
    */
   async backfill(): Promise<void> {
-    await this.applySeedDictionary();
-    await this.reconcileSourceLocales();
-    if (this.translation.providerName === 'mock') {
-      this.logger.log(
-        'Catalog machine translation skipped: TRANSLATION_PROVIDER is mock. Seed-dictionary rows were applied.',
-      );
-      return;
+    this.reconciliationState = 'running';
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const owner = `${process.pid}-${Date.now()}-${attempt}`;
+      const acquired = await this.tryAcquireReconciliationLock(owner);
+      if (!acquired) {
+        this.logger.log('Catalog reconciliation is already running on another instance. Waiting.');
+        const outcome = await this.waitForReconciliationLock();
+        if (outcome === 'complete') {
+          this.markReconciliationComplete();
+          return;
+        }
+        continue;
+      }
+      try {
+        await this.applySeedDictionary();
+        await this.reconcileSourceLocales(owner);
+        if (this.translation.providerName === MOCK_PROVIDER) {
+          this.logger.log(
+            'Catalog machine translation skipped: TRANSLATION_PROVIDER is mock. Seed-dictionary rows were applied.',
+          );
+        } else {
+          await this.syncMissing();
+        }
+        this.markReconciliationComplete();
+        await this.releaseReconciliationLock(owner, 'complete');
+        return;
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : 'Catalog translation backfill failed';
+        this.markReconciliationFailed(message);
+        await this.releaseReconciliationLock(owner, 'failed');
+        throw error;
+      }
     }
-    await this.syncMissing();
+    const message = 'Catalog reconciliation did not complete on another instance';
+    this.markReconciliationFailed(message);
+    throw new Error(message);
   }
 
   async syncProduct(productId: string): Promise<void> {
@@ -156,224 +230,297 @@ export class CatalogTranslationService implements OnModuleInit {
    * trusted: clear their hashes and return them to pending. This reconciliation
    * runs before the provider gate, so the mock provider never manufactures copy.
    */
-  private async reconcileSourceLocales(): Promise<void> {
-    const products = await this.prisma.product.findMany({
-      select: {
-        id: true,
-        title: true,
-        description: true,
-        variety: true,
-        originPlace: true,
-        sourceLocale: true,
-        isPublished: true,
-        moderationStatus: true,
-        isDemo: true,
-        owner: { select: { locale: true } },
-      },
-    });
-
-    for (const product of products) {
-      // These known seed titles have curated English source copy.
-      if (PRODUCT_TITLE_I18N[product.title]) continue;
-      const detected = detectCatalogSourceLocale(
-        [product.title, product.description, product.variety, product.originPlace]
-          .filter(Boolean)
-          .join('\n'),
-        product.owner.locale,
-      );
-      if (product.sourceLocale === detected) continue;
-
-      await this.prisma.product.update({
-        where: { id: product.id },
-        data: { sourceLocale: detected },
-      });
-      await this.prisma.productTranslation.updateMany({
-        where: { productId: product.id },
-        data: {
-          status: MessageTranslationStatus.pending,
-          sourceHash: null,
-          error: null,
+  private async reconcileSourceLocales(lockOwner: string): Promise<void> {
+    let productCursor: string | undefined;
+    let productsScanned = 0;
+    let productsCorrected = 0;
+    for (;;) {
+      const products = await this.prisma.product.findMany({
+        take: RECONCILE_BATCH,
+        ...(productCursor ? { skip: 1, cursor: { id: productCursor } } : {}),
+        orderBy: { id: 'asc' },
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          sourceLocale: true,
+          isPublished: true,
+          moderationStatus: true,
+          isDemo: true,
+          catalogSeedKey: true,
         },
       });
-      if (isPubliclyListedProduct(product)) {
-        this.notifyIndexNowProduct(product.id);
+      if (products.length === 0) break;
+      for (const product of products) {
+        productsScanned += 1;
+        if (this.isCuratedSeedProduct(product) && product.title === product.catalogSeedKey) {
+          continue;
+        }
+        if (this.isCuratedSeedProduct(product) && !product.catalogSeedKey) {
+          continue;
+        }
+        const resolved = resolveExistingCatalogSourceLocale(
+          productLanguageSample(product),
+          product.sourceLocale,
+        );
+        if (!resolved || product.sourceLocale === resolved) continue;
+
+        await this.prisma.product.update({
+          where: { id: product.id },
+          data: { sourceLocale: resolved },
+        });
+        await this.prisma.productTranslation.updateMany({
+          where: { productId: product.id },
+          data: {
+            status: MessageTranslationStatus.pending,
+            sourceHash: null,
+            error: null,
+          },
+        });
+        productsCorrected += 1;
+        if (isPubliclyListedProduct(product)) {
+          this.notifyIndexNowProduct(product.id);
+        }
       }
+      productCursor = products[products.length - 1]?.id;
+      await this.heartbeatReconciliationLock(lockOwner);
+      if (products.length < RECONCILE_BATCH) break;
     }
 
-    const farms = await this.prisma.farm.findMany({
-      select: {
-        id: true,
-        sourceLocale: true,
-        description: true,
-        history: true,
-        ownershipType: true,
-        exportMarkets: true,
-        owner: { select: { locale: true } },
-      },
-    });
-
-    for (const farm of farms) {
-      const fields: FarmSourceFields = {
-        description: farm.description,
-        history: farm.history,
-        ownershipType: farm.ownershipType,
-        exportMarkets: farm.exportMarkets,
-      };
-      if (!farmHasPublicCopy(fields)) continue;
-      const detected = detectCatalogSourceLocale(
-        [fields.description, fields.history, fields.ownershipType, ...fields.exportMarkets]
-          .filter(Boolean)
-          .join('\n'),
-        farm.owner.locale,
-      );
-      if (farm.sourceLocale === detected) continue;
-
-      await this.prisma.farm.update({
-        where: { id: farm.id },
-        data: { sourceLocale: detected },
-      });
-      await this.prisma.farmTranslation.updateMany({
-        where: { farmId: farm.id },
-        data: {
-          status: MessageTranslationStatus.pending,
-          sourceHash: null,
-          error: null,
+    let farmCursor: string | undefined;
+    let farmsScanned = 0;
+    let farmsCorrected = 0;
+    for (;;) {
+      const farms = await this.prisma.farm.findMany({
+        take: RECONCILE_BATCH,
+        ...(farmCursor ? { skip: 1, cursor: { id: farmCursor } } : {}),
+        orderBy: { id: 'asc' },
+        select: {
+          id: true,
+          sourceLocale: true,
+          description: true,
+          history: true,
+          ownershipType: true,
+          exportMarkets: true,
         },
       });
-      this.notifyIndexNowFarm(farm.id);
-      if (fields.history?.trim() || fields.exportMarkets.some((market) => market.trim())) {
-        this.notifyIndexNowFarmProducts(farm.id);
+      if (farms.length === 0) break;
+      for (const farm of farms) {
+        farmsScanned += 1;
+        const fields: FarmSourceFields = {
+          description: farm.description,
+          history: farm.history,
+          ownershipType: farm.ownershipType,
+          exportMarkets: farm.exportMarkets,
+        };
+        const sample = farmLanguageSample(fields);
+        if (!sample.trim()) {
+          continue;
+        }
+        const resolved = resolveExistingCatalogSourceLocale(sample, farm.sourceLocale);
+        if (!resolved || farm.sourceLocale === resolved) continue;
+
+        await this.prisma.farm.update({
+          where: { id: farm.id },
+          data: { sourceLocale: resolved },
+        });
+        await this.prisma.farmTranslation.updateMany({
+          where: { farmId: farm.id },
+          data: {
+            status: MessageTranslationStatus.pending,
+            sourceHash: null,
+            error: null,
+          },
+        });
+        farmsCorrected += 1;
+        this.notifyIndexNowFarm(farm.id);
+        if (fields.history?.trim() || fields.exportMarkets.some((market) => market.trim())) {
+          this.notifyIndexNowFarmProducts(farm.id);
+        }
       }
+      farmCursor = farms[farms.length - 1]?.id;
+      await this.heartbeatReconciliationLock(lockOwner);
+      if (farms.length < RECONCILE_BATCH) break;
     }
+
+    this.logger.log(
+      `Catalog source-locale reconciliation finished. Products scanned ${productsScanned}, corrected ${productsCorrected}. Farms scanned ${farmsScanned}, corrected ${farmsCorrected}.`,
+    );
   }
 
   private async syncMissing(): Promise<void> {
-    const products = await this.prisma.product.findMany({
-      select: {
-        id: true,
-        title: true,
-        description: true,
-        variety: true,
-        originPlace: true,
-        sourceLocale: true,
-        owner: { select: { locale: true } },
-        translations: { select: { locale: true, status: true, sourceHash: true } },
-      },
-    });
-    for (const product of products) {
-      const sourceLocale = PRODUCT_TITLE_I18N[product.title]
-        ? 'en'
-        : detectCatalogSourceLocale(
-            [product.title, product.description, product.variety, product.originPlace]
-              .filter(Boolean)
-              .join('\n'),
-            product.owner.locale,
-          );
-      const hash = productSourceHash(product);
-      const targets = CATALOG_LOCALES.filter((locale) => locale !== sourceLocale);
-      const ready = new Set(
-        product.translations
-          .filter(
-            (row) =>
-              row.status === MessageTranslationStatus.completed &&
-              sameCatalogSource(row.sourceHash, hash),
-          )
-          .map((row) => row.locale),
-      );
-      if (sourceLocale !== product.sourceLocale || targets.some((locale) => !ready.has(locale))) {
-        await this.syncProduct(product.id);
+    let productCursor: string | undefined;
+    for (;;) {
+      const products = await this.prisma.product.findMany({
+        take: RECONCILE_BATCH,
+        ...(productCursor ? { skip: 1, cursor: { id: productCursor } } : {}),
+        orderBy: { id: 'asc' },
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          variety: true,
+          originPlace: true,
+          sourceLocale: true,
+          isDemo: true,
+          catalogSeedKey: true,
+          translations: { select: { locale: true, status: true, sourceHash: true, provider: true } },
+        },
+      });
+      if (products.length === 0) break;
+      for (const product of products) {
+        const sourceLocale =
+          this.isCuratedSeedProduct(product) &&
+          (!product.catalogSeedKey || product.title === product.catalogSeedKey)
+            ? 'en'
+            : (resolveExistingCatalogSourceLocale(
+                productLanguageSample(product),
+                product.sourceLocale,
+              ) ?? product.sourceLocale);
+        const hash = productSourceHash(product);
+        const targets = CATALOG_LOCALES.filter((locale) => locale !== sourceLocale);
+        const ready = new Set(
+          (product.translations ?? [])
+            .filter(
+              (row) =>
+                row.status === MessageTranslationStatus.completed &&
+                row.provider !== MOCK_PROVIDER &&
+                sameCatalogSource(row.sourceHash, hash),
+            )
+            .map((row) => row.locale),
+        );
+        if (sourceLocale !== product.sourceLocale || targets.some((locale) => !ready.has(locale))) {
+          await this.syncProduct(product.id);
+        }
       }
+      productCursor = products[products.length - 1]?.id;
+      if (products.length < RECONCILE_BATCH) break;
     }
 
-    const requests = await this.prisma.purchaseRequest.findMany({
-      select: {
-        id: true,
-        sourceLocale: true,
-        translations: { select: { locale: true, status: true } },
-      },
-    });
-    for (const request of requests) {
-      const targets = CATALOG_LOCALES.filter((locale) => locale !== request.sourceLocale);
-      const ready = new Set(
-        request.translations
-          .filter((row) => row.status === MessageTranslationStatus.completed)
-          .map((row) => row.locale),
-      );
-      if (targets.some((locale) => !ready.has(locale))) {
-        await this.syncPurchaseRequest(request.id);
+    let requestCursor: string | undefined;
+    for (;;) {
+      const requests = await this.prisma.purchaseRequest.findMany({
+        take: RECONCILE_BATCH,
+        ...(requestCursor ? { skip: 1, cursor: { id: requestCursor } } : {}),
+        orderBy: { id: 'asc' },
+        select: {
+          id: true,
+          sourceLocale: true,
+          translations: { select: { locale: true, status: true, provider: true } },
+        },
+      });
+      if (requests.length === 0) break;
+      for (const request of requests) {
+        const targets = CATALOG_LOCALES.filter((locale) => locale !== request.sourceLocale);
+        const ready = new Set(
+          (request.translations ?? [])
+            .filter(
+              (row) =>
+                row.status === MessageTranslationStatus.completed && row.provider !== MOCK_PROVIDER,
+            )
+            .map((row) => row.locale),
+        );
+        if (targets.some((locale) => !ready.has(locale))) {
+          await this.syncPurchaseRequest(request.id);
+        }
       }
+      requestCursor = requests[requests.length - 1]?.id;
+      if (requests.length < RECONCILE_BATCH) break;
     }
 
-    const farms = await this.prisma.farm.findMany({
-      select: {
-        id: true,
-        sourceLocale: true,
-        description: true,
-        history: true,
-        ownershipType: true,
-        exportMarkets: true,
-        owner: { select: { locale: true } },
-        translations: { select: { locale: true, status: true, sourceHash: true } },
-      },
-    });
-    for (const farm of farms) {
-      const fields: FarmSourceFields = {
-        description: farm.description,
-        history: farm.history,
-        ownershipType: farm.ownershipType,
-        exportMarkets: farm.exportMarkets,
-      };
-      if (!farmHasPublicCopy(fields)) continue;
-      const sourceLocale = detectCatalogSourceLocale(
-        [fields.description, fields.history, fields.ownershipType, ...fields.exportMarkets]
-          .filter(Boolean)
-          .join('\n'),
-        farm.owner.locale,
-      );
-      const hash = farmSourceHash(fields);
-      const targets = CATALOG_LOCALES.filter((locale) => locale !== sourceLocale);
-      const ready = new Set(
-        farm.translations
-          .filter(
-            (row) =>
-              row.status === MessageTranslationStatus.completed &&
-              sameCatalogSource(row.sourceHash, hash),
-          )
-          .map((row) => row.locale),
-      );
-      if (sourceLocale !== farm.sourceLocale || targets.some((locale) => !ready.has(locale))) {
-        await this.syncFarm(farm.id);
+    let farmCursor: string | undefined;
+    for (;;) {
+      const farms = await this.prisma.farm.findMany({
+        take: RECONCILE_BATCH,
+        ...(farmCursor ? { skip: 1, cursor: { id: farmCursor } } : {}),
+        orderBy: { id: 'asc' },
+        select: {
+          id: true,
+          sourceLocale: true,
+          description: true,
+          history: true,
+          ownershipType: true,
+          exportMarkets: true,
+          translations: { select: { locale: true, status: true, sourceHash: true, provider: true } },
+        },
+      });
+      if (farms.length === 0) break;
+      for (const farm of farms) {
+        const fields: FarmSourceFields = {
+          description: farm.description,
+          history: farm.history,
+          ownershipType: farm.ownershipType,
+          exportMarkets: farm.exportMarkets,
+        };
+        if (!farmHasPublicCopy(fields)) continue;
+        const sourceLocale =
+          resolveExistingCatalogSourceLocale(farmLanguageSample(fields), farm.sourceLocale) ??
+          farm.sourceLocale;
+        const hash = farmSourceHash(fields);
+        const targets = CATALOG_LOCALES.filter((locale) => locale !== sourceLocale);
+        const ready = new Set(
+          (farm.translations ?? [])
+            .filter(
+              (row) =>
+                row.status === MessageTranslationStatus.completed &&
+                row.provider !== MOCK_PROVIDER &&
+                sameCatalogSource(row.sourceHash, hash),
+            )
+            .map((row) => row.locale),
+        );
+        if (sourceLocale !== farm.sourceLocale || targets.some((locale) => !ready.has(locale))) {
+          await this.syncFarm(farm.id);
+        }
       }
+      farmCursor = farms[farms.length - 1]?.id;
+      if (farms.length < RECONCILE_BATCH) break;
     }
   }
 
   private async applySeedDictionary(): Promise<void> {
-    const products = await this.prisma.product.findMany({
-      select: {
-        id: true,
-        title: true,
-        description: true,
-        variety: true,
-        originPlace: true,
-        sourceLocale: true,
-        isPublished: true,
-        moderationStatus: true,
-        translations: {
-          select: { locale: true, status: true, sourceHash: true, title: true },
+    let cursor: string | undefined;
+    for (;;) {
+      const products = await this.prisma.product.findMany({
+        take: RECONCILE_BATCH,
+        ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
+        orderBy: { id: 'asc' },
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          variety: true,
+          originPlace: true,
+          sourceLocale: true,
+          isPublished: true,
+          moderationStatus: true,
+          isDemo: true,
+          catalogSeedKey: true,
+          translations: {
+            select: { locale: true, status: true, sourceHash: true, title: true },
+          },
         },
-      },
-    });
-    for (const product of products) {
-      if (!PRODUCT_TITLE_I18N[product.title]) {
-        continue;
+      });
+      if (products.length === 0) break;
+      for (const product of products) {
+        const seedKey = this.curatedSeedKey(product);
+        if (!seedKey || product.title !== seedKey) {
+          continue;
+        }
+        if (product.catalogSeedKey !== seedKey) {
+          await this.prisma.product.update({
+            where: { id: product.id },
+            data: { catalogSeedKey: seedKey, sourceLocale: LocaleCode.en },
+          });
+        } else if (product.sourceLocale !== LocaleCode.en) {
+          await this.prisma.product.update({
+            where: { id: product.id },
+            data: { sourceLocale: LocaleCode.en },
+          });
+        }
+        await this.writeSeedProduct({ ...product, title: seedKey });
       }
-      if (product.sourceLocale !== LocaleCode.en) {
-        await this.prisma.product.update({
-          where: { id: product.id },
-          data: { sourceLocale: LocaleCode.en },
-        });
-      }
-      await this.writeSeedProduct(product);
+      cursor = products[products.length - 1]?.id;
+      if (products.length < RECONCILE_BATCH) break;
     }
   }
 
@@ -395,14 +542,14 @@ export class CatalogTranslationService implements OnModuleInit {
       variety: product.variety,
       originPlace: product.originPlace,
     };
-    const sourceLocale = PRODUCT_TITLE_I18N[product.title]
+    const seedKey = this.curatedSeedKey(product);
+    const curatedSeed = Boolean(seedKey && product.title === seedKey);
+    const sourceLocale = curatedSeed
       ? 'en'
-      : detectCatalogSourceLocale(
-          [fields.title, fields.description, fields.variety, fields.originPlace]
-            .filter(Boolean)
-            .join('\n'),
-          product.owner.locale,
-        );
+      : (resolveExistingCatalogSourceLocale(
+          productLanguageSample(fields),
+          product.sourceLocale,
+        ) ?? product.sourceLocale);
     const sourceLocaleChanged = product.sourceLocale !== sourceLocale;
     if (sourceLocaleChanged) {
       await this.prisma.product.update({
@@ -419,8 +566,8 @@ export class CatalogTranslationService implements OnModuleInit {
       });
     }
 
-    if (PRODUCT_TITLE_I18N[product.title] && sourceLocale === 'en') {
-      const changed = await this.writeSeedProduct(product);
+    if (curatedSeed && sourceLocale === 'en') {
+      const changed = await this.writeSeedProduct({ ...product, title: seedKey! });
       if (changed && isPubliclyListedProduct(product)) {
         this.notifyIndexNowProduct(product.id);
       }
@@ -483,6 +630,9 @@ export class CatalogTranslationService implements OnModuleInit {
         current?.status === MessageTranslationStatus.completed &&
         current.sourceHash === hash &&
         current.title === title;
+      if (alreadyWritten) {
+        continue;
+      }
       await this.prisma.productTranslation.upsert({
         where: { productId_locale: { productId: product.id, locale: locale } },
         create: {
@@ -507,7 +657,7 @@ export class CatalogTranslationService implements OnModuleInit {
           sourceHash: hash,
         },
       });
-      if (!alreadyWritten) changed = true;
+      changed = true;
     }
     return changed;
   }
@@ -547,7 +697,12 @@ export class CatalogTranslationService implements OnModuleInit {
     sourceLocale: Locale,
     hash: string,
     fields: ProductSourceFields,
-    existing: { locale: LocaleCode; status: MessageTranslationStatus; sourceHash: string | null }[],
+    existing: {
+      locale: LocaleCode;
+      status: MessageTranslationStatus;
+      sourceHash: string | null;
+      provider?: string | null;
+    }[],
   ): Promise<boolean> {
     let changed = false;
     for (const locale of CATALOG_LOCALES) {
@@ -557,8 +712,36 @@ export class CatalogTranslationService implements OnModuleInit {
       const current = existing.find((row) => row.locale === locale);
       if (
         current?.status === MessageTranslationStatus.completed &&
-        sameCatalogSource(current.sourceHash, hash)
+        sameCatalogSource(current.sourceHash, hash) &&
+        current.provider !== MOCK_PROVIDER
       ) {
+        continue;
+      }
+      if (this.translation.providerName === MOCK_PROVIDER) {
+        if (
+          current?.status === MessageTranslationStatus.pending &&
+          current.provider === MOCK_PROVIDER &&
+          sameCatalogSource(current.sourceHash, hash)
+        ) {
+          continue;
+        }
+        await this.prisma.productTranslation.upsert({
+          where: { productId_locale: { productId, locale } },
+          create: {
+            productId,
+            locale,
+            status: MessageTranslationStatus.pending,
+            provider: MOCK_PROVIDER,
+            error: null,
+            sourceHash: hash,
+          },
+          update: {
+            status: MessageTranslationStatus.pending,
+            provider: MOCK_PROVIDER,
+            error: null,
+            sourceHash: hash,
+          },
+        });
         continue;
       }
       const localeCode = locale;
@@ -617,7 +800,12 @@ export class CatalogTranslationService implements OnModuleInit {
     sourceLocale: Locale,
     hash: string,
     fields: PurchaseRequestSourceFields,
-    existing: { locale: LocaleCode; status: MessageTranslationStatus; sourceHash: string | null }[],
+    existing: {
+      locale: LocaleCode;
+      status: MessageTranslationStatus;
+      sourceHash: string | null;
+      provider?: string | null;
+    }[],
   ): Promise<boolean> {
     let changed = false;
     for (const locale of CATALOG_LOCALES) {
@@ -627,8 +815,36 @@ export class CatalogTranslationService implements OnModuleInit {
       const current = existing.find((row) => row.locale === locale);
       if (
         current?.status === MessageTranslationStatus.completed &&
-        sameCatalogSource(current.sourceHash, hash)
+        sameCatalogSource(current.sourceHash, hash) &&
+        current.provider !== MOCK_PROVIDER
       ) {
+        continue;
+      }
+      if (this.translation.providerName === MOCK_PROVIDER) {
+        if (
+          current?.status === MessageTranslationStatus.pending &&
+          current.provider === MOCK_PROVIDER &&
+          sameCatalogSource(current.sourceHash, hash)
+        ) {
+          continue;
+        }
+        await this.prisma.purchaseRequestTranslation.upsert({
+          where: { requestId_locale: { requestId, locale } },
+          create: {
+            requestId,
+            locale,
+            status: MessageTranslationStatus.pending,
+            provider: MOCK_PROVIDER,
+            error: null,
+            sourceHash: hash,
+          },
+          update: {
+            status: MessageTranslationStatus.pending,
+            provider: MOCK_PROVIDER,
+            error: null,
+            sourceHash: hash,
+          },
+        });
         continue;
       }
       const localeCode = locale;
@@ -700,12 +916,9 @@ export class CatalogTranslationService implements OnModuleInit {
       ownershipType: farm.ownershipType,
       exportMarkets: farm.exportMarkets,
     };
-    const sourceLocale = detectCatalogSourceLocale(
-      [fields.description, fields.history, fields.ownershipType, ...fields.exportMarkets]
-        .filter(Boolean)
-        .join('\n'),
-      farm.owner.locale,
-    );
+    const sourceLocale =
+      resolveExistingCatalogSourceLocale(farmLanguageSample(fields), farm.sourceLocale) ??
+      farm.sourceLocale;
     const sourceLocaleChanged = farm.sourceLocale !== sourceLocale;
     if (sourceLocaleChanged) {
       await this.prisma.farm.update({
@@ -751,7 +964,12 @@ export class CatalogTranslationService implements OnModuleInit {
     sourceLocale: Locale,
     hash: string,
     fields: FarmSourceFields,
-    existing: { locale: LocaleCode; status: MessageTranslationStatus; sourceHash: string | null }[],
+    existing: {
+      locale: LocaleCode;
+      status: MessageTranslationStatus;
+      sourceHash: string | null;
+      provider?: string | null;
+    }[],
   ): Promise<{ farm: boolean; products: boolean }> {
     let farmChanged = false;
     let productPagesChanged = false;
@@ -765,8 +983,37 @@ export class CatalogTranslationService implements OnModuleInit {
       const current = existing.find((row) => row.locale === locale);
       if (
         current?.status === MessageTranslationStatus.completed &&
-        sameCatalogSource(current.sourceHash, hash)
+        sameCatalogSource(current.sourceHash, hash) &&
+        current.provider !== MOCK_PROVIDER
       ) {
+        continue;
+      }
+      if (this.translation.providerName === MOCK_PROVIDER) {
+        if (
+          current?.status === MessageTranslationStatus.pending &&
+          current.provider === MOCK_PROVIDER &&
+          sameCatalogSource(current.sourceHash, hash)
+        ) {
+          continue;
+        }
+        await this.prisma.farmTranslation.upsert({
+          where: { farmId_locale: { farmId, locale } },
+          create: {
+            farmId,
+            locale,
+            status: MessageTranslationStatus.pending,
+            provider: MOCK_PROVIDER,
+            error: null,
+            sourceHash: hash,
+            exportMarkets: [],
+          },
+          update: {
+            status: MessageTranslationStatus.pending,
+            provider: MOCK_PROVIDER,
+            error: null,
+            sourceHash: hash,
+          },
+        });
         continue;
       }
       const where = { farmId_locale: { farmId, locale } };
@@ -827,6 +1074,106 @@ export class CatalogTranslationService implements OnModuleInit {
       }
     }
     return { farm: farmChanged, products: productPagesChanged };
+  }
+
+  private curatedSeedKey(product: {
+    title: string;
+    description?: string | null;
+    isDemo?: boolean | null;
+    catalogSeedKey?: string | null;
+  }): string | null {
+    if (product.catalogSeedKey && PRODUCT_TITLE_I18N[product.catalogSeedKey]) {
+      return product.catalogSeedKey;
+    }
+    if (
+      product.isDemo &&
+      PRODUCT_TITLE_I18N[product.title] &&
+      product.description &&
+      PRODUCT_DESCRIPTION_I18N[product.description]
+    ) {
+      return product.title;
+    }
+    return null;
+  }
+
+  private isCuratedSeedProduct(product: {
+    title: string;
+    description?: string | null;
+    isDemo?: boolean | null;
+    catalogSeedKey?: string | null;
+  }): boolean {
+    return this.curatedSeedKey(product) !== null;
+  }
+
+  private markReconciliationComplete(): void {
+    this.reconciliationState = 'complete';
+    this.reconciliationError = null;
+    const waiters = this.reconciliationWaiters.splice(0);
+    for (const waiter of waiters) waiter.resolve();
+  }
+
+  private markReconciliationFailed(message: string): void {
+    this.reconciliationState = 'failed';
+    this.reconciliationError = message;
+    const waiters = this.reconciliationWaiters.splice(0);
+    const error = new ServiceUnavailableException(message);
+    for (const waiter of waiters) waiter.reject(error);
+  }
+
+  private async tryAcquireReconciliationLock(owner: string): Promise<boolean> {
+    await this.prisma.$executeRaw`
+      INSERT INTO "CatalogReconciliationLock" ("id", "status", "updatedAt")
+      VALUES (${LOCK_ID}, 'idle', NOW())
+      ON CONFLICT ("id") DO NOTHING
+    `;
+    const updated = await this.prisma.$executeRaw`
+      UPDATE "CatalogReconciliationLock"
+      SET "lockedAt" = NOW(), "lockedBy" = ${owner}, "status" = 'running', "updatedAt" = NOW()
+      WHERE "id" = ${LOCK_ID}
+        AND (
+          "lockedAt" IS NULL
+          OR "lockedAt" < NOW() - (${LOCK_STALE_MS} * INTERVAL '1 millisecond')
+        )
+    `;
+    return updated > 0;
+  }
+
+  private async heartbeatReconciliationLock(owner: string): Promise<void> {
+    await this.prisma.$executeRaw`
+      UPDATE "CatalogReconciliationLock"
+      SET "lockedAt" = NOW(), "updatedAt" = NOW()
+      WHERE "id" = ${LOCK_ID} AND "lockedBy" = ${owner}
+    `;
+  }
+
+  private async releaseReconciliationLock(
+    owner: string,
+    status: 'complete' | 'failed',
+  ): Promise<void> {
+    await this.prisma.$executeRaw`
+      UPDATE "CatalogReconciliationLock"
+      SET "lockedAt" = NULL, "lockedBy" = NULL, "status" = ${status}, "completedAt" = NOW(), "updatedAt" = NOW()
+      WHERE "id" = ${LOCK_ID} AND "lockedBy" = ${owner}
+    `;
+  }
+
+  private async waitForReconciliationLock(): Promise<'complete' | 'retry'> {
+    for (let attempt = 0; attempt < 120; attempt += 1) {
+      const rows = await this.prisma.$queryRaw<Array<{ status: string; lockedAt: Date | null }>>`
+        SELECT "status", "lockedAt" FROM "CatalogReconciliationLock" WHERE "id" = ${LOCK_ID}
+      `;
+      const row = rows[0];
+      const stale =
+        row?.lockedAt != null && Date.now() - new Date(row.lockedAt).getTime() > LOCK_STALE_MS;
+      if (row?.status === 'complete' && row.lockedAt == null) {
+        return 'complete';
+      }
+      if (!row || row.lockedAt == null || stale) {
+        return 'retry';
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+    throw new Error('Timed out waiting for catalog reconciliation lock');
   }
 
   private notifyIndexNowProduct(id: string): void {

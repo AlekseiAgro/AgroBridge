@@ -60,8 +60,11 @@ jobs:
         run: |
           test_paths=(
             src/catalog/catalog-locale.spec.ts
+            src/catalog/catalog-translation.service.spec.ts
             src/products/catalog-search.spec.ts
             src/products/products.service.spec.ts
+            src/products/product-translation-ui.spec.ts
+            src/users/users.service.spec.ts
           )
 
           if [[ -f apps/api/src/catalog/catalog-category-labels.embed.spec.ts ]]; then

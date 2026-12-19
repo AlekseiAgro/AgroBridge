@@ -13,43 +13,43 @@ const LOCALES = ['en', 'ka', 'ru', 'de', 'fr', 'it', 'es'] as const;
 const COPY = {
   en: {
     translatedAutomatically: 'Translated automatically · Show original',
-    showingOriginal: 'Original · {language} · Show translation',
+    showingOriginal: 'Showing original in {language}',
     translatedMark: 'Translated',
     originalMark: 'Original',
   },
   ka: {
     translatedAutomatically: 'ავტომატურად ითარგმნა · ორიგინალის ჩვენება',
-    showingOriginal: 'ორიგინალი · {language} · თარგმანის ჩვენება',
+    showingOriginal: 'ნაჩვენებია ორიგინალი ({language})',
     translatedMark: 'ნათარგმნი',
     originalMark: 'ორიგინალი',
   },
   ru: {
     translatedAutomatically: 'Переведено автоматически · Показать оригинал',
-    showingOriginal: 'Оригинал · {language} · Показать перевод',
+    showingOriginal: 'Показан оригинал: {language}',
     translatedMark: 'Переведено',
     originalMark: 'Оригинал',
   },
   de: {
     translatedAutomatically: 'Automatisch übersetzt · Original anzeigen',
-    showingOriginal: 'Original · {language} · Übersetzung anzeigen',
+    showingOriginal: 'Original auf {language}',
     translatedMark: 'Übersetzt',
     originalMark: 'Original',
   },
   fr: {
     translatedAutomatically: 'Traduit automatiquement · Afficher l’original',
-    showingOriginal: 'Original · {language} · Afficher la traduction',
+    showingOriginal: 'Original affiché en {language}',
     translatedMark: 'Traduit',
     originalMark: 'Original',
   },
   it: {
     translatedAutomatically: 'Tradotto automaticamente · Mostra originale',
-    showingOriginal: 'Originale · {language} · Mostra traduzione',
+    showingOriginal: 'Originale mostrato in {language}',
     translatedMark: 'Tradotto',
     originalMark: 'Originale',
   },
   es: {
     translatedAutomatically: 'Traducido automáticamente · Mostrar original',
-    showingOriginal: 'Original · {language} · Mostrar traducción',
+    showingOriginal: 'Se muestra el original en {language}',
     translatedMark: 'Traducido',
     originalMark: 'Original',
   },
@@ -92,6 +92,8 @@ describe('product detail translation UX', () => {
     const data = messages(locale);
     expect(read(data, 'catalog.translatedAutomatically')).toBe(COPY[locale].translatedAutomatically);
     expect(read(data, 'catalog.showingOriginal')).toBe(COPY[locale].showingOriginal);
+    expect(read(data, 'catalog.showingOriginalIn')).toBe(COPY[locale].showingOriginal);
+    expect(read(data, 'catalog.showingOriginalIn')).not.toContain('Show translation');
     expect(read(data, 'catalog.translatedMark')).toBe(COPY[locale].translatedMark);
     expect(read(data, 'catalog.originalMark')).toBe(COPY[locale].originalMark);
   });
@@ -167,5 +169,23 @@ describe('product detail translation UX', () => {
       'Сухое розе Саперави',
     );
     expect(translationIndicator(false, 'Германия', 'Germany')).toBe('translated');
+  });
+
+  it('labels original text on every public product and farm surface', () => {
+    const surfaces = [
+      'components/CatalogProductCard.tsx',
+      'app/[locale]/products/[id]/page.tsx',
+      'components/FarmProfileView.tsx',
+      'components/FarmPublicText.tsx',
+      'app/[locale]/categories/[category]/page.tsx',
+      'app/[locale]/users/[id]/page.tsx',
+    ];
+    for (const surface of surfaces) {
+      const source = readFileSync(join(WEB, 'src', surface), 'utf8');
+      expect(source).toContain('showingOriginalIn');
+      expect(source).not.toContain('Show translation');
+    }
+    expect(detail).toContain("tc('showTranslation')");
+    expect(detail).toContain('showingOriginalIn');
   });
 });

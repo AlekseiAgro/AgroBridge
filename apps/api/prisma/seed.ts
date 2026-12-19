@@ -870,6 +870,7 @@ async function seedFarmer(
       ownerUserId: user.id,
       farmId: farm.id,
       isDemo: true,
+      catalogSeedKey: farmer.product.title,
       title: farmer.product.title,
       description: farmer.product.description,
       category,

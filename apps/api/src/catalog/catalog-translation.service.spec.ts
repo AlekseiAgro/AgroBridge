@@ -71,7 +71,7 @@ describe('CatalogTranslationService', () => {
     },
   };
   const translation = {
-    providerName: 'mock',
+    providerName: 'openai',
     translateText: jest.fn(),
   };
 
@@ -82,6 +82,10 @@ describe('CatalogTranslationService', () => {
     prisma.product.findUnique.mockResolvedValue(product);
     prisma.product.findMany.mockResolvedValue([]);
     prisma.farm.findMany.mockResolvedValue([]);
+    prisma.purchaseRequest.findMany.mockResolvedValue([]);
+    prisma.$executeRaw = jest.fn().mockResolvedValue(1);
+    prisma.$queryRaw = jest.fn().mockResolvedValue([{ status: 'complete', lockedAt: null }]);
+    translation.providerName = 'openai';
     prisma.productTranslation.upsert.mockResolvedValue({});
     prisma.productTranslation.updateMany.mockResolvedValue({ count: 0 });
     prisma.farmTranslation.updateMany.mockResolvedValue({ count: 0 });
@@ -94,6 +98,7 @@ describe('CatalogTranslationService', () => {
 
 
   it('reconciles legacy product and farm source locales before the mock-provider gate', async () => {
+    translation.providerName = 'mock';
     prisma.product.findMany
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([
@@ -149,6 +154,71 @@ describe('CatalogTranslationService', () => {
       },
     });
     expect(translation.translateText).not.toHaveBeenCalled();
+  });
+
+  it('does not rewrite a valid English source locale when the owner UI locale is German', async () => {
+    prisma.product.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([
+      {
+        id: 'english-product',
+        title: 'Organic apples',
+        description: 'Packed for export',
+        sourceLocale: LocaleCode.en,
+        isPublished: false,
+        moderationStatus: 'draft',
+        isDemo: false,
+        catalogSeedKey: null,
+      },
+    ]);
+    prisma.farm.findMany.mockResolvedValue([
+      {
+        id: 'english-farm',
+        sourceLocale: LocaleCode.en,
+        description: 'Family orchard',
+        history: null,
+        ownershipType: null,
+        exportMarkets: [],
+      },
+    ]);
+    translation.providerName = 'mock';
+
+    await service.backfill();
+
+    expect(prisma.product.update).not.toHaveBeenCalled();
+    expect(prisma.farm.update).not.toHaveBeenCalled();
+  });
+
+  it('does not store mock output as a completed product translation', async () => {
+    translation.providerName = 'mock';
+    prisma.product.findUnique.mockResolvedValue({
+      ...product,
+      translations: [],
+    });
+
+    await service.syncProduct('p1');
+
+    expect(translation.translateText).not.toHaveBeenCalled();
+    expect(prisma.productTranslation.update).not.toHaveBeenCalled();
+    expect(prisma.productTranslation.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        create: expect.objectContaining({
+          status: MessageTranslationStatus.pending,
+          provider: 'mock',
+        }),
+      }),
+    );
+  });
+
+  it('leaves a real completed translation in place while the provider is mock', async () => {
+    translation.providerName = 'mock';
+    prisma.product.findUnique.mockResolvedValue({
+      ...product,
+      translations: product.translations.map((row) => ({ ...row, provider: 'openai' })),
+    });
+
+    await service.syncProduct('p1');
+
+    expect(translation.translateText).not.toHaveBeenCalled();
+    expect(prisma.productTranslation.upsert).not.toHaveBeenCalled();
   });
 
   it('rebuilds completed product translations when the detected source locale changes', async () => {
@@ -389,6 +459,302 @@ describe('CatalogTranslationService', () => {
         data: expect.objectContaining({
           status: MessageTranslationStatus.failed,
           error: 'provider down',
+        }),
+      }),
+    );
+  });
+
+  it.each([LocaleCode.de, LocaleCode.fr, LocaleCode.it, LocaleCode.es])(
+    'keeps an English product source locale when syncing for owner locale %s',
+    async (ownerLocale) => {
+      prisma.product.findUnique.mockResolvedValue({
+        ...product,
+        title: 'Organic apples',
+        description: 'Packed for export',
+        sourceLocale: LocaleCode.en,
+        owner: { locale: ownerLocale },
+        translations: [],
+      });
+
+      await service.syncProduct('p1');
+
+      expect(prisma.product.update).not.toHaveBeenCalled();
+    },
+  );
+
+  it('does not treat a farmer listing as seed copy just because the title matches', async () => {
+    prisma.product.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([
+      {
+        id: 'farmer-product',
+        title: 'Fresh Kakheti peaches',
+        description: 'ქართული ატამი',
+        sourceLocale: LocaleCode.en,
+        isPublished: false,
+        moderationStatus: 'draft',
+        isDemo: false,
+        catalogSeedKey: null,
+      },
+    ]);
+    translation.providerName = 'mock';
+
+    await service.backfill();
+
+    expect(prisma.product.update).toHaveBeenCalledWith({
+      where: { id: 'farmer-product' },
+      data: { sourceLocale: 'ka' },
+    });
+  });
+
+  it('keeps a renamed curated seed product identifiable and does not invent a farm language', async () => {
+    prisma.product.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([
+      {
+        id: 'renamed-seed',
+        title: 'Renamed peaches',
+        description: 'Seasonal freestone peaches, hand-picked for export.',
+        sourceLocale: LocaleCode.en,
+        isPublished: false,
+        moderationStatus: 'draft',
+        isDemo: true,
+        catalogSeedKey: 'Fresh Kakheti peaches',
+      },
+    ]);
+    prisma.farm.findMany.mockResolvedValue([
+      {
+        id: 'empty-farm',
+        sourceLocale: LocaleCode.de,
+        description: null,
+        history: null,
+        ownershipType: null,
+        exportMarkets: [],
+      },
+    ]);
+    translation.providerName = 'mock';
+
+    await service.backfill();
+
+    expect(prisma.product.update).not.toHaveBeenCalled();
+    expect(prisma.farm.update).not.toHaveBeenCalled();
+  });
+
+  it('waits when another instance holds the reconciliation lock', async () => {
+    prisma.$executeRaw.mockResolvedValueOnce(0).mockResolvedValue(0);
+    prisma.$queryRaw.mockResolvedValue([{ status: 'complete', lockedAt: null }]);
+
+    await service.backfill();
+
+    expect(prisma.product.update).not.toHaveBeenCalled();
+    expect(prisma.$queryRaw).toHaveBeenCalled();
+  });
+
+  it('reports reconciliation readiness before, during, and after a run', async () => {
+    let release: (() => void) | undefined;
+    let calls = 0;
+    prisma.$executeRaw.mockImplementation(() => {
+      calls += 1;
+      if (calls === 1) {
+        return new Promise((resolve) => {
+          release = () => resolve(1);
+        });
+      }
+      return Promise.resolve(1);
+    });
+    const run = service.backfill();
+    await Promise.resolve();
+    expect(service.reconciliationStatus()).toBe('running');
+    let ready = false;
+    const waiting = service.whenReady().then(() => {
+      ready = true;
+    }).catch(() => undefined);
+    await Promise.resolve();
+    expect(ready).toBe(false);
+    release?.();
+    await run;
+    await waiting;
+    expect(service.reconciliationStatus()).toBe('complete');
+  });
+
+  it('does not mark a failed reconciliation complete', async () => {
+    prisma.product.findMany.mockRejectedValue(new Error('catalog read failed'));
+
+    await expect(service.backfill()).rejects.toThrow('catalog read failed');
+    expect(service.reconciliationStatus()).toBe('failed');
+    await expect(service.whenReady()).rejects.toThrow('catalog read failed');
+  });
+
+  it('does not call the mock provider for farm or purchase-request sync', async () => {
+    translation.providerName = 'mock';
+    prisma.farm.findUnique.mockResolvedValue({
+      id: 'farm1',
+      description: 'Family orchard',
+      history: null,
+      ownershipType: null,
+      exportMarkets: [],
+      sourceLocale: LocaleCode.en,
+      owner: { locale: LocaleCode.de },
+      translations: [],
+    });
+    prisma.purchaseRequest.findUnique.mockResolvedValue({
+      id: 'r1',
+      title: 'Need apples',
+      variety: null,
+      packaging: null,
+      destinationCountry: null,
+      message: null,
+      sourceLocale: LocaleCode.en,
+      status: 'open',
+      buyer: { locale: LocaleCode.de },
+      translations: [],
+    });
+    prisma.farmTranslation.upsert.mockResolvedValue({});
+    prisma.purchaseRequestTranslation.upsert.mockResolvedValue({});
+
+    await service.syncFarm('farm1');
+    await service.syncPurchaseRequest('r1');
+
+    expect(translation.translateText).not.toHaveBeenCalled();
+    expect(prisma.farm.update).not.toHaveBeenCalled();
+  });
+
+  it.each([LocaleCode.de, LocaleCode.fr, LocaleCode.it, LocaleCode.es])(
+    'keeps a correctly stored %s product and farm source locale',
+    async (sourceLocale) => {
+      prisma.product.findUnique.mockResolvedValue({
+        ...product,
+        title: 'Organic apples',
+        description: 'Packed for export',
+        sourceLocale,
+        owner: { locale: LocaleCode.en },
+        translations: [],
+      });
+      prisma.farm.findUnique.mockResolvedValue({
+        id: 'farm-latin',
+        description: 'Family orchard',
+        history: null,
+        ownershipType: null,
+        exportMarkets: [],
+        sourceLocale,
+        owner: { locale: LocaleCode.en },
+        translations: [],
+      });
+      translation.providerName = 'mock';
+
+      await service.syncProduct('p1');
+      await service.syncFarm('farm-latin');
+
+      expect(prisma.product.update).not.toHaveBeenCalled();
+      expect(prisma.farm.update).not.toHaveBeenCalled();
+    },
+  );
+
+  it('keeps an English farm source locale when the owner UI locale changes', async () => {
+    prisma.farm.findUnique.mockResolvedValue({
+      id: 'farm1',
+      description: 'Family orchard',
+      history: null,
+      ownershipType: null,
+      exportMarkets: [],
+      sourceLocale: LocaleCode.en,
+      owner: { locale: LocaleCode.de },
+      translations: [],
+    });
+    translation.providerName = 'mock';
+
+    await service.syncFarm('farm1');
+
+    expect(prisma.farm.update).not.toHaveBeenCalled();
+  });
+
+  it('does not classify a Latin product as Russian because the variety is Cyrillic', async () => {
+    prisma.product.findUnique.mockResolvedValue({
+      ...product,
+      title: 'Apples',
+      description: 'Fresh fruit',
+      variety: 'Киси',
+      sourceLocale: LocaleCode.en,
+      owner: { locale: LocaleCode.de },
+      translations: [],
+    });
+    translation.providerName = 'mock';
+
+    await service.syncProduct('p1');
+
+    expect(prisma.product.update).not.toHaveBeenCalled();
+  });
+
+  it('does not treat a farm as seed copy when its name matches a seed product title', async () => {
+    prisma.product.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
+    prisma.farm.findMany.mockResolvedValue([
+      {
+        id: 'named-farm',
+        name: 'Fresh Kakheti peaches',
+        sourceLocale: LocaleCode.en,
+        description: 'ქართული მეურნეობა',
+        history: null,
+        ownershipType: null,
+        exportMarkets: [],
+      },
+    ]);
+    translation.providerName = 'mock';
+
+    await service.backfill();
+
+    expect(prisma.farm.update).toHaveBeenCalledWith({
+      where: { id: 'named-farm' },
+      data: { sourceLocale: 'ka' },
+    });
+  });
+
+  it('retries reconciliation after another instance fails, and takes over a free lock', async () => {
+    prisma.$executeRaw
+      .mockResolvedValueOnce(0)
+      .mockResolvedValueOnce(0)
+      .mockResolvedValue(1);
+    prisma.$queryRaw.mockResolvedValue([{ status: 'failed', lockedAt: null }]);
+
+    await service.backfill();
+
+    expect(service.reconciliationStatus()).toBe('complete');
+    expect(prisma.$queryRaw).toHaveBeenCalled();
+  });
+
+  it('does not treat a failed peer reconciliation as complete', async () => {
+    prisma.$executeRaw.mockResolvedValue(0);
+    prisma.$queryRaw.mockResolvedValue([{ status: 'failed', lockedAt: null }]);
+
+    await expect(service.backfill()).rejects.toThrow(
+      'Catalog reconciliation did not complete on another instance',
+    );
+    expect(service.reconciliationStatus()).toBe('failed');
+    await expect(service.whenReady()).rejects.toThrow(
+      'Catalog reconciliation did not complete on another instance',
+    );
+  });
+
+  it('generates real translations after the provider leaves mock', async () => {
+    const pending = {
+      locale: LocaleCode.en,
+      status: MessageTranslationStatus.pending,
+      sourceHash: hash,
+      provider: 'mock',
+    };
+    prisma.product.findUnique.mockResolvedValue({
+      ...product,
+      translations: [pending],
+    });
+    translation.providerName = 'openai';
+    translation.translateText.mockResolvedValue({
+      translatedText: 'grapes',
+      provider: 'openai',
+    });
+
+    await service.syncProduct('p1');
+
+    expect(translation.translateText).toHaveBeenCalled();
+    expect(prisma.productTranslation.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          status: MessageTranslationStatus.completed,
+          provider: 'openai',
         }),
       }),
     );

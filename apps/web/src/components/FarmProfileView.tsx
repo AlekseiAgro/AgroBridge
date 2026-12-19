@@ -159,7 +159,8 @@ export async function FarmProfileView({
               exportMarkets: t('exportMarkets'),
               registeredName: t('registeredName'),
               translatedAutomatically: tc('translatedAutomatically'),
-              showingOriginal: tc('showingOriginal', { language: originalLanguage }),
+              showingOriginalIn: tc('showingOriginalIn', { language: originalLanguage }),
+              showTranslation: tc('showTranslation'),
               translatedMark: tc('translatedMark'),
               originalMark: tc('originalMark'),
             }}
@@ -205,7 +206,7 @@ export async function FarmProfileView({
                   product.display.translationStatus !== 'completed' &&
                   product.display.locale !== product.source.locale ? (
                     <p className="product-list__meta">
-                      {tc('showingOriginal', { language: LOCALE_ENDONYM[product.source.locale] })}
+                      {tc('showingOriginalIn', { language: LOCALE_ENDONYM[product.source.locale] })}
                     </p>
                   ) : null}
                   {product.isDemo ? (

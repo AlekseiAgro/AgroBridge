@@ -350,7 +350,7 @@
     "showTranslation": "Übersetzung anzeigen",
     "originalLanguage": "Original · {language}",
     "translatedAutomatically": "Automatisch übersetzt · Original anzeigen",
-    "showingOriginal": "Original · {language} · Übersetzung anzeigen",
+    "showingOriginal": "Original auf {language}",
     "translatedMark": "Übersetzt",
     "originalMark": "Original",
     "categoryGroups": {
@@ -511,7 +511,8 @@
         "examples": "Bienenbeute, Rähmchen, Mittelwände, Honigschleuder, Smoker, Imkeranzug, Entdeckelungsmesser"
       }
     },
-    "legacyCategoryGroup": "Nicht mehr angeboten"
+    "legacyCategoryGroup": "Nicht mehr angeboten",
+    "showingOriginalIn": "Original auf {language}"
   },
   "farm": {
     "createTitle": "Betriebsprofil erstellen",

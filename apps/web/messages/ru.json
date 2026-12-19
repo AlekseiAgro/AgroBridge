@@ -350,7 +350,7 @@
     "showTranslation": "Показать перевод",
     "originalLanguage": "Оригинал · {language}",
     "translatedAutomatically": "Переведено автоматически · Показать оригинал",
-    "showingOriginal": "Оригинал · {language} · Показать перевод",
+    "showingOriginal": "Показан оригинал: {language}",
     "translatedMark": "Переведено",
     "originalMark": "Оригинал",
     "categoryGroups": {
@@ -511,7 +511,8 @@
         "examples": "Улей, рамки, вощина, медогонка, дымарь, костюм пчеловода, нож для распечатки сотов"
       }
     },
-    "legacyCategoryGroup": "Больше не используется"
+    "legacyCategoryGroup": "Больше не используется",
+    "showingOriginalIn": "Показан оригинал: {language}"
   },
   "farm": {
     "createTitle": "Создать профиль хозяйства",

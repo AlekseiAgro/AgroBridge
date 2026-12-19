@@ -60,7 +60,7 @@ export function CatalogProductCard({ product, t, tr }: Props) {
         product.display.translationStatus !== 'completed' &&
         product.display.locale !== product.source.locale ? (
           <p className="product-list__meta">
-            {t('showingOriginal', { language: LOCALE_ENDONYM[product.source.locale] })}
+            {t('showingOriginalIn', { language: LOCALE_ENDONYM[product.source.locale] })}
           </p>
         ) : null}
         {product.isDemo ? (

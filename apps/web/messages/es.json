@@ -350,7 +350,7 @@
     "showTranslation": "Mostrar traducción",
     "originalLanguage": "Original · {language}",
     "translatedAutomatically": "Traducido automáticamente · Mostrar original",
-    "showingOriginal": "Original · {language} · Mostrar traducción",
+    "showingOriginal": "Se muestra el original en {language}",
     "translatedMark": "Traducido",
     "originalMark": "Original",
     "categoryGroups": {
@@ -511,7 +511,8 @@
         "examples": "Colmena, cuadros, cera estampada, extractor de miel, ahumador, traje de apicultor, cuchillo desoperculador"
       }
     },
-    "legacyCategoryGroup": "Ya no disponible"
+    "legacyCategoryGroup": "Ya no disponible",
+    "showingOriginalIn": "Se muestra el original en {language}"
   },
   "farm": {
     "createTitle": "Crear perfil de granja",

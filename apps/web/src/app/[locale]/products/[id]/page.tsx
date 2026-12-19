@@ -208,13 +208,13 @@ export default async function ProductDetailPage({ params }: Props) {
             />
             {showingSourceLanguage ? (
               <p className="product-list__meta">
-                {tc('showingOriginal', { language: originalLanguage ?? '' })}
+                {tc('showingOriginalIn', { language: originalLanguage ?? '' })}
               </p>
             ) : (
               <OriginalToggleButton
                 presentation="single"
                 showOriginalLabel={tc('translatedAutomatically')}
-                showTranslationLabel={tc('showingOriginal', { language: originalLanguage ?? '' })}
+                showTranslationLabel={tc('showTranslation')}
                 originalLanguageLabel={tc('originalLanguage', { language: originalLanguage ?? '' })}
               />
             )}

@@ -8,7 +8,8 @@ type Labels = {
   exportMarkets: string;
   registeredName: string;
   translatedAutomatically: string;
-  showingOriginal: string;
+  showingOriginalIn: string;
+  showTranslation: string;
   translatedMark: string;
   originalMark: string;
 };
@@ -62,12 +63,12 @@ export function FarmPublicText({
   return (
     <div className="farm-public-text">
       {showingSourceLanguage ? (
-        <p className="product-list__meta">{labels.showingOriginal}</p>
+            <p className="product-list__meta">{labels.showingOriginalIn}</p>
       ) : null}
       {differs ? (
         <div className="original-toggle">
           <button type="button" className="text-button" onClick={() => setOpen((value) => !value)}>
-            {open ? labels.showingOriginal : labels.translatedAutomatically}
+            {open ? labels.showTranslation : labels.translatedAutomatically}
           </button>
         </div>
       ) : null}
