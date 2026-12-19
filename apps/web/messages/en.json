@@ -348,9 +348,8 @@
     "emptyReset": "Clear filters",
     "showOriginal": "Show original",
     "showTranslation": "Show translation",
-    "originalLanguage": "Original · {language}",
     "translatedAutomatically": "Translated automatically · Show original",
-    "showingOriginal": "Original · {language} · Show translation",
+    "showingOriginal": "Showing original in {language}",
     "translatedMark": "Translated",
     "originalMark": "Original",
     "categoryGroups": {
@@ -511,7 +510,8 @@
         "examples": "Beehive, hive frames, wax foundation, honey extractor, smoker, bee suit, uncapping knife"
       }
     },
-    "legacyCategoryGroup": "No longer offered"
+    "legacyCategoryGroup": "No longer offered",
+    "showingOriginalIn": "Showing original in {language}"
   },
   "farm": {
     "createTitle": "Create farm profile",

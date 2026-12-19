@@ -1,5 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { presentFarmText, resolveCatalogLocale, type PublicUserProfile } from '@agrobridge/shared';
+import {
+  CatalogTranslationService,
+  farmSourceHash,
+} from '../catalog/catalog-translation.service';
 import { RfqStatus as PrismaRfqStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { publicProductWhere } from '../products/public-product.where';
@@ -10,6 +14,7 @@ export class UsersService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly ratings: RatingsService,
+    @Optional() private readonly catalogTranslations?: CatalogTranslationService,
   ) {}
 
   async getPublicProfile(
@@ -17,6 +22,7 @@ export class UsersService {
     localeInput?: string | null,
     viewerLocale?: string | null,
   ): Promise<PublicUserProfile> {
+    await this.catalogTranslations?.whenReady();
     const user = await this.prisma.user.findUnique({
       where: { id },
       include: {
@@ -38,6 +44,8 @@ export class UsersService {
                 ownershipType: true,
                 exportMarkets: true,
                 status: true,
+                sourceHash: true,
+                provider: true,
               },
             },
             _count: {
@@ -102,12 +110,25 @@ export class UsersService {
         ownershipType: string | null;
         exportMarkets: string[];
         status: string;
+        sourceHash: string | null;
+        provider: string | null;
       }[];
       _count: { products: number };
     },
     locale: Parameters<typeof presentFarmText>[1],
   ): NonNullable<PublicUserProfile['farm']> {
-    const copy = presentFarmText(farm, locale);
+    const copy = presentFarmText(
+      {
+        ...farm,
+        currentSourceHash: farmSourceHash({
+          description: farm.description,
+          history: farm.history,
+          ownershipType: farm.ownershipType,
+          exportMarkets: farm.exportMarkets,
+        }),
+      },
+      locale,
+    );
     return {
       id: farm.id,
       name: farm.name,

@@ -22,6 +22,8 @@ import {
   FARM_PHOTO_MAX_COUNT,
   canTrade,
   detectCatalogSourceLocale,
+  farmLanguageSample,
+  resolveExistingCatalogSourceLocale,
   isFarmDocumentKind,
   isFarmDocumentMimeType,
   isFarmPhotoMimeType,
@@ -103,6 +105,7 @@ export class FarmsService {
   ) {}
 
   async list(): Promise<FarmSummary[]> {
+    await this.catalogTranslations?.whenReady();
     const farms = await this.prisma.farm.findMany({
       orderBy: { updatedAt: 'desc' },
       include: {
@@ -119,6 +122,7 @@ export class FarmsService {
   }
 
   async getById(id: string, localeInput?: string | null): Promise<FarmDetail> {
+    await this.catalogTranslations?.whenReady();
     const farm = await this.prisma.farm.findUnique({
       where: { id },
       include: {
@@ -144,6 +148,7 @@ export class FarmsService {
                 originPlace: true,
                 status: true,
                 sourceHash: true,
+                provider: true,
               },
             },
             category: true,
@@ -233,7 +238,18 @@ export class FarmsService {
 
     const sellerRating = await this.ratings.summaryForUser(farm.owner.id);
     const locale = resolveCatalogLocale(localeInput, farm.owner.locale);
-    const copy = presentFarmText(farm, locale);
+    const copy = presentFarmText(
+      {
+        ...farm,
+        currentSourceHash: farmSourceHash({
+          description: farm.description,
+          history: farm.history,
+          ownershipType: farm.ownershipType,
+          exportMarkets: farm.exportMarkets,
+        }),
+      },
+      locale,
+    );
 
     return {
       ...this.toSummary(farm),
@@ -397,7 +413,7 @@ export class FarmsService {
         history,
         verificationStatus: PrismaVerificationStatus.unverified,
         sourceLocale: detectCatalogSourceLocale(
-          [description, history, ownershipType, ...exportMarkets].filter(Boolean).join('\n'),
+          farmLanguageSample({ description, history, ownershipType, exportMarkets }),
           user.locale,
         ),
       },
@@ -900,6 +916,7 @@ export class FarmsService {
         variety?: string | null;
         originPlace?: string | null;
         sourceHash?: string | null;
+        provider?: string | null;
       }> | null;
     },
     farm: ProductFarmSlice & { owner: { id: string; displayName: string | null } },
@@ -919,7 +936,19 @@ export class FarmsService {
     if (!locale) {
       return summary;
     }
-    const text = presentCatalogText(product, locale);
+    const text = presentCatalogText(
+      {
+        ...product,
+        title: product.title,
+        currentSourceHash: productSourceHash({
+          title: product.title,
+          description: product.description ?? null,
+          variety: product.variety ?? null,
+          originPlace: product.originPlace ?? null,
+        }),
+      },
+      locale,
+    );
     return {
       ...summary,
       source: text.source,

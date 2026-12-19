@@ -1,3 +1,4 @@
+import { catalogTranslationMatchesSource } from './catalog-locale';
 import { isLocale, LOCALES, type Locale } from './locales';
 
 /**
@@ -20,23 +21,6 @@ function marketsFilled(value: readonly string[] | null | undefined): boolean {
   return Boolean(value?.some((item) => item.trim() !== ''));
 }
 
-/**
- * A completed translation is current only when both hashes are present and equal.
- *
- * Legacy rows may have a null sourceHash. The translation workflow treats a null
- * hash as different from the current source and rewrites the row when it runs.
- * Indexing follows the same rule: a missing hash cannot prove the translation
- * still matches the source, so that locale stays out of the index until a
- * matching hash is stored. A known mismatch is never treated as current.
- */
-function translationHashIsCurrent(
-  currentSourceHash: string | null | undefined,
-  rowHash: string | null | undefined,
-): boolean {
-  if (!filled(currentSourceHash) || !filled(rowHash)) return false;
-  return currentSourceHash === rowHash;
-}
-
 export type ProductIndexSource = {
   sourceLocale?: string | null;
   title: string;
@@ -48,6 +32,7 @@ export type ProductIndexSource = {
     title?: string | null;
     description?: string | null;
     sourceHash?: string | null;
+    provider?: string | null;
   }[] | null;
 };
 
@@ -64,6 +49,7 @@ export type FarmIndexSource = {
     history?: string | null;
     exportMarkets?: readonly string[] | null;
     sourceHash?: string | null;
+    provider?: string | null;
   }[] | null;
 };
 
@@ -76,8 +62,8 @@ export function productTranslationIsIndexable(
   source: Pick<ProductIndexSource, 'currentSourceHash'>,
   row: NonNullable<ProductIndexSource['translations']>[number] | undefined,
 ): boolean {
-  if (!row || row.status !== 'completed' || !filled(row.title)) return false;
-  return translationHashIsCurrent(source.currentSourceHash, row.sourceHash);
+  if (!row || !filled(row.title)) return false;
+  return catalogTranslationMatchesSource(source.currentSourceHash, row);
 }
 
 /**
@@ -89,11 +75,11 @@ export function farmTranslationIsIndexable(
   source: Pick<FarmIndexSource, 'currentSourceHash'>,
   row: NonNullable<FarmIndexSource['translations']>[number] | undefined,
 ): boolean {
-  if (!row || row.status !== 'completed') return false;
+  if (!row) return false;
   const hasCopy =
     filled(row.description) || filled(row.history) || marketsFilled(row.exportMarkets);
   if (!hasCopy) return false;
-  return translationHashIsCurrent(source.currentSourceHash, row.sourceHash);
+  return catalogTranslationMatchesSource(source.currentSourceHash, row);
 }
 
 function sourceIndexLocale(sourceLocale: string | null | undefined): SeoIndexLocale | null {
