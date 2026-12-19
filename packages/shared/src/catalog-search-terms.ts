@@ -38,7 +38,7 @@ export type CatalogSearchGroupLabel = {
 };
 
 type ProductTermSet = {
-  id: 'cheese' | 'tomato' | 'hazelnut';
+  id: 'cheese' | 'tomato' | 'hazelnut' | 'mandarin';
   /** Queries that expand to every term in the set. */
   heads: readonly string[];
   /** Variety names a head query matches. They do not expand on their own. */
@@ -150,12 +150,57 @@ const HAZELNUT: ProductTermSet = {
   names: [],
 };
 
-export const CATALOG_PRODUCT_SYNONYM_SETS: readonly ProductTermSet[] = [CHEESE, TOMATO, HAZELNUT];
+const MANDARIN: ProductTermSet = {
+  id: 'mandarin',
+  heads: [
+    'mandarin',
+    'mandarins',
+    'tangerine',
+    'tangerines',
+    'მანდარინი',
+    'მანდარინის',
+    'мандарин',
+    'мандарина',
+    'мандарины',
+    'мандаринов',
+    'Mandarine',
+    'Mandarinen',
+    'mandarine',
+    'mandarines',
+    'mandarino',
+    'mandarini',
+    'mandarina',
+    'mandarinas',
+  ],
+  names: [],
+};
+
+export const CATALOG_PRODUCT_SYNONYM_SETS: readonly ProductTermSet[] = [
+  CHEESE,
+  TOMATO,
+  HAZELNUT,
+  MANDARIN,
+];
 
 /** Same folding as catalog text search, plus accent marks, so "lácteos" and "lacteos" agree. */
 export function normalizeCatalogQuery(value: string): string {
   return normalizeCatalogSearchText(value).normalize('NFD').replace(/\p{M}/gu, '');
 }
+
+/** Market words buyers add to a product or category query. They do not match on their own. */
+const MARKET_QUERY_WORDS = new Set(
+  [
+    'georgia',
+    'georgian',
+    'საქართველო',
+    'საქართველოს',
+    'грузия',
+    'грузии',
+    'грузию',
+    'georgien',
+    'georgie',
+  ].map((word) => normalizeCatalogQuery(word)),
+);
 
 type IndexedLabel = {
   categoryId: string;
@@ -358,5 +403,24 @@ export function catalogListingMatchesQuery(
     return textMatchesSet(listing.text, productSet);
   }
 
+  const withoutMarket = queryWithoutMarketWords(key);
+  if (withoutMarket && withoutMarket !== key) {
+    const marketCategoryIds = categoryIdsForQuery(withoutMarket, locale ?? null, index);
+    if (marketCategoryIds) {
+      return listing.category != null && marketCategoryIds.includes(listing.category);
+    }
+    const marketProductSet = index.products.get(withoutMarket);
+    if (marketProductSet) {
+      return textMatchesSet(listing.text, marketProductSet);
+    }
+  }
+
   return catalogTextMatches(query, listing.text);
+}
+
+function queryWithoutMarketWords(key: string): string | null {
+  const words = key.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const kept = words.filter((word) => !MARKET_QUERY_WORDS.has(word));
+  if (kept.length === 0 || kept.length === words.length) return null;
+  return kept.join(' ');
 }
