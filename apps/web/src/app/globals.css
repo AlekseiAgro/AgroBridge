@@ -495,20 +495,47 @@ body {
   transform: scale(1.7);
 }
 
+.catalog-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin: 1.25rem 0 0;
+}
+
+.catalog-pagination__control {
+  min-width: 7.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
+}
+
+.catalog-pagination__control--disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.catalog-pagination__status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
 .catalog-category-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 2rem;
-  margin: 1.5rem 0 2rem;
-  padding: 1.25rem 0;
+  gap: 0.85rem 1.75rem;
+  margin: 1.5rem 0 1.25rem;
+  padding: 1rem 0 0;
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 
 .catalog-category-links__group h2 {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.45rem;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -522,7 +549,7 @@ body {
 .catalog-category-links__group ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 1rem;
+  gap: 0.3rem 0.85rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -530,19 +557,36 @@ body {
 
 .catalog-category-links__group a {
   color: var(--brand-deep);
+  font-size: 0.92rem;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(31, 74, 40, 0.3);
-  text-underline-offset: 0.22em;
+  text-decoration: none;
 }
 
 .catalog-category-links__group a:hover {
-  text-decoration-color: currentColor;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 @media (max-width: 640px) {
+  .catalog-pagination {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    justify-items: stretch;
+  }
+
+  .catalog-pagination__status {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .catalog-pagination__control {
+    width: 100%;
+    min-width: 0;
+  }
+
   .catalog-category-links {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
   }
 }
 

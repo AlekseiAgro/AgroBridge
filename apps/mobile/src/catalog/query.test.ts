@@ -75,6 +75,7 @@ describe('catalog search', () => {
   it('builds the same list endpoints the web catalog uses', () => {
     expect(productsPath({})).toBe('/products');
     expect(productsPath({ categoryId: 'fruits' })).toBe('/products?category=fruits');
+    expect(productsPath({ categoryId: 'fruits' })).not.toContain('page=');
     expect(productsPath({ categoryId: 'honey', query: '  мёд  ' })).toBe(
       '/products?category=honey&q=%D0%BC%D1%91%D0%B4',
     );

@@ -4,11 +4,17 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { staticPublicMetadata } from '@/lib/seo-public-metadata';
 import { CatalogFilters } from '@/components/CatalogFilters';
 import { CatalogCategoryLinks } from '@/components/CatalogCategoryLinks';
+import { CatalogPagination } from '@/components/CatalogPagination';
 import { CatalogProductCard } from '@/components/CatalogProductCard';
 import { CatalogPurchaseCta } from '@/components/CatalogPurchaseCta';
 import { EmptyState } from '@/components/EmptyState';
 import { Link } from '@/i18n/navigation';
 import { apiRequest } from '@/lib/api';
+import {
+  catalogTotalPages,
+  resolveCatalogPage,
+  sliceCatalogPage,
+} from '@/lib/catalog-pagination';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -19,6 +25,7 @@ type Props = {
     harvestStatus?: string;
     preorder?: string;
     inSeason?: string;
+    page?: string;
   }>;
 };
 
@@ -61,6 +68,18 @@ export default async function CatalogPage({ params, searchParams }: Props) {
       filters.inSeason === 'true',
   );
 
+  const paginationFilters = {
+    q: filters.q,
+    category: filters.category,
+    region: filters.region,
+    harvestStatus: filters.harvestStatus,
+    preorder: filters.preorder,
+    inSeason: filters.inSeason,
+  };
+  const totalPages = catalogTotalPages(products.length);
+  const page = resolveCatalogPage(filters.page, products.length);
+  const pageProducts = sliceCatalogPage(products, page);
+
   return (
     <main className="page__main">
       <h1>{t('title')}</h1>
@@ -73,7 +92,6 @@ export default async function CatalogPage({ params, searchParams }: Props) {
         initialPreorder={filters.preorder === 'true'}
         initialInSeason={filters.inSeason === 'true'}
       />
-      <CatalogCategoryLinks />
 
       {loadError ? <p className="form-error">{loadError}</p> : null}
 
@@ -94,13 +112,31 @@ export default async function CatalogPage({ params, searchParams }: Props) {
             </>
           }
         />
-      ) : (
+      ) : null}
+
+      {!loadError && pageProducts.length > 0 ? (
         <ul className="product-list">
-          {products.map((product) => (
+          {pageProducts.map((product) => (
             <CatalogProductCard key={product.id} product={product} t={t} tr={tr} />
           ))}
         </ul>
-      )}
+      ) : null}
+
+      {!loadError && products.length > 0 ? (
+        <CatalogPagination
+          page={page}
+          totalPages={totalPages}
+          filters={paginationFilters}
+          labels={{
+            nav: t('pagination'),
+            previous: t('paginationPrevious'),
+            next: t('paginationNext'),
+            status: t('paginationStatus', { page, total: totalPages }),
+          }}
+        />
+      ) : null}
+
+      <CatalogCategoryLinks />
       <CatalogPurchaseCta />
     </main>
   );
