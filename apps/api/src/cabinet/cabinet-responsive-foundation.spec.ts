@@ -87,9 +87,9 @@ function cabinetFixture(css: string, options: { drawerOpen?: boolean } = {}): st
             <div class="cabinet__nav-group">
               <p class="cabinet__nav-label">Account</p>
               <a href="#settings">Settings</a>
+              <div class="cabinet__sidebar-foot"><button type="button">Log out</button></div>
             </div>
           </nav>
-          <div class="cabinet__sidebar-foot"><button type="button">Log out</button></div>
         </div>
       </div>`
     : '';
@@ -127,9 +127,9 @@ function cabinetFixture(css: string, options: { drawerOpen?: boolean } = {}): st
           <div class="cabinet__nav-group">
             <p class="cabinet__nav-label">Account</p>
             <a href="#settings">Settings</a>
+            <div class="cabinet__sidebar-foot"><button type="button">Log out</button></div>
           </div>
         </nav>
-        <div class="cabinet__sidebar-foot"><button type="button">Log out</button></div>
       </aside>
       <div class="cabinet__main">
         <header class="cabinet__top">
