@@ -227,7 +227,7 @@ describe('catalog reconciliation concurrency', () => {
     expect(first.reconciliationStatus()).toBe('complete');
   });
 
-  it('rejects a paused owner write after another instance takes the lease', async () => {
+  it('lets the new owner write through the fenced path and rejects the paused owner write', async () => {
     const first = service(prismaA);
     const second = service(prismaB);
     first.configureReconciliationTiming({ lockStaleMs: 800, lockHeartbeatMs: 60_000 });
@@ -257,17 +257,17 @@ describe('catalog reconciliation concurrency', () => {
 
     const pause = first.armCriticalWritePause();
     const firstRun = first.backfill();
-    const gate = deferred<void>();
-    const originalFindMany = prismaB.product.findMany.bind(prismaB.product);
-    let blocked = false;
+    const farmGate = deferred<void>();
+    const originalFarmFindMany = prismaB.farm.findMany.bind(prismaB.farm);
+    let farmsBlocked = false;
     let secondRun: Promise<void> | undefined;
-    prismaB.product.findMany = ((args?: unknown) => {
-      if (!blocked) {
-        blocked = true;
-        return gate.promise.then(() => originalFindMany(args as never));
+    prismaB.farm.findMany = ((args?: unknown) => {
+      if (!farmsBlocked) {
+        farmsBlocked = true;
+        return farmGate.promise.then(() => originalFarmFindMany(args as never));
       }
-      return originalFindMany(args as never);
-    }) as typeof prismaB.product.findMany;
+      return originalFarmFindMany(args as never);
+    }) as typeof prismaB.farm.findMany;
 
     try {
       await Promise.race([
@@ -291,10 +291,20 @@ describe('catalog reconciliation concurrency', () => {
       first.pauseReconciliationHeartbeat();
       await new Promise((resolve) => setTimeout(resolve, 1_000));
 
+      // A already decided to write ka. Give B different source copy so its fenced
+      // write stores ru, which A would overwrite with ka if the stale write landed.
+      await prismaA.product.update({
+        where: { id: productId },
+        data: {
+          title: 'Русский виноград для сверки',
+          description: 'Русский продукт',
+        },
+      });
+
       secondRun = second.backfill();
-      const deadline = Date.now() + 3_000;
+      const takeoverDeadline = Date.now() + 3_000;
       let afterTakeover = await readLock(prismaB);
-      while ((afterTakeover?.fence ?? 0) <= (before?.fence ?? 0) && Date.now() < deadline) {
+      while ((afterTakeover?.fence ?? 0) <= (before?.fence ?? 0) && Date.now() < takeoverDeadline) {
         await new Promise((resolve) => setTimeout(resolve, 50));
         afterTakeover = await readLock(prismaB);
       }
@@ -302,11 +312,17 @@ describe('catalog reconciliation concurrency', () => {
       expect(afterTakeover?.lockedBy).toBeTruthy();
       expect(afterTakeover?.lockedBy).not.toBe(before!.lockedBy);
 
-      // B holds the higher fence. A would write ka if its paused update were allowed.
-      await prismaB.product.update({
-        where: { id: productId },
-        data: { sourceLocale: 'ru' },
-      });
+      const writeDeadline = Date.now() + 10_000;
+      let afterOwnerWrite = await prismaB.product.findUnique({ where: { id: productId } });
+      while (afterOwnerWrite?.sourceLocale !== 'ru' && Date.now() < writeDeadline) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        afterOwnerWrite = await prismaB.product.findUnique({ where: { id: productId } });
+      }
+      expect(afterOwnerWrite?.sourceLocale).toBe('ru');
+      expect(first.reconciliationStatus()).toBe('running');
+      expect(second.reconciliationStatus()).toBe('running');
+      expect((await readLock(prismaB))?.fence).toBe(afterTakeover!.fence);
+      expect((await readLock(prismaB))?.lockedBy).toBe(afterTakeover!.lockedBy);
 
       pause.resume();
       await new Promise((resolve) => setTimeout(resolve, 400));
@@ -316,18 +332,18 @@ describe('catalog reconciliation concurrency', () => {
       expect((await readLock(prismaA))?.fence).toBe(afterTakeover!.fence);
       expect(first.reconciliationStatus()).toBe('running');
 
-      gate.resolve();
+      farmGate.resolve();
       await secondRun;
       await firstRun;
 
       const finished = await prismaA.product.findUnique({ where: { id: productId } });
-      expect(finished?.sourceLocale).toBe('ka');
+      expect(finished?.sourceLocale).toBe('ru');
       expect(first.reconciliationStatus()).toBe('complete');
       expect(second.reconciliationStatus()).toBe('complete');
     } finally {
       pause.resume();
-      gate.resolve();
-      prismaB.product.findMany = originalFindMany;
+      farmGate.resolve();
+      prismaB.farm.findMany = originalFarmFindMany;
       await secondRun?.catch(() => undefined);
       await firstRun.catch(() => undefined);
       await prismaA.product.delete({ where: { id: productId } }).catch(() => undefined);
