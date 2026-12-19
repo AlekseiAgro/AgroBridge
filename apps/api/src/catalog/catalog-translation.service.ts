@@ -261,12 +261,14 @@ export class CatalogTranslationService implements OnModuleInit {
       },
     });
     for (const product of products) {
-      const sourceLocale = detectCatalogSourceLocale(
-        [product.title, product.description, product.variety, product.originPlace]
-          .filter(Boolean)
-          .join('\n'),
-        product.owner.locale,
-      );
+      const sourceLocale = PRODUCT_TITLE_I18N[product.title]
+        ? 'en'
+        : detectCatalogSourceLocale(
+            [product.title, product.description, product.variety, product.originPlace]
+              .filter(Boolean)
+              .join('\n'),
+            product.owner.locale,
+          );
       const hash = productSourceHash(product);
       const targets = CATALOG_LOCALES.filter((locale) => locale !== sourceLocale);
       const ready = new Set(
