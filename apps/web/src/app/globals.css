@@ -495,6 +495,57 @@ body {
   transform: scale(1.7);
 }
 
+.catalog-category-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog-category-links__group h2 {
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+:lang(ka) .catalog-category-links__group h2 {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.catalog-category-links__group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-category-links__group a {
+  color: var(--brand-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 74, 40, 0.3);
+  text-underline-offset: 0.22em;
+}
+
+.catalog-category-links__group a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 640px) {
+  .catalog-category-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .category-supplies {
   display: flex;
   flex-wrap: wrap;
