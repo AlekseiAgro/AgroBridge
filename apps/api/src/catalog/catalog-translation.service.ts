@@ -425,12 +425,19 @@ export class CatalogTranslationService implements OnModuleInit {
       return;
     }
 
+    const existingTranslations = sourceLocaleChanged
+      ? product.translations.map((row) => ({
+          ...row,
+          status: MessageTranslationStatus.pending,
+          sourceHash: null,
+        }))
+      : product.translations;
     const changed = await this.translateProductLocales(
       product.id,
       sourceLocale,
       productSourceHash(fields),
       fields,
-      product.translations,
+      existingTranslations,
     );
     if (changed && isPubliclyListedProduct(product)) {
       this.notifyIndexNowProduct(product.id);
@@ -715,12 +722,19 @@ export class CatalogTranslationService implements OnModuleInit {
     if (!farmHasPublicCopy(fields)) {
       return;
     }
+    const existingTranslations = sourceLocaleChanged
+      ? farm.translations.map((row) => ({
+          ...row,
+          status: MessageTranslationStatus.pending,
+          sourceHash: null,
+        }))
+      : farm.translations;
     const translated = await this.translateFarmLocales(
       farm.id,
       sourceLocale,
       farmSourceHash(fields),
       fields,
-      farm.translations,
+      existingTranslations,
     );
     if (translated.farm) {
       this.notifyIndexNowFarm(farm.id);
