@@ -1,5 +1,5 @@
-import { formatListedPrice, type ProductSummary } from '@agrobridge/shared';
-import type { getTranslations } from 'next-intl/server';
+import { formatListedPrice, originalLanguageName, type ProductSummary } from '@agrobridge/shared';
+import { getLocale, type getTranslations } from 'next-intl/server';
 import { CertificateBadges } from '@/components/CertificateBadges';
 import { DemoListingNotice } from '@/components/DemoListingNotice';
 import { FarmLink } from '@/components/FarmLink';
@@ -23,7 +23,8 @@ type Props = {
 };
 
 /** Public catalog card. Category pages reuse this instead of a second card layout. */
-export function CatalogProductCard({ product, t, tr }: Props) {
+export async function CatalogProductCard({ product, t, tr }: Props) {
+  const locale = await getLocale();
   const image = getProductCardImage(product);
   const imageAlt = getProductCardImageAlt({
     hasProductPhoto: Boolean(image),
@@ -55,6 +56,16 @@ export function CatalogProductCard({ product, t, tr }: Props) {
         <Link href={`/products/${product.id}`} className="product-list__title">
           {catalogDisplayTitle(product)}
         </Link>
+        {product.display &&
+        product.source &&
+        product.display.translationStatus !== 'completed' &&
+        product.display.locale !== product.source.locale ? (
+          <p className="product-list__meta">
+            {t('showingOriginalIn', {
+              language: originalLanguageName(locale, product.source.locale),
+            })}
+          </p>
+        ) : null}
         {product.isDemo ? (
           <DemoListingNotice badge={t('demoBadge')} explanation={t('demoExplanation')} />
         ) : null}

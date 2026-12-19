@@ -251,7 +251,7 @@ describe('IndexNow public-page dependencies', () => {
       farmTranslation: { upsert: jest.fn(), update: jest.fn() },
     };
     const translation = {
-      providerName: 'mock',
+      providerName: 'openai',
       translateText: jest.fn(),
     };
     const indexNow = indexNowMock();

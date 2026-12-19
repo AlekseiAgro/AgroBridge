@@ -35,6 +35,25 @@ describe('translation-aware SEO index locales', () => {
     expect(readSeoIndexLocales(['es', 'de', 'xx', 'ka'])).toEqual(['ka', 'de', 'es']);
   });
 
+  it('does not index a mock translation even when the hash matches', () => {
+    expect(
+      productIndexableLocales({
+        sourceLocale: 'ka',
+        title: 'ატამი',
+        currentSourceHash: HASH,
+        translations: [
+          {
+            locale: 'en',
+            status: 'completed',
+            title: '[ka→en] ატამი',
+            sourceHash: HASH,
+            provider: 'mock',
+          },
+        ],
+      }),
+    ).toEqual(['ka']);
+  });
+
   it('indexes a Georgian source product with completed English, German, and French translations', () => {
     expect(
       productIndexableLocales({

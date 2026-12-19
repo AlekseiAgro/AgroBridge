@@ -20,6 +20,8 @@ import {
   categoryMatchIds,
   completedTranslationSearchParts,
   detectCatalogSourceLocale,
+  productLanguageSample,
+  resolveExistingCatalogSourceLocale,
   isPubliclyListedProduct,
   isWatchEligible,
   presentCatalogText,
@@ -82,6 +84,7 @@ import { StorageService } from '../storage/storage.service';
 import { CategoriesService } from '../categories/categories.service';
 import {
   CatalogTranslationService,
+  farmSourceHash,
   productSourceHash,
 } from '../catalog/catalog-translation.service';
 import { CatalogQueryDto, normalizeCatalogRegions } from './dto/catalog-query.dto';
@@ -143,6 +146,7 @@ const productFarmSelect = {
       exportMarkets: true,
       status: true,
       sourceHash: true,
+      provider: true,
     },
   },
 } as const;
@@ -239,6 +243,7 @@ export class ProductsService {
     viewer: AuthenticatedUser | null = null,
   ): Promise<ProductSummary[]> {
     const q = query.q?.trim() || undefined;
+    await this.catalogTranslations?.whenReady();
     const locale = resolveCatalogLocale(query.locale, viewer?.locale);
     const category = query.category?.trim() || undefined;
     const regions = normalizeCatalogRegions(query.region);
@@ -352,6 +357,7 @@ export class ProductsService {
     viewer?: AuthenticatedUser | null,
     requestedLocale?: string | null,
   ): Promise<ProductDetail> {
+    await this.catalogTranslations?.whenReady();
     const product = await this.prisma.product.findUnique({
       where: { id },
       include: productDetailInclude,
@@ -631,7 +637,7 @@ export class ProductsService {
           : PrismaModerationStatus.draft,
         moderationNote: null,
         sourceLocale: detectCatalogSourceLocale(
-          [dto.title, dto.description, input.variety, input.originPlace].filter(Boolean).join('\n'),
+          productLanguageSample({ title: dto.title, description: dto.description }),
           user.locale,
         ),
         isDemo: isDemoSeedAccount(user) || farm?.isDemo === true,
@@ -928,10 +934,10 @@ export class ProductsService {
         priceNegotiable,
         priceDependsOnVolume,
         sourceLocale: translatableChanged
-          ? detectCatalogSourceLocale(
-              [nextTitle, nextDescription, nextVariety, nextOriginPlace].filter(Boolean).join('\n'),
-              user.locale,
-            )
+          ? (resolveExistingCatalogSourceLocale(
+              productLanguageSample({ title: nextTitle, description: nextDescription }),
+              product.sourceLocale,
+            ) ?? product.sourceLocale)
           : undefined,
         isPublished: nextPublished,
         moderationStatus,
@@ -1755,12 +1761,26 @@ export class ProductsService {
     ownerView = false,
   ): ProductSummary {
     const summary = mapProductSummary(product, sellerRating, { ownerView });
-    const text = presentCatalogText(product, locale);
+    const text = presentCatalogText(
+      { ...product, currentSourceHash: productSourceHash(product) },
+      locale,
+    );
     const farm =
       summary.farm && product.farm
         ? {
             ...summary.farm,
-            ...presentFarmText(product.farm, locale),
+            ...presentFarmText(
+              {
+                ...product.farm,
+                currentSourceHash: farmSourceHash({
+                  description: product.farm.description,
+                  history: product.farm.history,
+                  ownershipType: product.farm.ownershipType,
+                  exportMarkets: product.farm.exportMarkets,
+                }),
+              },
+              locale,
+            ),
           }
         : summary.farm;
     return {
@@ -1826,7 +1846,10 @@ export class ProductsService {
       isOwner,
       includePrivateCertificates,
     );
-    const text = presentCatalogText(product, locale);
+    const text = presentCatalogText(
+      { ...product, currentSourceHash: productSourceHash(product) },
+      locale,
+    );
     return {
       ...detail,
       source: text.source,
