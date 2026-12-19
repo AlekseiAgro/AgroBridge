@@ -44,6 +44,12 @@ export function FarmPublicText({
     original && translated && translated.exportMarkets.join('\n') !== original.exportMarkets.join('\n'),
   );
   const differs = descriptionDiffers || historyDiffers || marketsDiffer;
+  const showingSourceLanguage = Boolean(
+    display &&
+      source &&
+      display.translationStatus !== 'completed' &&
+      display.locale !== source.locale,
+  );
   const producerValue = producerTypeLabel || legacyOwnership || null;
   const [open, setOpen] = useState(false);
   const text = open && original ? original : translated;
@@ -55,6 +61,9 @@ export function FarmPublicText({
 
   return (
     <div className="farm-public-text">
+      {showingSourceLanguage ? (
+        <p className="product-list__meta">{labels.showingOriginal}</p>
+      ) : null}
       {differs ? (
         <div className="original-toggle">
           <button type="button" className="text-button" onClick={() => setOpen((value) => !value)}>
