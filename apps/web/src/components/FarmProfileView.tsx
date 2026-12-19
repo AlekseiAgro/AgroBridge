@@ -1,4 +1,4 @@
-import { formatListedPrice, LOCALE_ENDONYM, type FarmDetail, type RatingSummary } from '@agrobridge/shared';
+import { formatListedPrice, originalLanguageName, type FarmDetail, type RatingSummary } from '@agrobridge/shared';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { CertificateBadges } from '@/components/CertificateBadges';
@@ -74,7 +74,7 @@ export async function FarmProfileView({
     Boolean(description) ||
     Boolean(farm.companyRegistryName);
   const sourceLocale = source?.locale;
-  const originalLanguage = sourceLocale ? LOCALE_ENDONYM[sourceLocale] : '';
+  const originalLanguage = originalLanguageName(locale, sourceLocale);
 
   return (
     <article className="farm-profile">
@@ -206,7 +206,9 @@ export async function FarmProfileView({
                   product.display.translationStatus !== 'completed' &&
                   product.display.locale !== product.source.locale ? (
                     <p className="product-list__meta">
-                      {tc('showingOriginalIn', { language: LOCALE_ENDONYM[product.source.locale] })}
+                      {tc('showingOriginalIn', {
+                        language: originalLanguageName(locale, product.source.locale),
+                      })}
                     </p>
                   ) : null}
                   {product.isDemo ? (

@@ -1,4 +1,4 @@
-import { LOCALE_ENDONYM, type PurchaseRequestDetail } from '@agrobridge/shared';
+import { originalLanguageName, type PurchaseRequestDetail } from '@agrobridge/shared';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -106,7 +106,7 @@ export default async function PurchaseRequestDetailPage({ params }: Props) {
               showOriginalLabel={tc('showOriginal')}
               showTranslationLabel={tc('showTranslation')}
               originalLanguageLabel={tc('originalLanguage', {
-                language: request.source?.locale ? LOCALE_ENDONYM[request.source.locale] : '',
+                language: originalLanguageName(locale, request.source?.locale),
               })}
             />
             <p className="page__subtitle">

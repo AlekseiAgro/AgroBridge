@@ -350,7 +350,7 @@
     "showTranslation": "თარგმანის ჩვენება",
     "originalLanguage": "ორიგინალი · {language}",
     "translatedAutomatically": "ავტომატურად ითარგმნა · ორიგინალის ჩვენება",
-    "showingOriginal": "ნაჩვენებია ორიგინალი ({language})",
+    "showingOriginal": "ნაჩვენებია ორიგინალი {language} ენაზე",
     "translatedMark": "ნათარგმნი",
     "originalMark": "ორიგინალი",
     "categoryGroups": {
@@ -512,7 +512,7 @@
       }
     },
     "legacyCategoryGroup": "აღარ გამოიყენება",
-    "showingOriginalIn": "ნაჩვენებია ორიგინალი ({language})"
+    "showingOriginalIn": "ნაჩვენებია ორიგინალი {language} ენაზე"
   },
   "farm": {
     "createTitle": "მეურნეობის პროფილის შექმნა",

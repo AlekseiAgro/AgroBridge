@@ -350,7 +350,7 @@
     "showTranslation": "Показать перевод",
     "originalLanguage": "Оригинал · {language}",
     "translatedAutomatically": "Переведено автоматически · Показать оригинал",
-    "showingOriginal": "Показан оригинал: {language}",
+    "showingOriginal": "Показан оригинал на {language} языке",
     "translatedMark": "Переведено",
     "originalMark": "Оригинал",
     "categoryGroups": {
@@ -512,7 +512,7 @@
       }
     },
     "legacyCategoryGroup": "Больше не используется",
-    "showingOriginalIn": "Показан оригинал: {language}"
+    "showingOriginalIn": "Показан оригинал на {language} языке"
   },
   "farm": {
     "createTitle": "Создать профиль хозяйства",

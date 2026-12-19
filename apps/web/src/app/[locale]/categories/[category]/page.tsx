@@ -1,7 +1,7 @@
 import {
   isLocale,
   LEGACY_CATEGORY_ALIASES,
-  LOCALE_ENDONYM,
+  originalLanguageName,
   SELECTABLE_PRODUCT_CATEGORIES,
   type ProductSummary,
   type SelectableProductCategory,
@@ -279,7 +279,7 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
                   product.display.locale !== product.source.locale ? (
                     <p className="product-list__meta">
                       {tc('showingOriginalIn', {
-                        language: LOCALE_ENDONYM[product.source.locale],
+                        language: originalLanguageName(locale, product.source.locale),
                       })}
                     </p>
                   ) : null}

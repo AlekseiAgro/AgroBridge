@@ -4,7 +4,7 @@ import {
   hasHarvestPlanning,
   hasMarketOpportunity,
   isPubliclyListedProduct,
-  LOCALE_ENDONYM,
+  originalLanguageName,
   type ProductDetail,
 } from '@agrobridge/shared';
 import type { Metadata } from 'next';
@@ -112,7 +112,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const productName = catalogDisplayTitle(product);
   const varietyValue = product.source?.variety ?? product.variety;
   const sourceLocale = product.source?.locale;
-  const originalLanguage = sourceLocale ? LOCALE_ENDONYM[sourceLocale] : sourceLocale;
+  const originalLanguage = originalLanguageName(locale, sourceLocale);
   const showingSourceLanguage = Boolean(
     product.display &&
       product.display.translationStatus !== 'completed' &&

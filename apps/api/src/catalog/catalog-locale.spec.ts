@@ -8,6 +8,8 @@ import {
   presentPurchaseRequestText,
   productLanguageSample,
   publicationBlockedForMissingPhoto,
+  ORIGINAL_LANGUAGE_NAME,
+  originalLanguageName,
   resolveExistingCatalogSourceLocale,
 } from '@agrobridge/shared';
 import { farmSourceHash, productSourceHash } from './catalog-translation.service';
@@ -428,5 +430,90 @@ describe('multilingual catalog text', () => {
     );
     expect(presented.display.description).toBe('Family orchard');
     expect(presented.display.translationStatus).toBe('pending');
+  });
+
+  it('uses a grammatical language name for every interface and source locale', () => {
+    const locales = ['ka', 'en', 'ru', 'de', 'fr', 'it', 'es'] as const;
+    const expected = {
+      en: {
+        ka: 'Georgian',
+        en: 'English',
+        ru: 'Russian',
+        de: 'German',
+        fr: 'French',
+        it: 'Italian',
+        es: 'Spanish',
+      },
+      ka: {
+        ka: 'ქართულ',
+        en: 'ინგლისურ',
+        ru: 'რუსულ',
+        de: 'გერმანულ',
+        fr: 'ფრანგულ',
+        it: 'იტალიურ',
+        es: 'ესპანურ',
+      },
+      ru: {
+        ka: 'грузинском',
+        en: 'английском',
+        ru: 'русском',
+        de: 'немецком',
+        fr: 'французском',
+        it: 'итальянском',
+        es: 'испанском',
+      },
+      de: {
+        ka: 'Georgisch',
+        en: 'Englisch',
+        ru: 'Russisch',
+        de: 'Deutsch',
+        fr: 'Französisch',
+        it: 'Italienisch',
+        es: 'Spanisch',
+      },
+      fr: {
+        ka: 'géorgien',
+        en: 'anglais',
+        ru: 'russe',
+        de: 'allemand',
+        fr: 'français',
+        it: 'italien',
+        es: 'espagnol',
+      },
+      it: {
+        ka: 'georgiano',
+        en: 'inglese',
+        ru: 'russo',
+        de: 'tedesco',
+        fr: 'francese',
+        it: 'italiano',
+        es: 'spagnolo',
+      },
+      es: {
+        ka: 'georgiano',
+        en: 'inglés',
+        ru: 'ruso',
+        de: 'alemán',
+        fr: 'francés',
+        it: 'italiano',
+        es: 'español',
+      },
+    } as const;
+
+    let combinations = 0;
+    for (const interfaceLocale of locales) {
+      for (const sourceLocale of locales) {
+        expect(ORIGINAL_LANGUAGE_NAME[interfaceLocale][sourceLocale]).toBe(
+          expected[interfaceLocale][sourceLocale],
+        );
+        expect(originalLanguageName(interfaceLocale, sourceLocale)).toBe(
+          expected[interfaceLocale][sourceLocale],
+        );
+        combinations += 1;
+      }
+    }
+    expect(combinations).toBe(49);
+    expect(originalLanguageName('de', 'en')).toBe('Englisch');
+    expect(originalLanguageName('xx', 'en')).toBe('');
   });
 });

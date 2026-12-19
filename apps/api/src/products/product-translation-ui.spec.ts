@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
+import { originalLanguageName } from '@agrobridge/shared';
 import {
   renderedProductTranslationDiffers,
   translationIndicator,
@@ -19,13 +20,13 @@ const COPY = {
   },
   ka: {
     translatedAutomatically: 'ავტომატურად ითარგმნა · ორიგინალის ჩვენება',
-    showingOriginal: 'ნაჩვენებია ორიგინალი ({language})',
+    showingOriginal: 'ნაჩვენებია ორიგინალი {language} ენაზე',
     translatedMark: 'ნათარგმნი',
     originalMark: 'ორიგინალი',
   },
   ru: {
     translatedAutomatically: 'Переведено автоматически · Показать оригинал',
-    showingOriginal: 'Показан оригинал: {language}',
+    showingOriginal: 'Показан оригинал на {language} языке',
     translatedMark: 'Переведено',
     originalMark: 'Оригинал',
   },
@@ -171,6 +172,60 @@ describe('product detail translation UX', () => {
     expect(translationIndicator(false, 'Германия', 'Germany')).toBe('translated');
   });
 
+  it('renders the original-language indicator in all 49 locale combinations', () => {
+    const sentences: string[] = [];
+    for (const interfaceLocale of LOCALES) {
+      const template = read(messages(interfaceLocale), 'catalog.showingOriginalIn');
+      expect(template).toBe(read(messages(interfaceLocale), 'catalog.showingOriginal'));
+      expect(template).not.toMatch(/show translation|anzeigen|показать|ჩვენება/i);
+      for (const sourceLocale of LOCALES) {
+        const sentence = template.replace(
+          '{language}',
+          originalLanguageName(interfaceLocale, sourceLocale),
+        );
+        expect(sentence).not.toContain('{language}');
+        sentences.push(sentence);
+      }
+    }
+    expect(sentences).toHaveLength(49);
+    expect(
+      read(messages('de'), 'catalog.showingOriginalIn').replace(
+        '{language}',
+        originalLanguageName('de', 'en'),
+      ),
+    ).toBe('Original auf Englisch');
+    expect(
+      read(messages('ru'), 'catalog.showingOriginalIn').replace(
+        '{language}',
+        originalLanguageName('ru', 'en'),
+      ),
+    ).toBe('Показан оригинал на английском языке');
+    expect(
+      read(messages('ka'), 'catalog.showingOriginalIn').replace(
+        '{language}',
+        originalLanguageName('ka', 'en'),
+      ),
+    ).toBe('ნაჩვენებია ორიგინალი ინგლისურ ენაზე');
+    expect(
+      read(messages('fr'), 'catalog.showingOriginalIn').replace(
+        '{language}',
+        originalLanguageName('fr', 'de'),
+      ),
+    ).toBe('Original affiché en allemand');
+    expect(
+      read(messages('it'), 'catalog.showingOriginalIn').replace(
+        '{language}',
+        originalLanguageName('it', 'ka'),
+      ),
+    ).toBe('Originale mostrato in georgiano');
+    expect(
+      read(messages('es'), 'catalog.showingOriginalIn').replace(
+        '{language}',
+        originalLanguageName('es', 'ru'),
+      ),
+    ).toBe('Se muestra el original en ruso');
+  });
+
   it('labels original text on every public product and farm surface', () => {
     const surfaces = [
       'components/CatalogProductCard.tsx',
@@ -187,5 +242,7 @@ describe('product detail translation UX', () => {
     }
     expect(detail).toContain("tc('showTranslation')");
     expect(detail).toContain('showingOriginalIn');
+    expect(detail).toContain('originalLanguageName');
+    expect(detail).not.toContain('LOCALE_ENDONYM');
   });
 });

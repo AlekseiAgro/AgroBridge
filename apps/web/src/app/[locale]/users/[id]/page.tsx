@@ -1,4 +1,4 @@
-import { isLocale, LOCALE_ENDONYM, type PublicUserProfile } from '@agrobridge/shared';
+import { isLocale, originalLanguageName, type PublicUserProfile } from '@agrobridge/shared';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -143,7 +143,7 @@ export default async function PublicUserProfilePage({ params }: Props) {
               isLocale(profile.farm.source.locale) ? (
                 <p className="product-list__meta">
                   {tc('showingOriginalIn', {
-                    language: LOCALE_ENDONYM[profile.farm.source.locale],
+                    language: originalLanguageName(locale, profile.farm.source.locale),
                   })}
                 </p>
               ) : null}

@@ -457,3 +457,84 @@ export const LOCALE_ENDONYM: Record<Locale, string> = {
   it: 'Italiano',
   es: 'Español',
 };
+
+/**
+ * Language name in the grammatical form required by the original-language indicator.
+ * The outer key is the interface language. The inner key is the source language.
+ */
+export const ORIGINAL_LANGUAGE_NAME: Record<Locale, Record<Locale, string>> = {
+  en: {
+    ka: 'Georgian',
+    en: 'English',
+    ru: 'Russian',
+    de: 'German',
+    fr: 'French',
+    it: 'Italian',
+    es: 'Spanish',
+  },
+  ka: {
+    ka: 'ქართულ',
+    en: 'ინგლისურ',
+    ru: 'რუსულ',
+    de: 'გერმანულ',
+    fr: 'ფრანგულ',
+    it: 'იტალიურ',
+    es: 'ესპანურ',
+  },
+  ru: {
+    ka: 'грузинском',
+    en: 'английском',
+    ru: 'русском',
+    de: 'немецком',
+    fr: 'французском',
+    it: 'итальянском',
+    es: 'испанском',
+  },
+  de: {
+    ka: 'Georgisch',
+    en: 'Englisch',
+    ru: 'Russisch',
+    de: 'Deutsch',
+    fr: 'Französisch',
+    it: 'Italienisch',
+    es: 'Spanisch',
+  },
+  fr: {
+    ka: 'géorgien',
+    en: 'anglais',
+    ru: 'russe',
+    de: 'allemand',
+    fr: 'français',
+    it: 'italien',
+    es: 'espagnol',
+  },
+  it: {
+    ka: 'georgiano',
+    en: 'inglese',
+    ru: 'russo',
+    de: 'tedesco',
+    fr: 'francese',
+    it: 'italiano',
+    es: 'spagnolo',
+  },
+  es: {
+    ka: 'georgiano',
+    en: 'inglés',
+    ru: 'ruso',
+    de: 'alemán',
+    fr: 'francés',
+    it: 'italiano',
+    es: 'español',
+  },
+};
+
+/** Grammatical language name for the original-language indicator, or an empty string. */
+export function originalLanguageName(
+  interfaceLocale: string | null | undefined,
+  sourceLocale: string | null | undefined,
+): string {
+  if (!interfaceLocale || !sourceLocale || !isLocale(interfaceLocale) || !isLocale(sourceLocale)) {
+    return '';
+  }
+  return ORIGINAL_LANGUAGE_NAME[interfaceLocale][sourceLocale];
+}
