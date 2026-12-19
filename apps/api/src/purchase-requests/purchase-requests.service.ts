@@ -101,6 +101,7 @@ export class PurchaseRequestsService {
     const items = await this.prisma.purchaseRequest.findMany({
       where: {
         status: PurchaseRequestStatus.open,
+        isDemo: false,
         ...(filters.category ? { category: { in: categoryMatchIds(filters.category) } } : {}),
       },
       orderBy: { createdAt: 'desc' },
@@ -231,6 +232,11 @@ export class PurchaseRequestsService {
     });
 
     if (!request) {
+      throw new NotFoundException('Purchase request not found');
+    }
+
+    // Seeded examples remain available to their owner and admins, but are not public pages.
+    if (request.isDemo && (!user || (request.buyerId !== user.id && user.role !== 'admin'))) {
       throw new NotFoundException('Purchase request not found');
     }
 
