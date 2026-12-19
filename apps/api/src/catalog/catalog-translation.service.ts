@@ -109,6 +109,7 @@ export class CatalogTranslationService implements OnModuleInit {
    */
   async backfill(): Promise<void> {
     await this.applySeedDictionary();
+    await this.reconcileSourceLocales();
     if (this.translation.providerName === 'mock') {
       this.logger.log(
         'Catalog machine translation skipped: TRANSLATION_PROVIDER is mock. Seed-dictionary rows were applied.',
@@ -146,22 +147,138 @@ export class CatalogTranslationService implements OnModuleInit {
     }
   }
 
+  /**
+   * Older rows received the schema default "en" before source-language detection
+   * was wired into listing creation. Re-detect those rows on startup so SEO never
+   * treats Georgian or Russian source copy as an English translation.
+   *
+   * When the detected source language changes, prior translations are no longer
+   * trusted: clear their hashes and return them to pending. This reconciliation
+   * runs before the provider gate, so the mock provider never manufactures copy.
+   */
+  private async reconcileSourceLocales(): Promise<void> {
+    const products = await this.prisma.product.findMany({
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        variety: true,
+        originPlace: true,
+        sourceLocale: true,
+        isPublished: true,
+        moderationStatus: true,
+        isDemo: true,
+        owner: { select: { locale: true } },
+      },
+    });
+
+    for (const product of products) {
+      // These known seed titles have curated English source copy.
+      if (PRODUCT_TITLE_I18N[product.title]) continue;
+      const detected = detectCatalogSourceLocale(
+        [product.title, product.description, product.variety, product.originPlace]
+          .filter(Boolean)
+          .join('\n'),
+        product.owner.locale,
+      );
+      if (product.sourceLocale === detected) continue;
+
+      await this.prisma.product.update({
+        where: { id: product.id },
+        data: { sourceLocale: detected },
+      });
+      await this.prisma.productTranslation.updateMany({
+        where: { productId: product.id },
+        data: {
+          status: MessageTranslationStatus.pending,
+          sourceHash: null,
+          error: null,
+        },
+      });
+      if (isPubliclyListedProduct(product)) {
+        this.notifyIndexNowProduct(product.id);
+      }
+    }
+
+    const farms = await this.prisma.farm.findMany({
+      select: {
+        id: true,
+        sourceLocale: true,
+        description: true,
+        history: true,
+        ownershipType: true,
+        exportMarkets: true,
+        owner: { select: { locale: true } },
+      },
+    });
+
+    for (const farm of farms) {
+      const fields: FarmSourceFields = {
+        description: farm.description,
+        history: farm.history,
+        ownershipType: farm.ownershipType,
+        exportMarkets: farm.exportMarkets,
+      };
+      if (!farmHasPublicCopy(fields)) continue;
+      const detected = detectCatalogSourceLocale(
+        [fields.description, fields.history, fields.ownershipType, ...fields.exportMarkets]
+          .filter(Boolean)
+          .join('\n'),
+        farm.owner.locale,
+      );
+      if (farm.sourceLocale === detected) continue;
+
+      await this.prisma.farm.update({
+        where: { id: farm.id },
+        data: { sourceLocale: detected },
+      });
+      await this.prisma.farmTranslation.updateMany({
+        where: { farmId: farm.id },
+        data: {
+          status: MessageTranslationStatus.pending,
+          sourceHash: null,
+          error: null,
+        },
+      });
+      this.notifyIndexNowFarm(farm.id);
+      if (fields.history?.trim() || fields.exportMarkets.some((market) => market.trim())) {
+        this.notifyIndexNowFarmProducts(farm.id);
+      }
+    }
+  }
+
   private async syncMissing(): Promise<void> {
     const products = await this.prisma.product.findMany({
       select: {
         id: true,
+        title: true,
+        description: true,
+        variety: true,
+        originPlace: true,
         sourceLocale: true,
-        translations: { select: { locale: true, status: true } },
+        owner: { select: { locale: true } },
+        translations: { select: { locale: true, status: true, sourceHash: true } },
       },
     });
     for (const product of products) {
-      const targets = CATALOG_LOCALES.filter((locale) => locale !== product.sourceLocale);
+      const sourceLocale = detectCatalogSourceLocale(
+        [product.title, product.description, product.variety, product.originPlace]
+          .filter(Boolean)
+          .join('\n'),
+        product.owner.locale,
+      );
+      const hash = productSourceHash(product);
+      const targets = CATALOG_LOCALES.filter((locale) => locale !== sourceLocale);
       const ready = new Set(
         product.translations
-          .filter((row) => row.status === MessageTranslationStatus.completed)
+          .filter(
+            (row) =>
+              row.status === MessageTranslationStatus.completed &&
+              sameCatalogSource(row.sourceHash, hash),
+          )
           .map((row) => row.locale),
       );
-      if (targets.some((locale) => !ready.has(locale))) {
+      if (sourceLocale !== product.sourceLocale || targets.some((locale) => !ready.has(locale))) {
         await this.syncProduct(product.id);
       }
     }
@@ -193,27 +310,36 @@ export class CatalogTranslationService implements OnModuleInit {
         history: true,
         ownershipType: true,
         exportMarkets: true,
-        translations: { select: { locale: true, status: true } },
+        owner: { select: { locale: true } },
+        translations: { select: { locale: true, status: true, sourceHash: true } },
       },
     });
     for (const farm of farms) {
-      if (
-        !farmHasPublicCopy({
-          description: farm.description,
-          history: farm.history,
-          ownershipType: farm.ownershipType,
-          exportMarkets: farm.exportMarkets,
-        })
-      ) {
-        continue;
-      }
-      const targets = CATALOG_LOCALES.filter((locale) => locale !== farm.sourceLocale);
+      const fields: FarmSourceFields = {
+        description: farm.description,
+        history: farm.history,
+        ownershipType: farm.ownershipType,
+        exportMarkets: farm.exportMarkets,
+      };
+      if (!farmHasPublicCopy(fields)) continue;
+      const sourceLocale = detectCatalogSourceLocale(
+        [fields.description, fields.history, fields.ownershipType, ...fields.exportMarkets]
+          .filter(Boolean)
+          .join('\n'),
+        farm.owner.locale,
+      );
+      const hash = farmSourceHash(fields);
+      const targets = CATALOG_LOCALES.filter((locale) => locale !== sourceLocale);
       const ready = new Set(
         farm.translations
-          .filter((row) => row.status === MessageTranslationStatus.completed)
+          .filter(
+            (row) =>
+              row.status === MessageTranslationStatus.completed &&
+              sameCatalogSource(row.sourceHash, hash),
+          )
           .map((row) => row.locale),
       );
-      if (targets.some((locale) => !ready.has(locale))) {
+      if (sourceLocale !== farm.sourceLocale || targets.some((locale) => !ready.has(locale))) {
         await this.syncFarm(farm.id);
       }
     }
@@ -267,18 +393,27 @@ export class CatalogTranslationService implements OnModuleInit {
       variety: product.variety,
       originPlace: product.originPlace,
     };
-    const sourceLocale = product.sourceLocale
-      ? product.sourceLocale
+    const sourceLocale = PRODUCT_TITLE_I18N[product.title]
+      ? 'en'
       : detectCatalogSourceLocale(
           [fields.title, fields.description, fields.variety, fields.originPlace]
             .filter(Boolean)
             .join('\n'),
           product.owner.locale,
         );
-    if (!product.sourceLocale) {
+    const sourceLocaleChanged = product.sourceLocale !== sourceLocale;
+    if (sourceLocaleChanged) {
       await this.prisma.product.update({
         where: { id: product.id },
-        data: { sourceLocale: sourceLocale },
+        data: { sourceLocale },
+      });
+      await this.prisma.productTranslation.updateMany({
+        where: { productId: product.id },
+        data: {
+          status: MessageTranslationStatus.pending,
+          sourceHash: null,
+          error: null,
+        },
       });
     }
 
@@ -562,10 +697,19 @@ export class CatalogTranslationService implements OnModuleInit {
         .join('\n'),
       farm.owner.locale,
     );
-    if (farm.sourceLocale !== sourceLocale) {
+    const sourceLocaleChanged = farm.sourceLocale !== sourceLocale;
+    if (sourceLocaleChanged) {
       await this.prisma.farm.update({
         where: { id: farm.id },
         data: { sourceLocale },
+      });
+      await this.prisma.farmTranslation.updateMany({
+        where: { farmId: farm.id },
+        data: {
+          status: MessageTranslationStatus.pending,
+          sourceHash: null,
+          error: null,
+        },
       });
     }
     if (!farmHasPublicCopy(fields)) {
