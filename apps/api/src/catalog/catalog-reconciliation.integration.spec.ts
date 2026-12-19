@@ -65,7 +65,10 @@ describe('catalog reconciliation concurrency', () => {
   });
 
   function service(prisma: PrismaClient) {
-    return new CatalogTranslationService(prisma as unknown as PrismaService, mockTranslation() as never);
+    return new CatalogTranslationService(
+      prisma as unknown as PrismaService,
+      mockTranslation() as never,
+    );
   }
 
   it('lets only one of two instances reconcile, and the waiter becomes ready after success', async () => {
@@ -103,7 +106,11 @@ describe('catalog reconciliation concurrency', () => {
 
     expect(first.reconciliationStatus()).toBe('complete');
     expect(second.reconciliationStatus()).toBe('complete');
-    expect(await readLock(prismaA)).toMatchObject({ status: 'complete', lockedAt: null, lockedBy: null });
+    expect(await readLock(prismaA)).toMatchObject({
+      status: 'complete',
+      lockedAt: null,
+      lockedBy: null,
+    });
   });
 
   it('keeps the waiting instance pending for more than 60 seconds, then marks it complete', async () => {
@@ -220,17 +227,17 @@ describe('catalog reconciliation concurrency', () => {
     expect(first.reconciliationStatus()).toBe('complete');
   });
 
-  it('stops the previous owner from writing after another instance takes the lease', async () => {
+  it('rejects a paused owner write after another instance takes the lease', async () => {
     const first = service(prismaA);
     const second = service(prismaB);
     first.configureReconciliationTiming({ lockStaleMs: 800, lockHeartbeatMs: 60_000 });
     second.configureReconciliationTiming({ lockStaleMs: 800, lockWaitPollMs: 100 });
 
     const suffix = `${Date.now()}`;
-    const productId = `lease-fence-${suffix}`;
+    const productId = `lease-race-${suffix}`;
     const owner = await prismaA.user.create({
       data: {
-        email: `lease-fence-${suffix}@example.test`,
+        email: `lease-race-${suffix}@example.test`,
         role: 'farmer',
         locale: 'en',
       },
@@ -248,45 +255,85 @@ describe('catalog reconciliation concurrency', () => {
       },
     });
 
+    const pause = first.armCriticalWritePause();
+    const firstRun = first.backfill();
     const gate = deferred<void>();
-    const originalQuery = prismaA.$queryRaw.bind(prismaA);
-    let blockedAssert = false;
-    prismaA.$queryRaw = ((strings: TemplateStringsArray, ...values: unknown[]) => {
-      const sql = Array.isArray(strings) ? strings.join(' ') : String(strings);
-      if (!blockedAssert && sql.includes('lockedBy')) {
-        blockedAssert = true;
-        return gate.promise.then(() => originalQuery(strings, ...values));
+    const originalFindMany = prismaB.product.findMany.bind(prismaB.product);
+    let blocked = false;
+    let secondRun: Promise<void> | undefined;
+    prismaB.product.findMany = ((args?: unknown) => {
+      if (!blocked) {
+        blocked = true;
+        return gate.promise.then(() => originalFindMany(args as never));
       }
-      return originalQuery(strings, ...values);
-    }) as typeof prismaA.$queryRaw;
-    const updateSpy = jest.spyOn(prismaA.product, 'update');
+      return originalFindMany(args as never);
+    }) as typeof prismaB.product.findMany;
 
     try {
-      const firstRun = first.backfill();
-      await new Promise((resolve) => setTimeout(resolve, 200));
-      expect(blockedAssert).toBe(true);
+      await Promise.race([
+        pause.reached,
+        firstRun.then(() => {
+          throw new Error('Instance A finished before the critical write pause');
+        }),
+        new Promise((_, reject) =>
+          setTimeout(
+            () => reject(new Error('Instance A did not reach the critical write pause')),
+            10_000,
+          ),
+        ),
+      ]);
+
+      const pausedProduct = await prismaA.product.findUnique({ where: { id: productId } });
+      expect(pausedProduct?.sourceLocale).toBe('en');
+
+      const before = await readLock(prismaA);
+      expect(before?.lockedBy).toBeTruthy();
       first.pauseReconciliationHeartbeat();
       await new Promise((resolve) => setTimeout(resolve, 1_000));
 
-      const secondRun = second.backfill();
-      await secondRun;
-      const corrected = await prismaB.product.findUnique({ where: { id: productId } });
-      expect(corrected?.sourceLocale).toBe('ka');
+      secondRun = second.backfill();
+      const deadline = Date.now() + 3_000;
+      let afterTakeover = await readLock(prismaB);
+      while ((afterTakeover?.fence ?? 0) <= (before?.fence ?? 0) && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        afterTakeover = await readLock(prismaB);
+      }
+      expect(afterTakeover?.fence).toBeGreaterThan(before!.fence);
+      expect(afterTakeover?.lockedBy).toBeTruthy();
+      expect(afterTakeover?.lockedBy).not.toBe(before!.lockedBy);
 
-      updateSpy.mockClear();
+      // B holds the higher fence. A would write ka if its paused update were allowed.
+      await prismaB.product.update({
+        where: { id: productId },
+        data: { sourceLocale: 'ru' },
+      });
+
+      pause.resume();
+      await new Promise((resolve) => setTimeout(resolve, 400));
+
+      const afterResume = await prismaA.product.findUnique({ where: { id: productId } });
+      expect(afterResume?.sourceLocale).toBe('ru');
+      expect((await readLock(prismaA))?.fence).toBe(afterTakeover!.fence);
+      expect(first.reconciliationStatus()).toBe('running');
+
       gate.resolve();
+      await secondRun;
       await firstRun;
 
-      expect(updateSpy).not.toHaveBeenCalled();
+      const finished = await prismaA.product.findUnique({ where: { id: productId } });
+      expect(finished?.sourceLocale).toBe('ka');
       expect(first.reconciliationStatus()).toBe('complete');
-      const unchanged = await prismaA.product.findUnique({ where: { id: productId } });
-      expect(unchanged?.sourceLocale).toBe('ka');
+      expect(second.reconciliationStatus()).toBe('complete');
     } finally {
-      updateSpy.mockRestore();
+      pause.resume();
+      gate.resolve();
+      prismaB.product.findMany = originalFindMany;
+      await secondRun?.catch(() => undefined);
+      await firstRun.catch(() => undefined);
       await prismaA.product.delete({ where: { id: productId } }).catch(() => undefined);
       await prismaA.user.delete({ where: { id: owner.id } }).catch(() => undefined);
     }
-  });
+  }, 60_000);
 
   it('holds a public profile request until reconciliation finishes', async () => {
     const catalog = service(prismaA);

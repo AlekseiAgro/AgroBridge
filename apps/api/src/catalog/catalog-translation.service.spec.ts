@@ -69,6 +69,7 @@ describe('CatalogTranslationService', () => {
       update: jest.fn(),
       updateMany: jest.fn(),
     },
+    $transaction: jest.fn(),
   };
   const translation = {
     providerName: 'openai',
@@ -97,10 +98,15 @@ describe('CatalogTranslationService', () => {
     prisma.farm.findMany.mockResolvedValue([]);
     prisma.purchaseRequest.findMany.mockResolvedValue([]);
     prisma.$executeRaw = jest.fn().mockResolvedValue(1);
+    prisma.$transaction.mockImplementation(
+      async (callback: (tx: typeof prisma) => Promise<unknown>) => callback(prisma),
+    );
     prisma.$queryRaw = jest.fn(async (strings: TemplateStringsArray, ...values: unknown[]) => {
       const sql = sqlText(strings);
       if (sql.includes('RETURNING')) {
-        lockOwner = values.find((value) => typeof value === 'string' && value.includes('-')) as string;
+        lockOwner = values.find(
+          (value) => typeof value === 'string' && value.includes('-'),
+        ) as string;
         return [{ fence: lockFence }];
       }
       if (sql.includes('lockedBy')) {
@@ -119,25 +125,22 @@ describe('CatalogTranslationService', () => {
     });
   });
 
-
   it('reconciles legacy product and farm source locales before the mock-provider gate', async () => {
     translation.providerName = 'mock';
-    prisma.product.findMany
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([
-        {
-          id: 'legacy-product',
-          title: 'ყურძენი',
-          description: 'ქართული პროდუქტი',
-          variety: null,
-          originPlace: null,
-          sourceLocale: LocaleCode.en,
-          isPublished: false,
-          moderationStatus: 'draft',
-          isDemo: false,
-          owner: { locale: LocaleCode.en },
-        },
-      ]);
+    prisma.product.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([
+      {
+        id: 'legacy-product',
+        title: 'ყურძენი',
+        description: 'ქართული პროდუქტი',
+        variety: null,
+        originPlace: null,
+        sourceLocale: LocaleCode.en,
+        isPublished: false,
+        moderationStatus: 'draft',
+        isDemo: false,
+        owner: { locale: LocaleCode.en },
+      },
+    ]);
     prisma.farm.findMany.mockResolvedValue([
       {
         id: 'legacy-farm',
@@ -177,6 +180,12 @@ describe('CatalogTranslationService', () => {
       },
     });
     expect(translation.translateText).not.toHaveBeenCalled();
+    expect(prisma.$transaction).toHaveBeenCalled();
+    expect(
+      (prisma.$queryRaw as jest.Mock).mock.calls.some((call) =>
+        sqlText(call[0]).includes('FOR UPDATE'),
+      ),
+    ).toBe(true);
   });
 
   it('does not rewrite a valid English source locale when the owner UI locale is German', async () => {
@@ -284,13 +293,13 @@ describe('CatalogTranslationService', () => {
       exportMarkets: fields.exportMarkets,
       sourceLocale: LocaleCode.en,
       owner: { locale: LocaleCode.en },
-      translations: [
-        LocaleCode.ka, LocaleCode.de, LocaleCode.fr, LocaleCode.it, LocaleCode.es,
-      ].map((locale) => ({
-        locale,
-        status: MessageTranslationStatus.completed,
-        sourceHash: farmHash,
-      })),
+      translations: [LocaleCode.ka, LocaleCode.de, LocaleCode.fr, LocaleCode.it, LocaleCode.es].map(
+        (locale) => ({
+          locale,
+          status: MessageTranslationStatus.completed,
+          sourceHash: farmHash,
+        }),
+      ),
     });
 
     await service.syncFarm('legacy-farm');
@@ -582,7 +591,9 @@ describe('CatalogTranslationService', () => {
         if (calls === 1) {
           return new Promise((resolve) => {
             release = () => {
-              lockOwner = values.find((value) => typeof value === 'string' && value.includes('-')) as string;
+              lockOwner = values.find(
+                (value) => typeof value === 'string' && value.includes('-'),
+              ) as string;
               resolve([{ fence: lockFence }]);
             };
           });
@@ -598,14 +609,61 @@ describe('CatalogTranslationService', () => {
     await Promise.resolve();
     expect(service.reconciliationStatus()).toBe('running');
     let ready = false;
-    const waiting = service.whenReady().then(() => {
-      ready = true;
-    }).catch(() => undefined);
+    const waiting = service
+      .whenReady()
+      .then(() => {
+        ready = true;
+      })
+      .catch(() => undefined);
     await Promise.resolve();
     expect(ready).toBe(false);
     release?.();
     await run;
     await waiting;
+    expect(service.reconciliationStatus()).toBe('complete');
+  });
+
+  it('does not apply a critical write when the locked lease fence no longer matches', async () => {
+    prisma.product.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([
+      {
+        id: 'legacy-product',
+        title: 'ყურძენი',
+        description: 'ქართული პროდუქტი',
+        variety: null,
+        originPlace: null,
+        sourceLocale: LocaleCode.en,
+        isPublished: false,
+        moderationStatus: 'draft',
+        isDemo: false,
+        owner: { locale: LocaleCode.en },
+      },
+    ]);
+    let acquireAttempts = 0;
+    prisma.$queryRaw.mockImplementation(
+      async (strings: TemplateStringsArray, ...values: unknown[]) => {
+        const sql = sqlText(strings);
+        if (sql.includes('RETURNING')) {
+          acquireAttempts += 1;
+          if (acquireAttempts > 1) return [];
+          lockOwner = values.find(
+            (value) => typeof value === 'string' && value.includes('-'),
+          ) as string;
+          return [{ fence: lockFence }];
+        }
+        if (sql.includes('FOR UPDATE')) {
+          return [{ fence: lockFence + 1, lockedBy: 'other-instance' }];
+        }
+        if (sql.includes('lockedBy')) {
+          return [{ fence: lockFence, lockedBy: lockOwner }];
+        }
+        return [{ status: 'complete', lockedAt: null, stale: false }];
+      },
+    );
+    translation.providerName = 'mock';
+
+    await service.backfill();
+
+    expect(prisma.product.update).not.toHaveBeenCalled();
     expect(service.reconciliationStatus()).toBe('complete');
   });
 
@@ -742,19 +800,23 @@ describe('CatalogTranslationService', () => {
 
   it('retries reconciliation after another instance fails, and takes over a free lock', async () => {
     let acquireAttempts = 0;
-    prisma.$queryRaw.mockImplementation(async (strings: TemplateStringsArray, ...values: unknown[]) => {
-      const sql = sqlText(strings);
-      if (sql.includes('RETURNING')) {
-        acquireAttempts += 1;
-        if (acquireAttempts === 1) return [];
-        lockOwner = values.find((value) => typeof value === 'string' && value.includes('-')) as string;
-        return [{ fence: lockFence }];
-      }
-      if (sql.includes('lockedBy')) {
-        return [{ fence: lockFence, lockedBy: lockOwner }];
-      }
-      return [{ status: 'failed', lockedAt: null, stale: false }];
-    });
+    prisma.$queryRaw.mockImplementation(
+      async (strings: TemplateStringsArray, ...values: unknown[]) => {
+        const sql = sqlText(strings);
+        if (sql.includes('RETURNING')) {
+          acquireAttempts += 1;
+          if (acquireAttempts === 1) return [];
+          lockOwner = values.find(
+            (value) => typeof value === 'string' && value.includes('-'),
+          ) as string;
+          return [{ fence: lockFence }];
+        }
+        if (sql.includes('lockedBy')) {
+          return [{ fence: lockFence, lockedBy: lockOwner }];
+        }
+        return [{ status: 'failed', lockedAt: null, stale: false }];
+      },
+    );
 
     await service.backfill();
 

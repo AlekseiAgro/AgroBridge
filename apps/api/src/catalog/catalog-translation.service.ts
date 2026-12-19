@@ -16,7 +16,12 @@ import {
   resolveExistingCatalogSourceLocale,
   type Locale,
 } from '@agrobridge/shared';
-import { LocaleCode, MessageTranslationStatus, PurchaseRequestStatus } from '@prisma/client';
+import {
+  LocaleCode,
+  MessageTranslationStatus,
+  Prisma,
+  PurchaseRequestStatus,
+} from '@prisma/client';
 import { IndexNowService } from '../indexnow/indexnow.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { publicProductWhere } from '../products/public-product.where';
@@ -95,9 +100,9 @@ export function farmSourceHash(fields: FarmSourceFields): string {
 export function farmHasPublicCopy(fields: FarmSourceFields): boolean {
   return Boolean(
     fields.description?.trim() ||
-      fields.history?.trim() ||
-      fields.ownershipType?.trim() ||
-      fields.exportMarkets.some((market) => market.trim()),
+    fields.history?.trim() ||
+    fields.ownershipType?.trim() ||
+    fields.exportMarkets.some((market) => market.trim()),
   );
 }
 
@@ -123,6 +128,10 @@ export class CatalogTranslationService implements OnModuleInit {
   private lockStaleMs = LOCK_STALE_MS;
   private lockHeartbeatMs = LOCK_HEARTBEAT_MS;
   private lockWaitPollMs = LOCK_WAIT_POLL_MS;
+  private criticalWritePause: {
+    reached: () => void;
+    wait: Promise<void>;
+  } | null = null;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -185,6 +194,23 @@ export class CatalogTranslationService implements OnModuleInit {
   }
 
   /**
+   * Test hook that pauses the owner after it has validated the lease and before
+   * the fenced write transaction starts.
+   */
+  armCriticalWritePause(): { reached: Promise<void>; resume: () => void } {
+    let resume!: () => void;
+    let reached!: () => void;
+    const reachedPromise = new Promise<void>((resolve) => {
+      reached = resolve;
+    });
+    const wait = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    this.criticalWritePause = { reached, wait };
+    return { reached: reachedPromise, resume };
+  }
+
+  /**
    * Seed-dictionary rows are written on startup without calling the provider.
    * Machine translation of existing rows runs only when a real provider is configured,
    * so a mock provider cannot mark junk translations as completed.
@@ -216,13 +242,15 @@ export class CatalogTranslationService implements OnModuleInit {
         } else {
           await this.syncMissing();
         }
-        await this.assertReconciliationLease();
+        await this.confirmReconciliationLease();
         this.markReconciliationComplete();
         await this.releaseReconciliationLock(lease, 'complete');
         return;
       } catch (error) {
         if (error instanceof ReconciliationLeaseLostError || this.leaseLost) {
-          this.logger.warn('Catalog reconciliation lease was taken over. Waiting for the new owner.');
+          this.logger.warn(
+            'Catalog reconciliation lease was taken over. Waiting for the new owner.',
+          );
           continue;
         }
         const message =
@@ -241,6 +269,7 @@ export class CatalogTranslationService implements OnModuleInit {
     try {
       await this.syncProductNow(productId);
     } catch (error) {
+      if (error instanceof ReconciliationLeaseLostError) throw error;
       const message = error instanceof Error ? error.message : 'Product translation failed';
       this.logger.warn(`Product ${productId}: ${message}`);
     }
@@ -250,6 +279,7 @@ export class CatalogTranslationService implements OnModuleInit {
     try {
       await this.syncFarmNow(farmId);
     } catch (error) {
+      if (error instanceof ReconciliationLeaseLostError) throw error;
       const message = error instanceof Error ? error.message : 'Farm translation failed';
       this.logger.warn(`Farm ${farmId}: ${message}`);
     }
@@ -259,6 +289,7 @@ export class CatalogTranslationService implements OnModuleInit {
     try {
       await this.syncPurchaseRequestNow(requestId);
     } catch (error) {
+      if (error instanceof ReconciliationLeaseLostError) throw error;
       const message =
         error instanceof Error ? error.message : 'Purchase request translation failed';
       this.logger.warn(`Purchase request ${requestId}: ${message}`);
@@ -309,19 +340,19 @@ export class CatalogTranslationService implements OnModuleInit {
         );
         if (!resolved || product.sourceLocale === resolved) continue;
 
-        await this.assertReconciliationLease();
-        await this.prisma.product.update({
-          where: { id: product.id },
-          data: { sourceLocale: resolved },
-        });
-        await this.assertReconciliationLease();
-        await this.prisma.productTranslation.updateMany({
-          where: { productId: product.id },
-          data: {
-            status: MessageTranslationStatus.pending,
-            sourceHash: null,
-            error: null,
-          },
+        await this.withReconciliationWrite(async (db) => {
+          await db.product.update({
+            where: { id: product.id },
+            data: { sourceLocale: resolved },
+          });
+          await db.productTranslation.updateMany({
+            where: { productId: product.id },
+            data: {
+              status: MessageTranslationStatus.pending,
+              sourceHash: null,
+              error: null,
+            },
+          });
         });
         productsCorrected += 1;
         if (isPubliclyListedProduct(product)) {
@@ -366,19 +397,19 @@ export class CatalogTranslationService implements OnModuleInit {
         const resolved = resolveExistingCatalogSourceLocale(sample, farm.sourceLocale);
         if (!resolved || farm.sourceLocale === resolved) continue;
 
-        await this.assertReconciliationLease();
-        await this.prisma.farm.update({
-          where: { id: farm.id },
-          data: { sourceLocale: resolved },
-        });
-        await this.assertReconciliationLease();
-        await this.prisma.farmTranslation.updateMany({
-          where: { farmId: farm.id },
-          data: {
-            status: MessageTranslationStatus.pending,
-            sourceHash: null,
-            error: null,
-          },
+        await this.withReconciliationWrite(async (db) => {
+          await db.farm.update({
+            where: { id: farm.id },
+            data: { sourceLocale: resolved },
+          });
+          await db.farmTranslation.updateMany({
+            where: { farmId: farm.id },
+            data: {
+              status: MessageTranslationStatus.pending,
+              sourceHash: null,
+              error: null,
+            },
+          });
         });
         farmsCorrected += 1;
         this.notifyIndexNowFarm(farm.id);
@@ -412,7 +443,9 @@ export class CatalogTranslationService implements OnModuleInit {
           sourceLocale: true,
           isDemo: true,
           catalogSeedKey: true,
-          translations: { select: { locale: true, status: true, sourceHash: true, provider: true } },
+          translations: {
+            select: { locale: true, status: true, sourceHash: true, provider: true },
+          },
         },
       });
       if (products.length === 0) break;
@@ -493,7 +526,9 @@ export class CatalogTranslationService implements OnModuleInit {
           history: true,
           ownershipType: true,
           exportMarkets: true,
-          translations: { select: { locale: true, status: true, sourceHash: true, provider: true } },
+          translations: {
+            select: { locale: true, status: true, sourceHash: true, provider: true },
+          },
         },
       });
       if (farms.length === 0) break;
@@ -561,19 +596,20 @@ export class CatalogTranslationService implements OnModuleInit {
           continue;
         }
         if (product.catalogSeedKey !== seedKey) {
-          await this.assertReconciliationLease();
-          await this.prisma.product.update({
-            where: { id: product.id },
-            data: { catalogSeedKey: seedKey, sourceLocale: LocaleCode.en },
-          });
+          await this.withReconciliationWrite((db) =>
+            db.product.update({
+              where: { id: product.id },
+              data: { catalogSeedKey: seedKey, sourceLocale: LocaleCode.en },
+            }),
+          );
         } else if (product.sourceLocale !== LocaleCode.en) {
-          await this.assertReconciliationLease();
-          await this.prisma.product.update({
-            where: { id: product.id },
-            data: { sourceLocale: LocaleCode.en },
-          });
+          await this.withReconciliationWrite((db) =>
+            db.product.update({
+              where: { id: product.id },
+              data: { sourceLocale: LocaleCode.en },
+            }),
+          );
         }
-        await this.assertReconciliationLease();
         await this.writeSeedProduct({ ...product, title: seedKey });
       }
       cursor = products[products.length - 1]?.id;
@@ -604,25 +640,23 @@ export class CatalogTranslationService implements OnModuleInit {
     const curatedSeed = Boolean(seedKey && product.title === seedKey);
     const sourceLocale = curatedSeed
       ? 'en'
-      : (resolveExistingCatalogSourceLocale(
-          productLanguageSample(fields),
-          product.sourceLocale,
-        ) ?? product.sourceLocale);
+      : (resolveExistingCatalogSourceLocale(productLanguageSample(fields), product.sourceLocale) ??
+        product.sourceLocale);
     const sourceLocaleChanged = product.sourceLocale !== sourceLocale;
     if (sourceLocaleChanged) {
-      await this.assertReconciliationLease();
-      await this.prisma.product.update({
-        where: { id: product.id },
-        data: { sourceLocale },
-      });
-      await this.assertReconciliationLease();
-      await this.prisma.productTranslation.updateMany({
-        where: { productId: product.id },
-        data: {
-          status: MessageTranslationStatus.pending,
-          sourceHash: null,
-          error: null,
-        },
+      await this.withReconciliationWrite(async (db) => {
+        await db.product.update({
+          where: { id: product.id },
+          data: { sourceLocale },
+        });
+        await db.productTranslation.updateMany({
+          where: { productId: product.id },
+          data: {
+            status: MessageTranslationStatus.pending,
+            sourceHash: null,
+            error: null,
+          },
+        });
       });
     }
 
@@ -693,31 +727,32 @@ export class CatalogTranslationService implements OnModuleInit {
       if (alreadyWritten) {
         continue;
       }
-      await this.assertReconciliationLease();
-      await this.prisma.productTranslation.upsert({
-        where: { productId_locale: { productId: product.id, locale: locale } },
-        create: {
-          productId: product.id,
-          locale: locale,
-          title,
-          description: descriptions?.[locale] ?? null,
-          variety: null,
-          originPlace: null,
-          status: MessageTranslationStatus.completed,
-          provider: SEED_PROVIDER,
-          error: null,
-          sourceHash: hash,
-        },
-        update: {
-          title,
-          description: descriptions?.[locale] ?? null,
-          variety: null,
-          status: MessageTranslationStatus.completed,
-          provider: SEED_PROVIDER,
-          error: null,
-          sourceHash: hash,
-        },
-      });
+      await this.withReconciliationWrite((db) =>
+        db.productTranslation.upsert({
+          where: { productId_locale: { productId: product.id, locale: locale } },
+          create: {
+            productId: product.id,
+            locale: locale,
+            title,
+            description: descriptions?.[locale] ?? null,
+            variety: null,
+            originPlace: null,
+            status: MessageTranslationStatus.completed,
+            provider: SEED_PROVIDER,
+            error: null,
+            sourceHash: hash,
+          },
+          update: {
+            title,
+            description: descriptions?.[locale] ?? null,
+            variety: null,
+            status: MessageTranslationStatus.completed,
+            provider: SEED_PROVIDER,
+            error: null,
+            sourceHash: hash,
+          },
+        }),
+      );
       changed = true;
     }
     return changed;
@@ -786,75 +821,80 @@ export class CatalogTranslationService implements OnModuleInit {
         ) {
           continue;
         }
-        await this.assertReconciliationLease();
-        await this.prisma.productTranslation.upsert({
-          where: { productId_locale: { productId, locale } },
+        await this.withReconciliationWrite((db) =>
+          db.productTranslation.upsert({
+            where: { productId_locale: { productId, locale } },
+            create: {
+              productId,
+              locale,
+              status: MessageTranslationStatus.pending,
+              provider: MOCK_PROVIDER,
+              error: null,
+              sourceHash: hash,
+            },
+            update: {
+              status: MessageTranslationStatus.pending,
+              provider: MOCK_PROVIDER,
+              error: null,
+              sourceHash: hash,
+            },
+          }),
+        );
+        continue;
+      }
+      const localeCode = locale;
+      const where = { productId_locale: { productId, locale: localeCode } };
+      await this.withReconciliationWrite((db) =>
+        db.productTranslation.upsert({
+          where,
           create: {
             productId,
-            locale,
+            locale: localeCode,
             status: MessageTranslationStatus.pending,
-            provider: MOCK_PROVIDER,
+            provider: this.translation.providerName,
             error: null,
             sourceHash: hash,
           },
           update: {
             status: MessageTranslationStatus.pending,
-            provider: MOCK_PROVIDER,
-            error: null,
-            sourceHash: hash,
-          },
-        });
-        continue;
-      }
-      const localeCode = locale;
-      const where = { productId_locale: { productId, locale: localeCode } };
-      await this.assertReconciliationLease();
-      await this.prisma.productTranslation.upsert({
-        where,
-        create: {
-          productId,
-          locale: localeCode,
-          status: MessageTranslationStatus.pending,
-          provider: this.translation.providerName,
-          error: null,
-          sourceHash: hash,
-        },
-        update: {
-          status: MessageTranslationStatus.pending,
-          provider: this.translation.providerName,
-          error: null,
-          sourceHash: hash,
-        },
-      });
-      try {
-        const translated = await this.translateFields(sourceLocale, locale, fields);
-        await this.assertReconciliationLease();
-        await this.prisma.productTranslation.update({
-          where,
-          data: {
-            title: translated.title ?? null,
-            description: translated.description ?? null,
-            variety: null,
-            originPlace: translated.originPlace ?? null,
-            status: MessageTranslationStatus.completed,
             provider: this.translation.providerName,
             error: null,
             sourceHash: hash,
           },
-        });
+        }),
+      );
+      try {
+        const translated = await this.translateFields(sourceLocale, locale, fields);
+        await this.withReconciliationWrite((db) =>
+          db.productTranslation.update({
+            where,
+            data: {
+              title: translated.title ?? null,
+              description: translated.description ?? null,
+              variety: null,
+              originPlace: translated.originPlace ?? null,
+              status: MessageTranslationStatus.completed,
+              provider: this.translation.providerName,
+              error: null,
+              sourceHash: hash,
+            },
+          }),
+        );
         changed = true;
       } catch (error) {
+        if (error instanceof ReconciliationLeaseLostError) throw error;
         const message = error instanceof Error ? error.message : 'Translation failed';
         this.logger.warn(`Translation to ${locale} failed: ${message}`);
-        await this.assertReconciliationLease();
-        await this.prisma.productTranslation.update({
-          where,
-          data: {
-            status: MessageTranslationStatus.failed,
-            error: message,
-            sourceHash: hash,
-          },
-        });
+        await this.withReconciliationWrite((db) =>
+          db.productTranslation.update({
+            where,
+            data: {
+              status: MessageTranslationStatus.failed,
+              error: message,
+              sourceHash: hash,
+            },
+          }),
+        );
       }
     }
     return changed;
@@ -893,76 +933,81 @@ export class CatalogTranslationService implements OnModuleInit {
         ) {
           continue;
         }
-        await this.assertReconciliationLease();
-        await this.prisma.purchaseRequestTranslation.upsert({
-          where: { requestId_locale: { requestId, locale } },
+        await this.withReconciliationWrite((db) =>
+          db.purchaseRequestTranslation.upsert({
+            where: { requestId_locale: { requestId, locale } },
+            create: {
+              requestId,
+              locale,
+              status: MessageTranslationStatus.pending,
+              provider: MOCK_PROVIDER,
+              error: null,
+              sourceHash: hash,
+            },
+            update: {
+              status: MessageTranslationStatus.pending,
+              provider: MOCK_PROVIDER,
+              error: null,
+              sourceHash: hash,
+            },
+          }),
+        );
+        continue;
+      }
+      const localeCode = locale;
+      const where = { requestId_locale: { requestId, locale: localeCode } };
+      await this.withReconciliationWrite((db) =>
+        db.purchaseRequestTranslation.upsert({
+          where,
           create: {
             requestId,
-            locale,
+            locale: localeCode,
             status: MessageTranslationStatus.pending,
-            provider: MOCK_PROVIDER,
+            provider: this.translation.providerName,
             error: null,
             sourceHash: hash,
           },
           update: {
             status: MessageTranslationStatus.pending,
-            provider: MOCK_PROVIDER,
-            error: null,
-            sourceHash: hash,
-          },
-        });
-        continue;
-      }
-      const localeCode = locale;
-      const where = { requestId_locale: { requestId, locale: localeCode } };
-      await this.assertReconciliationLease();
-      await this.prisma.purchaseRequestTranslation.upsert({
-        where,
-        create: {
-          requestId,
-          locale: localeCode,
-          status: MessageTranslationStatus.pending,
-          provider: this.translation.providerName,
-          error: null,
-          sourceHash: hash,
-        },
-        update: {
-          status: MessageTranslationStatus.pending,
-          provider: this.translation.providerName,
-          error: null,
-          sourceHash: hash,
-        },
-      });
-      try {
-        const translated = await this.translateFields(sourceLocale, locale, fields);
-        await this.assertReconciliationLease();
-        await this.prisma.purchaseRequestTranslation.update({
-          where,
-          data: {
-            title: translated.title ?? null,
-            variety: null,
-            packaging: translated.packaging ?? null,
-            destinationCountry: translated.destinationCountry ?? null,
-            message: translated.message ?? null,
-            status: MessageTranslationStatus.completed,
             provider: this.translation.providerName,
             error: null,
             sourceHash: hash,
           },
-        });
+        }),
+      );
+      try {
+        const translated = await this.translateFields(sourceLocale, locale, fields);
+        await this.withReconciliationWrite((db) =>
+          db.purchaseRequestTranslation.update({
+            where,
+            data: {
+              title: translated.title ?? null,
+              variety: null,
+              packaging: translated.packaging ?? null,
+              destinationCountry: translated.destinationCountry ?? null,
+              message: translated.message ?? null,
+              status: MessageTranslationStatus.completed,
+              provider: this.translation.providerName,
+              error: null,
+              sourceHash: hash,
+            },
+          }),
+        );
         changed = true;
       } catch (error) {
+        if (error instanceof ReconciliationLeaseLostError) throw error;
         const message = error instanceof Error ? error.message : 'Translation failed';
         this.logger.warn(`Translation to ${locale} failed: ${message}`);
-        await this.assertReconciliationLease();
-        await this.prisma.purchaseRequestTranslation.update({
-          where,
-          data: {
-            status: MessageTranslationStatus.failed,
-            error: message,
-            sourceHash: hash,
-          },
-        });
+        await this.withReconciliationWrite((db) =>
+          db.purchaseRequestTranslation.update({
+            where,
+            data: {
+              status: MessageTranslationStatus.failed,
+              error: message,
+              sourceHash: hash,
+            },
+          }),
+        );
       }
     }
     return changed;
@@ -990,19 +1035,19 @@ export class CatalogTranslationService implements OnModuleInit {
       farm.sourceLocale;
     const sourceLocaleChanged = farm.sourceLocale !== sourceLocale;
     if (sourceLocaleChanged) {
-      await this.assertReconciliationLease();
-      await this.prisma.farm.update({
-        where: { id: farm.id },
-        data: { sourceLocale },
-      });
-      await this.assertReconciliationLease();
-      await this.prisma.farmTranslation.updateMany({
-        where: { farmId: farm.id },
-        data: {
-          status: MessageTranslationStatus.pending,
-          sourceHash: null,
-          error: null,
-        },
+      await this.withReconciliationWrite(async (db) => {
+        await db.farm.update({
+          where: { id: farm.id },
+          data: { sourceLocale },
+        });
+        await db.farmTranslation.updateMany({
+          where: { farmId: farm.id },
+          data: {
+            status: MessageTranslationStatus.pending,
+            sourceHash: null,
+            error: null,
+          },
+        });
       });
     }
     if (!farmHasPublicCopy(fields)) {
@@ -1067,47 +1112,49 @@ export class CatalogTranslationService implements OnModuleInit {
         ) {
           continue;
         }
-        await this.assertReconciliationLease();
-        await this.prisma.farmTranslation.upsert({
-          where: { farmId_locale: { farmId, locale } },
+        await this.withReconciliationWrite((db) =>
+          db.farmTranslation.upsert({
+            where: { farmId_locale: { farmId, locale } },
+            create: {
+              farmId,
+              locale,
+              status: MessageTranslationStatus.pending,
+              provider: MOCK_PROVIDER,
+              error: null,
+              sourceHash: hash,
+              exportMarkets: [],
+            },
+            update: {
+              status: MessageTranslationStatus.pending,
+              provider: MOCK_PROVIDER,
+              error: null,
+              sourceHash: hash,
+            },
+          }),
+        );
+        continue;
+      }
+      const where = { farmId_locale: { farmId, locale } };
+      await this.withReconciliationWrite((db) =>
+        db.farmTranslation.upsert({
+          where,
           create: {
             farmId,
             locale,
             status: MessageTranslationStatus.pending,
-            provider: MOCK_PROVIDER,
+            provider: this.translation.providerName,
             error: null,
             sourceHash: hash,
             exportMarkets: [],
           },
           update: {
             status: MessageTranslationStatus.pending,
-            provider: MOCK_PROVIDER,
+            provider: this.translation.providerName,
             error: null,
             sourceHash: hash,
           },
-        });
-        continue;
-      }
-      const where = { farmId_locale: { farmId, locale } };
-      await this.assertReconciliationLease();
-      await this.prisma.farmTranslation.upsert({
-        where,
-        create: {
-          farmId,
-          locale,
-          status: MessageTranslationStatus.pending,
-          provider: this.translation.providerName,
-          error: null,
-          sourceHash: hash,
-          exportMarkets: [],
-        },
-        update: {
-          status: MessageTranslationStatus.pending,
-          provider: this.translation.providerName,
-          error: null,
-          sourceHash: hash,
-        },
-      });
+        }),
+      );
       try {
         const description = await this.translateOptional(sourceLocale, locale, fields.description);
         const history = await this.translateOptional(sourceLocale, locale, fields.history);
@@ -1118,34 +1165,37 @@ export class CatalogTranslationService implements OnModuleInit {
             exportMarkets.push(translated);
           }
         }
-        await this.assertReconciliationLease();
-        await this.prisma.farmTranslation.update({
-          where,
-          data: {
-            description,
-            history,
-            ownershipType: null,
-            exportMarkets,
-            status: MessageTranslationStatus.completed,
-            provider: this.translation.providerName,
-            error: null,
-            sourceHash: hash,
-          },
-        });
+        await this.withReconciliationWrite((db) =>
+          db.farmTranslation.update({
+            where,
+            data: {
+              description,
+              history,
+              ownershipType: null,
+              exportMarkets,
+              status: MessageTranslationStatus.completed,
+              provider: this.translation.providerName,
+              error: null,
+              sourceHash: hash,
+            },
+          }),
+        );
         farmChanged = true;
         if (productVisible) productPagesChanged = true;
       } catch (error) {
+        if (error instanceof ReconciliationLeaseLostError) throw error;
         const message = error instanceof Error ? error.message : 'Translation failed';
         this.logger.warn(`Translation to ${locale} failed: ${message}`);
-        await this.assertReconciliationLease();
-        await this.prisma.farmTranslation.update({
-          where,
-          data: {
-            status: MessageTranslationStatus.failed,
-            error: message,
-            sourceHash: hash,
-          },
-        });
+        await this.withReconciliationWrite((db) =>
+          db.farmTranslation.update({
+            where,
+            data: {
+              status: MessageTranslationStatus.failed,
+              error: message,
+              sourceHash: hash,
+            },
+          }),
+        );
       }
     }
     return { farm: farmChanged, products: productPagesChanged };
@@ -1250,6 +1300,43 @@ export class CatalogTranslationService implements OnModuleInit {
       this.leaseLost = true;
       throw new ReconciliationLeaseLostError();
     }
+  }
+
+  private async withReconciliationWrite<T>(
+    write: (db: Prisma.TransactionClient) => Promise<T>,
+  ): Promise<T> {
+    const lease = this.heldLease;
+    if (!lease) {
+      return write(this.prisma as unknown as Prisma.TransactionClient);
+    }
+    if (this.leaseLost) {
+      throw new ReconciliationLeaseLostError();
+    }
+    await this.assertReconciliationLease();
+    const pause = this.criticalWritePause;
+    if (pause) {
+      this.criticalWritePause = null;
+      pause.reached();
+      await pause.wait;
+    }
+    return this.prisma.$transaction(async (tx) => {
+      const rows = await tx.$queryRaw<Array<{ fence: number; lockedBy: string | null }>>`
+        SELECT "fence", "lockedBy"
+        FROM "CatalogReconciliationLock"
+        WHERE "id" = ${LOCK_ID}
+        FOR UPDATE
+      `;
+      const row = rows[0];
+      if (!row || row.fence !== lease.fence || row.lockedBy !== lease.owner) {
+        this.leaseLost = true;
+        throw new ReconciliationLeaseLostError();
+      }
+      return write(tx);
+    });
+  }
+
+  private async confirmReconciliationLease(): Promise<void> {
+    await this.withReconciliationWrite(async () => undefined);
   }
 
   private async assertReconciliationLease(): Promise<void> {
