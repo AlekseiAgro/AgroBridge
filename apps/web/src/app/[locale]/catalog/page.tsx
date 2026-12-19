@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { staticPublicMetadata } from '@/lib/seo-public-metadata';
 import { CatalogFilters } from '@/components/CatalogFilters';
+import { CatalogCategoryLinks } from '@/components/CatalogCategoryLinks';
 import { CatalogProductCard } from '@/components/CatalogProductCard';
 import { CatalogPurchaseCta } from '@/components/CatalogPurchaseCta';
 import { EmptyState } from '@/components/EmptyState';
@@ -72,6 +73,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
         initialPreorder={filters.preorder === 'true'}
         initialInSeason={filters.inSeason === 'true'}
       />
+      <CatalogCategoryLinks />
 
       {loadError ? <p className="form-error">{loadError}</p> : null}
 

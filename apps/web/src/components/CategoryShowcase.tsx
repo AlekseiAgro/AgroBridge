@@ -1,14 +1,9 @@
+import { selectableCategoriesInGroup } from '@agrobridge/shared';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { CATEGORY_MEDIA, SHOWCASE_CATEGORIES } from '@/lib/category-media';
 
-const SUPPLY_CATEGORIES = [
-  'fertilizers',
-  'seeds',
-  'packaging',
-  'irrigation',
-  'agriculturalMachinery',
-] as const;
+const SUPPLY_CATEGORIES = selectableCategoriesInGroup('supplies');
 
 export async function CategoryShowcase() {
   const t = await getTranslations('home');
@@ -27,7 +22,7 @@ export async function CategoryShowcase() {
         {SHOWCASE_CATEGORIES.map((category) => (
           <li key={category}>
             <Link
-              href={`/catalog?category=${category}`}
+              href={`/categories/${category}`}
               className="category-tile"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -59,11 +54,16 @@ export async function CategoryShowcase() {
         <ul className="category-supplies__list">
           {SUPPLY_CATEGORIES.map((category) => (
             <li key={category}>
-              <Link href={`/catalog?category=${category}`} className="category-supplies__link">
+              <Link href={`/categories/${category}`} className="category-supplies__link">
                 {tc(`categories.${category}`)}
               </Link>
             </li>
           ))}
+          <li>
+            <Link href="/products" className="category-supplies__link">
+              {tc('allCategories')}
+            </Link>
+          </li>
         </ul>
       </nav>
     </section>
