@@ -117,13 +117,46 @@ describe('PurchaseRequestsService', () => {
     prisma.purchaseRequest.findMany.mockResolvedValue([]);
 
     await service.listOpen({ category: 'spices' });
-    expect(prisma.purchaseRequest.findMany.mock.calls.at(-1)?.[0].where.category).toEqual({
-      in: ['spices', 'bayLeaf'],
+    expect(prisma.purchaseRequest.findMany.mock.calls.at(-1)?.[0].where).toMatchObject({
+      isDemo: false,
+      category: { in: ['spices', 'bayLeaf'] },
     });
 
     await service.listOpen({ category: 'other' });
     expect(prisma.purchaseRequest.findMany.mock.calls.at(-1)?.[0].where.category).toEqual({
       in: ['other'],
+    });
+  });
+
+  it('never includes seeded demo requests in the public open-request query', async () => {
+    prisma.purchaseRequest.findMany.mockResolvedValue([]);
+
+    await service.listOpen({});
+
+    expect(prisma.purchaseRequest.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { status: 'open', isDemo: false } }),
+    );
+  });
+
+  describe('demo request visibility', () => {
+    it('hides a demo request from anonymous visitors', async () => {
+      prisma.purchaseRequest.findUnique.mockResolvedValue(requestRow({ isDemo: true }));
+
+      await expect(service.getById(null, 'r1')).rejects.toBeInstanceOf(NotFoundException);
+    });
+
+    it('keeps a demo request available to its owner', async () => {
+      prisma.purchaseRequest.findUnique.mockResolvedValue(requestRow({ isDemo: true }));
+
+      await expect(service.getById(buyer, 'r1')).resolves.toMatchObject({ id: 'r1' });
+    });
+
+    it('keeps a demo request available to admins', async () => {
+      prisma.purchaseRequest.findUnique.mockResolvedValue(requestRow({ isDemo: true }));
+
+      await expect(
+        service.getById({ id: 'admin1', email: 'admin@example.com', role: 'admin', locale: 'en' } as never, 'r1'),
+      ).resolves.toMatchObject({ id: 'r1' });
     });
   });
 
