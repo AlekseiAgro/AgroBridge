@@ -35,6 +35,47 @@ describe('translation-aware SEO index locales', () => {
     expect(readSeoIndexLocales(['es', 'de', 'xx', 'ka'])).toEqual(['ka', 'de', 'es']);
   });
 
+  it('indexes a Georgian source product when no translation exists', () => {
+    expect(
+      productIndexableLocales({
+        sourceLocale: 'ka',
+        title: 'გურიის მანდარინი',
+        description: 'ტკბილი მანდარინი.',
+        currentSourceHash: HASH,
+        translations: [],
+      }),
+    ).toEqual(['ka']);
+  });
+
+  it('does not index a completed translation whose title was copied from the source', () => {
+    expect(
+      productIndexableLocales({
+        sourceLocale: 'ka',
+        title: 'გურიის მანდარინი',
+        currentSourceHash: HASH,
+        translations: [productTranslation('en', 'გურიის მანდარინი')],
+      }),
+    ).toEqual(['ka']);
+  });
+
+  it('does not index a farm translation that only copies the source description', () => {
+    expect(
+      farmIndexableLocales({
+        sourceLocale: 'ka',
+        description: 'კახეთის ფერმა.',
+        currentSourceHash: HASH,
+        translations: [
+          {
+            locale: 'en',
+            status: 'completed',
+            description: 'კახეთის ფერმა.',
+            sourceHash: HASH,
+          },
+        ],
+      }),
+    ).toEqual(['ka']);
+  });
+
   it('does not index a mock translation even when the hash matches', () => {
     expect(
       productIndexableLocales({

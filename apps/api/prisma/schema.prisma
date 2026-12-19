@@ -739,6 +739,8 @@ model PurchaseRequest {
   destinationCountry  String?
   message             String?
   status              PurchaseRequestStatus @default(open)
+  /// Seeded example request; never expose it on public marketplace or SEO routes.
+  isDemo              Boolean               @default(false)
   moderationNote      String?
   moderatedAt         DateTime?
   moderatedById       String?

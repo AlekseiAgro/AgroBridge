@@ -53,32 +53,50 @@ export type FarmIndexSource = {
   }[] | null;
 };
 
+function sameText(left: string | null | undefined, right: string | null | undefined): boolean {
+  const a = left?.trim() ?? '';
+  const b = right?.trim() ?? '';
+  return a !== '' && a === b;
+}
+
+function sameMarkets(
+  left: readonly string[] | null | undefined,
+  right: readonly string[] | null | undefined,
+): boolean {
+  const a = (left ?? []).map((item) => item.trim()).filter(Boolean);
+  const b = (right ?? []).map((item) => item.trim()).filter(Boolean);
+  return a.length > 0 && a.length === b.length && a.every((item, index) => item === b[index]);
+}
+
 /**
- * A product translation is indexable on the same terms as presentCatalogText():
- * status completed and a non-empty title. Description and origin may fall back
- * to the source. The stored hash must still match the current source.
+ * A product translation is indexable when it is completed, current, and the
+ * title is actually translated. A title copied from the source is not a
+ * translation. Description and origin may still fall back to the source.
  */
 export function productTranslationIsIndexable(
-  source: Pick<ProductIndexSource, 'currentSourceHash'>,
+  source: Pick<ProductIndexSource, 'currentSourceHash' | 'title'>,
   row: NonNullable<ProductIndexSource['translations']>[number] | undefined,
 ): boolean {
   if (!row || !filled(row.title)) return false;
+  if (sameText(row.title, source.title)) return false;
   return catalogTranslationMatchesSource(source.currentSourceHash, row);
 }
 
 /**
- * A farm translation is indexable on the same terms as presentFarmText():
- * status completed and usable text in description, history, or export markets.
- * A missing translated description may fall back to the source.
+ * A farm translation is indexable when it is completed, current, and at least
+ * one translated field differs from the source. Copied source text is not a
+ * translation. A missing translated field may still fall back to the source.
  */
 export function farmTranslationIsIndexable(
-  source: Pick<FarmIndexSource, 'currentSourceHash'>,
+  source: Pick<FarmIndexSource, 'currentSourceHash' | 'description' | 'history' | 'exportMarkets'>,
   row: NonNullable<FarmIndexSource['translations']>[number] | undefined,
 ): boolean {
   if (!row) return false;
-  const hasCopy =
-    filled(row.description) || filled(row.history) || marketsFilled(row.exportMarkets);
-  if (!hasCopy) return false;
+  const descriptionTranslated = filled(row.description) && !sameText(row.description, source.description);
+  const historyTranslated = filled(row.history) && !sameText(row.history, source.history);
+  const marketsTranslated =
+    marketsFilled(row.exportMarkets) && !sameMarkets(row.exportMarkets, source.exportMarkets);
+  if (!descriptionTranslated && !historyTranslated && !marketsTranslated) return false;
   return catalogTranslationMatchesSource(source.currentSourceHash, row);
 }
 

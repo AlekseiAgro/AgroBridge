@@ -37,4 +37,15 @@ describe('TranslationService provider selection', () => {
 
     expect((service as unknown as { provider: { name: string } }).provider.name).toBe('mock');
   });
+
+  it('stays on the mock provider when no provider is configured', () => {
+    const service = new TranslationService(
+      {} as never,
+      { get: () => undefined } as never,
+      new MockTranslationProvider(),
+      { name: 'openai', translate: jest.fn() } as never,
+    );
+
+    expect(service.providerName).toBe('mock');
+  });
 });
