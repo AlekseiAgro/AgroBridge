@@ -5,14 +5,23 @@ import { CATEGORY_MEDIA, SHOWCASE_CATEGORIES } from '@/lib/category-media';
 const SUPPLY_CATEGORIES = [
   'fertilizers',
   'seeds',
+  'growingSubstrates',
+  'animalFeed',
   'packaging',
+  'agriculturalSupplies',
   'irrigation',
+  'greenhouses',
   'agriculturalMachinery',
+  'gardenTools',
+  'processingEquipment',
+  'storageEquipment',
+  'beekeepingEquipment',
 ] as const;
 
 export async function CategoryShowcase() {
   const t = await getTranslations('home');
   const tc = await getTranslations('catalog');
+  const tPage = await getTranslations('categoryPage');
 
   return (
     <section className="category-showcase" aria-labelledby="category-showcase-title">
@@ -27,7 +36,7 @@ export async function CategoryShowcase() {
         {SHOWCASE_CATEGORIES.map((category) => (
           <li key={category}>
             <Link
-              href={`/catalog?category=${category}`}
+              href={`/categories/${category}`}
               className="category-tile"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -59,11 +68,16 @@ export async function CategoryShowcase() {
         <ul className="category-supplies__list">
           {SUPPLY_CATEGORIES.map((category) => (
             <li key={category}>
-              <Link href={`/catalog?category=${category}`} className="category-supplies__link">
+              <Link href={`/categories/${category}`} className="category-supplies__link">
                 {tc(`categories.${category}`)}
               </Link>
             </li>
           ))}
+          <li>
+            <Link href="/products" className="category-supplies__link">
+              {tPage('back')}
+            </Link>
+          </li>
         </ul>
       </nav>
     </section>
