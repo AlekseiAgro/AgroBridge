@@ -675,6 +675,8 @@
       "formEmpty": "Sie können jetzt bis zu 3 Fotos hinzufügen oder später auf dieser Seite.",
       "savedImmediately": "Fotoänderungen werden sofort gespeichert.",
       "openPhoto": "Foto {index} von {name} ansehen",
+      "coverAlt": "Titelbild von {name}",
+      "photoAlt": "Hoffoto {index} von {name}",
       "viewerTitle": "Hof-Foto",
       "closeViewer": "Schließen"
     },
@@ -855,6 +857,13 @@
     "galleryCounter": "{current} / {total}",
     "galleryOpen": "Foto {current} von {total} öffnen",
     "galleryPhotoAlt": "Foto {current} von {total} für {name}",
+    "galleryKind": {
+      "overview": "Produktübersicht",
+      "closeup": "Nahaufnahme",
+      "packaging": "Verpackung",
+      "harvest": "Ernte",
+      "field": "Feld oder Hof"
+    },
     "country": "Land",
     "originPlace": "Herkunftsort",
     "originPlacePlaceholder": "Stadt oder Dorf eingeben",

@@ -2,10 +2,17 @@
 
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import {
+  DECORATIVE_IMAGE_ALT,
+  getProductGalleryImageAlt,
+  productImageKindLabel,
+} from '@/lib/image-alt';
 
 type GalleryImage = {
   id: string;
   url: string;
+  isPrimary?: boolean;
+  kind?: string | null;
 };
 
 type Props = {
@@ -117,14 +124,22 @@ export function ProductImageGallery({ images, productName }: Props) {
   }
 
   const counter = t('galleryCounter', { current: safeIndex + 1, total: count });
-  const photoAlt = (imageIndex: number) =>
-    count > 1
-      ? t('galleryPhotoAlt', {
-          current: imageIndex + 1,
-          total: count,
-          name: productName,
-        })
-      : productName;
+  const photoAlt = (imageIndex: number) => {
+    const image = images[imageIndex];
+    return getProductGalleryImageAlt({
+      productName,
+      index: imageIndex,
+      total: count,
+      isPrimary: Boolean(image?.isPrimary),
+      kind: image?.kind,
+      kindLabel: productImageKindLabel(image?.kind, (key) => t(key as 'galleryPhotoAlt')),
+      numberedFallback: t('galleryPhotoAlt', {
+        current: imageIndex + 1,
+        total: count,
+        name: productName,
+      }),
+    });
+  };
 
   return (
     <div className="product-gallery-stage">
@@ -178,10 +193,11 @@ export function ProductImageGallery({ images, productName }: Props) {
                   : 'product-gallery-thumbs__button'
               }
               aria-selected={imageIndex === safeIndex}
+              aria-label={photoAlt(imageIndex)}
               onClick={() => setIndex(imageIndex)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image.url} alt={photoAlt(imageIndex)} className="product-gallery-thumbs__image" />
+              <img src={image.url} alt={DECORATIVE_IMAGE_ALT} className="product-gallery-thumbs__image" />
             </button>
           ))}
         </div>

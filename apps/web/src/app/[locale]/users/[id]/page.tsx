@@ -59,7 +59,7 @@ export default async function PublicUserProfilePage({ params }: Props) {
             <div className="user-card__avatar" aria-hidden>
               {profile.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={toPublicMediaUrl(profile.avatarUrl)} alt={t('avatarAlt', { name })} />
+                <img src={toPublicMediaUrl(profile.avatarUrl)} alt="" />
               ) : (
                 initial
               )}

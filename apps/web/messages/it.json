@@ -675,6 +675,8 @@
       "formEmpty": "Puoi aggiungere fino a 3 foto ora oppure più tardi da questa pagina.",
       "savedImmediately": "Le modifiche alle foto vengono salvate subito.",
       "openPhoto": "Vedi foto {index} di {name}",
+      "coverAlt": "Foto di copertina di {name}",
+      "photoAlt": "Foto dell’azienda {index} di {name}",
       "viewerTitle": "Foto dell’azienda",
       "closeViewer": "Chiudi"
     },
@@ -855,6 +857,13 @@
     "galleryCounter": "{current} / {total}",
     "galleryOpen": "Apri la foto {current} di {total}",
     "galleryPhotoAlt": "Foto {current} di {total} per {name}",
+    "galleryKind": {
+      "overview": "Panoramica del prodotto",
+      "closeup": "Primo piano",
+      "packaging": "Imballaggio",
+      "harvest": "Raccolto",
+      "field": "Campo o azienda"
+    },
     "country": "Paese",
     "originPlace": "Luogo di origine",
     "originPlacePlaceholder": "Inizia a digitare una città o un villaggio",

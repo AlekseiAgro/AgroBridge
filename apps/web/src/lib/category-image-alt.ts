@@ -37,3 +37,10 @@ export function getCategoryImageAlt(category: string, translate: CatalogTranslat
     : `categories.${category}`;
   return translate(key).trim();
 }
+
+export function getCategoryStillAlt(
+  category: string,
+  translate: CatalogTranslator,
+): string {
+  return getCategoryImageAlt(category, translate);
+}

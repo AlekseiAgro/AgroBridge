@@ -675,6 +675,8 @@
       "formEmpty": "Vous pouvez ajouter jusqu’à 3 photos maintenant, ou plus tard depuis cette page.",
       "savedImmediately": "Les modifications de photos sont enregistrées immédiatement.",
       "openPhoto": "Voir la photo {index} de {name}",
+      "coverAlt": "Photo de couverture : {name}",
+      "photoAlt": "Photo de l’exploitation {index} : {name}",
       "viewerTitle": "Photo de l’exploitation",
       "closeViewer": "Fermer"
     },
@@ -855,6 +857,13 @@
     "galleryCounter": "{current} / {total}",
     "galleryOpen": "Ouvrir la photo {current} sur {total}",
     "galleryPhotoAlt": "Photo {current} sur {total} pour {name}",
+    "galleryKind": {
+      "overview": "Vue d’ensemble du produit",
+      "closeup": "Gros plan",
+      "packaging": "Emballage",
+      "harvest": "Récolte",
+      "field": "Champ ou exploitation"
+    },
     "country": "Pays",
     "originPlace": "Lieu d’origine",
     "originPlacePlaceholder": "Commencez à saisir une ville ou un village",
@@ -1567,7 +1576,7 @@
   "profile": {
     "eyebrow": "Profil public",
     "anonymous": "Utilisateur AgroBridge",
-    "avatarAlt": "Photo de profil de {name}",
+    "avatarAlt": "Photo de profil : {name}",
     "memberSince": "Sur AgroBridge depuis {date}",
     "rating": "Note de transaction",
     "ratingHint": "Basée sur les deals terminés. Acheteurs et vendeurs s'évaluent mutuellement.",

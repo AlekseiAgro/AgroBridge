@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { getCategoryImageAlt } from '@/lib/category-image-alt';
+import { getCategoryStillAlt } from '@/lib/category-image-alt';
 import { getCategoryMediaUrl } from '@/lib/category-media';
 
 type Props = {
@@ -15,7 +15,7 @@ export async function CategoryMediaImage({ category, className }: Props) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={getCategoryMediaUrl(category)}
-      alt={getCategoryImageAlt(category, (key) => tc(key as never))}
+      alt={getCategoryStillAlt(category, (key) => tc(key as never))}
       className={className}
     />
   );

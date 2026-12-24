@@ -1,6 +1,7 @@
 import { selectableCategoriesInGroup } from '@agrobridge/shared';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { getCategoryStillAlt } from '@/lib/category-image-alt';
 import { CATEGORY_MEDIA, SHOWCASE_CATEGORIES } from '@/lib/category-media';
 
 const SUPPLY_CATEGORIES = selectableCategoriesInGroup('supplies');
@@ -28,7 +29,7 @@ export async function CategoryShowcase() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={CATEGORY_MEDIA[category]}
-                alt={tc(`categoryAlts.${category}`)}
+                alt={getCategoryStillAlt(category, (key) => tc(key as 'categories.fruits'))}
                 className={`category-tile__image category-tile__image--${category}`}
                 loading="lazy"
                 decoding="async"

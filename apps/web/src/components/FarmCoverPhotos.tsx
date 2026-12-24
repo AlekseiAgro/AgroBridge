@@ -3,6 +3,11 @@
 import type { FarmPhoto } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
+import {
+  DECORATIVE_IMAGE_ALT,
+  getFarmCoverImageAlt,
+  getFarmPhotoImageAlt,
+} from '@/lib/image-alt';
 import { toPublicMediaUrl } from '@/lib/product-image';
 
 type Props = {
@@ -19,7 +24,7 @@ export function FarmCoverPhotos({ farmName, cover, extraPhotos }: Props) {
   const t = useTranslations('farm.photos');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const [active, setActive] = useState<FarmPhoto | null>(null);
+  const [active, setActive] = useState<{ photo: FarmPhoto; index: number } | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -42,8 +47,8 @@ export function FarmCoverPhotos({ farmName, cover, extraPhotos }: Props) {
     };
   }, []);
 
-  function openPhoto(photo: FarmPhoto) {
-    setActive(photo);
+  function openPhoto(photo: FarmPhoto, index: number) {
+    setActive({ photo, index });
     dialogRef.current?.showModal();
   }
 
@@ -56,7 +61,7 @@ export function FarmCoverPhotos({ farmName, cover, extraPhotos }: Props) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={toPublicMediaUrl(cover.url)}
-        alt={farmName}
+        alt={getFarmCoverImageAlt(farmName, t)}
         className="farm-profile__cover-image"
       />
       {extraPhotos.length > 0 ? (
@@ -66,11 +71,15 @@ export function FarmCoverPhotos({ farmName, cover, extraPhotos }: Props) {
               key={photo.id}
               type="button"
               className="farm-profile__cover-thumb-button"
-              onClick={() => openPhoto(photo)}
-              aria-label={t('openPhoto', { name: farmName, index: index + 2 })}
+              onClick={() => openPhoto(photo, index + 2)}
+              aria-label={getFarmPhotoImageAlt(farmName, index + 2, t)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={toPublicMediaUrl(photo.url)} alt="" className="farm-profile__cover-thumb" />
+              <img
+                src={toPublicMediaUrl(photo.url)}
+                alt={DECORATIVE_IMAGE_ALT}
+                className="farm-profile__cover-thumb"
+              />
             </button>
           ))}
         </div>
@@ -89,8 +98,8 @@ export function FarmCoverPhotos({ farmName, cover, extraPhotos }: Props) {
           {active ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={toPublicMediaUrl(active.url)}
-              alt={farmName}
+              src={toPublicMediaUrl(active.photo.url)}
+              alt={getFarmPhotoImageAlt(farmName, active.index, t)}
               className="farm-photo-dialog__image"
             />
           ) : null}

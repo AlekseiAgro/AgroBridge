@@ -160,7 +160,7 @@ export function ChatRoom({ conversationId, initial, viewer, peer }: Props) {
               }
             >
               {!message.isMine ? (
-                <ChatAvatar name={authorName} avatarUrl={authorAvatar} />
+                <ChatAvatar name={authorName} avatarUrl={authorAvatar} decorative={false} />
               ) : null}
               <div className="chat-row__stack">
                 <div
@@ -180,7 +180,7 @@ export function ChatRoom({ conversationId, initial, viewer, peer }: Props) {
                 </div>
               </div>
               {message.isMine ? (
-                <ChatAvatar name={authorName} avatarUrl={authorAvatar} />
+                <ChatAvatar name={authorName} avatarUrl={authorAvatar} decorative={false} />
               ) : null}
             </article>
           );
