@@ -359,7 +359,9 @@ describe('localized SEO message templates', () => {
 
   it('keeps catalog and purchase-request copy factual', () => {
     expect(english['catalog.title']).toBe('Agricultural products from Georgian farms | AgroBridge');
-    expect(english['catalog.description']).toBe('Browse published offers from Georgian farms.');
+    expect(english['catalog.description']).toBe(
+      'Explore agricultural products from Georgian producers and suppliers on AgroBridge. Browse listings, request price quotes, and contact sellers.',
+    );
     expect(english['requests.description']).toContain('Buyers publish what they need');
     expect(english['requests.description']).not.toMatch(/buyer name|email/i);
   });
