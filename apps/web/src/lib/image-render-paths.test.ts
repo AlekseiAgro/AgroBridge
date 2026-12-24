@@ -67,10 +67,18 @@ describe('image render paths', () => {
     assert.doesNotMatch(source, /avatarAlt/);
   });
 
-  it('gives gallery thumbnails an accessible name and a silent nested image', () => {
+  it('names gallery thumbnail buttons from the nested image alt only', () => {
     const source = read('components/ProductImageGallery.tsx');
-    assert.match(source, /aria-label=\{photoAlt\(imageIndex\)\}/);
-    assert.match(source, /alt=\{DECORATIVE_IMAGE_ALT\}/);
+    assert.match(source, /alt=\{photoAlt\(imageIndex\)\}/);
+    assert.doesNotMatch(source, /product-gallery-thumbs__button[\s\S]*aria-label=\{photoAlt/);
+    assert.match(source, /role="tab"/);
+    assert.match(source, /aria-selected=\{imageIndex === safeIndex\}/);
+  });
+
+  it('names farm extra-photo buttons from the nested image alt only', () => {
+    const source = read('components/FarmCoverPhotos.tsx');
+    assert.match(source, /alt=\{getFarmPhotoImageAlt\(farmName, index \+ 2, t\)\}/);
+    assert.doesNotMatch(source, /farm-profile__cover-thumb-button[\s\S]*aria-label=/);
   });
 
   it('requires every img element to declare an alt attribute', () => {

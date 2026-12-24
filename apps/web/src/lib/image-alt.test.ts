@@ -89,9 +89,9 @@ function renderProductGalleryHtml(input: {
   const thumbs = input.images
     .map((image, index) => {
       const label = photoAlt(image, index);
-      return `<button type="button" role="tab" aria-label="${escapeHtml(label)}" aria-selected="${
+      return `<button type="button" role="tab" aria-selected="${
         index === 0 ? 'true' : 'false'
-      }">${img(image.url, DECORATIVE_IMAGE_ALT, 'product-gallery-thumbs__image')}</button>`;
+      }">${img(image.url, label, 'product-gallery-thumbs__image')}</button>`;
     })
     .join('');
 
@@ -143,9 +143,9 @@ function renderFarmPhotosHtml(input: {
   const extras = input.extraUrls
     .map((url, index) => {
       const label = getFarmPhotoImageAlt(input.farmName, index + 2, input.translate);
-      return `<button type="button" aria-label="${escapeHtml(label)}">${img(
+      return `<button type="button">${img(
         url,
-        DECORATIVE_IMAGE_ALT,
+        label,
         'farm-profile__cover-thumb',
       )}</button>`;
     })
@@ -201,8 +201,19 @@ function altValues(html: string): string[] {
   return [...html.matchAll(/\salt="([^"]*)"/g)].map((match) => match[1] ?? '');
 }
 
-function ariaLabels(html: string): string[] {
-  return [...html.matchAll(/\saria-label="([^"]*)"/g)].map((match) => match[1] ?? '');
+/** A thumbnail button with no aria-label takes its accessible name from the nested image alt. */
+function thumbnailButtonNames(html: string, imageClass: string): string[] {
+  const buttons = [...html.matchAll(/<button\b[^>]*>[\s\S]*?<\/button>/g)].map((match) => match[0]);
+  return buttons
+    .filter((button) => button.includes(imageClass))
+    .map((button) => {
+      assert.doesNotMatch(button, /\saria-label=/, 'thumbnail button should not repeat the image alt');
+      const alt = button.match(/\salt="([^"]*)"/)?.[1] ?? '';
+      assert.notEqual(alt, '', 'thumbnail image alt should name the button');
+      const announcements = [...button.matchAll(/\salt="([^"]*)"|\saria-label="([^"]*)"/g)];
+      assert.equal(announcements.length, 1, 'thumbnail name should be announced once');
+      return alt;
+    });
 }
 
 describe('automatic image alt generation', () => {
@@ -244,11 +255,11 @@ describe('automatic image alt generation', () => {
     assert.match(html, /product-gallery-stage__image" \/>|alt="Imeretian honey"/);
     assert.deepEqual(altValues(html), [
       'Imeretian honey',
-      DECORATIVE_IMAGE_ALT,
-      DECORATIVE_IMAGE_ALT,
-      DECORATIVE_IMAGE_ALT,
+      'Imeretian honey',
+      'Imeretian honey, Packaging',
+      'Photo 3 of 3 for Imeretian honey',
     ]);
-    assert.deepEqual(ariaLabels(html).slice(1), [
+    assert.deepEqual(thumbnailButtonNames(html, 'product-gallery-thumbs__image'), [
       'Imeretian honey',
       'Imeretian honey, Packaging',
       'Photo 3 of 3 for Imeretian honey',
@@ -315,14 +326,14 @@ describe('automatic image alt generation', () => {
     });
 
     assert.match(html, /alt="Cover photo of Alaverdi Hills"/);
-    assert.deepEqual(ariaLabels(html), [
+    assert.deepEqual(thumbnailButtonNames(html, 'farm-profile__cover-thumb'), [
       'Farm photo 2 of Alaverdi Hills',
       'Farm photo 3 of Alaverdi Hills',
     ]);
     assert.deepEqual(altValues(html), [
       'Cover photo of Alaverdi Hills',
-      DECORATIVE_IMAGE_ALT,
-      DECORATIVE_IMAGE_ALT,
+      'Farm photo 2 of Alaverdi Hills',
+      'Farm photo 3 of Alaverdi Hills',
     ]);
     assert.equal(
       getFarmCoverImageAlt('Alaverdi Hills', translator(loadMessages('en'), 'farm.photos')),
@@ -376,8 +387,14 @@ describe('automatic image alt generation', () => {
 
       const harvestLabel = productT('galleryKind.harvest');
       const numbered = productT('galleryPhotoAlt', { current: 3, total: 3, name: 'Test product' });
-      assert.match(gallery, new RegExp(`aria-label="Test product, ${harvestLabel}"`));
-      assert.match(gallery, new RegExp(`aria-label="${numbered}"`));
+      assert.deepEqual(thumbnailButtonNames(gallery, 'product-gallery-thumbs__image'), [
+        'Test product',
+        `Test product, ${harvestLabel}`,
+        numbered,
+      ]);
+      assert.deepEqual(thumbnailButtonNames(farm, 'farm-profile__cover-thumb'), [
+        farmT('photoAlt', { name: 'Test Farm', index: 2 }),
+      ]);
       assert.match(farm, new RegExp(`alt="${farmT('coverAlt', { name: 'Test Farm' })}"`));
       assert.match(category, new RegExp(`alt="${catalogT('categoryAlts.fruits')}"`));
       assert.match(chat, new RegExp(`alt="${profileT('avatarAlt', { name: 'Nino' })}"`));

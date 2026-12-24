@@ -3,11 +3,7 @@
 import type { FarmPhoto } from '@agrobridge/shared';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
-import {
-  DECORATIVE_IMAGE_ALT,
-  getFarmCoverImageAlt,
-  getFarmPhotoImageAlt,
-} from '@/lib/image-alt';
+import { getFarmCoverImageAlt, getFarmPhotoImageAlt } from '@/lib/image-alt';
 import { toPublicMediaUrl } from '@/lib/product-image';
 
 type Props = {
@@ -72,12 +68,11 @@ export function FarmCoverPhotos({ farmName, cover, extraPhotos }: Props) {
               type="button"
               className="farm-profile__cover-thumb-button"
               onClick={() => openPhoto(photo, index + 2)}
-              aria-label={getFarmPhotoImageAlt(farmName, index + 2, t)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={toPublicMediaUrl(photo.url)}
-                alt={DECORATIVE_IMAGE_ALT}
+                alt={getFarmPhotoImageAlt(farmName, index + 2, t)}
                 className="farm-profile__cover-thumb"
               />
             </button>

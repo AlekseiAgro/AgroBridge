@@ -2,11 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import {
-  DECORATIVE_IMAGE_ALT,
-  getProductGalleryImageAlt,
-  productImageKindLabel,
-} from '@/lib/image-alt';
+import { getProductGalleryImageAlt, productImageKindLabel } from '@/lib/image-alt';
 
 type GalleryImage = {
   id: string;
@@ -193,11 +189,10 @@ export function ProductImageGallery({ images, productName }: Props) {
                   : 'product-gallery-thumbs__button'
               }
               aria-selected={imageIndex === safeIndex}
-              aria-label={photoAlt(imageIndex)}
               onClick={() => setIndex(imageIndex)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image.url} alt={DECORATIVE_IMAGE_ALT} className="product-gallery-thumbs__image" />
+              <img src={image.url} alt={photoAlt(imageIndex)} className="product-gallery-thumbs__image" />
             </button>
           ))}
         </div>
