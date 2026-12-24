@@ -1,10 +1,10 @@
 import { CATEGORY_GROUPS, selectableCategoriesInGroup } from '@agrobridge/shared';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { CategoryMediaImage } from '@/components/CategoryMediaImage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link } from '@/i18n/navigation';
-import { getCategoryMediaUrl } from '@/lib/category-media';
 import { staticPublicMetadata } from '@/lib/seo-public-metadata';
 
 type Props = {
@@ -39,9 +39,8 @@ export default async function ProductsLandingPage({ params }: Props) {
               {selectableCategoriesInGroup(group).map((category) => (
                 <li key={category}>
                   <Link href={`/categories/${category}`} className="products-landing__card">
-                    <img
-                      src={getCategoryMediaUrl(category)}
-                      alt=""
+                    <CategoryMediaImage
+                      category={category}
                       className="products-landing__image"
                     />
                     <span className="products-landing__card-body">

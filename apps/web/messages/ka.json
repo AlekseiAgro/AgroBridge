@@ -675,6 +675,8 @@
       "formEmpty": "შეგიძლიათ ახლავე დაამატოთ 3 ფოტომდე ან მოგვიანებით ამ გვერდიდან.",
       "savedImmediately": "ფოტოების ცვლილებები მაშინვე ინახება.",
       "openPhoto": "{name} — ფოტო {index}",
+      "coverAlt": "{name} — გარეკანის ფოტო",
+      "photoAlt": "{name} — მეურნეობის ფოტო {index}",
       "viewerTitle": "ფერმის ფოტო",
       "closeViewer": "დახურვა"
     },
@@ -854,6 +856,14 @@
     "galleryClose": "დახურვა",
     "galleryCounter": "{current} / {total}",
     "galleryOpen": "ფოტოს გახსნა {current} / {total}",
+    "galleryPhotoAlt": "ფოტო {current} / {total}: {name}",
+    "galleryKind": {
+      "overview": "პროდუქტის მიმოხილვა",
+      "closeup": "ახლო ხედი",
+      "packaging": "შეფუთვა",
+      "harvest": "მოსავალი",
+      "field": "მინდორი ან მეურნეობა"
+    },
     "country": "ქვეყანა",
     "originPlace": "წარმოშობის ადგილი",
     "originPlacePlaceholder": "დაიწყეთ ქალაქის ან სოფლის აკრეფა",
@@ -1566,6 +1576,7 @@
   "profile": {
     "eyebrow": "საჯარო პროფილი",
     "anonymous": "AgroBridge-მომხმარებელი",
+    "avatarAlt": "{name} — პროფილის ფოტო",
     "memberSince": "AgroBridge-ზე {date}-დან",
     "rating": "გარიგების რეიტინგი",
     "ratingHint": "დაფუძნებული გარიგებების მიხედვით. მყიდველები და გამყიდველები აფასებენ ურთიერთს.",

@@ -7,7 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link } from '@/i18n/navigation';
 import { apiRequest } from '@/lib/api';
-import { getCategoryMediaUrl } from '@/lib/category-media';
+import { CategoryMediaImage } from '@/components/CategoryMediaImage';
 import {
   greenhousesCategoryQuery,
   type GreenhouseFilterInput,
@@ -47,12 +47,7 @@ export async function GreenhousesCategoryPage({ locale, filters }: Props) {
       <SiteHeader />
       <main className="page__main page__main--wide greenhouse-category">
         <section className="greenhouse-category__hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={getCategoryMediaUrl('greenhouses')}
-            alt=""
-            className="greenhouse-category__image"
-          />
+          <CategoryMediaImage category="greenhouses" className="greenhouse-category__image" />
           <div>
             <p className="products-landing__eyebrow">
               <Link href="/products">{tPage('back')}</Link>

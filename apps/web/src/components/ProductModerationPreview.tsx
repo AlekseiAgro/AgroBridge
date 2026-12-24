@@ -13,6 +13,10 @@ import { MarketOpportunityBadge } from '@/components/MarketOpportunityBadge';
 import { ProductPhotoPlaceholder } from '@/components/ProductPhotoPlaceholder';
 import { QualityScoreChip } from '@/components/QualityScoreChip';
 import { VerifiedBadge } from '@/components/VerifiedBadge';
+import {
+  getProductGalleryImageAlt,
+  productImageKindLabel,
+} from '@/lib/image-alt';
 import { getRenderableProductImages, toPublicMediaUrl } from '@/lib/product-image';
 import { formatProductQuantityRange } from '@/lib/product-quantity';
 import { formatProductDescription, formatProductTitle } from '@/lib/product-title';
@@ -125,12 +129,24 @@ export async function ProductModerationPreview({ product, locale }: Props) {
 
       {galleryImages.length > 0 ? (
         <div className="product-gallery">
-          {galleryImages.map((image) => (
+          {galleryImages.map((image, imageIndex) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               key={image.id}
               src={toPublicMediaUrl(image.url)}
-              alt={formatProductTitle(product.title, locale)}
+              alt={getProductGalleryImageAlt({
+                productName: formatProductTitle(product.title, locale),
+                index: imageIndex,
+                total: galleryImages.length,
+                isPrimary: image.isPrimary,
+                kind: image.kind,
+                kindLabel: productImageKindLabel(image.kind, (key) => t(key as 'galleryPhotoAlt')),
+                numberedFallback: t('galleryPhotoAlt', {
+                  current: imageIndex + 1,
+                  total: galleryImages.length,
+                  name: formatProductTitle(product.title, locale),
+                }),
+              })}
               className={
                 image.isPrimary
                   ? 'product-gallery__image product-gallery__image--primary'

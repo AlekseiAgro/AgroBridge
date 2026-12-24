@@ -675,6 +675,8 @@
       "formEmpty": "You can add up to 3 photos now, or later from this page.",
       "savedImmediately": "Photo changes are saved immediately.",
       "openPhoto": "View photo {index} of {name}",
+      "coverAlt": "Cover photo of {name}",
+      "photoAlt": "Farm photo {index} of {name}",
       "viewerTitle": "Farm photo",
       "closeViewer": "Close"
     },
@@ -854,6 +856,14 @@
     "galleryClose": "Close",
     "galleryCounter": "{current} / {total}",
     "galleryOpen": "Open photo {current} of {total}",
+    "galleryPhotoAlt": "Photo {current} of {total} for {name}",
+    "galleryKind": {
+      "overview": "Product overview",
+      "closeup": "Close-up",
+      "packaging": "Packaging",
+      "harvest": "Harvest",
+      "field": "Field or farm"
+    },
     "country": "Country",
     "originPlace": "Place of origin",
     "originPlacePlaceholder": "Start typing a city or village",
@@ -1566,6 +1576,7 @@
   "profile": {
     "eyebrow": "Public profile",
     "anonymous": "AgroBridge user",
+    "avatarAlt": "Profile photo of {name}",
     "memberSince": "On AgroBridge since {date}",
     "rating": "Deal rating",
     "ratingHint": "Based on completed deals. Buyers and sellers rate each other.",

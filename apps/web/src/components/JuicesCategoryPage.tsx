@@ -7,7 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link } from '@/i18n/navigation';
 import { apiRequest } from '@/lib/api';
-import { getCategoryMediaUrl } from '@/lib/category-media';
+import { CategoryMediaImage } from '@/components/CategoryMediaImage';
 import {
   juicesCategoryQuery,
   type JuiceFilterInput,
@@ -47,12 +47,7 @@ export async function JuicesCategoryPage({ locale, filters }: Props) {
       <SiteHeader />
       <main className="page__main page__main--wide juice-category">
         <section className="juice-category__hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={getCategoryMediaUrl('juices')}
-            alt=""
-            className="juice-category__image"
-          />
+          <CategoryMediaImage category="juices" className="juice-category__image" />
           <div>
             <p className="products-landing__eyebrow">
               <Link href="/products">{tPage('back')}</Link>

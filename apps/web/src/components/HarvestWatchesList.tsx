@@ -12,6 +12,7 @@ import { isWatchNotNeededResponse, watchListState } from '@/lib/harvest-watch-pr
 import { formatCabinetDate } from '@/lib/quote-card-presentation';
 import { formatRegionLabel } from '@/lib/region';
 import { formatProductTitle } from '@/lib/product-title';
+import { getProductCardImageAlt } from '@/lib/image-alt';
 import { resolveProductImageUrl } from '@/lib/product-image';
 
 type Props = {
@@ -98,7 +99,15 @@ export function HarvestWatchesList({ initial }: Props) {
             >
               {imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={imageUrl} alt={title} className="product-list__media" />
+                <img
+                  src={imageUrl}
+                  alt={getProductCardImageAlt({
+                    hasProductPhoto: true,
+                    productTitle: title,
+                    noPhotoAlt: tc('noProductPhotoAlt'),
+                  })}
+                  className="product-list__media"
+                />
               ) : (
                 <ProductPhotoPlaceholder
                   label={tc('noProductPhoto')}

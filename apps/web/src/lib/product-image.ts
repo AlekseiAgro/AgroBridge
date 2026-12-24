@@ -83,20 +83,7 @@ export function getRenderableProductImages(
   return rendered;
 }
 
-/**
- * Alt text for a catalog/farm/dashboard card image.
- * Missing product photos must not be described as a category illustration.
- */
-export function getProductCardImageAlt(input: {
-  hasProductPhoto: boolean;
-  productTitle: string;
-  noPhotoAlt: string;
-}): string {
-  if (!input.hasProductPhoto) {
-    return input.noPhotoAlt;
-  }
-  return input.productTitle.trim() || input.noPhotoAlt;
-}
+export { getProductCardImageAlt } from './image-alt';
 
 export function formatCategoryFallbackAlt(
   category: string | null | undefined,

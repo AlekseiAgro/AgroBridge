@@ -80,7 +80,7 @@ describe('mushrooms category page', () => {
     assert.match(mushrooms, /<CatalogProductCard /);
     assert.match(mushrooms, /lockedCategory="mushrooms"/);
     assert.match(mushrooms, /resultsPath="\/categories\/mushrooms"/);
-    assert.match(mushrooms, /getCategoryMediaUrl\('mushrooms'\)/);
+    assert.match(mushrooms, /<CategoryMediaImage category="mushrooms"/);
     assert.match(mushrooms, /href="\/requests\/new"/);
     assert.match(mushrooms, /\/dashboard\/products\/new/);
     assert.match(mushrooms, /\/register/);

@@ -7,7 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link } from '@/i18n/navigation';
 import { apiRequest } from '@/lib/api';
-import { getCategoryMediaUrl } from '@/lib/category-media';
+import { CategoryMediaImage } from '@/components/CategoryMediaImage';
 import {
   mineralWaterCategoryQuery,
   type MineralWaterFilterInput,
@@ -47,12 +47,7 @@ export async function MineralWaterCategoryPage({ locale, filters }: Props) {
       <SiteHeader />
       <main className="page__main page__main--wide mineral-water-category">
         <section className="mineral-water-category__hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={getCategoryMediaUrl('mineralWater')}
-            alt=""
-            className="mineral-water-category__image"
-          />
+          <CategoryMediaImage category="mineralWater" className="mineral-water-category__image" />
           <div>
             <p className="products-landing__eyebrow">
               <Link href="/products">{tPage('back')}</Link>

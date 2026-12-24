@@ -7,7 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link } from '@/i18n/navigation';
 import { apiRequest } from '@/lib/api';
-import { getCategoryMediaUrl } from '@/lib/category-media';
+import { CategoryMediaImage } from '@/components/CategoryMediaImage';
 import {
   agriculturalSuppliesCategoryQuery,
   type AgriculturalSupplyFilterInput,
@@ -47,12 +47,7 @@ export async function AgriculturalSuppliesCategoryPage({ locale, filters }: Prop
       <SiteHeader />
       <main className="page__main page__main--wide agricultural-supply-category">
         <section className="agricultural-supply-category__hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={getCategoryMediaUrl('agriculturalSupplies')}
-            alt=""
-            className="agricultural-supply-category__image"
-          />
+          <CategoryMediaImage category="agriculturalSupplies" className="agricultural-supply-category__image" />
           <div>
             <p className="products-landing__eyebrow">
               <Link href="/products">{tPage('back')}</Link>
