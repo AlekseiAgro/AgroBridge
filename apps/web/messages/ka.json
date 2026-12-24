@@ -854,6 +854,7 @@
     "galleryClose": "დახურვა",
     "galleryCounter": "{current} / {total}",
     "galleryOpen": "ფოტოს გახსნა {current} / {total}",
+    "galleryPhotoAlt": "ფოტო {current} / {total}: {name}",
     "country": "ქვეყანა",
     "originPlace": "წარმოშობის ადგილი",
     "originPlacePlaceholder": "დაიწყეთ ქალაქის ან სოფლის აკრეფა",
@@ -1566,6 +1567,7 @@
   "profile": {
     "eyebrow": "საჯარო პროფილი",
     "anonymous": "AgroBridge-მომხმარებელი",
+    "avatarAlt": "{name} — პროფილის ფოტო",
     "memberSince": "AgroBridge-ზე {date}-დან",
     "rating": "გარიგების რეიტინგი",
     "ratingHint": "დაფუძნებული გარიგებების მიხედვით. მყიდველები და გამყიდველები აფასებენ ურთიერთს.",

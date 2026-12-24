@@ -78,7 +78,7 @@ describe('vegetables category page', () => {
     assert.match(vegetables, /<CatalogProductCard /);
     assert.match(vegetables, /lockedCategory="vegetables"/);
     assert.match(vegetables, /resultsPath="\/categories\/vegetables"/);
-    assert.match(vegetables, /getCategoryMediaUrl\('vegetables'\)/);
+    assert.match(vegetables, /<CategoryMediaImage category="vegetables"/);
     assert.match(vegetables, /href="\/requests\/new"/);
     assert.match(vegetables, /\/dashboard\/products\/new/);
     assert.match(vegetables, /\/register/);

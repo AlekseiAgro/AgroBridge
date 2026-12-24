@@ -7,7 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link } from '@/i18n/navigation';
 import { apiRequest } from '@/lib/api';
-import { getCategoryMediaUrl } from '@/lib/category-media';
+import { CategoryMediaImage } from '@/components/CategoryMediaImage';
 import {
   storageEquipmentCategoryQuery,
   type StorageEquipmentFilterInput,
@@ -47,12 +47,7 @@ export async function StorageEquipmentCategoryPage({ locale, filters }: Props) {
       <SiteHeader />
       <main className="page__main page__main--wide storage-equipment-category">
         <section className="storage-equipment-category__hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={getCategoryMediaUrl('storageEquipment')}
-            alt=""
-            className="storage-equipment-category__image"
-          />
+          <CategoryMediaImage category="storageEquipment" className="storage-equipment-category__image" />
           <div>
             <p className="products-landing__eyebrow">
               <Link href="/products">{tPage('back')}</Link>

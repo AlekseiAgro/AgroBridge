@@ -7,7 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Link } from '@/i18n/navigation';
 import { apiRequest } from '@/lib/api';
-import { getCategoryMediaUrl } from '@/lib/category-media';
+import { CategoryMediaImage } from '@/components/CategoryMediaImage';
 import {
   milledProductCategoryQuery,
   type MilledProductFilterInput,
@@ -47,12 +47,7 @@ export async function MilledProductsCategoryPage({ locale, filters }: Props) {
       <SiteHeader />
       <main className="page__main page__main--wide milled-product-category">
         <section className="milled-product-category__hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={getCategoryMediaUrl('milledProducts')}
-            alt=""
-            className="milled-product-category__image"
-          />
+          <CategoryMediaImage category="milledProducts" className="milled-product-category__image" />
           <div>
             <p className="products-landing__eyebrow">
               <Link href="/products">{tPage('back')}</Link>

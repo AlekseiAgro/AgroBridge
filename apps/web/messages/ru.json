@@ -854,6 +854,7 @@
     "galleryClose": "Закрыть",
     "galleryCounter": "{current} / {total}",
     "galleryOpen": "Открыть фото {current} из {total}",
+    "galleryPhotoAlt": "Фото {current} из {total}: {name}",
     "country": "Страна",
     "originPlace": "Место происхождения",
     "originPlacePlaceholder": "Начните вводить город или село",
@@ -1566,6 +1567,7 @@
   "profile": {
     "eyebrow": "Публичный профиль",
     "anonymous": "Пользователь AgroBridge",
+    "avatarAlt": "Фото профиля: {name}",
     "memberSince": "На AgroBridge с {date}",
     "rating": "Рейтинг сделок",
     "ratingHint": "По завершённым сделкам. Покупатели и продавцы оценивают друг друга.",

@@ -48,6 +48,7 @@ import { GardenToolsCategoryPage } from '@/components/GardenToolsCategoryPage';
 import { ProcessingEquipmentCategoryPage } from '@/components/ProcessingEquipmentCategoryPage';
 import { StorageEquipmentCategoryPage } from '@/components/StorageEquipmentCategoryPage';
 import { BeekeepingEquipmentCategoryPage } from '@/components/BeekeepingEquipmentCategoryPage';
+import { CategoryMediaImage } from '@/components/CategoryMediaImage';
 import { SpicesCategoryPage } from '@/components/SpicesCategoryPage';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -57,7 +58,6 @@ import {
   categoryLandingCopy,
   isCategoryLandingId,
 } from '@/lib/category-landing-copy';
-import { getCategoryMediaUrl } from '@/lib/category-media';
 
 type Props = {
   params: Promise<{ locale: string; category: string }>;
@@ -240,9 +240,8 @@ export default async function CategoryLandingPage({ params, searchParams }: Prop
           <Link href="/products">{t('back')}</Link>
         </p>
         <h1>{name}</h1>
-        <img
-          src={getCategoryMediaUrl(fallbackCategory)}
-          alt=""
+        <CategoryMediaImage
+          category={fallbackCategory}
           className="category-landing__image"
         />
         <p className="page__subtitle">{copy.intro}</p>

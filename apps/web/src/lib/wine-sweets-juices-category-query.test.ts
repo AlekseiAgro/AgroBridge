@@ -99,7 +99,7 @@ describe('wine, traditional sweets and juices category pages', () => {
       assert.match(source, /<CatalogProductCard /);
       assert.match(source, new RegExp(`lockedCategory="${page.id}"`));
       assert.match(source, new RegExp(`resultsPath="/categories/${page.id}"`));
-      assert.match(source, new RegExp(`getCategoryMediaUrl\\('${page.id}'\\)`));
+      assert.match(source, new RegExp(`<CategoryMediaImage category="${page.id}"`));
       assert.match(source, /href="\/requests\/new"/);
       assert.match(source, /\/dashboard\/products\/new/);
       assert.match(source, /\/register/);

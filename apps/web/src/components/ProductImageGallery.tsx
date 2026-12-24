@@ -117,6 +117,14 @@ export function ProductImageGallery({ images, productName }: Props) {
   }
 
   const counter = t('galleryCounter', { current: safeIndex + 1, total: count });
+  const photoAlt = (imageIndex: number) =>
+    count > 1
+      ? t('galleryPhotoAlt', {
+          current: imageIndex + 1,
+          total: count,
+          name: productName,
+        })
+      : productName;
 
   return (
     <div className="product-gallery-stage">
@@ -133,7 +141,7 @@ export function ProductImageGallery({ images, productName }: Props) {
           aria-label={t('galleryOpen', { current: safeIndex + 1, total: count })}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={current.url} alt={productName} className="product-gallery-stage__image" />
+          <img src={current.url} alt={photoAlt(safeIndex)} className="product-gallery-stage__image" />
           <span className="product-gallery-stage__counter">{counter}</span>
         </button>
         {count > 1 ? (
@@ -173,7 +181,7 @@ export function ProductImageGallery({ images, productName }: Props) {
               onClick={() => setIndex(imageIndex)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image.url} alt="" className="product-gallery-thumbs__image" />
+              <img src={image.url} alt={photoAlt(imageIndex)} className="product-gallery-thumbs__image" />
             </button>
           ))}
         </div>
@@ -212,7 +220,7 @@ export function ProductImageGallery({ images, productName }: Props) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={current.url}
-              alt={productName}
+              alt={photoAlt(safeIndex)}
               className="product-photo-viewer__image"
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}

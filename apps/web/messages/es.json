@@ -854,6 +854,7 @@
     "galleryClose": "Cerrar",
     "galleryCounter": "{current} / {total}",
     "galleryOpen": "Abrir la foto {current} de {total}",
+    "galleryPhotoAlt": "Foto {current} de {total} de {name}",
     "country": "País",
     "originPlace": "Lugar de origen",
     "originPlacePlaceholder": "Empieza a escribir una ciudad o pueblo",
@@ -1566,6 +1567,7 @@
   "profile": {
     "eyebrow": "Perfil público",
     "anonymous": "Usuario de AgroBridge",
+    "avatarAlt": "Foto de perfil de {name}",
     "memberSince": "En AgroBridge desde {date}",
     "rating": "Valoración de operaciones",
     "ratingHint": "Basada en operaciones completadas. Compradores y vendedores se valoran mutuamente.",
